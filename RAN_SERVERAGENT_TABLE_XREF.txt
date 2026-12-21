@@ -1,0 +1,779 @@
+SERVERAGENT POINTER TABLE CROSS-REFERENCE SCAN
+Scanning executable sections only.
+No EXE execution. No package modification.
+
+============================================================================
+Release_EP9
+============================================================================
+EXE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Check Later - Broken (Review)\Release_EP9\ServerAgent.exe
+Table VA: 0x008A27EC
+Matches: 27
+
+----------------------------------------------------------------------------
+MATCH 1 | MEMORY | slot 0x008A27EC | section .text
+     0040126E  int3      
+     0040126F  int3      
+     00401270  mov       eax, dword ptr [esp + 4]
+     00401274  push      0x3eb
+     00401279  push      eax
+ >>> 0040127A  call      dword ptr [0x8a27ec]
+     00401280  push      eax
+     00401281  call      dword ptr [0x8a27e4]
+     00401287  ret       
+     00401288  int3      
+     00401289  int3      
+
+----------------------------------------------------------------------------
+MATCH 2 | MEMORY | slot 0x008A27EC | section .text
+     0040128F  int3      
+     00401290  push      ebx
+     00401291  push      esi
+     00401292  mov       esi, dword ptr [esp + 0xc]
+     00401296  push      edi
+ >>> 00401297  mov       edi, dword ptr [0x8a27ec]
+     0040129D  push      0x3ec
+     004012A2  push      esi
+     004012A3  call      edi
+     004012A5  mov       ebx, dword ptr [0x8a27f4]
+     004012AB  push      1
+
+----------------------------------------------------------------------------
+MATCH 3 | MEMORY | slot 0x008A27F4 | section .text
+     00401296  push      edi
+     00401297  mov       edi, dword ptr [0x8a27ec]
+     0040129D  push      0x3ec
+     004012A2  push      esi
+     004012A3  call      edi
+ >>> 004012A5  mov       ebx, dword ptr [0x8a27f4]
+     004012AB  push      1
+     004012AD  push      eax
+     004012AE  call      ebx
+     004012B0  push      0x3ee
+     004012B5  push      esi
+
+----------------------------------------------------------------------------
+MATCH 4 | MEMORY | slot 0x008A27F0 | section .text
+     004012C3  add       esp, 4
+     004012C6  push      0
+     004012C8  push      0x7d0
+     004012CD  push      0x65
+     004012CF  push      esi
+ >>> 004012D0  call      dword ptr [0x8a27f0]
+     004012D6  pop       edi
+     004012D7  pop       esi
+     004012D8  pop       ebx
+     004012D9  ret       
+     004012DA  int3      
+
+----------------------------------------------------------------------------
+MATCH 5 | MEMORY | slot 0x008A27F8 | section .text
+     00401306  push      0x64
+     00401308  lea       ecx, [esp + 4]
+     0040130C  push      ecx
+     0040130D  push      0x3ea
+     00401312  push      edx
+ >>> 00401313  call      dword ptr [0x8a27f8]
+     00401319  mov       ecx, dword ptr [0x9f1118]
+     0040131F  lea       eax, [esp]
+     00401322  push      eax
+     00401323  call      0x4d3690
+     00401328  add       esp, 0x64
+
+----------------------------------------------------------------------------
+MATCH 6 | MEMORY | slot 0x008A27FC | section .text
+     0040137B  call      edx
+     0040137D  mov       esi, dword ptr [esp + 8]
+     00401381  push      0x8b42d8
+     00401386  push      0x3ee
+     0040138B  push      esi
+ >>> 0040138C  call      dword ptr [0x8a27fc]
+     00401392  push      0x3ec
+     00401397  push      esi
+     00401398  call      dword ptr [0x8a27ec]
+     0040139E  push      0
+     004013A0  push      eax
+
+----------------------------------------------------------------------------
+MATCH 7 | MEMORY | slot 0x008A27EC | section .text
+     00401386  push      0x3ee
+     0040138B  push      esi
+     0040138C  call      dword ptr [0x8a27fc]
+     00401392  push      0x3ec
+     00401397  push      esi
+ >>> 00401398  call      dword ptr [0x8a27ec]
+     0040139E  push      0
+     004013A0  push      eax
+     004013A1  call      dword ptr [0x8a27f4]
+     004013A7  pop       esi
+     004013A8  ret       
+
+----------------------------------------------------------------------------
+MATCH 8 | MEMORY | slot 0x008A27F4 | section .text
+     00401392  push      0x3ec
+     00401397  push      esi
+     00401398  call      dword ptr [0x8a27ec]
+     0040139E  push      0
+     004013A0  push      eax
+ >>> 004013A1  call      dword ptr [0x8a27f4]
+     004013A7  pop       esi
+     004013A8  ret       
+     004013A9  cmp       eax, 3
+     004013AC  jne       0x4013df
+     004013AE  mov       eax, dword ptr [ecx]
+
+----------------------------------------------------------------------------
+MATCH 9 | MEMORY | slot 0x008A27FC | section .text
+     004013B3  call      edx
+     004013B5  mov       esi, dword ptr [esp + 8]
+     004013B9  push      0x8b42d0
+     004013BE  push      0x3ee
+     004013C3  push      esi
+ >>> 004013C4  call      dword ptr [0x8a27fc]
+     004013CA  push      0x3ec
+     004013CF  push      esi
+     004013D0  call      dword ptr [0x8a27ec]
+     004013D6  push      1
+     004013D8  push      eax
+
+----------------------------------------------------------------------------
+MATCH 10 | MEMORY | slot 0x008A27EC | section .text
+     004013BE  push      0x3ee
+     004013C3  push      esi
+     004013C4  call      dword ptr [0x8a27fc]
+     004013CA  push      0x3ec
+     004013CF  push      esi
+ >>> 004013D0  call      dword ptr [0x8a27ec]
+     004013D6  push      1
+     004013D8  push      eax
+     004013D9  call      dword ptr [0x8a27f4]
+     004013DF  pop       esi
+     004013E0  ret       
+
+----------------------------------------------------------------------------
+MATCH 11 | MEMORY | slot 0x008A27F4 | section .text
+     004013CA  push      0x3ec
+     004013CF  push      esi
+     004013D0  call      dword ptr [0x8a27ec]
+     004013D6  push      1
+     004013D8  push      eax
+ >>> 004013D9  call      dword ptr [0x8a27f4]
+     004013DF  pop       esi
+     004013E0  ret       
+     004013E1  int3      
+     004013E2  int3      
+     004013E3  int3      
+
+----------------------------------------------------------------------------
+MATCH 12 | MEMORY | slot 0x008A27FC | section .text
+     00401427  cmp       eax, 1
+     0040142A  jne       0x40143d
+     0040142C  push      0x8b42e8
+     00401431  push      0x3ec
+     00401436  push      esi
+ >>> 00401437  call      dword ptr [0x8a27fc]
+     0040143D  mov       ecx, dword ptr [0x9f1118]
+     00401443  cmp       ecx, ebx
+     00401445  je        0x40144f
+     00401447  mov       eax, dword ptr [ecx]
+     00401449  mov       edx, dword ptr [eax]
+
+----------------------------------------------------------------------------
+MATCH 13 | MEMORY | slot 0x008A27EC | section .text
+     0040144B  push      1
+     0040144D  call      edx
+     0040144F  push      0x3ee
+     00401454  push      esi
+     00401455  mov       dword ptr [0x9f1118], ebx
+ >>> 0040145B  call      dword ptr [0x8a27ec]
+     00401461  push      ebx
+     00401462  push      eax
+     00401463  call      dword ptr [0x8a27f4]
+     00401469  pop       esi
+     0040146A  pop       ebx
+
+----------------------------------------------------------------------------
+MATCH 14 | MEMORY | slot 0x008A27F4 | section .text
+     00401454  push      esi
+     00401455  mov       dword ptr [0x9f1118], ebx
+     0040145B  call      dword ptr [0x8a27ec]
+     00401461  push      ebx
+     00401462  push      eax
+ >>> 00401463  call      dword ptr [0x8a27f4]
+     00401469  pop       esi
+     0040146A  pop       ebx
+     0040146B  mov       ecx, dword ptr [esp + 4]
+     0040146F  mov       dword ptr fs:[0], ecx
+     00401476  add       esp, 0x10
+
+----------------------------------------------------------------------------
+MATCH 15 | MEMORY | slot 0x008A27EC | section .text
+     00401481  call      0x515dbe
+     00401486  mov       ebp, eax
+     00401488  add       esp, 4
+     0040148B  mov       dword ptr [esp + 0x10], ebp
+     0040148F  mov       esi, dword ptr [esp + 0x24]
+ >>> 00401493  mov       edi, dword ptr [0x8a27ec]
+     00401499  mov       dword ptr [esp + 0x1c], ebx
+     0040149D  cmp       ebp, ebx
+     0040149F  je        0x4014c6
+     004014A1  push      0x3f1
+     004014A6  push      esi
+
+----------------------------------------------------------------------------
+MATCH 16 | MEMORY | slot 0x008A27FC | section .text
+     004014DE  cmp       eax, 1
+     004014E1  jne       0x401500
+     004014E3  push      0x8b42e0
+     004014E8  push      0x3ec
+     004014ED  push      esi
+ >>> 004014EE  call      dword ptr [0x8a27fc]
+     004014F4  push      0x3ee
+     004014F9  push      esi
+     004014FA  call      edi
+     004014FC  push      1
+     004014FE  jmp       0x401533
+
+----------------------------------------------------------------------------
+MATCH 17 | MEMORY | slot 0x008A27F4 | section .text
+     00401529  push      esi
+     0040152A  mov       dword ptr [0x9f1118], ebx
+     00401530  call      edi
+     00401532  push      ebx
+     00401533  push      eax
+ >>> 00401534  call      dword ptr [0x8a27f4]
+     0040153A  mov       ecx, dword ptr [esp + 0x14]
+     0040153E  pop       edi
+     0040153F  pop       ebp
+     00401540  pop       esi
+     00401541  pop       ebx
+
+----------------------------------------------------------------------------
+MATCH 18 | MEMORY | slot 0x008A2800 | section .text
+     00401581  mov       dword ptr [esp + 0x14], 0
+     00401589  mov       dword ptr [esp + 0x10], esi
+     0040158D  call      dword ptr [0x8a25ac]
+     00401593  push      5
+     00401595  push      esi
+ >>> 00401596  call      dword ptr [0x8a2800]
+     0040159C  pop       esi
+     0040159D  add       esp, 0x1f8
+     004015A3  ret       
+     004015A4  int3      
+     004015A5  int3      
+
+----------------------------------------------------------------------------
+MATCH 19 | MEMORY | slot 0x008A2804 | section .text
+     004015DA  push      ecx
+     004015DB  mov       dword ptr [esp + 0xc], 0x1f8
+     004015E3  mov       dword ptr [esp + 0x14], 0
+     004015EB  mov       dword ptr [esp + 0x10], esi
+     004015EF  mov       dword ptr [esp + 0x18], 7
+ >>> 004015F7  call      dword ptr [0x8a2804]
+     004015FD  push      0x8b42f0
+     00401602  lea       edx, [esp + 0x20]
+     00401606  push      edx
+     00401607  mov       dword ptr [esp + 0x20], eax
+     0040160B  call      dword ptr [0x8a24d8]
+
+----------------------------------------------------------------------------
+MATCH 20 | MEMORY | slot 0x008A2800 | section .text
+     00401616  push      0
+     00401618  mov       dword ptr [esp + 0x1c], 0x8001
+     00401620  call      dword ptr [0x8a25ac]
+     00401626  push      0
+     00401628  push      esi
+ >>> 00401629  call      dword ptr [0x8a2800]
+     0040162F  pop       esi
+     00401630  add       esp, 0x1f8
+     00401636  ret       
+     00401637  int3      
+     00401638  int3      
+
+----------------------------------------------------------------------------
+MATCH 21 | MEMORY | slot 0x008A2818 | section .text
+     00401651  push      eax
+     00401652  call      dword ptr [0x8a281c]
+     00401658  mov       esi, eax
+     0040165A  push      0
+     0040165C  push      esi
+ >>> 0040165D  call      dword ptr [0x8a2818]
+     00401663  lea       ecx, [esp + 0x10]
+     00401667  push      ecx
+     00401668  mov       edi, eax
+     0040166A  call      dword ptr [0x8a2814]
+     00401670  mov       ebx, dword ptr [esp + 0x1c]
+
+----------------------------------------------------------------------------
+MATCH 22 | MEMORY | slot 0x008A2814 | section .text
+     0040165C  push      esi
+     0040165D  call      dword ptr [0x8a2818]
+     00401663  lea       ecx, [esp + 0x10]
+     00401667  push      ecx
+     00401668  mov       edi, eax
+ >>> 0040166A  call      dword ptr [0x8a2814]
+     00401670  mov       ebx, dword ptr [esp + 0x1c]
+     00401674  mov       ebp, dword ptr [0x8a2810]
+     0040167A  push      ebx
+     0040167B  call      ebp
+     0040167D  mov       edx, dword ptr [esp + 0x14]
+
+----------------------------------------------------------------------------
+MATCH 23 | MEMORY | slot 0x008A2810 | section .text
+     00401663  lea       ecx, [esp + 0x10]
+     00401667  push      ecx
+     00401668  mov       edi, eax
+     0040166A  call      dword ptr [0x8a2814]
+     00401670  mov       ebx, dword ptr [esp + 0x1c]
+ >>> 00401674  mov       ebp, dword ptr [0x8a2810]
+     0040167A  push      ebx
+     0040167B  call      ebp
+     0040167D  mov       edx, dword ptr [esp + 0x14]
+     00401681  mov       eax, dword ptr [esp + 0x10]
+     00401685  push      0
+
+----------------------------------------------------------------------------
+MATCH 24 | MEMORY | slot 0x008A280C | section .text
+     00401688  push      0
+     0040168A  push      edx
+     0040168B  push      eax
+     0040168C  push      2
+     0040168E  push      edi
+ >>> 0040168F  call      dword ptr [0x8a280c]
+     00401695  push      ebx
+     00401696  call      ebp
+     00401698  push      edi
+     00401699  mov       edi, dword ptr [0x8a2808]
+     0040169F  call      edi
+
+----------------------------------------------------------------------------
+MATCH 25 | MEMORY | slot 0x008A2808 | section .text
+     0040168E  push      edi
+     0040168F  call      dword ptr [0x8a280c]
+     00401695  push      ebx
+     00401696  call      ebp
+     00401698  push      edi
+ >>> 00401699  mov       edi, dword ptr [0x8a2808]
+     0040169F  call      edi
+     004016A1  push      esi
+     004016A2  call      edi
+     004016A4  pop       edi
+     004016A5  pop       esi
+
+----------------------------------------------------------------------------
+MATCH 26 | MEMORY | slot 0x008A2814 | section .text
+     0041CF23  push      eax
+     0041CF24  push      ecx
+     0041CF25  call      dword ptr [0x8a2838]
+     0041CF2B  lea       edx, [esp + 0x40]
+     0041CF2F  push      edx
+ >>> 0041CF30  call      dword ptr [0x8a2814]
+     0041CF36  mov       ebx, dword ptr [esp + 0x50]
+     0041CF3A  mov       edi, dword ptr [esp + 0x48]
+     0041CF3E  mov       ebp, dword ptr [esp + 0x54]
+     0041CF42  mov       ecx, dword ptr [esp + 0x40]
+     0041CF46  mov       eax, ebx
+
+----------------------------------------------------------------------------
+MATCH 27 | MEMORY | slot 0x008A2814 | section .text
+     0041D5EB  ret       8
+     0041D5EE  fld       dword ptr [esp + 0x80]
+     0041D5F5  lea       eax, [esp + 0x40]
+     0041D5F9  push      eax
+     0041D5FA  fstp      dword ptr [esi + 0x210]
+ >>> 0041D600  call      dword ptr [0x8a2814]
+     0041D606  fild      dword ptr [esp + 0x40]
+     0041D60A  lea       ecx, [esp + 0x60]
+     0041D60E  push      ecx
+     0041D60F  fstp      dword ptr [esp + 0x64]
+     0041D613  mov       ecx, esi
+
+============================================================================
+v.822
+============================================================================
+EXE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Developer Side\Compiled Server and Dev Tools\ranonline_full_v.822\ranonline_full_v.822\ServerAgent.exe
+Table VA: 0x008A07F0
+Matches: 27
+
+----------------------------------------------------------------------------
+MATCH 1 | MEMORY | slot 0x008A07F0 | section .text
+     0040122E  int3      
+     0040122F  int3      
+     00401230  mov       eax, dword ptr [esp + 4]
+     00401234  push      0x3eb
+     00401239  push      eax
+ >>> 0040123A  call      dword ptr [0x8a07f0]
+     00401240  push      eax
+     00401241  call      dword ptr [0x8a07e8]
+     00401247  ret       
+     00401248  int3      
+     00401249  int3      
+
+----------------------------------------------------------------------------
+MATCH 2 | MEMORY | slot 0x008A07F0 | section .text
+     0040124F  int3      
+     00401250  push      ebx
+     00401251  push      esi
+     00401252  mov       esi, dword ptr [esp + 0xc]
+     00401256  push      edi
+ >>> 00401257  mov       edi, dword ptr [0x8a07f0]
+     0040125D  push      0x3ec
+     00401262  push      esi
+     00401263  call      edi
+     00401265  mov       ebx, dword ptr [0x8a07f8]
+     0040126B  push      1
+
+----------------------------------------------------------------------------
+MATCH 3 | MEMORY | slot 0x008A07F8 | section .text
+     00401256  push      edi
+     00401257  mov       edi, dword ptr [0x8a07f0]
+     0040125D  push      0x3ec
+     00401262  push      esi
+     00401263  call      edi
+ >>> 00401265  mov       ebx, dword ptr [0x8a07f8]
+     0040126B  push      1
+     0040126D  push      eax
+     0040126E  call      ebx
+     00401270  push      0x3ee
+     00401275  push      esi
+
+----------------------------------------------------------------------------
+MATCH 4 | MEMORY | slot 0x008A07F4 | section .text
+     00401283  add       esp, 4
+     00401286  push      0
+     00401288  push      0x7d0
+     0040128D  push      0x65
+     0040128F  push      esi
+ >>> 00401290  call      dword ptr [0x8a07f4]
+     00401296  pop       edi
+     00401297  pop       esi
+     00401298  pop       ebx
+     00401299  ret       
+     0040129A  int3      
+
+----------------------------------------------------------------------------
+MATCH 5 | MEMORY | slot 0x008A07FC | section .text
+     004012C6  push      0x64
+     004012C8  lea       ecx, [esp + 4]
+     004012CC  push      ecx
+     004012CD  push      0x3ea
+     004012D2  push      edx
+ >>> 004012D3  call      dword ptr [0x8a07fc]
+     004012D9  mov       ecx, dword ptr [0x9ef718]
+     004012DF  lea       eax, [esp]
+     004012E2  push      eax
+     004012E3  call      0x4d2fa0
+     004012E8  add       esp, 0x64
+
+----------------------------------------------------------------------------
+MATCH 6 | MEMORY | slot 0x008A0800 | section .text
+     0040133B  call      edx
+     0040133D  mov       esi, dword ptr [esp + 8]
+     00401341  push      0x8b1d3c
+     00401346  push      0x3ee
+     0040134B  push      esi
+ >>> 0040134C  call      dword ptr [0x8a0800]
+     00401352  push      0x3ec
+     00401357  push      esi
+     00401358  call      dword ptr [0x8a07f0]
+     0040135E  push      0
+     00401360  push      eax
+
+----------------------------------------------------------------------------
+MATCH 7 | MEMORY | slot 0x008A07F0 | section .text
+     00401346  push      0x3ee
+     0040134B  push      esi
+     0040134C  call      dword ptr [0x8a0800]
+     00401352  push      0x3ec
+     00401357  push      esi
+ >>> 00401358  call      dword ptr [0x8a07f0]
+     0040135E  push      0
+     00401360  push      eax
+     00401361  call      dword ptr [0x8a07f8]
+     00401367  pop       esi
+     00401368  ret       
+
+----------------------------------------------------------------------------
+MATCH 8 | MEMORY | slot 0x008A07F8 | section .text
+     00401352  push      0x3ec
+     00401357  push      esi
+     00401358  call      dword ptr [0x8a07f0]
+     0040135E  push      0
+     00401360  push      eax
+ >>> 00401361  call      dword ptr [0x8a07f8]
+     00401367  pop       esi
+     00401368  ret       
+     00401369  cmp       eax, 3
+     0040136C  jne       0x40139f
+     0040136E  mov       eax, dword ptr [ecx]
+
+----------------------------------------------------------------------------
+MATCH 9 | MEMORY | slot 0x008A0800 | section .text
+     00401373  call      edx
+     00401375  mov       esi, dword ptr [esp + 8]
+     00401379  push      0x8b1d34
+     0040137E  push      0x3ee
+     00401383  push      esi
+ >>> 00401384  call      dword ptr [0x8a0800]
+     0040138A  push      0x3ec
+     0040138F  push      esi
+     00401390  call      dword ptr [0x8a07f0]
+     00401396  push      1
+     00401398  push      eax
+
+----------------------------------------------------------------------------
+MATCH 10 | MEMORY | slot 0x008A07F0 | section .text
+     0040137E  push      0x3ee
+     00401383  push      esi
+     00401384  call      dword ptr [0x8a0800]
+     0040138A  push      0x3ec
+     0040138F  push      esi
+ >>> 00401390  call      dword ptr [0x8a07f0]
+     00401396  push      1
+     00401398  push      eax
+     00401399  call      dword ptr [0x8a07f8]
+     0040139F  pop       esi
+     004013A0  ret       
+
+----------------------------------------------------------------------------
+MATCH 11 | MEMORY | slot 0x008A07F8 | section .text
+     0040138A  push      0x3ec
+     0040138F  push      esi
+     00401390  call      dword ptr [0x8a07f0]
+     00401396  push      1
+     00401398  push      eax
+ >>> 00401399  call      dword ptr [0x8a07f8]
+     0040139F  pop       esi
+     004013A0  ret       
+     004013A1  int3      
+     004013A2  int3      
+     004013A3  int3      
+
+----------------------------------------------------------------------------
+MATCH 12 | MEMORY | slot 0x008A0800 | section .text
+     004013E7  cmp       eax, 1
+     004013EA  jne       0x4013fd
+     004013EC  push      0x8b1d4c
+     004013F1  push      0x3ec
+     004013F6  push      esi
+ >>> 004013F7  call      dword ptr [0x8a0800]
+     004013FD  mov       ecx, dword ptr [0x9ef718]
+     00401403  cmp       ecx, ebx
+     00401405  je        0x40140f
+     00401407  mov       eax, dword ptr [ecx]
+     00401409  mov       edx, dword ptr [eax]
+
+----------------------------------------------------------------------------
+MATCH 13 | MEMORY | slot 0x008A07F0 | section .text
+     0040140B  push      1
+     0040140D  call      edx
+     0040140F  push      0x3ee
+     00401414  push      esi
+     00401415  mov       dword ptr [0x9ef718], ebx
+ >>> 0040141B  call      dword ptr [0x8a07f0]
+     00401421  push      ebx
+     00401422  push      eax
+     00401423  call      dword ptr [0x8a07f8]
+     00401429  pop       esi
+     0040142A  pop       ebx
+
+----------------------------------------------------------------------------
+MATCH 14 | MEMORY | slot 0x008A07F8 | section .text
+     00401414  push      esi
+     00401415  mov       dword ptr [0x9ef718], ebx
+     0040141B  call      dword ptr [0x8a07f0]
+     00401421  push      ebx
+     00401422  push      eax
+ >>> 00401423  call      dword ptr [0x8a07f8]
+     00401429  pop       esi
+     0040142A  pop       ebx
+     0040142B  mov       ecx, dword ptr [esp + 4]
+     0040142F  mov       dword ptr fs:[0], ecx
+     00401436  add       esp, 0x10
+
+----------------------------------------------------------------------------
+MATCH 15 | MEMORY | slot 0x008A07F0 | section .text
+     00401441  call      0x514c9e
+     00401446  mov       ebp, eax
+     00401448  add       esp, 4
+     0040144B  mov       dword ptr [esp + 0x10], ebp
+     0040144F  mov       esi, dword ptr [esp + 0x24]
+ >>> 00401453  mov       edi, dword ptr [0x8a07f0]
+     00401459  mov       dword ptr [esp + 0x1c], ebx
+     0040145D  cmp       ebp, ebx
+     0040145F  je        0x401486
+     00401461  push      0x3f1
+     00401466  push      esi
+
+----------------------------------------------------------------------------
+MATCH 16 | MEMORY | slot 0x008A0800 | section .text
+     0040149E  cmp       eax, 1
+     004014A1  jne       0x4014c0
+     004014A3  push      0x8b1d44
+     004014A8  push      0x3ec
+     004014AD  push      esi
+ >>> 004014AE  call      dword ptr [0x8a0800]
+     004014B4  push      0x3ee
+     004014B9  push      esi
+     004014BA  call      edi
+     004014BC  push      1
+     004014BE  jmp       0x4014f3
+
+----------------------------------------------------------------------------
+MATCH 17 | MEMORY | slot 0x008A07F8 | section .text
+     004014E9  push      esi
+     004014EA  mov       dword ptr [0x9ef718], ebx
+     004014F0  call      edi
+     004014F2  push      ebx
+     004014F3  push      eax
+ >>> 004014F4  call      dword ptr [0x8a07f8]
+     004014FA  mov       ecx, dword ptr [esp + 0x14]
+     004014FE  pop       edi
+     004014FF  pop       ebp
+     00401500  pop       esi
+     00401501  pop       ebx
+
+----------------------------------------------------------------------------
+MATCH 18 | MEMORY | slot 0x008A0804 | section .text
+     00401541  mov       dword ptr [esp + 0x14], 0
+     00401549  mov       dword ptr [esp + 0x10], esi
+     0040154D  call      dword ptr [0x8a05b4]
+     00401553  push      5
+     00401555  push      esi
+ >>> 00401556  call      dword ptr [0x8a0804]
+     0040155C  pop       esi
+     0040155D  add       esp, 0x1f8
+     00401563  ret       
+     00401564  int3      
+     00401565  int3      
+
+----------------------------------------------------------------------------
+MATCH 19 | MEMORY | slot 0x008A0808 | section .text
+     0040159A  push      ecx
+     0040159B  mov       dword ptr [esp + 0xc], 0x1f8
+     004015A3  mov       dword ptr [esp + 0x14], 0
+     004015AB  mov       dword ptr [esp + 0x10], esi
+     004015AF  mov       dword ptr [esp + 0x18], 7
+ >>> 004015B7  call      dword ptr [0x8a0808]
+     004015BD  push      0x8b1d54
+     004015C2  lea       edx, [esp + 0x20]
+     004015C6  push      edx
+     004015C7  mov       dword ptr [esp + 0x20], eax
+     004015CB  call      dword ptr [0x8a04e0]
+
+----------------------------------------------------------------------------
+MATCH 20 | MEMORY | slot 0x008A0804 | section .text
+     004015D6  push      0
+     004015D8  mov       dword ptr [esp + 0x1c], 0x8001
+     004015E0  call      dword ptr [0x8a05b4]
+     004015E6  push      0
+     004015E8  push      esi
+ >>> 004015E9  call      dword ptr [0x8a0804]
+     004015EF  pop       esi
+     004015F0  add       esp, 0x1f8
+     004015F6  ret       
+     004015F7  int3      
+     004015F8  int3      
+
+----------------------------------------------------------------------------
+MATCH 21 | MEMORY | slot 0x008A081C | section .text
+     00401611  push      eax
+     00401612  call      dword ptr [0x8a0820]
+     00401618  mov       esi, eax
+     0040161A  push      0
+     0040161C  push      esi
+ >>> 0040161D  call      dword ptr [0x8a081c]
+     00401623  lea       ecx, [esp + 0x10]
+     00401627  push      ecx
+     00401628  mov       edi, eax
+     0040162A  call      dword ptr [0x8a0818]
+     00401630  mov       ebx, dword ptr [esp + 0x1c]
+
+----------------------------------------------------------------------------
+MATCH 22 | MEMORY | slot 0x008A0818 | section .text
+     0040161C  push      esi
+     0040161D  call      dword ptr [0x8a081c]
+     00401623  lea       ecx, [esp + 0x10]
+     00401627  push      ecx
+     00401628  mov       edi, eax
+ >>> 0040162A  call      dword ptr [0x8a0818]
+     00401630  mov       ebx, dword ptr [esp + 0x1c]
+     00401634  mov       ebp, dword ptr [0x8a0814]
+     0040163A  push      ebx
+     0040163B  call      ebp
+     0040163D  mov       edx, dword ptr [esp + 0x14]
+
+----------------------------------------------------------------------------
+MATCH 23 | MEMORY | slot 0x008A0814 | section .text
+     00401623  lea       ecx, [esp + 0x10]
+     00401627  push      ecx
+     00401628  mov       edi, eax
+     0040162A  call      dword ptr [0x8a0818]
+     00401630  mov       ebx, dword ptr [esp + 0x1c]
+ >>> 00401634  mov       ebp, dword ptr [0x8a0814]
+     0040163A  push      ebx
+     0040163B  call      ebp
+     0040163D  mov       edx, dword ptr [esp + 0x14]
+     00401641  mov       eax, dword ptr [esp + 0x10]
+     00401645  push      0
+
+----------------------------------------------------------------------------
+MATCH 24 | MEMORY | slot 0x008A0810 | section .text
+     00401648  push      0
+     0040164A  push      edx
+     0040164B  push      eax
+     0040164C  push      2
+     0040164E  push      edi
+ >>> 0040164F  call      dword ptr [0x8a0810]
+     00401655  push      ebx
+     00401656  call      ebp
+     00401658  push      edi
+     00401659  mov       edi, dword ptr [0x8a080c]
+     0040165F  call      edi
+
+----------------------------------------------------------------------------
+MATCH 25 | MEMORY | slot 0x008A080C | section .text
+     0040164E  push      edi
+     0040164F  call      dword ptr [0x8a0810]
+     00401655  push      ebx
+     00401656  call      ebp
+     00401658  push      edi
+ >>> 00401659  mov       edi, dword ptr [0x8a080c]
+     0040165F  call      edi
+     00401661  push      esi
+     00401662  call      edi
+     00401664  pop       edi
+     00401665  pop       esi
+
+----------------------------------------------------------------------------
+MATCH 26 | MEMORY | slot 0x008A0818 | section .text
+     0041D3A3  push      eax
+     0041D3A4  push      ecx
+     0041D3A5  call      dword ptr [0x8a083c]
+     0041D3AB  lea       edx, [esp + 0x40]
+     0041D3AF  push      edx
+ >>> 0041D3B0  call      dword ptr [0x8a0818]
+     0041D3B6  mov       ebx, dword ptr [esp + 0x50]
+     0041D3BA  mov       edi, dword ptr [esp + 0x48]
+     0041D3BE  mov       ebp, dword ptr [esp + 0x54]
+     0041D3C2  mov       ecx, dword ptr [esp + 0x40]
+     0041D3C6  mov       eax, ebx
+
+----------------------------------------------------------------------------
+MATCH 27 | MEMORY | slot 0x008A0818 | section .text
+     0041DA6B  ret       8
+     0041DA6E  fld       dword ptr [esp + 0x80]
+     0041DA75  lea       eax, [esp + 0x40]
+     0041DA79  push      eax
+     0041DA7A  fstp      dword ptr [esi + 0x210]
+ >>> 0041DA80  call      dword ptr [0x8a0818]
+     0041DA86  fild      dword ptr [esp + 0x40]
+     0041DA8A  lea       ecx, [esp + 0x60]
+     0041DA8E  push      ecx
+     0041DA8F  fstp      dword ptr [esp + 0x64]
+     0041DA93  mov       ecx, esi
+
+============================================================================
+END OF SCAN
+============================================================================
+A direct memory reference identifies a table access, not necessarily
+the complete function boundary or the purpose of the table.
