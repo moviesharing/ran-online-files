@@ -1,0 +1,576 @@
+SERVERAGENT TARGETED CALLER COMPARISON
+Read-only PE analysis. No executable is run.
+Pairing is by relative byte offset, not guessed function boundaries.
+
+========================================================================================
+Main caller cluster
+========================================================================================
+EP9 start: 0x00401270 | v.822 start: 0x00401230 | window: 0x400 bytes
+EP9 decoded instructions: 365 | v.822: 365
+
+OFFSET +0xA | DIFFERENT
+  EP9   0040127A  call      dword ptr [0x8a27ec]
+  v.822 0040123A  call      dword ptr [0x8a07f0]
+  EP9 normalized:   call dword ptr [<IMG_RVA_4A27EC>]
+  v.822 normalized: call dword ptr [<IMG_RVA_4A07F0>]
+
+OFFSET +0x11 | DIFFERENT
+  EP9   00401281  call      dword ptr [0x8a27e4]
+  v.822 00401241  call      dword ptr [0x8a07e8]
+  EP9 normalized:   call dword ptr [<IMG_RVA_4A27E4>]
+  v.822 normalized: call dword ptr [<IMG_RVA_4A07E8>]
+
+OFFSET +0x27 | DIFFERENT
+  EP9   00401297  mov       edi, dword ptr [0x8a27ec]
+  v.822 00401257  mov       edi, dword ptr [0x8a07f0]
+  EP9 normalized:   mov edi, dword ptr [<IMG_RVA_4A27EC>]
+  v.822 normalized: mov edi, dword ptr [<IMG_RVA_4A07F0>]
+
+OFFSET +0x35 | DIFFERENT
+  EP9   004012A5  mov       ebx, dword ptr [0x8a27f4]
+  v.822 00401265  mov       ebx, dword ptr [0x8a07f8]
+  EP9 normalized:   mov ebx, dword ptr [<IMG_RVA_4A27F4>]
+  v.822 normalized: mov ebx, dword ptr [<IMG_RVA_4A07F8>]
+
+OFFSET +0x4E | DIFFERENT
+  EP9   004012BE  call      0x401270
+  v.822 0040127E  call      0x401230
+  EP9 normalized:   call <IMG_RVA_1270>
+  v.822 normalized: call <IMG_RVA_1230>
+
+OFFSET +0x60 | DIFFERENT
+  EP9   004012D0  call      dword ptr [0x8a27f0]
+  v.822 00401290  call      dword ptr [0x8a07f4]
+  EP9 normalized:   call dword ptr [<IMG_RVA_4A27F0>]
+  v.822 normalized: call dword ptr [<IMG_RVA_4A07F4>]
+
+OFFSET +0x73 | DIFFERENT
+  EP9   004012E3  cmp       dword ptr [0x9f1118], 0
+  v.822 004012A3  cmp       dword ptr [0x9ef718], 0
+  EP9 normalized:   cmp dword ptr [<IMG_RVA_5F1118>], 0
+  v.822 normalized: cmp dword ptr [<IMG_RVA_5EF718>], 0
+
+OFFSET +0x7A | DIFFERENT
+  EP9   004012EA  je        0x401328
+  v.822 004012AA  je        0x4012e8
+  EP9 normalized:   je <IMG_RVA_1328>
+  v.822 normalized: je <IMG_RVA_12E8>
+
+OFFSET +0x8A | DIFFERENT
+  EP9   004012FA  call      0x6092a0
+  v.822 004012BA  call      0x608950
+  EP9 normalized:   call <IMG_RVA_2092A0>
+  v.822 normalized: call <IMG_RVA_208950>
+
+OFFSET +0xA3 | DIFFERENT
+  EP9   00401313  call      dword ptr [0x8a27f8]
+  v.822 004012D3  call      dword ptr [0x8a07fc]
+  EP9 normalized:   call dword ptr [<IMG_RVA_4A27F8>]
+  v.822 normalized: call dword ptr [<IMG_RVA_4A07FC>]
+
+OFFSET +0xA9 | DIFFERENT
+  EP9   00401319  mov       ecx, dword ptr [0x9f1118]
+  v.822 004012D9  mov       ecx, dword ptr [0x9ef718]
+  EP9 normalized:   mov ecx, dword ptr [<IMG_RVA_5F1118>]
+  v.822 normalized: mov ecx, dword ptr [<IMG_RVA_5EF718>]
+
+OFFSET +0xB3 | DIFFERENT
+  EP9   00401323  call      0x4d3690
+  v.822 004012E3  call      0x4d2fa0
+  EP9 normalized:   call <IMG_RVA_D3690>
+  v.822 normalized: call <IMG_RVA_D2FA0>
+
+OFFSET +0xC0 | DIFFERENT
+  EP9   00401330  mov       ecx, dword ptr [0x9f1118]
+  v.822 004012F0  mov       ecx, dword ptr [0x9ef718]
+  EP9 normalized:   mov ecx, dword ptr [<IMG_RVA_5F1118>]
+  v.822 normalized: mov ecx, dword ptr [<IMG_RVA_5EF718>]
+
+OFFSET +0xC8 | DIFFERENT
+  EP9   00401338  je        0x40135d
+  v.822 004012F8  je        0x40131d
+  EP9 normalized:   je <IMG_RVA_135D>
+  v.822 normalized: je <IMG_RVA_131D>
+
+OFFSET +0xD1 | DIFFERENT
+  EP9   00401341  mov       ecx, dword ptr [0x9f1118]
+  v.822 00401301  mov       ecx, dword ptr [0x9ef718]
+  EP9 normalized:   mov ecx, dword ptr [<IMG_RVA_5F1118>]
+  v.822 normalized: mov ecx, dword ptr [<IMG_RVA_5EF718>]
+
+OFFSET +0xD9 | DIFFERENT
+  EP9   00401349  je        0x401353
+  v.822 00401309  je        0x401313
+  EP9 normalized:   je <IMG_RVA_1353>
+  v.822 normalized: je <IMG_RVA_1313>
+
+OFFSET +0xE3 | DIFFERENT
+  EP9   00401353  mov       dword ptr [0x9f1118], 0
+  v.822 00401313  mov       dword ptr [0x9ef718], 0
+  EP9 normalized:   mov dword ptr [<IMG_RVA_5F1118>], 0
+  v.822 normalized: mov dword ptr [<IMG_RVA_5EF718>], 0
+
+OFFSET +0xF0 | DIFFERENT
+  EP9   00401360  mov       ecx, dword ptr [0x9f1118]
+  v.822 00401320  mov       ecx, dword ptr [0x9ef718]
+  EP9 normalized:   mov ecx, dword ptr [<IMG_RVA_5F1118>]
+  v.822 normalized: mov ecx, dword ptr [<IMG_RVA_5EF718>]
+
+OFFSET +0xF8 | DIFFERENT
+  EP9   00401368  je        0x4013e0
+  v.822 00401328  je        0x4013a0
+  EP9 normalized:   je <IMG_RVA_13E0>
+  v.822 normalized: je <IMG_RVA_13A0>
+
+OFFSET +0x104 | DIFFERENT
+  EP9   00401374  jne       0x4013a9
+  v.822 00401334  jne       0x401369
+  EP9 normalized:   jne <IMG_RVA_13A9>
+  v.822 normalized: jne <IMG_RVA_1369>
+
+OFFSET +0x111 | DIFFERENT
+  EP9   00401381  push      0x8b42d8
+  v.822 00401341  push      0x8b1d3c
+  EP9 normalized:   push <IMG_RVA_4B42D8>
+  v.822 normalized: push <IMG_RVA_4B1D3C>
+
+OFFSET +0x11C | DIFFERENT
+  EP9   0040138C  call      dword ptr [0x8a27fc]
+  v.822 0040134C  call      dword ptr [0x8a0800]
+  EP9 normalized:   call dword ptr [<IMG_RVA_4A27FC>]
+  v.822 normalized: call dword ptr [<IMG_RVA_4A0800>]
+
+OFFSET +0x128 | DIFFERENT
+  EP9   00401398  call      dword ptr [0x8a27ec]
+  v.822 00401358  call      dword ptr [0x8a07f0]
+  EP9 normalized:   call dword ptr [<IMG_RVA_4A27EC>]
+  v.822 normalized: call dword ptr [<IMG_RVA_4A07F0>]
+
+OFFSET +0x131 | DIFFERENT
+  EP9   004013A1  call      dword ptr [0x8a27f4]
+  v.822 00401361  call      dword ptr [0x8a07f8]
+  EP9 normalized:   call dword ptr [<IMG_RVA_4A27F4>]
+  v.822 normalized: call dword ptr [<IMG_RVA_4A07F8>]
+
+OFFSET +0x13C | DIFFERENT
+  EP9   004013AC  jne       0x4013df
+  v.822 0040136C  jne       0x40139f
+  EP9 normalized:   jne <IMG_RVA_13DF>
+  v.822 normalized: jne <IMG_RVA_139F>
+
+OFFSET +0x149 | DIFFERENT
+  EP9   004013B9  push      0x8b42d0
+  v.822 00401379  push      0x8b1d34
+  EP9 normalized:   push <IMG_RVA_4B42D0>
+  v.822 normalized: push <IMG_RVA_4B1D34>
+
+OFFSET +0x154 | DIFFERENT
+  EP9   004013C4  call      dword ptr [0x8a27fc]
+  v.822 00401384  call      dword ptr [0x8a0800]
+  EP9 normalized:   call dword ptr [<IMG_RVA_4A27FC>]
+  v.822 normalized: call dword ptr [<IMG_RVA_4A0800>]
+
+OFFSET +0x160 | DIFFERENT
+  EP9   004013D0  call      dword ptr [0x8a27ec]
+  v.822 00401390  call      dword ptr [0x8a07f0]
+  EP9 normalized:   call dword ptr [<IMG_RVA_4A27EC>]
+  v.822 normalized: call dword ptr [<IMG_RVA_4A07F0>]
+
+OFFSET +0x169 | DIFFERENT
+  EP9   004013D9  call      dword ptr [0x8a27f4]
+  v.822 00401399  call      dword ptr [0x8a07f8]
+  EP9 normalized:   call dword ptr [<IMG_RVA_4A27F4>]
+  v.822 normalized: call dword ptr [<IMG_RVA_4A07F8>]
+
+OFFSET +0x182 | DIFFERENT
+  EP9   004013F2  push      0x7e2e8b
+  v.822 004013B2  push      0x7f6b3b
+  EP9 normalized:   push <IMG_RVA_3E2E8B>
+  v.822 normalized: push <IMG_RVA_3F6B3B>
+
+OFFSET +0x196 | DIFFERENT
+  EP9   00401406  mov       ecx, dword ptr [0x9f1118]
+  v.822 004013C6  mov       ecx, dword ptr [0x9ef718]
+  EP9 normalized:   mov ecx, dword ptr [<IMG_RVA_5F1118>]
+  v.822 normalized: mov ecx, dword ptr [<IMG_RVA_5EF718>]
+
+OFFSET +0x1A2 | DIFFERENT
+  EP9   00401412  je        0x40147a
+  v.822 004013D2  je        0x40143a
+  EP9 normalized:   je <IMG_RVA_147A>
+  v.822 normalized: je <IMG_RVA_143A>
+
+OFFSET +0x1AA | DIFFERENT
+  EP9   0040141A  je        0x40147a
+  v.822 004013DA  je        0x40143a
+  EP9 normalized:   je <IMG_RVA_147A>
+  v.822 normalized: je <IMG_RVA_143A>
+
+OFFSET +0x1BA | DIFFERENT
+  EP9   0040142A  jne       0x40143d
+  v.822 004013EA  jne       0x4013fd
+  EP9 normalized:   jne <IMG_RVA_143D>
+  v.822 normalized: jne <IMG_RVA_13FD>
+
+OFFSET +0x1BC | DIFFERENT
+  EP9   0040142C  push      0x8b42e8
+  v.822 004013EC  push      0x8b1d4c
+  EP9 normalized:   push <IMG_RVA_4B42E8>
+  v.822 normalized: push <IMG_RVA_4B1D4C>
+
+OFFSET +0x1C7 | DIFFERENT
+  EP9   00401437  call      dword ptr [0x8a27fc]
+  v.822 004013F7  call      dword ptr [0x8a0800]
+  EP9 normalized:   call dword ptr [<IMG_RVA_4A27FC>]
+  v.822 normalized: call dword ptr [<IMG_RVA_4A0800>]
+
+OFFSET +0x1CD | DIFFERENT
+  EP9   0040143D  mov       ecx, dword ptr [0x9f1118]
+  v.822 004013FD  mov       ecx, dword ptr [0x9ef718]
+  EP9 normalized:   mov ecx, dword ptr [<IMG_RVA_5F1118>]
+  v.822 normalized: mov ecx, dword ptr [<IMG_RVA_5EF718>]
+
+OFFSET +0x1D5 | DIFFERENT
+  EP9   00401445  je        0x40144f
+  v.822 00401405  je        0x40140f
+  EP9 normalized:   je <IMG_RVA_144F>
+  v.822 normalized: je <IMG_RVA_140F>
+
+OFFSET +0x1E5 | DIFFERENT
+  EP9   00401455  mov       dword ptr [0x9f1118], ebx
+  v.822 00401415  mov       dword ptr [0x9ef718], ebx
+  EP9 normalized:   mov dword ptr [<IMG_RVA_5F1118>], ebx
+  v.822 normalized: mov dword ptr [<IMG_RVA_5EF718>], ebx
+
+OFFSET +0x1EB | DIFFERENT
+  EP9   0040145B  call      dword ptr [0x8a27ec]
+  v.822 0040141B  call      dword ptr [0x8a07f0]
+  EP9 normalized:   call dword ptr [<IMG_RVA_4A27EC>]
+  v.822 normalized: call dword ptr [<IMG_RVA_4A07F0>]
+
+OFFSET +0x1F3 | DIFFERENT
+  EP9   00401463  call      dword ptr [0x8a27f4]
+  v.822 00401423  call      dword ptr [0x8a07f8]
+  EP9 normalized:   call dword ptr [<IMG_RVA_4A27F4>]
+  v.822 normalized: call dword ptr [<IMG_RVA_4A07F8>]
+
+OFFSET +0x20C | DIFFERENT
+  EP9   0040147C  push      0x4630
+  v.822 0040143C  push      0xe30
+  EP9 normalized:   push 0x4630
+  v.822 normalized: push 0xe30
+
+OFFSET +0x211 | DIFFERENT
+  EP9   00401481  call      0x515dbe
+  v.822 00401441  call      0x514c9e
+  EP9 normalized:   call <IMG_RVA_115DBE>
+  v.822 normalized: call <IMG_RVA_114C9E>
+
+OFFSET +0x223 | DIFFERENT
+  EP9   00401493  mov       edi, dword ptr [0x8a27ec]
+  v.822 00401453  mov       edi, dword ptr [0x8a07f0]
+  EP9 normalized:   mov edi, dword ptr [<IMG_RVA_4A27EC>]
+  v.822 normalized: mov edi, dword ptr [<IMG_RVA_4A07F0>]
+
+OFFSET +0x22F | DIFFERENT
+  EP9   0040149F  je        0x4014c6
+  v.822 0040145F  je        0x401486
+  EP9 normalized:   je <IMG_RVA_14C6>
+  v.822 normalized: je <IMG_RVA_1486>
+
+OFFSET +0x24F | DIFFERENT
+  EP9   004014BF  call      0x4d19a0
+  v.822 0040147F  call      0x4d12b0
+  EP9 normalized:   call <IMG_RVA_D19A0>
+  v.822 normalized: call <IMG_RVA_D12B0>
+
+OFFSET +0x254 | DIFFERENT
+  EP9   004014C4  jmp       0x4014c8
+  v.822 00401484  jmp       0x401488
+  EP9 normalized:   jmp <IMG_RVA_14C8>
+  v.822 normalized: jmp <IMG_RVA_1488>
+
+OFFSET +0x258 | DIFFERENT
+  EP9   004014C8  mov       dword ptr [0x9f1118], eax
+  v.822 00401488  mov       dword ptr [0x9ef718], eax
+  EP9 normalized:   mov dword ptr [<IMG_RVA_5F1118>], eax
+  v.822 normalized: mov dword ptr [<IMG_RVA_5EF718>], eax
+
+OFFSET +0x271 | DIFFERENT
+  EP9   004014E1  jne       0x401500
+  v.822 004014A1  jne       0x4014c0
+  EP9 normalized:   jne <IMG_RVA_1500>
+  v.822 normalized: jne <IMG_RVA_14C0>
+
+OFFSET +0x273 | DIFFERENT
+  EP9   004014E3  push      0x8b42e0
+  v.822 004014A3  push      0x8b1d44
+  EP9 normalized:   push <IMG_RVA_4B42E0>
+  v.822 normalized: push <IMG_RVA_4B1D44>
+
+OFFSET +0x27E | DIFFERENT
+  EP9   004014EE  call      dword ptr [0x8a27fc]
+  v.822 004014AE  call      dword ptr [0x8a0800]
+  EP9 normalized:   call dword ptr [<IMG_RVA_4A27FC>]
+  v.822 normalized: call dword ptr [<IMG_RVA_4A0800>]
+
+OFFSET +0x28E | DIFFERENT
+  EP9   004014FE  jmp       0x401533
+  v.822 004014BE  jmp       0x4014f3
+  EP9 normalized:   jmp <IMG_RVA_1533>
+  v.822 normalized: jmp <IMG_RVA_14F3>
+
+OFFSET +0x290 | DIFFERENT
+  EP9   00401500  mov       ecx, dword ptr [0x9f1118]
+  v.822 004014C0  mov       ecx, dword ptr [0x9ef718]
+  EP9 normalized:   mov ecx, dword ptr [<IMG_RVA_5F1118>]
+  v.822 normalized: mov ecx, dword ptr [<IMG_RVA_5EF718>]
+
+OFFSET +0x299 | DIFFERENT
+  EP9   00401509  je        0x401518
+  v.822 004014C9  je        0x4014d8
+  EP9 normalized:   je <IMG_RVA_1518>
+  v.822 normalized: je <IMG_RVA_14D8>
+
+OFFSET +0x2A2 | DIFFERENT
+  EP9   00401512  mov       ecx, dword ptr [0x9f1118]
+  v.822 004014D2  mov       ecx, dword ptr [0x9ef718]
+  EP9 normalized:   mov ecx, dword ptr [<IMG_RVA_5F1118>]
+  v.822 normalized: mov ecx, dword ptr [<IMG_RVA_5EF718>]
+
+OFFSET +0x2AA | DIFFERENT
+  EP9   0040151A  je        0x401524
+  v.822 004014DA  je        0x4014e4
+  EP9 normalized:   je <IMG_RVA_1524>
+  v.822 normalized: je <IMG_RVA_14E4>
+
+OFFSET +0x2BA | DIFFERENT
+  EP9   0040152A  mov       dword ptr [0x9f1118], ebx
+  v.822 004014EA  mov       dword ptr [0x9ef718], ebx
+  EP9 normalized:   mov dword ptr [<IMG_RVA_5F1118>], ebx
+  v.822 normalized: mov dword ptr [<IMG_RVA_5EF718>], ebx
+
+OFFSET +0x2C4 | DIFFERENT
+  EP9   00401534  call      dword ptr [0x8a27f4]
+  v.822 004014F4  call      dword ptr [0x8a07f8]
+  EP9 normalized:   call dword ptr [<IMG_RVA_4A27F4>]
+  v.822 normalized: call dword ptr [<IMG_RVA_4A07F8>]
+
+OFFSET +0x2F3 | DIFFERENT
+  EP9   00401563  call      0x6092a0
+  v.822 00401523  call      0x608950
+  EP9 normalized:   call <IMG_RVA_2092A0>
+  v.822 normalized: call <IMG_RVA_208950>
+
+OFFSET +0x31D | DIFFERENT
+  EP9   0040158D  call      dword ptr [0x8a25ac]
+  v.822 0040154D  call      dword ptr [0x8a05b4]
+  EP9 normalized:   call dword ptr [<IMG_RVA_4A25AC>]
+  v.822 normalized: call dword ptr [<IMG_RVA_4A05B4>]
+
+OFFSET +0x326 | DIFFERENT
+  EP9   00401596  call      dword ptr [0x8a2800]
+  v.822 00401556  call      dword ptr [0x8a0804]
+  EP9 normalized:   call dword ptr [<IMG_RVA_4A2800>]
+  v.822 normalized: call dword ptr [<IMG_RVA_4A0804>]
+
+OFFSET +0x353 | DIFFERENT
+  EP9   004015C3  call      0x6092a0
+  v.822 00401583  call      0x608950
+  EP9 normalized:   call <IMG_RVA_2092A0>
+  v.822 normalized: call <IMG_RVA_208950>
+
+OFFSET +0x358 | DIFFERENT
+  EP9   004015C8  mov       ecx, dword ptr [0x9f1104]
+  v.822 00401588  mov       ecx, dword ptr [0x9ef704]
+  EP9 normalized:   mov ecx, dword ptr [<IMG_RVA_5F1104>]
+  v.822 normalized: mov ecx, dword ptr [<IMG_RVA_5EF704>]
+
+OFFSET +0x387 | DIFFERENT
+  EP9   004015F7  call      dword ptr [0x8a2804]
+  v.822 004015B7  call      dword ptr [0x8a0808]
+  EP9 normalized:   call dword ptr [<IMG_RVA_4A2804>]
+  v.822 normalized: call dword ptr [<IMG_RVA_4A0808>]
+
+OFFSET +0x38D | DIFFERENT
+  EP9   004015FD  push      0x8b42f0
+  v.822 004015BD  push      0x8b1d54
+  EP9 normalized:   push <IMG_RVA_4B42F0>
+  v.822 normalized: push <IMG_RVA_4B1D54>
+
+OFFSET +0x39B | DIFFERENT
+  EP9   0040160B  call      dword ptr [0x8a24d8]
+  v.822 004015CB  call      dword ptr [0x8a04e0]
+  EP9 normalized:   call dword ptr [<IMG_RVA_4A24D8>]
+  v.822 normalized: call dword ptr [<IMG_RVA_4A04E0>]
+
+OFFSET +0x3B0 | DIFFERENT
+  EP9   00401620  call      dword ptr [0x8a25ac]
+  v.822 004015E0  call      dword ptr [0x8a05b4]
+  EP9 normalized:   call dword ptr [<IMG_RVA_4A25AC>]
+  v.822 normalized: call dword ptr [<IMG_RVA_4A05B4>]
+
+OFFSET +0x3B9 | DIFFERENT
+  EP9   00401629  call      dword ptr [0x8a2800]
+  v.822 004015E9  call      dword ptr [0x8a0804]
+  EP9 normalized:   call dword ptr [<IMG_RVA_4A2800>]
+  v.822 normalized: call dword ptr [<IMG_RVA_4A0804>]
+
+OFFSET +0x3D3 | DIFFERENT
+  EP9   00401643  mov       eax, dword ptr [0x9f1104]
+  v.822 00401603  mov       eax, dword ptr [0x9ef704]
+  EP9 normalized:   mov eax, dword ptr [<IMG_RVA_5F1104>]
+  v.822 normalized: mov eax, dword ptr [<IMG_RVA_5EF704>]
+
+OFFSET +0x3E2 | DIFFERENT
+  EP9   00401652  call      dword ptr [0x8a281c]
+  v.822 00401612  call      dword ptr [0x8a0820]
+  EP9 normalized:   call dword ptr [<IMG_RVA_4A281C>]
+  v.822 normalized: call dword ptr [<IMG_RVA_4A0820>]
+
+OFFSET +0x3ED | DIFFERENT
+  EP9   0040165D  call      dword ptr [0x8a2818]
+  v.822 0040161D  call      dword ptr [0x8a081c]
+  EP9 normalized:   call dword ptr [<IMG_RVA_4A2818>]
+  v.822 normalized: call dword ptr [<IMG_RVA_4A081C>]
+
+OFFSET +0x3FA | DIFFERENT
+  EP9   0040166A  call      dword ptr [0x8a2814]
+  v.822 0040162A  call      dword ptr [0x8a0818]
+  EP9 normalized:   call dword ptr [<IMG_RVA_4A2814>]
+  v.822 normalized: call dword ptr [<IMG_RVA_4A0818>]
+
+WINDOW SUMMARY
+Same at identical relative offsets: 293
+Different at identical relative offsets: 72
+Only EP9 instruction starts: 0
+Only v.822 instruction starts: 0
+
+========================================================================================
+Later caller cluster A
+========================================================================================
+EP9 start: 0x0041CF20 | v.822 start: 0x0041D3A0 | window: 0x100 bytes
+EP9 decoded instructions: 70 | v.822: 70
+
+OFFSET +0x5 | DIFFERENT
+  EP9   0041CF25  call      dword ptr [0x8a2838]
+  v.822 0041D3A5  call      dword ptr [0x8a083c]
+  EP9 normalized:   call dword ptr [<IMG_RVA_4A2838>]
+  v.822 normalized: call dword ptr [<IMG_RVA_4A083C>]
+
+OFFSET +0x10 | DIFFERENT
+  EP9   0041CF30  call      dword ptr [0x8a2814]
+  v.822 0041D3B0  call      dword ptr [0x8a0818]
+  EP9 normalized:   call dword ptr [<IMG_RVA_4A2814>]
+  v.822 normalized: call dword ptr [<IMG_RVA_4A0818>]
+
+OFFSET +0x3C | DIFFERENT
+  EP9   0041CF5C  jg        0x41d10f
+  v.822 0041D3DC  jg        0x41d58f
+  EP9 normalized:   jg <IMG_RVA_1D10F>
+  v.822 normalized: jg <IMG_RVA_1D58F>
+
+OFFSET +0x44 | DIFFERENT
+  EP9   0041CF64  jl        0x41d10f
+  v.822 0041D3E4  jl        0x41d58f
+  EP9 normalized:   jl <IMG_RVA_1D10F>
+  v.822 normalized: jl <IMG_RVA_1D58F>
+
+OFFSET +0x50 | DIFFERENT
+  EP9   0041CF70  jg        0x41d10f
+  v.822 0041D3F0  jg        0x41d58f
+  EP9 normalized:   jg <IMG_RVA_1D10F>
+  v.822 normalized: jg <IMG_RVA_1D58F>
+
+OFFSET +0x58 | DIFFERENT
+  EP9   0041CF78  jl        0x41d10f
+  v.822 0041D3F8  jl        0x41d58f
+  EP9 normalized:   jl <IMG_RVA_1D10F>
+  v.822 normalized: jl <IMG_RVA_1D58F>
+
+OFFSET +0x73 | DIFFERENT
+  EP9   0041CF93  call      0x41c400
+  v.822 0041D413  call      0x41c880
+  EP9 normalized:   call <IMG_RVA_1C400>
+  v.822 normalized: call <IMG_RVA_1C880>
+
+WINDOW SUMMARY
+Same at identical relative offsets: 63
+Different at identical relative offsets: 7
+Only EP9 instruction starts: 0
+Only v.822 instruction starts: 0
+
+========================================================================================
+Later caller cluster B
+========================================================================================
+EP9 start: 0x0041D5E0 | v.822 start: 0x0041DA60 | window: 0x100 bytes
+EP9 decoded instructions: 65 | v.822: 65
+
+OFFSET +0x20 | DIFFERENT
+  EP9   0041D600  call      dword ptr [0x8a2814]
+  v.822 0041DA80  call      dword ptr [0x8a0818]
+  EP9 normalized:   call dword ptr [<IMG_RVA_4A2814>]
+  v.822 normalized: call dword ptr [<IMG_RVA_4A0818>]
+
+OFFSET +0x43 | DIFFERENT
+  EP9   0041D623  call      0x41cf10
+  v.822 0041DAA3  call      0x41d390
+  EP9 normalized:   call <IMG_RVA_1CF10>
+  v.822 normalized: call <IMG_RVA_1D390>
+
+OFFSET +0x55 | DIFFERENT
+  EP9   0041D635  je        0x41d9de
+  v.822 0041DAB5  je        0x41de5e
+  EP9 normalized:   je <IMG_RVA_1D9DE>
+  v.822 normalized: je <IMG_RVA_1DE5E>
+
+OFFSET +0x61 | DIFFERENT
+  EP9   0041D641  jne       0x41d64b
+  v.822 0041DAC1  jne       0x41dacb
+  EP9 normalized:   jne <IMG_RVA_1D64B>
+  v.822 normalized: jne <IMG_RVA_1DACB>
+
+OFFSET +0x65 | DIFFERENT
+  EP9   0041D645  je        0x41d9de
+  v.822 0041DAC5  je        0x41de5e
+  EP9 normalized:   je <IMG_RVA_1D9DE>
+  v.822 normalized: je <IMG_RVA_1DE5E>
+
+OFFSET +0x6E | DIFFERENT
+  EP9   0041D64E  je        0x41d9de
+  v.822 0041DACE  je        0x41de5e
+  EP9 normalized:   je <IMG_RVA_1D9DE>
+  v.822 normalized: je <IMG_RVA_1DE5E>
+
+OFFSET +0x74 | DIFFERENT
+  EP9   0041D654  call      0x465f80
+  v.822 0041DAD4  call      0x465e30
+  EP9 normalized:   call <IMG_RVA_65F80>
+  v.822 normalized: call <IMG_RVA_65E30>
+
+OFFSET +0x9D | DIFFERENT
+  EP9   0041D67D  je        0x41d711
+  v.822 0041DAFD  je        0x41db91
+  EP9 normalized:   je <IMG_RVA_1D711>
+  v.822 normalized: je <IMG_RVA_1DB91>
+
+OFFSET +0xD8 | DIFFERENT
+  EP9   0041D6B8  jne       0x41d6da
+  v.822 0041DB38  jne       0x41db5a
+  EP9 normalized:   jne <IMG_RVA_1D6DA>
+  v.822 normalized: jne <IMG_RVA_1DB5A>
+
+WINDOW SUMMARY
+Same at identical relative offsets: 56
+Different at identical relative offsets: 9
+Only EP9 instruction starts: 0
+Only v.822 instruction starts: 0
+
+========================================================================================
+LIMITATIONS
+========================================================================================
+Matching offsets do not prove identical functions.
+Different instruction lengths can shift later instruction boundaries.
+A mismatch may be caused by code insertion, deletion, or changed logic.
+A match after normalization does not prove identical runtime behavior.
+The output is a targeted comparison, not a full semantic equivalence test.
