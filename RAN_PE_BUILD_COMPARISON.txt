@@ -1,0 +1,624 @@
+﻿RAN ONLINE PE BUILD COMPARISON
+Release EXEs: 31
+v.822 EXEs: 31
+
+========================================
+FILE: EditorActivity.exe
+RELEASE_EP9:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1744998535
+BuildTimestampUTC : 2025-04-18 17:48:55
+V.822:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1766899300
+BuildTimestampUTC : 2025-12-28 05:21:40
+TIMESTAMP COMPARISON: DIFFERENT
+
+========================================
+FILE: EditorItem.exe
+RELEASE_EP9:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1744998549
+BuildTimestampUTC : 2025-04-18 17:49:09
+V.822:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1766899438
+BuildTimestampUTC : 2025-12-28 05:23:58
+TIMESTAMP COMPARISON: DIFFERENT
+
+========================================
+FILE: EditorItemMix.exe
+RELEASE_EP9:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1744998518
+BuildTimestampUTC : 2025-04-18 17:48:38
+V.822:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1766899320
+BuildTimestampUTC : 2025-12-28 05:22:00
+TIMESTAMP COMPARISON: DIFFERENT
+
+========================================
+FILE: EditorLevel.exe
+RELEASE_EP9:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1744998556
+BuildTimestampUTC : 2025-04-18 17:49:16
+V.822:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1766899417
+BuildTimestampUTC : 2025-12-28 05:23:37
+TIMESTAMP COMPARISON: DIFFERENT
+
+========================================
+FILE: EditorMapsList.exe
+RELEASE_EP9:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1744998658
+BuildTimestampUTC : 2025-04-18 17:50:58
+V.822:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1766899300
+BuildTimestampUTC : 2025-12-28 05:21:40
+TIMESTAMP COMPARISON: DIFFERENT
+
+========================================
+FILE: EditorMobNpc.exe
+RELEASE_EP9:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1744998551
+BuildTimestampUTC : 2025-04-18 17:49:11
+V.822:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1766899361
+BuildTimestampUTC : 2025-12-28 05:22:41
+TIMESTAMP COMPARISON: DIFFERENT
+
+========================================
+FILE: EditorNpcAction.exe
+RELEASE_EP9:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1744998528
+BuildTimestampUTC : 2025-04-18 17:48:48
+V.822:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1766899381
+BuildTimestampUTC : 2025-12-28 05:23:01
+TIMESTAMP COMPARISON: DIFFERENT
+
+========================================
+FILE: EditorQuest.exe
+RELEASE_EP9:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1744998539
+BuildTimestampUTC : 2025-04-18 17:48:59
+V.822:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1766899426
+BuildTimestampUTC : 2025-12-28 05:23:46
+TIMESTAMP COMPARISON: DIFFERENT
+
+========================================
+FILE: EditorRandomOption.exe
+RELEASE_EP9:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1744998517
+BuildTimestampUTC : 2025-04-18 17:48:37
+V.822:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1766899291
+BuildTimestampUTC : 2025-12-28 05:21:31
+TIMESTAMP COMPARISON: DIFFERENT
+
+========================================
+FILE: EditorSetOption.exe
+RELEASE_EP9:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1744998575
+BuildTimestampUTC : 2025-04-18 17:49:35
+V.822:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1766899470
+BuildTimestampUTC : 2025-12-28 05:24:30
+TIMESTAMP COMPARISON: DIFFERENT
+
+========================================
+FILE: EditorSkill.exe
+RELEASE_EP9:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1744998582
+BuildTimestampUTC : 2025-04-18 17:49:42
+V.822:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1766899387
+BuildTimestampUTC : 2025-12-28 05:23:07
+TIMESTAMP COMPARISON: DIFFERENT
+
+========================================
+FILE: EditorSkinChar.exe
+RELEASE_EP9:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1744998544
+BuildTimestampUTC : 2025-04-18 17:49:04
+V.822:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1766899334
+BuildTimestampUTC : 2025-12-28 05:22:14
+TIMESTAMP COMPARISON: DIFFERENT
+
+========================================
+FILE: EditorSkinPiece.exe
+RELEASE_EP9:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1744998545
+BuildTimestampUTC : 2025-04-18 17:49:05
+V.822:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1766899401
+BuildTimestampUTC : 2025-12-28 05:23:21
+TIMESTAMP COMPARISON: DIFFERENT
+
+========================================
+FILE: EditorTaxi.exe
+RELEASE_EP9:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1744998534
+BuildTimestampUTC : 2025-04-18 17:48:54
+V.822:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1766899300
+BuildTimestampUTC : 2025-12-28 05:21:40
+TIMESTAMP COMPARISON: DIFFERENT
+
+========================================
+FILE: EditorText.exe
+RELEASE_EP9:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1744998508
+BuildTimestampUTC : 2025-04-18 17:48:28
+V.822:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1766898959
+BuildTimestampUTC : 2025-12-28 05:15:59
+TIMESTAMP COMPARISON: DIFFERENT
+
+========================================
+FILE: EffectTool.exe
+RELEASE_EP9:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1744998577
+BuildTimestampUTC : 2025-04-18 17:49:37
+V.822:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1766899484
+BuildTimestampUTC : 2025-12-28 05:24:44
+TIMESTAMP COMPARISON: DIFFERENT
+
+========================================
+FILE: FileCrypt.exe
+RELEASE_EP9:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1744998517
+BuildTimestampUTC : 2025-04-18 17:48:37
+V.822:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1766898963
+BuildTimestampUTC : 2025-12-28 05:16:03
+TIMESTAMP COMPARISON: DIFFERENT
+
+========================================
+FILE: GameClient.exe
+RELEASE_EP9:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1744998576
+BuildTimestampUTC : 2025-04-18 17:49:36
+V.822:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1766899448
+BuildTimestampUTC : 2025-12-28 05:24:08
+TIMESTAMP COMPARISON: DIFFERENT
+
+========================================
+FILE: GameEmulator.exe
+RELEASE_EP9:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1744977202
+BuildTimestampUTC : 2025-04-18 11:53:22
+V.822:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1766899468
+BuildTimestampUTC : 2025-12-28 05:24:28
+TIMESTAMP COMPARISON: DIFFERENT
+
+========================================
+FILE: GameViewer.exe
+RELEASE_EP9:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1744998579
+BuildTimestampUTC : 2025-04-18 17:49:39
+V.822:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1766899475
+BuildTimestampUTC : 2025-12-28 05:24:35
+TIMESTAMP COMPARISON: DIFFERENT
+
+========================================
+FILE: GMTool.exe
+RELEASE_EP9:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1744998578
+BuildTimestampUTC : 2025-04-18 17:49:38
+V.822:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1766899458
+BuildTimestampUTC : 2025-12-28 05:24:18
+TIMESTAMP COMPARISON: DIFFERENT
+
+========================================
+FILE: Launcher.exe
+RELEASE_EP9:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1744998562
+BuildTimestampUTC : 2025-04-18 17:49:22
+V.822:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1766899290
+BuildTimestampUTC : 2025-12-28 05:21:30
+TIMESTAMP COMPARISON: DIFFERENT
+
+========================================
+FILE: MiniA.exe
+RELEASE_EP9:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1744998562
+BuildTimestampUTC : 2025-04-18 17:49:22
+V.822:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1766899301
+BuildTimestampUTC : 2025-12-28 05:21:41
+TIMESTAMP COMPARISON: DIFFERENT
+
+========================================
+FILE: PatchBuilder.exe
+RELEASE_EP9:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1744998549
+BuildTimestampUTC : 2025-04-18 17:49:09
+V.822:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1766899289
+BuildTimestampUTC : 2025-12-28 05:21:29
+TIMESTAMP COMPARISON: DIFFERENT
+
+========================================
+FILE: RanClient.exe
+RELEASE_EP9:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1744998579
+BuildTimestampUTC : 2025-04-18 17:49:39
+V.822:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1766899473
+BuildTimestampUTC : 2025-12-28 05:24:33
+TIMESTAMP COMPARISON: DIFFERENT
+
+========================================
+FILE: ServerAgent.exe
+RELEASE_EP9:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1744998555
+BuildTimestampUTC : 2025-04-18 17:49:15
+V.822:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1766899423
+BuildTimestampUTC : 2025-12-28 05:23:43
+TIMESTAMP COMPARISON: DIFFERENT
+
+========================================
+FILE: ServerField.exe
+RELEASE_EP9:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1744998579
+BuildTimestampUTC : 2025-04-18 17:49:39
+V.822:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1766899432
+BuildTimestampUTC : 2025-12-28 05:23:52
+TIMESTAMP COMPARISON: DIFFERENT
+
+========================================
+FILE: ServerLogin.exe
+RELEASE_EP9:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1744998566
+BuildTimestampUTC : 2025-04-18 17:49:26
+V.822:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1766899431
+BuildTimestampUTC : 2025-12-28 05:23:51
+TIMESTAMP COMPARISON: DIFFERENT
+
+========================================
+FILE: ServerManager.exe
+RELEASE_EP9:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1744998568
+BuildTimestampUTC : 2025-04-18 17:49:28
+V.822:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1766899460
+BuildTimestampUTC : 2025-12-28 05:24:20
+TIMESTAMP COMPARISON: DIFFERENT
+
+========================================
+FILE: ServerSession.exe
+RELEASE_EP9:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1744998567
+BuildTimestampUTC : 2025-04-18 17:49:27
+V.822:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1766899436
+BuildTimestampUTC : 2025-12-28 05:23:56
+TIMESTAMP COMPARISON: DIFFERENT
+
+========================================
+FILE: WorldTool.exe
+RELEASE_EP9:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1744998575
+BuildTimestampUTC : 2025-04-18 17:49:35
+V.822:
+Machine           : 0x014C
+Sections          : 4
+LinkerVersion     : 10.0
+PEFormat          : 32-bit PE
+Subsystem         : 2
+TimestampRaw      : 1766899301
+BuildTimestampUTC : 2025-12-28 05:21:41
+TIMESTAMP COMPARISON: DIFFERENT
+
