@@ -1,0 +1,56 @@
+SERVERAGENT PE RELOCATION AND OPERAND COMPARISON
+Targets are virtual addresses (VA).
+No package files are modified.
+
+========================================================================
+Release_EP9
+========================================================================
+File: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Check Later - Broken (Review)\Release_EP9\ServerAgent.exe
+ImageBase: 0x00400000
+Image size: 0x0A365000
+Target VA: 0x004013F0
+Target RVA: 0x000013F0
+Relocation entries in image: 0
+Target section: .text
+Decoded instructions: 44
+
+========================================================================
+v.822
+========================================================================
+File: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Developer Side\Compiled Server and Dev Tools\ranonline_full_v.822\ranonline_full_v.822\ServerAgent.exe
+ImageBase: 0x00400000
+Image size: 0x0A1A3000
+Target VA: 0x004013B0
+Target RVA: 0x000013B0
+Relocation entries in image: 0
+Target section: .text
+Decoded instructions: 44
+
+========================================================================
+INSTRUCTION-BY-INSTRUCTION COMPARISON
+========================================================================
+
+========================================================================
+SUMMARY
+========================================================================
+Total instruction pairs: 44
+Same mnemonic: 44
+Same normalized instruction fingerprint: 44
+Different mnemonic positions: 0
+Different normalized positions: 0
+
+Positions with different mnemonics:
+[]
+
+Positions with different normalized operands:
+[]
+
+========================================================================
+RELOCATION TABLE NOTES
+========================================================================
+PE relocation type 3 is IMAGE_REL_BASED_HIGHLOW for x86.
+A relocation entry at an operand field supports the interpretation
+that the field contains an image address adjusted by the loader.
+No relocation entry does not prove an address is not a pointer.
+Some absolute addresses may be resolved through other mechanisms.
+This check does not prove that the routine has identical behavior.
