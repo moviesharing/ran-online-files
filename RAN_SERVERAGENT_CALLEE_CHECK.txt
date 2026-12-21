@@ -1,0 +1,101 @@
+﻿import os
+import pefile
+import capstone
+
+ROOT = r"C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN"
+REPORT = r"C:\Users\jphabskhalifa.Jphabs\Desktop\RAN_SERVERAGENT_CALLEE_CHECK_RESULTS.txt"
+
+PACKAGES = [
+    ("Release_EP9", [
+        os.path.join(ROOT, "Release_EP9", "ServerAgent.exe"),
+        os.path.join(ROOT, "Check Later - Broken (Review)", "Release_EP9", "ServerAgent.exe"),
+    ], 0x00515DBE),
+    ("v.822", [
+        os.path.join(ROOT, "ranonline_full_v.822", "ranonline_full_v.822", "ServerAgent.exe"),
+        os.path.join(ROOT, "Developer Side", "Compiled Server and Dev Tools",
+                     "ranonline_full_v.822", "ranonline_full_v.822", "ServerAgent.exe"),
+    ], 0x00514C9E),
+]
+
+def find_exe(candidates):
+    for path in candidates:
+        if os.path.isfile(path):
+            return path
+    raise FileNotFoundError("ServerAgent.exe not found. Checked:\n" + "\n".join(candidates))
+
+def section_for_rva(pe, rva):
+    for section in pe.sections:
+        start = section.VirtualAddress
+        end = start + max(section.Misc_VirtualSize, section.SizeOfRawData)
+        if start <= rva < end:
+            return section
+    return None
+
+def inspect(label, candidates, target_va, out):
+    path = find_exe(candidates)
+    pe = pefile.PE(path, fast_load=False)
+    image_base = pe.OPTIONAL_HEADER.ImageBase
+    target_rva = target_va - image_base
+    section = section_for_rva(pe, target_rva)
+
+    print("\n" + "=" * 78, file=out)
+    print(label, file=out)
+    print("FILE:", path, file=out)
+    print(f"IMAGE BASE: 0x{image_base:08X}", file=out)
+    print(f"CALLEE VA: 0x{target_va:08X}", file=out)
+    print(f"CALLEE RVA: 0x{target_rva:08X}", file=out)
+
+    if section is None:
+        print("ERROR: Target is not inside a mapped PE section.", file=out)
+        return
+
+    print("SECTION:", section.Name.decode(errors="replace").strip("\x00"), file=out)
+    print("SECTION EXECUTABLE:", bool(section.Characteristics & 0x20000000), file=out)
+
+    offset = pe.get_offset_from_rva(target_rva)
+    data = pe.__data__[offset:offset + 256]
+
+    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+    md.detail = True
+
+    print("\n--- DISASSEMBLY AT CALLEE ADDRESS (up to 256 bytes) ---", file=out)
+    count = 0
+    for ins in md.disasm(data, target_va):
+        print(f"{ins.address:08X}  {ins.mnemonic:8} {ins.op_str}", file=out)
+        count += 1
+        if ins.mnemonic.startswith("ret") or count >= 70:
+            break
+    if count == 0:
+        print("No instructions decoded.", file=out)
+
+    print("\n--- DIRECT CALL/JMP REFERENCES TO THIS ADDRESS ---", file=out)
+    references = []
+    for sec in pe.sections:
+        if not (sec.Characteristics & 0x20000000):
+            continue
+        code = sec.get_data()
+        base = image_base + sec.VirtualAddress
+        for ins in md.disasm(code, base):
+            if ins.mnemonic not in ("call", "jmp"):
+                continue
+            for operand in ins.operands:
+                if operand.type == capstone.x86.X86_OP_IMM and operand.imm == target_va:
+                    references.append((ins.address, ins.mnemonic, ins.op_str))
+
+    if references:
+        for address, mnemonic, operand in references:
+            print(f"{address:08X}  {mnemonic} {operand}", file=out)
+    else:
+        print("No direct call/jmp references found by this scan.", file=out)
+
+    print("\n--- RAW BYTES AT CALLEE ---", file=out)
+    print(data[:64].hex(" "), file=out)
+
+with open(REPORT, "w", encoding="utf-8") as out:
+    for label, candidates, target in PACKAGES:
+        try:
+            inspect(label, candidates, target, out)
+        except Exception as exc:
+            print("\nERROR:", label, repr(exc), file=out)
+
+print("Report saved:", REPORT)
