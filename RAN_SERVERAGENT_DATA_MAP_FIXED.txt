@@ -1,0 +1,128 @@
+SERVERAGENT DATA MAP - FIXED VERSION
+Capstone detail mode enabled.
+Packages are read-only. No EXE is executed.
+
+============================================================================
+Release_EP9
+============================================================================
+File: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Check Later - Broken (Review)\Release_EP9\ServerAgent.exe
+ImageBase: 0x00400000
+Image size: 0x0A365000
+============================================================================
+v.822
+============================================================================
+File: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Developer Side\Compiled Server and Dev Tools\ranonline_full_v.822\ranonline_full_v.822\ServerAgent.exe
+ImageBase: 0x00400000
+Image size: 0x0A1A3000
+
+============================================================================
+Global variable
+============================================================================
+
+Release_EP9 VA: 0x009F1118
+RVA: 0x005F1118
+Section: .data
+Bytes: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+ASCII: ................................................................
+First DWORD: 0x00000000
+
+v.822 VA: 0x009EF718
+RVA: 0x005EF718
+Section: .data
+Bytes: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+ASCII: ................................................................
+First DWORD: 0x00000000
+
+============================================================================
+Data/string reference
+============================================================================
+
+Release_EP9 VA: 0x008B42E8
+RVA: 0x004B42E8
+Section: .rdata
+Bytes: 53 74 61 72 74 00 00 00 53 65 72 76 65 72 41 67 65 6E 74 00 69 6E 76 61 6C 69 64 20 73 74 72 69 6E 67 20 70 6F 73 69 74 69 6F 6E 00 73 74 72 69 6E 67 20 74 6F 6F 20 6C 6F 6E 67 00 00 00 00 00
+ASCII: Start...ServerAgent.invalid string position.string too long.....
+First DWORD: 0x72617453
+
+v.822 VA: 0x008B1D4C
+RVA: 0x004B1D4C
+Section: .rdata
+Bytes: 53 74 61 72 74 00 00 00 53 65 72 76 65 72 41 67 65 6E 74 00 40 87 94 00 80 16 40 00 CB 8D 60 00 69 6E 76 61 6C 69 64 20 73 74 72 69 6E 67 20 70 6F 73 69 74 69 6F 6E 00 73 74 72 69 6E 67 20 74
+ASCII: Start...ServerAgent.@.....@...`.invalid string position.string t
+First DWORD: 0x72617453
+
+============================================================================
+12-ENTRY POINTER TABLE COMPARISON
+============================================================================
+
+Release_EP9 table start VA: 0x008A27EC
+Table start RVA: 0x004A27EC
+  [00] Slot VA 0x008A27EC -> Target VA 0x0058076C | Target RVA 0x0018076C | .text    | E8 75 AD FB FF 85 C0 0F
+  [01] Slot VA 0x008A27F0 -> Target VA 0x0058077A | Target RVA 0x0018077A | .text    | B6 7C 0B 00 00 8B CE E8
+  [02] Slot VA 0x008A27F4 -> Target VA 0x00580786 | Target RVA 0x00180786 | .text    | 50 8B CE E8 02 D0 FB FF
+  [03] Slot VA 0x008A27F8 -> Target VA 0x00580796 | Target RVA 0x00180796 | .text    | 8B EC 53 56 57 33 FF 39
+  [04] Slot VA 0x008A27FC -> Target VA 0x005807A8 | Target RVA 0x001807A8 | .text    | 61 83 FB FF 74 5C FF 75
+  [05] Slot VA 0x008A2800 -> Target VA 0x005807BA | Target RVA 0x001807BA | .text    | 74 4E FF 76 04 FF 15 A8
+  [06] Slot VA 0x008A2804 -> Target VA 0x005807C8 | Target RVA 0x001807C8 | .text    | 85 C0 7E 3E 57 FF 76 04
+  [07] Slot VA 0x008A2808 -> Target VA 0x005807D4 | Target RVA 0x001807D4 | .text    | 8A 00 3B C3 74 39 83 F8
+  [08] Slot VA 0x008A280C -> Target VA 0x005807E2 | Target RVA 0x001807E2 | .text    | 04 FF 15 18 28 8A 00 50
+  [09] Slot VA 0x008A2810 -> Target VA 0x005807F4 | Target RVA 0x001807F4 | .text    | 75 10 8B 40 04 53 50 E8
+  [10] Slot VA 0x008A2814 -> Target VA 0x0058080A | Target RVA 0x0018080A | .text    | 33 C0 5F 5E 5B 5D C2 0C
+  [11] Slot VA 0x008A2818 -> Target VA 0x0058081A | Target RVA 0x0018081A | .text    | 10 8B CE 57 E8 D7 BA FA
+
+v.822 table start VA: 0x008A07F0
+Table start RVA: 0x004A07F0
+  [00] Slot VA 0x008A07F0 -> Target VA 0x0057E66C | Target RVA 0x0017E66C | .text    | 1C B9 74 14 47 89 7D C8
+  [01] Slot VA 0x008A07F4 -> Target VA 0x0057E67A | Target RVA 0x0017E67A | .text    | E9 F9 03 00 00 E8 59 75
+  [02] Slot VA 0x008A07F8 -> Target VA 0x0057E686 | Target RVA 0x0017E686 | .text    | B5 8D 00 8B CB E8 AA 45
+  [03] Slot VA 0x008A07FC -> Target VA 0x0057E696 | Target RVA 0x0017E696 | .text    | 08 09 89 45 CC 0F 85 C6
+  [04] Slot VA 0x008A0800 -> Target VA 0x0057E6A8 | Target RVA 0x0017E6A8 | .text    | 15 48 07 8A 00 B9 00 80
+  [05] Slot VA 0x008A0804 -> Target VA 0x0057E6BA | Target RVA 0x0017E6BA | .text    | 00 8D 5F FF 33 C0 3B D8
+  [06] Slot VA 0x008A0808 -> Target VA 0x0057E6C8 | Target RVA 0x0017E6C8 | .text    | 85 AD 00 00 00 39 45 28
+  [07] Slot VA 0x008A080C -> Target VA 0x0057E6D4 | Target RVA 0x0017E6D4 | .text    | 00 00 8B 5E 08 4B 3B DF
+  [08] Slot VA 0x008A0810 -> Target VA 0x0057E6E2 | Target RVA 0x0017E6E2 | .text    | 1F 3B D8 7C 98 3B 5E 08
+  [09] Slot VA 0x008A0814 -> Target VA 0x0057E6F4 | Target RVA 0x0017E6F4 | .text    | 68 CC B5 8D 00 E8 3C 45
+  [10] Slot VA 0x008A0818 -> Target VA 0x0057E70A | Target RVA 0x0017E70A | .text    | 3B 5E 08 0F 8D 6C FF FF
+  [11] Slot VA 0x008A081C -> Target VA 0x0057E71A | Target RVA 0x0017E71A | .text    | 01 FF 50 78 85 C0 74 33
+
+----------------------------------------------------------------------------
+CROSS-BUILD POINTER TARGET COMPARISON
+----------------------------------------------------------------------------
+[00] EP9 RVA 0x0018076C | v.822 RVA 0x0017E66C | RVA delta -8448
+[01] EP9 RVA 0x0018077A | v.822 RVA 0x0017E67A | RVA delta -8448
+[02] EP9 RVA 0x00180786 | v.822 RVA 0x0017E686 | RVA delta -8448
+[03] EP9 RVA 0x00180796 | v.822 RVA 0x0017E696 | RVA delta -8448
+[04] EP9 RVA 0x001807A8 | v.822 RVA 0x0017E6A8 | RVA delta -8448
+[05] EP9 RVA 0x001807BA | v.822 RVA 0x0017E6BA | RVA delta -8448
+[06] EP9 RVA 0x001807C8 | v.822 RVA 0x0017E6C8 | RVA delta -8448
+[07] EP9 RVA 0x001807D4 | v.822 RVA 0x0017E6D4 | RVA delta -8448
+[08] EP9 RVA 0x001807E2 | v.822 RVA 0x0017E6E2 | RVA delta -8448
+[09] EP9 RVA 0x001807F4 | v.822 RVA 0x0017E6F4 | RVA delta -8448
+[10] EP9 RVA 0x0018080A | v.822 RVA 0x0017E70A | RVA delta -8448
+[11] EP9 RVA 0x0018081A | v.822 RVA 0x0017E71A | RVA delta -8448
+
+============================================================================
+POINTER TARGET BYTE COMPARISON
+============================================================================
+[00] FIRST 8 BYTES DIFFER
+[01] FIRST 8 BYTES DIFFER
+[02] FIRST 8 BYTES DIFFER
+[03] FIRST 8 BYTES DIFFER
+[04] FIRST 8 BYTES DIFFER
+[05] FIRST 8 BYTES DIFFER
+[06] FIRST 8 BYTES DIFFER
+[07] FIRST 8 BYTES DIFFER
+[08] FIRST 8 BYTES DIFFER
+[09] FIRST 8 BYTES DIFFER
+[10] FIRST 8 BYTES DIFFER
+[11] FIRST 8 BYTES DIFFER
+
+============================================================================
+INTERPRETATION
+============================================================================
+Matching table structure and similar target RVA deltas may support
+equivalent table layout between builds.
+Different target bytes may reflect code changes, different function
+entry points, or different code layout.
+A pointer into .text is not automatically a confirmed function start.
+The table's meaning still needs to be established from its callers.
