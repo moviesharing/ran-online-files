@@ -1,0 +1,50 @@
+SERVERAGENT BASE INITIALIZER HELPER ANALYSIS
+Read-only. No package files modified.
+
+================================================================================
+PACKAGE: Release_EP9
+
+TARGET: 0x4e55d0
+SECTION: .text
+004E55D0  56                       push     esi
+004E55D1  8b f1                    mov      esi, ecx
+004E55D3  8d 46 04                 lea      eax, [esi + 4]
+004E55D6  50                       push     eax
+004E55D7  c7 06 6c 27 8c 00        mov      dword ptr [esi], 0x8c276c
+004E55DD  ff 15 8c 24 8a 00        call     dword ptr [0x8a248c]
+004E55E3  8b c6                    mov      eax, esi
+004E55E5  5e                       pop      esi
+004E55E6  c3                       ret      
+Instructions decoded: 9
+RET found: True
+
+TARGET: 0x79cfe0
+SECTION: .text
+0079CFE0  8b c1                    mov      eax, ecx
+0079CFE2  c3                       ret      
+Instructions decoded: 2
+RET found: True
+
+================================================================================
+PACKAGE: v.822
+
+TARGET: 0x4e4d40
+SECTION: .text
+004E4D40  56                       push     esi
+004E4D41  8b f1                    mov      esi, ecx
+004E4D43  8d 46 04                 lea      eax, [esi + 4]
+004E4D46  50                       push     eax
+004E4D47  c7 06 dc 01 8c 00        mov      dword ptr [esi], 0x8c01dc
+004E4D4D  ff 15 94 04 8a 00        call     dword ptr [0x8a0494]
+004E4D53  8b c6                    mov      eax, esi
+004E4D55  5e                       pop      esi
+004E4D56  c3                       ret      
+Instructions decoded: 9
+RET found: True
+
+TARGET: 0x79d2a0
+SECTION: .text
+0079D2A0  8b c1                    mov      eax, ecx
+0079D2A2  c3                       ret      
+Instructions decoded: 2
+RET found: True
