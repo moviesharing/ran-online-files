@@ -1,0 +1,620 @@
+SERVERAGENT NESTED CONSTRUCTOR COMPARISON
+Read-only. Original EXEs are not modified.
+
+PACKAGE: Release_EP9
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Check Later - Broken (Review)\Release_EP9\ServerAgent.exe
+Loaded successfully.
+
+PACKAGE: v.822
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Developer Side\Compiled Server and Dev Tools\ranonline_full_v.822\ranonline_full_v.822\ServerAgent.exe
+Loaded successfully.
+
+==========================================================================================
+Base initializer
+
+--- Release_EP9 TARGET 0x004D9250 ---
+Section: .text
+RVA: 0x000D9250
+004D9250  6a ff                    push     -1
+004D9252  68 21 47 7e 00           push     0x7e4721
+004D9257  64 a1 00 00 00 00        mov      eax, dword ptr fs:[0]
+004D925D  50                       push     eax
+004D925E  64 89 25 00 00 00 00     mov      dword ptr fs:[0], esp
+004D9265  51                       push     ecx
+004D9266  53                       push     ebx
+004D9267  55                       push     ebp
+004D9268  56                       push     esi
+004D9269  8b f1                    mov      esi, ecx
+004D926B  57                       push     edi
+004D926C  89 74 24 10              mov      dword ptr [esp + 0x10], esi
+004D9270  e8 5b c3 00 00           call     0x4e55d0
+004D9275  33 db                    xor      ebx, ebx
+004D9277  8d 4e 2c                 lea      ecx, [esi + 0x2c]
+004D927A  89 5c 24 1c              mov      dword ptr [esp + 0x1c], ebx
+004D927E  c7 06 ec 19 8c 00        mov      dword ptr [esi], 0x8c19ec
+004D9284  89 5e 1c                 mov      dword ptr [esi + 0x1c], ebx
+004D9287  89 5e 20                 mov      dword ptr [esi + 0x20], ebx
+004D928A  89 5e 28                 mov      dword ptr [esi + 0x28], ebx
+004D928D  e8 4e 3d 2c 00           call     0x79cfe0
+004D9292  8b 54 24 24              mov      edx, dword ptr [esp + 0x24]
+004D9296  8b 44 24 28              mov      eax, dword ptr [esp + 0x28]
+004D929A  8b 4c 24 2c              mov      ecx, dword ptr [esp + 0x2c]
+004D929E  8b 7c 24 30              mov      edi, dword ptr [esp + 0x30]
+004D92A2  89 96 80 00 00 00        mov      dword ptr [esi + 0x80], edx
+004D92A8  ba 01 00 00 00           mov      edx, 1
+004D92AD  89 96 90 00 00 00        mov      dword ptr [esi + 0x90], edx
+004D92B3  89 96 ac 00 00 00        mov      dword ptr [esi + 0xac], edx
+004D92B9  83 cd ff                 or       ebp, 0xffffffff
+004D92BC  89 5e 30                 mov      dword ptr [esi + 0x30], ebx
+004D92BF  89 5e 34                 mov      dword ptr [esi + 0x34], ebx
+004D92C2  89 5e 38                 mov      dword ptr [esi + 0x38], ebx
+004D92C5  89 5e 3c                 mov      dword ptr [esi + 0x3c], ebx
+004D92C8  89 5e 58                 mov      dword ptr [esi + 0x58], ebx
+004D92CB  89 5e 5c                 mov      dword ptr [esi + 0x5c], ebx
+004D92CE  89 5e 60                 mov      dword ptr [esi + 0x60], ebx
+004D92D1  89 6e 64                 mov      dword ptr [esi + 0x64], ebp
+004D92D4  89 5e 68                 mov      dword ptr [esi + 0x68], ebx
+004D92D7  89 5e 6c                 mov      dword ptr [esi + 0x6c], ebx
+004D92DA  c7 46 70 0a 00 00 00     mov      dword ptr [esi + 0x70], 0xa
+004D92E1  89 46 74                 mov      dword ptr [esi + 0x74], eax
+004D92E4  89 4e 78                 mov      dword ptr [esi + 0x78], ecx
+004D92E7  89 7e 7c                 mov      dword ptr [esi + 0x7c], edi
+004D92EA  89 ae 84 00 00 00        mov      dword ptr [esi + 0x84], ebp
+004D92F0  89 9e 88 00 00 00        mov      dword ptr [esi + 0x88], ebx
+004D92F6  66 c7 86 8c 00 00 00 01 00 mov      word ptr [esi + 0x8c], 1
+004D92FF  89 9e 94 00 00 00        mov      dword ptr [esi + 0x94], ebx
+004D9305  89 9e 98 00 00 00        mov      dword ptr [esi + 0x98], ebx
+004D930B  89 9e a0 00 00 00        mov      dword ptr [esi + 0xa0], ebx
+004D9311  89 9e a8 00 00 00        mov      dword ptr [esi + 0xa8], ebx
+004D9317  89 9e b8 00 00 00        mov      dword ptr [esi + 0xb8], ebx
+004D931D  ba 02 00 00 00           mov      edx, 2
+004D9322  89 96 d4 40 00 00        mov      dword ptr [esi + 0x40d4], edx
+004D9328  89 9e d8 40 00 00        mov      dword ptr [esi + 0x40d8], ebx
+004D932E  88 9e dc 40 00 00        mov      byte ptr [esi + 0x40dc], bl
+004D9334  89 9e e0 40 00 00        mov      dword ptr [esi + 0x40e0], ebx
+004D933A  89 9e e4 40 00 00        mov      dword ptr [esi + 0x40e4], ebx
+004D9340  89 9e e8 40 00 00        mov      dword ptr [esi + 0x40e8], ebx
+004D9346  66 89 9e ec 40 00 00     mov      word ptr [esi + 0x40ec], bx
+004D934D  89 9e f0 40 00 00        mov      dword ptr [esi + 0x40f0], ebx
+004D9353  89 9e f4 40 00 00        mov      dword ptr [esi + 0x40f4], ebx
+004D9359  89 9e f8 40 00 00        mov      dword ptr [esi + 0x40f8], ebx
+004D935F  57                       push     edi
+004D9360  51                       push     ecx
+004D9361  50                       push     eax
+004D9362  88 54 24 28              mov      byte ptr [esp + 0x28], dl
+004D9366  e8 05 92 00 00           call     0x4e2570
+004D936B  8b c8                    mov      ecx, eax
+004D936D  e8 3e 8f 00 00           call     0x4e22b0
+004D9372  e8 f9 91 00 00           call     0x4e2570
+004D9377  a3 08 be 5a 02           mov      dword ptr [0x25abe08], eax
+004D937C  e8 7f 82 01 00           call     0x4f1600
+004D9381  e8 ca 7f 01 00           call     0x4f1350
+004D9386  8b c8                    mov      ecx, eax
+004D9388  e8 f3 7f 01 00           call     0x4f1380
+004D938D  b9 15 00 00 00           mov      ecx, 0x15
+004D9392  8d 86 bc 00 00 00        lea      eax, [esi + 0xbc]
+004D9398  88 18                    mov      byte ptr [eax], bl
+004D939A  40                       inc      eax
+004D939B  49                       dec      ecx
+004D939C  75 fa                    jne      0x4d9398
+004D939E  89 6e 40                 mov      dword ptr [esi + 0x40], ebp
+004D93A1  89 6e 44                 mov      dword ptr [esi + 0x44], ebp
+004D93A4  89 6e 48                 mov      dword ptr [esi + 0x48], ebp
+004D93A7  89 6e 4c                 mov      dword ptr [esi + 0x4c], ebp
+004D93AA  89 6e 50                 mov      dword ptr [esi + 0x50], ebp
+004D93AD  89 6e 54                 mov      dword ptr [esi + 0x54], ebp
+004D93B0  e8 db 7e 01 00           call     0x4f1290
+004D93B5  b9 0d 00 00 00           mov      ecx, 0xd
+004D93BA  8d 86 00 41 00 00        lea      eax, [esi + 0x4100]
+004D93C0  88 18                    mov      byte ptr [eax], bl
+004D93C2  40                       inc      eax
+004D93C3  49                       dec      ecx
+004D93C4  75 fa                    jne      0x4d93c0
+004D93C6  8b 4c 24 14              mov      ecx, dword ptr [esp + 0x14]
+004D93CA  5f                       pop      edi
+004D93CB  8b c6                    mov      eax, esi
+004D93CD  5e                       pop      esi
+004D93CE  5d                       pop      ebp
+Decoded instructions: 100
+RET encountered: False
+NOTE: Function boundary not confirmed by this scan.
+
+Direct references:
+  No direct references found.
+
+--- v.822 TARGET 0x004D8B90 ---
+Section: .text
+RVA: 0x000D8B90
+004D8B90  6a ff                    push     -1
+004D8B92  68 21 4e 7e 00           push     0x7e4e21
+004D8B97  64 a1 00 00 00 00        mov      eax, dword ptr fs:[0]
+004D8B9D  50                       push     eax
+004D8B9E  64 89 25 00 00 00 00     mov      dword ptr fs:[0], esp
+004D8BA5  51                       push     ecx
+004D8BA6  53                       push     ebx
+004D8BA7  55                       push     ebp
+004D8BA8  56                       push     esi
+004D8BA9  8b f1                    mov      esi, ecx
+004D8BAB  57                       push     edi
+004D8BAC  89 74 24 10              mov      dword ptr [esp + 0x10], esi
+004D8BB0  e8 8b c1 00 00           call     0x4e4d40
+004D8BB5  33 db                    xor      ebx, ebx
+004D8BB7  8d 4e 2c                 lea      ecx, [esi + 0x2c]
+004D8BBA  89 5c 24 1c              mov      dword ptr [esp + 0x1c], ebx
+004D8BBE  c7 06 5c f4 8b 00        mov      dword ptr [esi], 0x8bf45c
+004D8BC4  89 5e 1c                 mov      dword ptr [esi + 0x1c], ebx
+004D8BC7  89 5e 20                 mov      dword ptr [esi + 0x20], ebx
+004D8BCA  89 5e 28                 mov      dword ptr [esi + 0x28], ebx
+004D8BCD  e8 ce 46 2c 00           call     0x79d2a0
+004D8BD2  8b 54 24 24              mov      edx, dword ptr [esp + 0x24]
+004D8BD6  8b 44 24 28              mov      eax, dword ptr [esp + 0x28]
+004D8BDA  8b 4c 24 2c              mov      ecx, dword ptr [esp + 0x2c]
+004D8BDE  8b 7c 24 30              mov      edi, dword ptr [esp + 0x30]
+004D8BE2  89 96 80 00 00 00        mov      dword ptr [esi + 0x80], edx
+004D8BE8  ba 01 00 00 00           mov      edx, 1
+004D8BED  89 96 90 00 00 00        mov      dword ptr [esi + 0x90], edx
+004D8BF3  89 96 ac 00 00 00        mov      dword ptr [esi + 0xac], edx
+004D8BF9  83 cd ff                 or       ebp, 0xffffffff
+004D8BFC  89 5e 30                 mov      dword ptr [esi + 0x30], ebx
+004D8BFF  89 5e 34                 mov      dword ptr [esi + 0x34], ebx
+004D8C02  89 5e 38                 mov      dword ptr [esi + 0x38], ebx
+004D8C05  89 5e 3c                 mov      dword ptr [esi + 0x3c], ebx
+004D8C08  89 5e 58                 mov      dword ptr [esi + 0x58], ebx
+004D8C0B  89 5e 5c                 mov      dword ptr [esi + 0x5c], ebx
+004D8C0E  89 5e 60                 mov      dword ptr [esi + 0x60], ebx
+004D8C11  89 6e 64                 mov      dword ptr [esi + 0x64], ebp
+004D8C14  89 5e 68                 mov      dword ptr [esi + 0x68], ebx
+004D8C17  89 5e 6c                 mov      dword ptr [esi + 0x6c], ebx
+004D8C1A  c7 46 70 0a 00 00 00     mov      dword ptr [esi + 0x70], 0xa
+004D8C21  89 46 74                 mov      dword ptr [esi + 0x74], eax
+004D8C24  89 4e 78                 mov      dword ptr [esi + 0x78], ecx
+004D8C27  89 7e 7c                 mov      dword ptr [esi + 0x7c], edi
+004D8C2A  89 ae 84 00 00 00        mov      dword ptr [esi + 0x84], ebp
+004D8C30  89 9e 88 00 00 00        mov      dword ptr [esi + 0x88], ebx
+004D8C36  66 c7 86 8c 00 00 00 01 00 mov      word ptr [esi + 0x8c], 1
+004D8C3F  89 9e 94 00 00 00        mov      dword ptr [esi + 0x94], ebx
+004D8C45  89 9e 98 00 00 00        mov      dword ptr [esi + 0x98], ebx
+004D8C4B  89 9e a0 00 00 00        mov      dword ptr [esi + 0xa0], ebx
+004D8C51  89 9e a8 00 00 00        mov      dword ptr [esi + 0xa8], ebx
+004D8C57  89 9e b8 00 00 00        mov      dword ptr [esi + 0xb8], ebx
+004D8C5D  ba 02 00 00 00           mov      edx, 2
+004D8C62  89 96 d4 08 00 00        mov      dword ptr [esi + 0x8d4], edx
+004D8C68  89 9e d8 08 00 00        mov      dword ptr [esi + 0x8d8], ebx
+004D8C6E  88 9e dc 08 00 00        mov      byte ptr [esi + 0x8dc], bl
+004D8C74  89 9e e0 08 00 00        mov      dword ptr [esi + 0x8e0], ebx
+004D8C7A  89 9e e4 08 00 00        mov      dword ptr [esi + 0x8e4], ebx
+004D8C80  89 9e e8 08 00 00        mov      dword ptr [esi + 0x8e8], ebx
+004D8C86  66 89 9e ec 08 00 00     mov      word ptr [esi + 0x8ec], bx
+004D8C8D  89 9e f0 08 00 00        mov      dword ptr [esi + 0x8f0], ebx
+004D8C93  89 9e f4 08 00 00        mov      dword ptr [esi + 0x8f4], ebx
+004D8C99  89 9e f8 08 00 00        mov      dword ptr [esi + 0x8f8], ebx
+004D8C9F  57                       push     edi
+004D8CA0  51                       push     ecx
+004D8CA1  50                       push     eax
+004D8CA2  88 54 24 28              mov      byte ptr [esp + 0x28], dl
+004D8CA6  e8 35 91 00 00           call     0x4e1de0
+004D8CAB  8b c8                    mov      ecx, eax
+004D8CAD  e8 6e 8e 00 00           call     0x4e1b20
+004D8CB2  e8 29 91 00 00           call     0x4e1de0
+004D8CB7  a3 08 a4 5a 02           mov      dword ptr [0x25aa408], eax
+004D8CBC  e8 1f 7d 01 00           call     0x4f09e0
+004D8CC1  e8 6a 7a 01 00           call     0x4f0730
+004D8CC6  8b c8                    mov      ecx, eax
+004D8CC8  e8 93 7a 01 00           call     0x4f0760
+004D8CCD  b9 15 00 00 00           mov      ecx, 0x15
+004D8CD2  8d 86 bc 00 00 00        lea      eax, [esi + 0xbc]
+004D8CD8  88 18                    mov      byte ptr [eax], bl
+004D8CDA  40                       inc      eax
+004D8CDB  49                       dec      ecx
+004D8CDC  75 fa                    jne      0x4d8cd8
+004D8CDE  89 6e 40                 mov      dword ptr [esi + 0x40], ebp
+004D8CE1  89 6e 44                 mov      dword ptr [esi + 0x44], ebp
+004D8CE4  89 6e 48                 mov      dword ptr [esi + 0x48], ebp
+004D8CE7  89 6e 4c                 mov      dword ptr [esi + 0x4c], ebp
+004D8CEA  89 6e 50                 mov      dword ptr [esi + 0x50], ebp
+004D8CED  89 6e 54                 mov      dword ptr [esi + 0x54], ebp
+004D8CF0  e8 7b 79 01 00           call     0x4f0670
+004D8CF5  b9 0d 00 00 00           mov      ecx, 0xd
+004D8CFA  8d 86 00 09 00 00        lea      eax, [esi + 0x900]
+004D8D00  88 18                    mov      byte ptr [eax], bl
+004D8D02  40                       inc      eax
+004D8D03  49                       dec      ecx
+004D8D04  75 fa                    jne      0x4d8d00
+004D8D06  8b 4c 24 14              mov      ecx, dword ptr [esp + 0x14]
+004D8D0A  5f                       pop      edi
+004D8D0B  8b c6                    mov      eax, esi
+004D8D0D  5e                       pop      esi
+004D8D0E  5d                       pop      ebp
+Decoded instructions: 100
+RET encountered: False
+NOTE: Function boundary not confirmed by this scan.
+
+Direct references:
+  No direct references found.
+
+==========================================================================================
+Nested constructor 1
+
+--- Release_EP9 TARGET 0x004D9530 ---
+Section: .text
+RVA: 0x000D9530
+004D9530  8b c1                    mov      eax, ecx
+004D9532  c7 00 00 00 00 00        mov      dword ptr [eax], 0
+004D9538  c3                       ret      
+Decoded instructions: 3
+RET encountered: True
+
+Direct references:
+  No direct references found.
+
+--- v.822 TARGET 0x0041DFD0 ---
+Section: .text
+RVA: 0x0001DFD0
+0041DFD0  8b c1                    mov      eax, ecx
+0041DFD2  c7 00 00 00 00 00        mov      dword ptr [eax], 0
+0041DFD8  c3                       ret      
+Decoded instructions: 3
+RET encountered: True
+
+Direct references:
+  No direct references found.
+
+==========================================================================================
+Nested constructor 2
+
+--- Release_EP9 TARGET 0x004D9680 ---
+Section: .text
+RVA: 0x000D9680
+004D9680  56                       push     esi
+004D9681  8b f1                    mov      esi, ecx
+004D9683  c7 06 00 00 00 00        mov      dword ptr [esi], 0
+004D9689  c7 46 04 10 00 00 00     mov      dword ptr [esi + 4], 0x10
+004D9690  e8 bd e1 03 00           call     0x517852
+004D9695  85 c0                    test     eax, eax
+004D9697  75 0a                    jne      0x4d96a3
+004D9699  68 05 40 00 80           push     0x80004005
+004D969E  e8 5d 79 f2 ff           call     0x401000
+004D96A3  8b 10                    mov      edx, dword ptr [eax]
+004D96A5  8b c8                    mov      ecx, eax
+004D96A7  8b 42 0c                 mov      eax, dword ptr [edx + 0xc]
+004D96AA  ff d0                    call     eax
+004D96AC  83 c0 10                 add      eax, 0x10
+004D96AF  8b ce                    mov      ecx, esi
+004D96B1  89 46 08                 mov      dword ptr [esi + 8], eax
+004D96B4  e8 47 ff ff ff           call     0x4d9600
+004D96B9  8b c6                    mov      eax, esi
+004D96BB  5e                       pop      esi
+004D96BC  c3                       ret      
+Decoded instructions: 20
+RET encountered: True
+
+Direct references:
+  No direct references found.
+
+--- v.822 TARGET 0x004D8FB0 ---
+Section: .text
+RVA: 0x000D8FB0
+004D8FB0  56                       push     esi
+004D8FB1  8b f1                    mov      esi, ecx
+004D8FB3  c7 06 00 00 00 00        mov      dword ptr [esi], 0
+004D8FB9  c7 46 04 10 00 00 00     mov      dword ptr [esi + 4], 0x10
+004D8FC0  e8 8f d7 03 00           call     0x516754
+004D8FC5  85 c0                    test     eax, eax
+004D8FC7  75 0a                    jne      0x4d8fd3
+004D8FC9  68 05 40 00 80           push     0x80004005
+004D8FCE  e8 2d 80 f2 ff           call     0x401000
+004D8FD3  8b 10                    mov      edx, dword ptr [eax]
+004D8FD5  8b c8                    mov      ecx, eax
+004D8FD7  8b 42 0c                 mov      eax, dword ptr [edx + 0xc]
+004D8FDA  ff d0                    call     eax
+004D8FDC  83 c0 10                 add      eax, 0x10
+004D8FDF  8b ce                    mov      ecx, esi
+004D8FE1  89 46 08                 mov      dword ptr [esi + 8], eax
+004D8FE4  e8 47 ff ff ff           call     0x4d8f30
+004D8FE9  8b c6                    mov      eax, esi
+004D8FEB  5e                       pop      esi
+004D8FEC  c3                       ret      
+Decoded instructions: 20
+RET encountered: True
+
+Direct references:
+  No direct references found.
+
+==========================================================================================
+Nested constructor 3
+
+--- Release_EP9 TARGET 0x004D9E40 ---
+Section: .text
+RVA: 0x000D9E40
+004D9E40  68 30 1a 8c 00           push     0x8c1a30
+004D9E45  e8 c6 fe ff ff           call     0x4d9d10
+004D9E4A  8b c1                    mov      eax, ecx
+004D9E4C  c3                       ret      
+Decoded instructions: 4
+RET encountered: True
+
+Direct references:
+  No direct references found.
+
+--- v.822 TARGET 0x004D9780 ---
+Section: .text
+RVA: 0x000D9780
+004D9780  68 a0 f4 8b 00           push     0x8bf4a0
+004D9785  e8 b6 fe ff ff           call     0x4d9640
+004D978A  8b c1                    mov      eax, ecx
+004D978C  c3                       ret      
+Decoded instructions: 4
+RET encountered: True
+
+Direct references:
+  No direct references found.
+
+==========================================================================================
+Nested constructor 4
+
+--- Release_EP9 TARGET 0x004DA0B0 ---
+Section: .text
+RVA: 0x000DA0B0
+004DA0B0  6a ff                    push     -1
+004DA0B2  68 98 47 7e 00           push     0x7e4798
+004DA0B7  64 a1 00 00 00 00        mov      eax, dword ptr fs:[0]
+004DA0BD  50                       push     eax
+004DA0BE  64 89 25 00 00 00 00     mov      dword ptr fs:[0], esp
+004DA0C5  83 ec 14                 sub      esp, 0x14
+004DA0C8  56                       push     esi
+004DA0C9  8b f1                    mov      esi, ecx
+004DA0CB  89 74 24 08              mov      dword ptr [esp + 8], esi
+004DA0CF  e8 fc b4 00 00           call     0x4e55d0
+004DA0D4  c7 06 54 1a 8c 00        mov      dword ptr [esi], 0x8c1a54
+004DA0DA  6a 10                    push     0x10
+004DA0DC  c7 44 24 24 00 00 00 00  mov      dword ptr [esp + 0x24], 0
+004DA0E4  c7 46 20 00 00 00 00     mov      dword ptr [esi + 0x20], 0
+004DA0EB  e8 ce bc 03 00           call     0x515dbe
+004DA0F0  83 c4 04                 add      esp, 4
+004DA0F3  85 c0                    test     eax, eax
+004DA0F5  74 1d                    je       0x4da114
+004DA0F7  8b 4c 24 18              mov      ecx, dword ptr [esp + 0x18]
+004DA0FB  89 46 1c                 mov      dword ptr [esi + 0x1c], eax
+004DA0FE  89 00                    mov      dword ptr [eax], eax
+004DA100  8b 46 1c                 mov      eax, dword ptr [esi + 0x1c]
+004DA103  89 40 04                 mov      dword ptr [eax + 4], eax
+004DA106  8b c6                    mov      eax, esi
+004DA108  5e                       pop      esi
+004DA109  64 89 0d 00 00 00 00     mov      dword ptr fs:[0], ecx
+004DA110  83 c4 20                 add      esp, 0x20
+004DA113  c3                       ret      
+Decoded instructions: 28
+RET encountered: True
+
+Direct references:
+  No direct references found.
+
+--- v.822 TARGET 0x004D99F0 ---
+Section: .text
+RVA: 0x000D99F0
+004D99F0  6a ff                    push     -1
+004D99F2  68 b8 4e 7e 00           push     0x7e4eb8
+004D99F7  64 a1 00 00 00 00        mov      eax, dword ptr fs:[0]
+004D99FD  50                       push     eax
+004D99FE  64 89 25 00 00 00 00     mov      dword ptr fs:[0], esp
+004D9A05  83 ec 14                 sub      esp, 0x14
+004D9A08  56                       push     esi
+004D9A09  8b f1                    mov      esi, ecx
+004D9A0B  89 74 24 08              mov      dword ptr [esp + 8], esi
+004D9A0F  e8 2c b3 00 00           call     0x4e4d40
+004D9A14  c7 06 c4 f4 8b 00        mov      dword ptr [esi], 0x8bf4c4
+004D9A1A  6a 10                    push     0x10
+004D9A1C  c7 44 24 24 00 00 00 00  mov      dword ptr [esp + 0x24], 0
+004D9A24  c7 46 20 00 00 00 00     mov      dword ptr [esi + 0x20], 0
+004D9A2B  e8 6e b2 03 00           call     0x514c9e
+004D9A30  83 c4 04                 add      esp, 4
+004D9A33  85 c0                    test     eax, eax
+004D9A35  74 1d                    je       0x4d9a54
+004D9A37  8b 4c 24 18              mov      ecx, dword ptr [esp + 0x18]
+004D9A3B  89 46 1c                 mov      dword ptr [esi + 0x1c], eax
+004D9A3E  89 00                    mov      dword ptr [eax], eax
+004D9A40  8b 46 1c                 mov      eax, dword ptr [esi + 0x1c]
+004D9A43  89 40 04                 mov      dword ptr [eax + 4], eax
+004D9A46  8b c6                    mov      eax, esi
+004D9A48  5e                       pop      esi
+004D9A49  64 89 0d 00 00 00 00     mov      dword ptr fs:[0], ecx
+004D9A50  83 c4 20                 add      esp, 0x20
+004D9A53  c3                       ret      
+Decoded instructions: 28
+RET encountered: True
+
+Direct references:
+  No direct references found.
+
+==========================================================================================
+Nested constructor 5
+
+--- Release_EP9 TARGET 0x004DB780 ---
+Section: .text
+RVA: 0x000DB780
+004DB780  6a ff                    push     -1
+004DB782  68 36 48 7e 00           push     0x7e4836
+004DB787  64 a1 00 00 00 00        mov      eax, dword ptr fs:[0]
+004DB78D  50                       push     eax
+004DB78E  64 89 25 00 00 00 00     mov      dword ptr fs:[0], esp
+004DB795  83 ec 24                 sub      esp, 0x24
+004DB798  53                       push     ebx
+004DB799  55                       push     ebp
+004DB79A  8b e9                    mov      ebp, ecx
+004DB79C  33 db                    xor      ebx, ebx
+004DB79E  57                       push     edi
+004DB79F  89 5d 18                 mov      dword ptr [ebp + 0x18], ebx
+004DB7A2  89 5d 1c                 mov      dword ptr [ebp + 0x1c], ebx
+004DB7A5  89 5d 20                 mov      dword ptr [ebp + 0x20], ebx
+004DB7A8  89 5d 24                 mov      dword ptr [ebp + 0x24], ebx
+004DB7AB  6a 2c                    push     0x2c
+004DB7AD  89 6c 24 18              mov      dword ptr [esp + 0x18], ebp
+004DB7B1  89 5d 30                 mov      dword ptr [ebp + 0x30], ebx
+004DB7B4  e8 05 a6 03 00           call     0x515dbe
+004DB7B9  83 c4 04                 add      esp, 4
+004DB7BC  3b c3                    cmp      eax, ebx
+004DB7BE  0f 84 e8 00 00 00        je       0x4db8ac
+004DB7C4  89 45 2c                 mov      dword ptr [ebp + 0x2c], eax
+004DB7C7  89 00                    mov      dword ptr [eax], eax
+004DB7C9  8b 45 2c                 mov      eax, dword ptr [ebp + 0x2c]
+004DB7CC  89 40 04                 mov      dword ptr [eax + 4], eax
+004DB7CF  8b 45 2c                 mov      eax, dword ptr [ebp + 0x2c]
+004DB7D2  89 40 08                 mov      dword ptr [eax + 8], eax
+004DB7D5  8b 45 2c                 mov      eax, dword ptr [ebp + 0x2c]
+004DB7D8  c6 40 28 01              mov      byte ptr [eax + 0x28], 1
+004DB7DC  8b 4d 2c                 mov      ecx, dword ptr [ebp + 0x2c]
+004DB7DF  56                       push     esi
+004DB7E0  c6 41 29 01              mov      byte ptr [ecx + 0x29], 1
+004DB7E4  6a 2c                    push     0x2c
+004DB7E6  89 5c 24 40              mov      dword ptr [esp + 0x40], ebx
+004DB7EA  89 5d 40                 mov      dword ptr [ebp + 0x40], ebx
+004DB7ED  e8 cc a5 03 00           call     0x515dbe
+004DB7F2  83 c4 04                 add      esp, 4
+004DB7F5  3b c3                    cmp      eax, ebx
+004DB7F7  0f 84 86 00 00 00        je       0x4db883
+004DB7FD  89 45 3c                 mov      dword ptr [ebp + 0x3c], eax
+004DB800  89 00                    mov      dword ptr [eax], eax
+004DB802  8b 45 3c                 mov      eax, dword ptr [ebp + 0x3c]
+004DB805  89 40 04                 mov      dword ptr [eax + 4], eax
+004DB808  8b 45 3c                 mov      eax, dword ptr [ebp + 0x3c]
+004DB80B  89 40 08                 mov      dword ptr [eax + 8], eax
+004DB80E  8b 55 3c                 mov      edx, dword ptr [ebp + 0x3c]
+004DB811  c6 42 28 01              mov      byte ptr [edx + 0x28], 1
+004DB815  8b 45 3c                 mov      eax, dword ptr [ebp + 0x3c]
+004DB818  c6 40 29 01              mov      byte ptr [eax + 0x29], 1
+004DB81C  8b 4d 2c                 mov      ecx, dword ptr [ebp + 0x2c]
+004DB81F  8b 51 04                 mov      edx, dword ptr [ecx + 4]
+004DB822  52                       push     edx
+004DB823  8d 4d 28                 lea      ecx, [ebp + 0x28]
+004DB826  c6 44 24 40 01           mov      byte ptr [esp + 0x40], 1
+004DB82B  e8 70 f3 ff ff           call     0x4daba0
+004DB830  8b 45 2c                 mov      eax, dword ptr [ebp + 0x2c]
+004DB833  89 40 04                 mov      dword ptr [eax + 4], eax
+004DB836  8b 45 2c                 mov      eax, dword ptr [ebp + 0x2c]
+004DB839  89 00                    mov      dword ptr [eax], eax
+004DB83B  8b 45 2c                 mov      eax, dword ptr [ebp + 0x2c]
+004DB83E  89 40 08                 mov      dword ptr [eax + 8], eax
+004DB841  89 5d 30                 mov      dword ptr [ebp + 0x30], ebx
+004DB844  8b 45 3c                 mov      eax, dword ptr [ebp + 0x3c]
+004DB847  8b 48 04                 mov      ecx, dword ptr [eax + 4]
+004DB84A  51                       push     ecx
+004DB84B  8d 4d 38                 lea      ecx, [ebp + 0x38]
+004DB84E  e8 4d f3 ff ff           call     0x4daba0
+004DB853  8b 45 3c                 mov      eax, dword ptr [ebp + 0x3c]
+004DB856  89 40 04                 mov      dword ptr [eax + 4], eax
+004DB859  8b 45 3c                 mov      eax, dword ptr [ebp + 0x3c]
+004DB85C  89 00                    mov      dword ptr [eax], eax
+004DB85E  8b 45 3c                 mov      eax, dword ptr [ebp + 0x3c]
+004DB861  89 40 08                 mov      dword ptr [eax + 8], eax
+004DB864  55                       push     ebp
+004DB865  89 5d 40                 mov      dword ptr [ebp + 0x40], ebx
+004DB868  ff 15 8c 24 8a 00        call     dword ptr [0x8a248c]
+004DB86E  8b 4c 24 34              mov      ecx, dword ptr [esp + 0x34]
+004DB872  5e                       pop      esi
+004DB873  5f                       pop      edi
+004DB874  8b c5                    mov      eax, ebp
+004DB876  5d                       pop      ebp
+004DB877  5b                       pop      ebx
+004DB878  64 89 0d 00 00 00 00     mov      dword ptr fs:[0], ecx
+004DB87F  83 c4 30                 add      esp, 0x30
+004DB882  c3                       ret      
+Decoded instructions: 86
+RET encountered: True
+
+Direct references:
+  No direct references found.
+
+--- v.822 TARGET 0x004DB070 ---
+Section: .text
+RVA: 0x000DB070
+004DB070  6a ff                    push     -1
+004DB072  68 56 4f 7e 00           push     0x7e4f56
+004DB077  64 a1 00 00 00 00        mov      eax, dword ptr fs:[0]
+004DB07D  50                       push     eax
+004DB07E  64 89 25 00 00 00 00     mov      dword ptr fs:[0], esp
+004DB085  83 ec 24                 sub      esp, 0x24
+004DB088  53                       push     ebx
+004DB089  55                       push     ebp
+004DB08A  8b e9                    mov      ebp, ecx
+004DB08C  33 db                    xor      ebx, ebx
+004DB08E  57                       push     edi
+004DB08F  89 5d 18                 mov      dword ptr [ebp + 0x18], ebx
+004DB092  89 5d 1c                 mov      dword ptr [ebp + 0x1c], ebx
+004DB095  89 5d 20                 mov      dword ptr [ebp + 0x20], ebx
+004DB098  89 5d 24                 mov      dword ptr [ebp + 0x24], ebx
+004DB09B  6a 2c                    push     0x2c
+004DB09D  89 6c 24 18              mov      dword ptr [esp + 0x18], ebp
+004DB0A1  89 5d 30                 mov      dword ptr [ebp + 0x30], ebx
+004DB0A4  e8 f5 9b 03 00           call     0x514c9e
+004DB0A9  83 c4 04                 add      esp, 4
+004DB0AC  3b c3                    cmp      eax, ebx
+004DB0AE  0f 84 e8 00 00 00        je       0x4db19c
+004DB0B4  89 45 2c                 mov      dword ptr [ebp + 0x2c], eax
+004DB0B7  89 00                    mov      dword ptr [eax], eax
+004DB0B9  8b 45 2c                 mov      eax, dword ptr [ebp + 0x2c]
+004DB0BC  89 40 04                 mov      dword ptr [eax + 4], eax
+004DB0BF  8b 45 2c                 mov      eax, dword ptr [ebp + 0x2c]
+004DB0C2  89 40 08                 mov      dword ptr [eax + 8], eax
+004DB0C5  8b 45 2c                 mov      eax, dword ptr [ebp + 0x2c]
+004DB0C8  c6 40 28 01              mov      byte ptr [eax + 0x28], 1
+004DB0CC  8b 4d 2c                 mov      ecx, dword ptr [ebp + 0x2c]
+004DB0CF  56                       push     esi
+004DB0D0  c6 41 29 01              mov      byte ptr [ecx + 0x29], 1
+004DB0D4  6a 2c                    push     0x2c
+004DB0D6  89 5c 24 40              mov      dword ptr [esp + 0x40], ebx
+004DB0DA  89 5d 40                 mov      dword ptr [ebp + 0x40], ebx
+004DB0DD  e8 bc 9b 03 00           call     0x514c9e
+004DB0E2  83 c4 04                 add      esp, 4
+004DB0E5  3b c3                    cmp      eax, ebx
+004DB0E7  0f 84 86 00 00 00        je       0x4db173
+004DB0ED  89 45 3c                 mov      dword ptr [ebp + 0x3c], eax
+004DB0F0  89 00                    mov      dword ptr [eax], eax
+004DB0F2  8b 45 3c                 mov      eax, dword ptr [ebp + 0x3c]
+004DB0F5  89 40 04                 mov      dword ptr [eax + 4], eax
+004DB0F8  8b 45 3c                 mov      eax, dword ptr [ebp + 0x3c]
+004DB0FB  89 40 08                 mov      dword ptr [eax + 8], eax
+004DB0FE  8b 55 3c                 mov      edx, dword ptr [ebp + 0x3c]
+004DB101  c6 42 28 01              mov      byte ptr [edx + 0x28], 1
+004DB105  8b 45 3c                 mov      eax, dword ptr [ebp + 0x3c]
+004DB108  c6 40 29 01              mov      byte ptr [eax + 0x29], 1
+004DB10C  8b 4d 2c                 mov      ecx, dword ptr [ebp + 0x2c]
+004DB10F  8b 51 04                 mov      edx, dword ptr [ecx + 4]
+004DB112  52                       push     edx
+004DB113  8d 4d 28                 lea      ecx, [ebp + 0x28]
+004DB116  c6 44 24 40 01           mov      byte ptr [esp + 0x40], 1
+004DB11B  e8 70 f3 ff ff           call     0x4da490
+004DB120  8b 45 2c                 mov      eax, dword ptr [ebp + 0x2c]
+004DB123  89 40 04                 mov      dword ptr [eax + 4], eax
+004DB126  8b 45 2c                 mov      eax, dword ptr [ebp + 0x2c]
+004DB129  89 00                    mov      dword ptr [eax], eax
+004DB12B  8b 45 2c                 mov      eax, dword ptr [ebp + 0x2c]
+004DB12E  89 40 08                 mov      dword ptr [eax + 8], eax
+004DB131  89 5d 30                 mov      dword ptr [ebp + 0x30], ebx
+004DB134  8b 45 3c                 mov      eax, dword ptr [ebp + 0x3c]
+004DB137  8b 48 04                 mov      ecx, dword ptr [eax + 4]
+004DB13A  51                       push     ecx
+004DB13B  8d 4d 38                 lea      ecx, [ebp + 0x38]
+004DB13E  e8 4d f3 ff ff           call     0x4da490
+004DB143  8b 45 3c                 mov      eax, dword ptr [ebp + 0x3c]
+004DB146  89 40 04                 mov      dword ptr [eax + 4], eax
+004DB149  8b 45 3c                 mov      eax, dword ptr [ebp + 0x3c]
+004DB14C  89 00                    mov      dword ptr [eax], eax
+004DB14E  8b 45 3c                 mov      eax, dword ptr [ebp + 0x3c]
+004DB151  89 40 08                 mov      dword ptr [eax + 8], eax
+004DB154  55                       push     ebp
+004DB155  89 5d 40                 mov      dword ptr [ebp + 0x40], ebx
+004DB158  ff 15 94 04 8a 00        call     dword ptr [0x8a0494]
+004DB15E  8b 4c 24 34              mov      ecx, dword ptr [esp + 0x34]
+004DB162  5e                       pop      esi
+004DB163  5f                       pop      edi
+004DB164  8b c5                    mov      eax, ebp
+004DB166  5d                       pop      ebp
+004DB167  5b                       pop      ebx
+004DB168  64 89 0d 00 00 00 00     mov      dword ptr fs:[0], ecx
+004DB16F  83 c4 30                 add      esp, 0x30
+004DB172  c3                       ret      
+Decoded instructions: 86
+RET encountered: True
+
+Direct references:
+  No direct references found.
