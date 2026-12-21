@@ -1,0 +1,155 @@
+﻿========================================
+DLL: bugtrap.dll
+TEST MODE RAN: FOUND
+Path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Client\bugtrap.dll
+Size: 287232
+Version: 1.0.0.1
+TEST MODE RAN: FOUND
+Path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\bugtrap.dll
+Size: 287232
+Version: 1.0.0.1
+Windows System32: NOT FOUND
+Windows SysWOW64: NOT FOUND
+
+========================================
+DLL: d3dx9_43.dll
+TEST MODE RAN: FOUND
+Path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\2010juversc\RanSDK\DirectX\Bin\d3dx9_43.dll
+Size: 1998168
+Version: 9.29.952.3111
+TEST MODE RAN: FOUND
+Path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Client\d3dx9_43.dll
+Size: 1998168
+Version: 9.29.952.3111
+TEST MODE RAN: FOUND
+Path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\d3dx9_43.dll
+Size: 1998168
+Version: 9.29.952.3111
+Windows System32: FOUND
+Path: C:\Windows\System32\D3DX9_43.dll
+Size: 2401112
+Version: 9.29.952.3111
+Windows SysWOW64: FOUND
+Path: C:\Windows\SysWOW64\D3DX9_43.dll
+Size: 1998168
+Version: 9.29.952.3111
+
+========================================
+DLL: d3dxof.dll
+TEST MODE RAN: NOT FOUND
+Windows System32: NOT FOUND
+Windows SysWOW64: FOUND
+Path: C:\Windows\SysWOW64\d3dxof.dll
+Size: 58880
+Version: 10.0.26100.1 (WinBuild.160101.0800)
+
+========================================
+DLL: dbghelp.dll
+TEST MODE RAN: FOUND
+Path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\2010juversc\RanSource\=Document\DLL\dbghelp.dll
+Size: 1080656
+Version: 6.11.0001.404 (debuggers(dbg).090225-1745)
+TEST MODE RAN: FOUND
+Path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Client\dbghelp.dll
+Size: 1069584
+Version: 6.10.0003.233 (debuggers(dbg).080908-1333)
+TEST MODE RAN: FOUND
+Path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\dbghelp.dll
+Size: 1069584
+Version: 6.10.0003.233 (debuggers(dbg).080908-1333)
+Windows System32: FOUND
+Path: C:\Windows\System32\dbghelp.dll
+Size: 2317664
+Version: 10.0.26100.9818 (WinBuild.160101.0800)
+Windows SysWOW64: FOUND
+Path: C:\Windows\SysWOW64\dbghelp.dll
+Size: 1894776
+Version: 10.0.26100.9818 (WinBuild.160101.0800)
+
+========================================
+DLL: ijl15.dll
+TEST MODE RAN: FOUND
+Path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\2010juversc\RanSource\=Document\DLL\ijl15.dll
+Size: 352256
+Version: 1,51,12,44
+TEST MODE RAN: FOUND
+Path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Client\ijl15.dll
+Size: 352256
+Version: 1,51,12,44
+TEST MODE RAN: FOUND
+Path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\ijl15.dll
+Size: 352256
+Version: 1,51,12,44
+Windows System32: NOT FOUND
+Windows SysWOW64: NOT FOUND
+
+========================================
+DLL: D3DCompiler_43.dll
+TEST MODE RAN: FOUND
+Path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\2010juversc\RanSDK\DirectX\Bin\D3DCompiler_43.dll
+Size: 2106216
+Version: 9.29.952.3111
+TEST MODE RAN: FOUND
+Path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Client\D3DCompiler_43.dll
+Size: 2106216
+Version: 9.29.952.3111
+TEST MODE RAN: FOUND
+Path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\D3DCompiler_43.dll
+Size: 2106216
+Version: 9.29.952.3111
+Windows System32: FOUND
+Path: C:\Windows\System32\D3DCompiler_43.dll
+Size: 2526056
+Version: 9.29.952.3111
+Windows SysWOW64: FOUND
+Path: C:\Windows\SysWOW64\D3DCompiler_43.dll
+Size: 2106216
+Version: 9.29.952.3111
+
+========================================
+DLL: D3dx9d_43.dll
+TEST MODE RAN: FOUND
+Path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\2010juversc\RanSDK\DirectX\Bin\D3dx9d_43.dll
+Size: 2261336
+Version: 9.29.952.3111
+TEST MODE RAN: FOUND
+Path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Client\D3dx9d_43.dll
+Size: 2261336
+Version: 9.29.952.3111
+TEST MODE RAN: FOUND
+Path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\D3dx9d_43.dll
+Size: 2261336
+Version: 9.29.952.3111
+Windows System32: NOT FOUND
+Windows SysWOW64: NOT FOUND
+
+========================================
+DLL: tbb.dll
+TEST MODE RAN: FOUND
+Path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\tbb.dll
+Size: 262144
+Version: 4, 4, 0, 0
+Windows System32: FOUND
+Path: C:\Windows\System32\ElevocInstallDriver\tbb.dll
+Size: 507568
+Version: 2020, 2, 2020, 0311
+Windows SysWOW64: NOT FOUND
+
+========================================
+DLL: tbbmalloc.dll
+TEST MODE RAN: FOUND
+Path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\tbbmalloc.dll
+Size: 123904
+Version: 4, 4, 0, 0
+Windows System32: NOT FOUND
+Windows SysWOW64: NOT FOUND
+
+========================================
+DLL: tbbmalloc_proxy.dll
+TEST MODE RAN: FOUND
+Path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\tbbmalloc_proxy.dll
+Size: 65024
+Version: 4, 4, 0, 0
+Windows System32: NOT FOUND
+Windows SysWOW64: NOT FOUND
+
