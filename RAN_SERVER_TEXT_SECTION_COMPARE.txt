@@ -1,0 +1,135 @@
+RAN SERVER .TEXT SECTION COMPARISON
+===========================================================================
+
+
+EXECUTABLE: ServerLogin.exe
+===========================================================================
+
+PACKAGE: Release_EP9
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\ServerLogin.exe
+.text raw size: 2,754,560 bytes
+.text virtual size: 2,754,548 bytes
+.text file offset: 0x400
+.text RVA: 0x1000
+.text flags: 0x60000020
+.text SHA256: aabd38eb12cfcd1aa5afabcf17e9ae8833a9a6d2b3d7f2551e078db80a6e531c
+
+PACKAGE: ranonline_full_v.822
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\ServerLogin.exe
+.text raw size: 2,745,856 bytes
+.text virtual size: 2,745,524 bytes
+.text file offset: 0x400
+.text RVA: 0x1000
+.text flags: 0x60000020
+.text SHA256: fee3d292f0c0962a84ac0475eb906151f4a4b9b7aebcc081f557d4fda6aca1d0
+
+COMPARISON:
+DIFFERENT .text SECTION HASHES
+Size difference (v.822 - Release_EP9): -8,704 bytes
+
+
+EXECUTABLE: ServerAgent.exe
+===========================================================================
+
+PACKAGE: Release_EP9
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\ServerAgent.exe
+.text raw size: 4,853,760 bytes
+.text virtual size: 4,853,442 bytes
+.text file offset: 0x400
+.text RVA: 0x1000
+.text flags: 0x60000020
+.text SHA256: a8a821b22dd3d0ab39128824fc4db426f1596d542fb69abfb5f76d7fcb7afab0
+
+PACKAGE: ranonline_full_v.822
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\ServerAgent.exe
+.text raw size: 4,844,544 bytes
+.text virtual size: 4,844,034 bytes
+.text file offset: 0x400
+.text RVA: 0x1000
+.text flags: 0x60000020
+.text SHA256: 493182dc1dce35762968f091a704ba9bd738d56c014b1a5cb41b0d1698f8acfe
+
+COMPARISON:
+DIFFERENT .text SECTION HASHES
+Size difference (v.822 - Release_EP9): -9,216 bytes
+
+
+EXECUTABLE: ServerField.exe
+===========================================================================
+
+PACKAGE: Release_EP9
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\ServerField.exe
+.text raw size: 5,163,520 bytes
+.text virtual size: 5,163,506 bytes
+.text file offset: 0x400
+.text RVA: 0x1000
+.text flags: 0x60000020
+.text SHA256: 71e6854925675faf88903845f9dc795ed6d10883c09a6e52c1444be62b311df3
+
+PACKAGE: ranonline_full_v.822
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\ServerField.exe
+.text raw size: 5,155,840 bytes
+.text virtual size: 5,155,378 bytes
+.text file offset: 0x400
+.text RVA: 0x1000
+.text flags: 0x60000020
+.text SHA256: 24d9b7651b830fe83267aa91f6977c3dab4e556301203463d0f06febef4b22e7
+
+COMPARISON:
+DIFFERENT .text SECTION HASHES
+Size difference (v.822 - Release_EP9): -7,680 bytes
+
+
+EXECUTABLE: ServerSession.exe
+===========================================================================
+
+PACKAGE: Release_EP9
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\ServerSession.exe
+.text raw size: 2,761,216 bytes
+.text virtual size: 2,761,108 bytes
+.text file offset: 0x400
+.text RVA: 0x1000
+.text flags: 0x60000020
+.text SHA256: f31b96b74b5b9398369f83d2de63453f020ab95568e0217143718c9f6965ceab
+
+PACKAGE: ranonline_full_v.822
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\ServerSession.exe
+.text raw size: 2,752,512 bytes
+.text virtual size: 2,752,068 bytes
+.text file offset: 0x400
+.text RVA: 0x1000
+.text flags: 0x60000020
+.text SHA256: 9e9d62c6acefd692f562fb67d57379a9e7f946c3e1f9a4caa5554e89ffabc8a8
+
+COMPARISON:
+DIFFERENT .text SECTION HASHES
+Size difference (v.822 - Release_EP9): -8,704 bytes
+
+
+EXECUTABLE: ServerManager.exe
+===========================================================================
+
+PACKAGE: Release_EP9
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\ServerManager.exe
+.text raw size: 1,249,792 bytes
+.text virtual size: 1,249,509 bytes
+.text file offset: 0x400
+.text RVA: 0x1000
+.text flags: 0x60000020
+.text SHA256: 8cf362c92e3b90fdf9048a8b742011071e7d715adfe95cbf82c78d840573a47f
+
+PACKAGE: ranonline_full_v.822
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\ServerManager.exe
+.text raw size: 1,251,840 bytes
+.text virtual size: 1,251,699 bytes
+.text file offset: 0x400
+.text RVA: 0x1000
+.text flags: 0x60000020
+.text SHA256: 852cd63befb733908210b38966026cc8ab1310aafa767de127551d9480e06f4b
+
+COMPARISON:
+DIFFERENT .text SECTION HASHES
+Size difference (v.822 - Release_EP9): +2,048 bytes
+
+
+END OF REPORT
