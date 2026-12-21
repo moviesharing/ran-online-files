@@ -1,0 +1,749 @@
+﻿RAN ONLINE EXECUTABLE VERSION METADATA
+Date: 12/21/2026 14:50:09
+Release_EP9 EXEs: 31
+ranonline_full_v.822 EXEs: 31
+
+========================================
+PACKAGE: Release_EP9
+FILE: EditorActivity.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\EditorActivity.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: EditorActivity.exe
+InternalName: EditorActivity.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: ranonline_full_v.822
+FILE: EditorActivity.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\EditorActivity.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: EditorActivity.exe
+InternalName: EditorActivity.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: Release_EP9
+FILE: EditorItem.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\EditorItem.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: EditorItem.exe
+InternalName: EditorItem.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: ranonline_full_v.822
+FILE: EditorItem.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\EditorItem.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: EditorItem.exe
+InternalName: EditorItem.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: Release_EP9
+FILE: EditorItemMix.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\EditorItemMix.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: EditorItemMix.exe
+InternalName: EditorItemMix.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: ranonline_full_v.822
+FILE: EditorItemMix.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\EditorItemMix.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: EditorItemMix.exe
+InternalName: EditorItemMix.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: Release_EP9
+FILE: EditorLevel.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\EditorLevel.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: EditorLevel.exe
+InternalName: EditorLevel.exe
+CompanyName: EJCode
+Copyright: 2016~2017 (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: ranonline_full_v.822
+FILE: EditorLevel.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\EditorLevel.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: EditorLevel.exe
+InternalName: EditorLevel.exe
+CompanyName: EJCode
+Copyright: 2016~2017 (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: Release_EP9
+FILE: EditorMapsList.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\EditorMapsList.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: EditorMapsList.exe
+InternalName: EditorMapsList.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: ranonline_full_v.822
+FILE: EditorMapsList.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\EditorMapsList.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: EditorMapsList.exe
+InternalName: EditorMapsList.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: Release_EP9
+FILE: EditorMobNpc.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\EditorMobNpc.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: EditorMobNpc.exe
+InternalName: EditorMobNpc.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: ranonline_full_v.822
+FILE: EditorMobNpc.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\EditorMobNpc.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: EditorMobNpc.exe
+InternalName: EditorMobNpc.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: Release_EP9
+FILE: EditorNpcAction.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\EditorNpcAction.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: EditorNpcAction.exe
+InternalName: EditorNpcAction.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: ranonline_full_v.822
+FILE: EditorNpcAction.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\EditorNpcAction.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: EditorNpcAction.exe
+InternalName: EditorNpcAction.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: Release_EP9
+FILE: EditorQuest.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\EditorQuest.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: EditorQuest.exe
+InternalName: EditorQuest.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: ranonline_full_v.822
+FILE: EditorQuest.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\EditorQuest.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: EditorQuest.exe
+InternalName: EditorQuest.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: Release_EP9
+FILE: EditorRandomOption.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\EditorRandomOption.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: EditorRandomOption.exe
+InternalName: EditorRandomOption.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: ranonline_full_v.822
+FILE: EditorRandomOption.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\EditorRandomOption.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: EditorRandomOption.exe
+InternalName: EditorRandomOption.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: Release_EP9
+FILE: EditorSetOption.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\EditorSetOption.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: EditorSetOption.exe
+InternalName: EditorSetOption.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: ranonline_full_v.822
+FILE: EditorSetOption.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\EditorSetOption.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: EditorSetOption.exe
+InternalName: EditorSetOption.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: Release_EP9
+FILE: EditorSkill.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\EditorSkill.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: EditorSkill.exe
+InternalName: EditorSkill.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: ranonline_full_v.822
+FILE: EditorSkill.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\EditorSkill.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: EditorSkill.exe
+InternalName: EditorSkill.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: Release_EP9
+FILE: EditorSkinChar.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\EditorSkinChar.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: EditorSkinChar.exe
+InternalName: EditorSkinChar.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: ranonline_full_v.822
+FILE: EditorSkinChar.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\EditorSkinChar.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: EditorSkinChar.exe
+InternalName: EditorSkinChar.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: Release_EP9
+FILE: EditorSkinPiece.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\EditorSkinPiece.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: EditorSkinPiece.exe
+InternalName: EditorSkinPiece.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: ranonline_full_v.822
+FILE: EditorSkinPiece.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\EditorSkinPiece.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: EditorSkinPiece.exe
+InternalName: EditorSkinPiece.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: Release_EP9
+FILE: EditorTaxi.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\EditorTaxi.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: EditorTaxi.exe
+InternalName: EditorTaxi.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: ranonline_full_v.822
+FILE: EditorTaxi.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\EditorTaxi.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: EditorTaxi.exe
+InternalName: EditorTaxi.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: Release_EP9
+FILE: EditorText.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\EditorText.exe
+FileVersion: 1, 0, 0, 1
+ProductVersion: 1, 0, 0, 1
+ProductName: RanOnline
+OriginalFilename: EditorText.exe
+InternalName: EditorText.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: ranonline_full_v.822
+FILE: EditorText.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\EditorText.exe
+FileVersion: 1, 0, 0, 1
+ProductVersion: 1, 0, 0, 1
+ProductName: RanOnline
+OriginalFilename: EditorText.exe
+InternalName: EditorText.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: Release_EP9
+FILE: EffectTool.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\EffectTool.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: EffectTool.exe
+InternalName: EffectTool.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: ranonline_full_v.822
+FILE: EffectTool.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\EffectTool.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: EffectTool.exe
+InternalName: EffectTool.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: Release_EP9
+FILE: FileCrypt.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\FileCrypt.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: FileCrypt.exe
+InternalName: FileCrypt.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: ranonline_full_v.822
+FILE: FileCrypt.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\FileCrypt.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: FileCrypt.exe
+InternalName: FileCrypt.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: Release_EP9
+FILE: GameClient.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\GameClient.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: GameClient.exe
+InternalName: GameClient.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: ranonline_full_v.822
+FILE: GameClient.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\GameClient.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: GameClient.exe
+InternalName: GameClient.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: Release_EP9
+FILE: GameEmulator.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\GameEmulator.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: GameEmulator.exe
+InternalName: GameEmulator.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: ranonline_full_v.822
+FILE: GameEmulator.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\GameEmulator.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: GameEmulator.exe
+InternalName: GameEmulator.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: Release_EP9
+FILE: GameViewer.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\GameViewer.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: GameViewer.exe
+InternalName: GameViewer.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: ranonline_full_v.822
+FILE: GameViewer.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\GameViewer.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: GameViewer.exe
+InternalName: GameViewer.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: Release_EP9
+FILE: GMTool.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\GMTool.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: GMTool.exe
+InternalName: GMTool.exe
+CompanyName: EJCode
+Copyright: 2017~2018 (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: ranonline_full_v.822
+FILE: GMTool.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\GMTool.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: GMTool.exe
+InternalName: GMTool.exe
+CompanyName: EJCode
+Copyright: 2017~2018 (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: Release_EP9
+FILE: Launcher.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\Launcher.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: Launcher.exe
+InternalName: Launcher.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: ranonline_full_v.822
+FILE: Launcher.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\Launcher.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: Launcher.exe
+InternalName: Launcher.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: Release_EP9
+FILE: MiniA.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\MiniA.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: MiniA.exe
+InternalName: MiniA.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: ranonline_full_v.822
+FILE: MiniA.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\MiniA.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: MiniA.exe
+InternalName: MiniA.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: Release_EP9
+FILE: PatchBuilder.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\PatchBuilder.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: PatchBuilder.exe
+InternalName: PatchBuilder.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: ranonline_full_v.822
+FILE: PatchBuilder.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\PatchBuilder.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: PatchBuilder.exe
+InternalName: PatchBuilder.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: Release_EP9
+FILE: RanClient.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\RanClient.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: RanClient.exe
+InternalName: RanClient.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: ranonline_full_v.822
+FILE: RanClient.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\RanClient.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: RanClient.exe
+InternalName: RanClient.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: Release_EP9
+FILE: ServerAgent.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\ServerAgent.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: ServerAgent.exe
+InternalName: ServerAgent
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: ranonline_full_v.822
+FILE: ServerAgent.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\ServerAgent.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: ServerAgent.exe
+InternalName: ServerAgent
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: Release_EP9
+FILE: ServerField.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\ServerField.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: ServerField.exe
+InternalName: ServerField
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: ranonline_full_v.822
+FILE: ServerField.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\ServerField.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: ServerField.exe
+InternalName: ServerField
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: Release_EP9
+FILE: ServerLogin.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\ServerLogin.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: ServerLogin.exe
+InternalName: ServerLogin
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: ranonline_full_v.822
+FILE: ServerLogin.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\ServerLogin.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: ServerLogin.exe
+InternalName: ServerLogin
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: Release_EP9
+FILE: ServerManager.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\ServerManager.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: ServerManager.exe
+InternalName: ServerManager
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: ranonline_full_v.822
+FILE: ServerManager.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\ServerManager.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: ServerManager.exe
+InternalName: ServerManager
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: Release_EP9
+FILE: ServerSession.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\ServerSession.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: ServerSession.exe
+InternalName: ServerSession
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: ranonline_full_v.822
+FILE: ServerSession.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\ServerSession.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: ServerSession.exe
+InternalName: ServerSession
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: Release_EP9
+FILE: WorldTool.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\WorldTool.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: WorldTool.exe
+InternalName: WorldTool.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
+========================================
+PACKAGE: ranonline_full_v.822
+FILE: WorldTool.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\WorldTool.exe
+FileVersion: 1.0.0.1
+ProductVersion: 1.0.0.1
+ProductName: RanOnline
+OriginalFilename: WorldTool.exe
+InternalName: WorldTool.exe
+CompanyName: EJCode
+Copyright: (c) EJCode.  All rights reserved.
+
