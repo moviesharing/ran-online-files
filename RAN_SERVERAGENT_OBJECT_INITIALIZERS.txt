@@ -1,0 +1,188 @@
+SERVERAGENT OBJECT INITIALIZER COMPARISON
+Read-only analysis. No package files modified.
+
+=====================================================================================
+PACKAGE: Release_EP9
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Check Later - Broken (Review)\Release_EP9\ServerAgent.exe
+TARGET VA: 0x004D19A0
+TARGET RVA: 0x000D19A0
+SECTION: .text
+
+--- INITIALIZER DISASSEMBLY ---
+004D19A0  6a ff                    push     -1
+004D19A2  68 40 45 7e 00           push     0x7e4540
+004D19A7  64 a1 00 00 00 00        mov      eax, dword ptr fs:[0]
+004D19AD  50                       push     eax
+004D19AE  64 89 25 00 00 00 00     mov      dword ptr fs:[0], esp
+004D19B5  51                       push     ecx
+004D19B6  8b 44 24 20              mov      eax, dword ptr [esp + 0x20]
+004D19BA  8b 54 24 18              mov      edx, dword ptr [esp + 0x18]
+004D19BE  53                       push     ebx
+004D19BF  56                       push     esi
+004D19C0  8b f1                    mov      esi, ecx
+004D19C2  8b 4c 24 24              mov      ecx, dword ptr [esp + 0x24]
+004D19C6  50                       push     eax
+004D19C7  8b 44 24 20              mov      eax, dword ptr [esp + 0x20]
+004D19CB  51                       push     ecx
+004D19CC  52                       push     edx
+004D19CD  50                       push     eax
+004D19CE  8b ce                    mov      ecx, esi
+004D19D0  89 74 24 18              mov      dword ptr [esp + 0x18], esi
+004D19D4  e8 77 78 00 00           call     0x4d9250
+004D19D9  c7 86 10 41 00 00 c4 fc 8b 00 mov      dword ptr [esi + 0x4110], 0x8bfcc4
+004D19E3  33 db                    xor      ebx, ebx
+004D19E5  8d 8e 40 41 00 00        lea      ecx, [esi + 0x4140]
+004D19EB  89 5c 24 14              mov      dword ptr [esp + 0x14], ebx
+004D19EF  c7 06 54 fd 8b 00        mov      dword ptr [esi], 0x8bfd54
+004D19F5  c7 86 10 41 00 00 0c fd 8b 00 mov      dword ptr [esi + 0x4110], 0x8bfd0c
+004D19FF  89 9e 14 41 00 00        mov      dword ptr [esi + 0x4114], ebx
+004D1A05  e8 26 7b 00 00           call     0x4d9530
+004D1A0A  8d 8e 44 45 00 00        lea      ecx, [esi + 0x4544]
+004D1A10  c6 44 24 14 01           mov      byte ptr [esp + 0x14], 1
+004D1A15  e8 66 7c 00 00           call     0x4d9680
+004D1A1A  8d 8e 50 45 00 00        lea      ecx, [esi + 0x4550]
+004D1A20  c6 44 24 14 02           mov      byte ptr [esp + 0x14], 2
+004D1A25  e8 16 84 00 00           call     0x4d9e40
+004D1A2A  8d 8e 6c 45 00 00        lea      ecx, [esi + 0x456c]
+004D1A30  c6 44 24 14 03           mov      byte ptr [esp + 0x14], 3
+004D1A35  89 9e 64 45 00 00        mov      dword ptr [esi + 0x4564], ebx
+004D1A3B  89 9e 68 45 00 00        mov      dword ptr [esi + 0x4568], ebx
+004D1A41  e8 6a 86 00 00           call     0x4da0b0
+004D1A46  8d 8e a0 45 00 00        lea      ecx, [esi + 0x45a0]
+004D1A4C  c6 44 24 14 04           mov      byte ptr [esp + 0x14], 4
+004D1A51  89 9e 98 45 00 00        mov      dword ptr [esi + 0x4598], ebx
+004D1A57  89 9e 9c 45 00 00        mov      dword ptr [esi + 0x459c], ebx
+004D1A5D  e8 1e 9d 00 00           call     0x4db780
+004D1A62  88 9e 60 45 00 00        mov      byte ptr [esi + 0x4560], bl
+004D1A68  89 9e 18 41 00 00        mov      dword ptr [esi + 0x4118], ebx
+004D1A6E  89 9e 1c 41 00 00        mov      dword ptr [esi + 0x411c], ebx
+004D1A74  89 9e 20 41 00 00        mov      dword ptr [esi + 0x4120], ebx
+004D1A7A  89 9e 24 41 00 00        mov      dword ptr [esi + 0x4124], ebx
+004D1A80  89 9e 28 41 00 00        mov      dword ptr [esi + 0x4128], ebx
+004D1A86  89 9e 2c 41 00 00        mov      dword ptr [esi + 0x412c], ebx
+004D1A8C  89 9e 30 41 00 00        mov      dword ptr [esi + 0x4130], ebx
+004D1A92  89 9e 34 41 00 00        mov      dword ptr [esi + 0x4134], ebx
+004D1A98  89 9e 38 41 00 00        mov      dword ptr [esi + 0x4138], ebx
+004D1A9E  89 9e 3c 41 00 00        mov      dword ptr [esi + 0x413c], ebx
+004D1AA4  33 c0                    xor      eax, eax
+004D1AA6  89 86 e8 45 00 00        mov      dword ptr [esi + 0x45e8], eax
+004D1AAC  89 86 ec 45 00 00        mov      dword ptr [esi + 0x45ec], eax
+004D1AB2  89 86 f0 45 00 00        mov      dword ptr [esi + 0x45f0], eax
+004D1AB8  89 86 f4 45 00 00        mov      dword ptr [esi + 0x45f4], eax
+004D1ABE  8b 4c 24 0c              mov      ecx, dword ptr [esp + 0xc]
+004D1AC2  89 86 f8 45 00 00        mov      dword ptr [esi + 0x45f8], eax
+004D1AC8  89 86 fc 45 00 00        mov      dword ptr [esi + 0x45fc], eax
+004D1ACE  89 86 00 46 00 00        mov      dword ptr [esi + 0x4600], eax
+004D1AD4  89 86 04 46 00 00        mov      dword ptr [esi + 0x4604], eax
+004D1ADA  88 86 08 46 00 00        mov      byte ptr [esi + 0x4608], al
+004D1AE0  89 86 09 46 00 00        mov      dword ptr [esi + 0x4609], eax
+004D1AE6  89 86 0d 46 00 00        mov      dword ptr [esi + 0x460d], eax
+004D1AEC  89 86 11 46 00 00        mov      dword ptr [esi + 0x4611], eax
+004D1AF2  89 86 15 46 00 00        mov      dword ptr [esi + 0x4615], eax
+004D1AF8  89 86 19 46 00 00        mov      dword ptr [esi + 0x4619], eax
+004D1AFE  89 86 1d 46 00 00        mov      dword ptr [esi + 0x461d], eax
+004D1B04  89 86 21 46 00 00        mov      dword ptr [esi + 0x4621], eax
+004D1B0A  89 86 25 46 00 00        mov      dword ptr [esi + 0x4625], eax
+004D1B10  88 86 29 46 00 00        mov      byte ptr [esi + 0x4629], al
+004D1B16  8b c6                    mov      eax, esi
+004D1B18  5e                       pop      esi
+004D1B19  5b                       pop      ebx
+004D1B1A  64 89 0d 00 00 00 00     mov      dword ptr fs:[0], ecx
+004D1B21  83 c4 10                 add      esp, 0x10
+004D1B24  c2 10 00                 ret      0x10
+
+--- DIRECT CALL REFERENCES ---
+004014BF  call 0x4d19a0
+
+=====================================================================================
+PACKAGE: v.822
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Developer Side\Compiled Server and Dev Tools\ranonline_full_v.822\ranonline_full_v.822\ServerAgent.exe
+TARGET VA: 0x004D12B0
+TARGET RVA: 0x000D12B0
+SECTION: .text
+
+--- INITIALIZER DISASSEMBLY ---
+004D12B0  6a ff                    push     -1
+004D12B2  68 40 4c 7e 00           push     0x7e4c40
+004D12B7  64 a1 00 00 00 00        mov      eax, dword ptr fs:[0]
+004D12BD  50                       push     eax
+004D12BE  64 89 25 00 00 00 00     mov      dword ptr fs:[0], esp
+004D12C5  51                       push     ecx
+004D12C6  8b 44 24 20              mov      eax, dword ptr [esp + 0x20]
+004D12CA  8b 54 24 18              mov      edx, dword ptr [esp + 0x18]
+004D12CE  53                       push     ebx
+004D12CF  56                       push     esi
+004D12D0  8b f1                    mov      esi, ecx
+004D12D2  8b 4c 24 24              mov      ecx, dword ptr [esp + 0x24]
+004D12D6  50                       push     eax
+004D12D7  8b 44 24 20              mov      eax, dword ptr [esp + 0x20]
+004D12DB  51                       push     ecx
+004D12DC  52                       push     edx
+004D12DD  50                       push     eax
+004D12DE  8b ce                    mov      ecx, esi
+004D12E0  89 74 24 18              mov      dword ptr [esp + 0x18], esi
+004D12E4  e8 a7 78 00 00           call     0x4d8b90
+004D12E9  c7 86 10 09 00 00 34 d7 8b 00 mov      dword ptr [esi + 0x910], 0x8bd734
+004D12F3  33 db                    xor      ebx, ebx
+004D12F5  8d 8e 40 09 00 00        lea      ecx, [esi + 0x940]
+004D12FB  89 5c 24 14              mov      dword ptr [esp + 0x14], ebx
+004D12FF  c7 06 c4 d7 8b 00        mov      dword ptr [esi], 0x8bd7c4
+004D1305  c7 86 10 09 00 00 7c d7 8b 00 mov      dword ptr [esi + 0x910], 0x8bd77c
+004D130F  89 9e 14 09 00 00        mov      dword ptr [esi + 0x914], ebx
+004D1315  e8 b6 cc f4 ff           call     0x41dfd0
+004D131A  8d 8e 44 0d 00 00        lea      ecx, [esi + 0xd44]
+004D1320  c6 44 24 14 01           mov      byte ptr [esp + 0x14], 1
+004D1325  e8 86 7c 00 00           call     0x4d8fb0
+004D132A  8d 8e 50 0d 00 00        lea      ecx, [esi + 0xd50]
+004D1330  c6 44 24 14 02           mov      byte ptr [esp + 0x14], 2
+004D1335  e8 46 84 00 00           call     0x4d9780
+004D133A  8d 8e 6c 0d 00 00        lea      ecx, [esi + 0xd6c]
+004D1340  c6 44 24 14 03           mov      byte ptr [esp + 0x14], 3
+004D1345  89 9e 64 0d 00 00        mov      dword ptr [esi + 0xd64], ebx
+004D134B  89 9e 68 0d 00 00        mov      dword ptr [esi + 0xd68], ebx
+004D1351  e8 9a 86 00 00           call     0x4d99f0
+004D1356  8d 8e a0 0d 00 00        lea      ecx, [esi + 0xda0]
+004D135C  c6 44 24 14 04           mov      byte ptr [esp + 0x14], 4
+004D1361  89 9e 98 0d 00 00        mov      dword ptr [esi + 0xd98], ebx
+004D1367  89 9e 9c 0d 00 00        mov      dword ptr [esi + 0xd9c], ebx
+004D136D  e8 fe 9c 00 00           call     0x4db070
+004D1372  88 9e 60 0d 00 00        mov      byte ptr [esi + 0xd60], bl
+004D1378  89 9e 18 09 00 00        mov      dword ptr [esi + 0x918], ebx
+004D137E  89 9e 1c 09 00 00        mov      dword ptr [esi + 0x91c], ebx
+004D1384  89 9e 20 09 00 00        mov      dword ptr [esi + 0x920], ebx
+004D138A  89 9e 24 09 00 00        mov      dword ptr [esi + 0x924], ebx
+004D1390  89 9e 28 09 00 00        mov      dword ptr [esi + 0x928], ebx
+004D1396  89 9e 2c 09 00 00        mov      dword ptr [esi + 0x92c], ebx
+004D139C  89 9e 30 09 00 00        mov      dword ptr [esi + 0x930], ebx
+004D13A2  89 9e 34 09 00 00        mov      dword ptr [esi + 0x934], ebx
+004D13A8  89 9e 38 09 00 00        mov      dword ptr [esi + 0x938], ebx
+004D13AE  89 9e 3c 09 00 00        mov      dword ptr [esi + 0x93c], ebx
+004D13B4  33 c0                    xor      eax, eax
+004D13B6  89 86 e8 0d 00 00        mov      dword ptr [esi + 0xde8], eax
+004D13BC  89 86 ec 0d 00 00        mov      dword ptr [esi + 0xdec], eax
+004D13C2  89 86 f0 0d 00 00        mov      dword ptr [esi + 0xdf0], eax
+004D13C8  89 86 f4 0d 00 00        mov      dword ptr [esi + 0xdf4], eax
+004D13CE  8b 4c 24 0c              mov      ecx, dword ptr [esp + 0xc]
+004D13D2  89 86 f8 0d 00 00        mov      dword ptr [esi + 0xdf8], eax
+004D13D8  89 86 fc 0d 00 00        mov      dword ptr [esi + 0xdfc], eax
+004D13DE  89 86 00 0e 00 00        mov      dword ptr [esi + 0xe00], eax
+004D13E4  89 86 04 0e 00 00        mov      dword ptr [esi + 0xe04], eax
+004D13EA  88 86 08 0e 00 00        mov      byte ptr [esi + 0xe08], al
+004D13F0  89 86 09 0e 00 00        mov      dword ptr [esi + 0xe09], eax
+004D13F6  89 86 0d 0e 00 00        mov      dword ptr [esi + 0xe0d], eax
+004D13FC  89 86 11 0e 00 00        mov      dword ptr [esi + 0xe11], eax
+004D1402  89 86 15 0e 00 00        mov      dword ptr [esi + 0xe15], eax
+004D1408  89 86 19 0e 00 00        mov      dword ptr [esi + 0xe19], eax
+004D140E  89 86 1d 0e 00 00        mov      dword ptr [esi + 0xe1d], eax
+004D1414  89 86 21 0e 00 00        mov      dword ptr [esi + 0xe21], eax
+004D141A  89 86 25 0e 00 00        mov      dword ptr [esi + 0xe25], eax
+004D1420  88 86 29 0e 00 00        mov      byte ptr [esi + 0xe29], al
+004D1426  8b c6                    mov      eax, esi
+004D1428  5e                       pop      esi
+004D1429  5b                       pop      ebx
+004D142A  64 89 0d 00 00 00 00     mov      dword ptr fs:[0], ecx
+004D1431  83 c4 10                 add      esp, 0x10
+004D1434  c2 10 00                 ret      0x10
+
+--- DIRECT CALL REFERENCES ---
+0040147F  call 0x4d12b0
