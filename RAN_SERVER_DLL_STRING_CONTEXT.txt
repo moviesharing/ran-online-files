@@ -1,0 +1,214 @@
+RAN SERVER DLL STRING CONTEXT REPORT
+===========================================================================
+Read-only scan. No executable files are modified.
+
+
+EXECUTABLE: ServerLogin.exe
+===========================================================================
+
+PACKAGE: Release_EP9
+
+TARGET: D2D1.dll
+OCCURRENCES: 0
+
+TARGET: yDWrite.dll
+OCCURRENCES: 0
+
+TARGET: vWININET.DLL
+OCCURRENCES: 0
+
+TARGET: BWININET.DLL
+OCCURRENCES: 0
+
+PACKAGE: ranonline_full_v.822
+
+TARGET: D2D1.dll
+OCCURRENCES: 1
+
+  MATCH 1 | OFFSET 0x2C0850 | UTF-16LE
+  ASCII: ....D2D1MakeRotateMatrix....G"..PoZF.E...;`.D2D1CreateFactory...D.2.D.1...d.l.l.....%s:%x:%x:%x:%x....s.n.D.$nE..#B...s.KnE............?......X@AMP.&...GT..LT..\b......\r......\n..\t..</..>...
+  HEX: 00 00 00 00 44 32 44 31 4d 61 6b 65 52 6f 74 61 74 65 4d 61 74 72 69 78 00 00 00 00 47 22 15 06 50 6f 5a 46 92 45 11 8b fd 3b 60 07 44 32 44 31 43 72 65 61 74 65 46 61 63 74 6f 72 79 00 00 00 44 00 32 00 44 00 31 00 2e 00 64 00 6c 00 6c 00 00 00 00 00 25 73 3a 25 78 3a 25 78 3a 25 78 3a 25 78 00 00 8c 92 73 00 6e 9e 44 00 24 6e 45 00 90 23 42 00 dc 92 73 00 4b 6e 45 00 00 00 00 00 9a 99 99 99 99 99 f1 3f 00 00 00 00 00 00 58 40 41 4d 50 00 26 00 00 00 47 54 00 00 4c 54 00 00 5c 62 00 00 08 00 00 00 5c 72 00 00 0d 00 00 00 5c 6e 00 00 5c 74 00 00 3c 2f 00 00 3e 00 00 00
+
+TARGET: yDWrite.dll
+OCCURRENCES: 1
+
+  MATCH 1 | OFFSET 0x2C07FA | UTF-16LE
+  ASCII: emFromParsingName.Shell32.dll.Z.Y.8.[K....}..HDWriteCreateFactory.D.W.r.i.t.e...d.l.l.....D2D1MakeRotateMatrix....G"..PoZF.E...;`.D2D1CreateFactory...D.2.D.1...d.l.l.....%s:%x:%x:%x:%x....s.n.
+  HEX: 65 6d 46 72 6f 6d 50 61 72 73 69 6e 67 4e 61 6d 65 00 53 68 65 6c 6c 33 32 2e 64 6c 6c 00 5a ee 59 b8 38 d8 5b 4b a2 e8 1a dc 7d 93 db 48 44 57 72 69 74 65 43 72 65 61 74 65 46 61 63 74 6f 72 79 00 44 00 57 00 72 00 69 00 74 00 65 00 2e 00 64 00 6c 00 6c 00 00 00 00 00 44 32 44 31 4d 61 6b 65 52 6f 74 61 74 65 4d 61 74 72 69 78 00 00 00 00 47 22 15 06 50 6f 5a 46 92 45 11 8b fd 3b 60 07 44 32 44 31 43 72 65 61 74 65 46 61 63 74 6f 72 79 00 00 00 44 00 32 00 44 00 31 00 2e 00 64 00 6c 00 6c 00 00 00 00 00 25 73 3a 25 78 3a 25 78 3a 25 78 3a 25 78 00 00 8c 92 73 00 6e 9e
+
+TARGET: vWININET.DLL
+OCCURRENCES: 0
+
+TARGET: BWININET.DLL
+OCCURRENCES: 0
+
+
+EXECUTABLE: ServerAgent.exe
+===========================================================================
+
+PACKAGE: Release_EP9
+
+TARGET: D2D1.dll
+OCCURRENCES: 0
+
+TARGET: yDWrite.dll
+OCCURRENCES: 0
+
+TARGET: vWININET.DLL
+OCCURRENCES: 1
+
+  MATCH 1 | OFFSET 0x4CB4D6 | UTF-16LE
+  ASCII: ..........t...............J.R../R...v.N+R.F]S.^+R.....AGR.[,R...v.W.I.N.I.N.E.T...D.L.L........*R../R...v..lQ..-R..lQ......*R.56R...v..5R.V*R.....0....*R..5R...v...R.^.R...R...R..7R.~.R...R..*
+  HEX: 00 00 ff ff 00 00 00 00 00 00 74 c0 8c 00 00 00 00 00 00 00 00 00 84 f7 94 00 4a db 52 00 15 2f 52 00 e0 0e 76 00 4e 2b 52 00 46 5d 53 00 5e 2b 52 00 0c f8 94 00 41 47 52 00 5b 2c 52 00 e0 0e 76 00 57 00 49 00 4e 00 49 00 4e 00 45 00 54 00 2e 00 44 00 4c 00 4c 00 00 00 94 f8 94 00 aa 2a 52 00 a7 2f 52 00 e0 0e 76 00 03 6c 51 00 cf 2d 52 00 0e 6c 51 00 e4 f8 94 00 bc 2a 52 00 35 36 52 00 e0 0e 76 00 94 35 52 00 56 2a 52 00 00 00 00 00 30 f9 94 00 b0 2a 52 00 c7 35 52 00 e0 0e 76 00 0a d8 52 00 5e df 52 00 f9 df 52 00 94 e0 52 00 b3 37 52 00 7e d4 52 00 9b d4 52 00 a5 2a
+
+TARGET: BWININET.DLL
+OCCURRENCES: 0
+
+PACKAGE: ranonline_full_v.822
+
+TARGET: D2D1.dll
+OCCURRENCES: 1
+
+  MATCH 1 | OFFSET 0x4C90D8 | UTF-16LE
+  ASCII: ....D2D1MakeRotateMatrix....G"..PoZF.E...;`.D2D1CreateFactory...D.2.D.1...d.l.l.....%s:%x:%x:%x:%x......x.Q.`pR..]B......pR............?......X@AMP.&...GT..LT..\b......\r......\n..\t..</..>...
+  HEX: 00 00 00 00 44 32 44 31 4d 61 6b 65 52 6f 74 61 74 65 4d 61 74 72 69 78 00 00 00 00 47 22 15 06 50 6f 5a 46 92 45 11 8b fd 3b 60 07 44 32 44 31 43 72 65 61 74 65 46 61 63 74 6f 72 79 00 00 00 44 00 32 00 44 00 31 00 2e 00 64 00 6c 00 6c 00 00 00 00 00 25 73 3a 25 78 3a 25 78 3a 25 78 3a 25 78 00 00 cc da 94 00 78 92 51 00 60 70 52 00 f0 5d 42 00 1c db 94 00 87 70 52 00 00 00 00 00 9a 99 99 99 99 99 f1 3f 00 00 00 00 00 00 58 40 41 4d 50 00 26 00 00 00 47 54 00 00 4c 54 00 00 5c 62 00 00 08 00 00 00 5c 72 00 00 0d 00 00 00 5c 6e 00 00 5c 74 00 00 3c 2f 00 00 3e 00 00 00
+
+TARGET: yDWrite.dll
+OCCURRENCES: 1
+
+  MATCH 1 | OFFSET 0x4C9082 | UTF-16LE
+  ASCII: emFromParsingName.Shell32.dll.Z.Y.8.[K....}..HDWriteCreateFactory.D.W.r.i.t.e...d.l.l.....D2D1MakeRotateMatrix....G"..PoZF.E...;`.D2D1CreateFactory...D.2.D.1...d.l.l.....%s:%x:%x:%x:%x......x.
+  HEX: 65 6d 46 72 6f 6d 50 61 72 73 69 6e 67 4e 61 6d 65 00 53 68 65 6c 6c 33 32 2e 64 6c 6c 00 5a ee 59 b8 38 d8 5b 4b a2 e8 1a dc 7d 93 db 48 44 57 72 69 74 65 43 72 65 61 74 65 46 61 63 74 6f 72 79 00 44 00 57 00 72 00 69 00 74 00 65 00 2e 00 64 00 6c 00 6c 00 00 00 00 00 44 32 44 31 4d 61 6b 65 52 6f 74 61 74 65 4d 61 74 72 69 78 00 00 00 00 47 22 15 06 50 6f 5a 46 92 45 11 8b fd 3b 60 07 44 32 44 31 43 72 65 61 74 65 46 61 63 74 6f 72 79 00 00 00 44 00 32 00 44 00 31 00 2e 00 64 00 6c 00 6c 00 00 00 00 00 25 73 3a 25 78 3a 25 78 3a 25 78 3a 25 78 00 00 cc da 94 00 78 92
+
+TARGET: vWININET.DLL
+OCCURRENCES: 0
+
+TARGET: BWININET.DLL
+OCCURRENCES: 1
+
+  MATCH 1 | OFFSET 0x4C8B86 | UTF-16LE
+  ASCII: ......................................@................8R...R..]B.W.I.N.I.N.E.T...D.L.L...P.....R.. R..]B..ZQ.!.R..ZQ.......R..'R..]B..&R.F.R...........R..'R..]B...R...R.W.R...R..)R.^.R.{.R...
+  HEX: 00 00 ff ff 00 00 00 00 00 00 0c 9d 8c 00 00 00 00 00 00 00 00 00 14 9a 8c 00 1c 00 00 00 ff ff 00 00 00 00 00 00 40 9b 8c 00 00 00 00 00 00 00 00 00 c8 d6 94 00 c2 38 52 00 ad 1d 52 00 f0 5d 42 00 57 00 49 00 4e 00 49 00 4e 00 45 00 54 00 2e 00 44 00 4c 00 4c 00 00 00 50 d7 94 00 9a 1c 52 00 d8 20 52 00 f0 5d 42 00 e3 5a 51 00 21 1f 52 00 ee 5a 51 00 a0 d7 94 00 ac 1c 52 00 89 27 52 00 f0 5d 42 00 e8 26 52 00 46 1c 52 00 00 00 00 00 ec d7 94 00 a0 1c 52 00 1b 27 52 00 f0 5d 42 00 ea cf 52 00 bc d6 52 00 57 d7 52 00 f2 d7 52 00 07 29 52 00 5e cc 52 00 7b cc 52 00 95 1c
+
+
+EXECUTABLE: ServerField.exe
+===========================================================================
+
+PACKAGE: Release_EP9
+
+TARGET: D2D1.dll
+OCCURRENCES: 0
+
+TARGET: yDWrite.dll
+OCCURRENCES: 0
+
+TARGET: vWININET.DLL
+OCCURRENCES: 0
+
+TARGET: BWININET.DLL
+OCCURRENCES: 0
+
+PACKAGE: ranonline_full_v.822
+
+TARGET: D2D1.dll
+OCCURRENCES: 1
+
+  MATCH 1 | OFFSET 0x5119E0 | UTF-16LE
+  ASCII: ....D2D1MakeRotateMatrix....G"..PoZF.E...;`.D2D1CreateFactory...D.2.D.1...d.l.l.....%s:%x:%x:%x:%x...y..Q.P...P.0.M.Dz....P............?......X@AMP.&...GT..LT..\b......\r......\n..\t..</..>...
+  HEX: 00 00 00 00 44 32 44 31 4d 61 6b 65 52 6f 74 61 74 65 4d 61 74 72 69 78 00 00 00 00 47 22 15 06 50 6f 5a 46 92 45 11 8b fd 3b 60 07 44 32 44 31 43 72 65 61 74 65 46 61 63 74 6f 72 79 00 00 00 44 00 32 00 44 00 31 00 2e 00 64 00 6c 00 6c 00 00 00 00 00 25 73 3a 25 78 3a 25 78 3a 25 78 3a 25 78 00 00 f4 79 99 00 51 07 50 00 ec d6 50 00 30 e3 4d 00 44 7a 99 00 13 d7 50 00 00 00 00 00 9a 99 99 99 99 99 f1 3f 00 00 00 00 00 00 58 40 41 4d 50 00 26 00 00 00 47 54 00 00 4c 54 00 00 5c 62 00 00 08 00 00 00 5c 72 00 00 0d 00 00 00 5c 6e 00 00 5c 74 00 00 3c 2f 00 00 3e 00 00 00
+
+TARGET: yDWrite.dll
+OCCURRENCES: 1
+
+  MATCH 1 | OFFSET 0x51198A | UTF-16LE
+  ASCII: emFromParsingName.Shell32.dll.Z.Y.8.[K....}..HDWriteCreateFactory.D.W.r.i.t.e...d.l.l.....D2D1MakeRotateMatrix....G"..PoZF.E...;`.D2D1CreateFactory...D.2.D.1...d.l.l.....%s:%x:%x:%x:%x...y..Q.
+  HEX: 65 6d 46 72 6f 6d 50 61 72 73 69 6e 67 4e 61 6d 65 00 53 68 65 6c 6c 33 32 2e 64 6c 6c 00 5a ee 59 b8 38 d8 5b 4b a2 e8 1a dc 7d 93 db 48 44 57 72 69 74 65 43 72 65 61 74 65 46 61 63 74 6f 72 79 00 44 00 57 00 72 00 69 00 74 00 65 00 2e 00 64 00 6c 00 6c 00 00 00 00 00 44 32 44 31 4d 61 6b 65 52 6f 74 61 74 65 4d 61 74 72 69 78 00 00 00 00 47 22 15 06 50 6f 5a 46 92 45 11 8b fd 3b 60 07 44 32 44 31 43 72 65 61 74 65 46 61 63 74 6f 72 79 00 00 00 44 00 32 00 44 00 31 00 2e 00 64 00 6c 00 6c 00 00 00 00 00 25 73 3a 25 78 3a 25 78 3a 25 78 3a 25 78 00 00 f4 79 99 00 51 07
+
+TARGET: vWININET.DLL
+OCCURRENCES: 0
+
+TARGET: BWININET.DLL
+OCCURRENCES: 0
+
+
+EXECUTABLE: ServerSession.exe
+===========================================================================
+
+PACKAGE: Release_EP9
+
+TARGET: D2D1.dll
+OCCURRENCES: 0
+
+TARGET: yDWrite.dll
+OCCURRENCES: 0
+
+TARGET: vWININET.DLL
+OCCURRENCES: 0
+
+TARGET: BWININET.DLL
+OCCURRENCES: 0
+
+PACKAGE: ranonline_full_v.822
+
+TARGET: D2D1.dll
+OCCURRENCES: 1
+
+  MATCH 1 | OFFSET 0x2C2700 | UTF-16LE
+  ASCII: ....D2D1MakeRotateMatrix....G"..PoZF.E...;`.D2D1CreateFactory...D.2.D.1...d.l.l.....%s:%x:%x:%x:%x..`.s...D.q.E.0PB...s...E............?......X@AMP.&...GT..LT..\b......\r......\n..\t..</..>...
+  HEX: 00 00 00 00 44 32 44 31 4d 61 6b 65 52 6f 74 61 74 65 4d 61 74 72 69 78 00 00 00 00 47 22 15 06 50 6f 5a 46 92 45 11 8b fd 3b 60 07 44 32 44 31 43 72 65 61 74 65 46 61 63 74 6f 72 79 00 00 00 44 00 32 00 44 00 31 00 2e 00 64 00 6c 00 6c 00 00 00 00 00 25 73 3a 25 78 3a 25 78 3a 25 78 3a 25 78 00 00 60 a8 73 00 1f bb 44 00 71 8b 45 00 30 50 42 00 b0 a8 73 00 98 8b 45 00 00 00 00 00 9a 99 99 99 99 99 f1 3f 00 00 00 00 00 00 58 40 41 4d 50 00 26 00 00 00 47 54 00 00 4c 54 00 00 5c 62 00 00 08 00 00 00 5c 72 00 00 0d 00 00 00 5c 6e 00 00 5c 74 00 00 3c 2f 00 00 3e 00 00 00
+
+TARGET: yDWrite.dll
+OCCURRENCES: 1
+
+  MATCH 1 | OFFSET 0x2C26AA | UTF-16LE
+  ASCII: emFromParsingName.Shell32.dll.Z.Y.8.[K....}..HDWriteCreateFactory.D.W.r.i.t.e...d.l.l.....D2D1MakeRotateMatrix....G"..PoZF.E...;`.D2D1CreateFactory...D.2.D.1...d.l.l.....%s:%x:%x:%x:%x..`.s...
+  HEX: 65 6d 46 72 6f 6d 50 61 72 73 69 6e 67 4e 61 6d 65 00 53 68 65 6c 6c 33 32 2e 64 6c 6c 00 5a ee 59 b8 38 d8 5b 4b a2 e8 1a dc 7d 93 db 48 44 57 72 69 74 65 43 72 65 61 74 65 46 61 63 74 6f 72 79 00 44 00 57 00 72 00 69 00 74 00 65 00 2e 00 64 00 6c 00 6c 00 00 00 00 00 44 32 44 31 4d 61 6b 65 52 6f 74 61 74 65 4d 61 74 72 69 78 00 00 00 00 47 22 15 06 50 6f 5a 46 92 45 11 8b fd 3b 60 07 44 32 44 31 43 72 65 61 74 65 46 61 63 74 6f 72 79 00 00 00 44 00 32 00 44 00 31 00 2e 00 64 00 6c 00 6c 00 00 00 00 00 25 73 3a 25 78 3a 25 78 3a 25 78 3a 25 78 00 00 60 a8 73 00 1f bb
+
+TARGET: vWININET.DLL
+OCCURRENCES: 0
+
+TARGET: BWININET.DLL
+OCCURRENCES: 0
+
+
+EXECUTABLE: ServerManager.exe
+===========================================================================
+
+PACKAGE: Release_EP9
+
+TARGET: D2D1.dll
+OCCURRENCES: 0
+
+TARGET: yDWrite.dll
+OCCURRENCES: 0
+
+TARGET: vWININET.DLL
+OCCURRENCES: 0
+
+TARGET: BWININET.DLL
+OCCURRENCES: 0
+
+PACKAGE: ranonline_full_v.822
+
+TARGET: D2D1.dll
+OCCURRENCES: 1
+
+  MATCH 1 | OFFSET 0x13791C | UTF-16LE
+  ASCII: ....D2D1MakeRotateMatrix....G"..PoZF.E...;`.D2D1CreateFactory...D.2.D.1...d.l.l.....%s:%x:%x:%x:%x....U...B........@.......?.......?......X@AMP.&...GT..LT..\b......\r......\n......\t......</..
+  HEX: 00 00 00 00 44 32 44 31 4d 61 6b 65 52 6f 74 61 74 65 4d 61 74 72 69 78 00 00 00 00 47 22 15 06 50 6f 5a 46 92 45 11 8b fd 3b 60 07 44 32 44 31 43 72 65 61 74 65 46 61 63 74 6f 72 79 00 00 00 44 00 32 00 44 00 31 00 2e 00 64 00 6c 00 6c 00 00 00 00 00 25 73 3a 25 78 3a 25 78 3a 25 78 3a 25 78 00 00 18 f1 55 00 f7 11 42 00 00 00 00 00 00 00 08 40 9a 99 99 99 99 99 f1 3f 00 00 00 00 00 00 f0 3f 00 00 00 00 00 00 58 40 41 4d 50 00 26 00 00 00 47 54 00 00 4c 54 00 00 5c 62 00 00 08 00 00 00 5c 72 00 00 0d 00 00 00 5c 6e 00 00 0a 00 00 00 5c 74 00 00 09 00 00 00 3c 2f 00 00
+
+TARGET: yDWrite.dll
+OCCURRENCES: 1
+
+  MATCH 1 | OFFSET 0x1378C6 | UTF-16LE
+  ASCII: emFromParsingName.Shell32.dll.Z.Y.8.[K....}..HDWriteCreateFactory.D.W.r.i.t.e...d.l.l.....D2D1MakeRotateMatrix....G"..PoZF.E...;`.D2D1CreateFactory...D.2.D.1...d.l.l.....%s:%x:%x:%x:%x....U...
+  HEX: 65 6d 46 72 6f 6d 50 61 72 73 69 6e 67 4e 61 6d 65 00 53 68 65 6c 6c 33 32 2e 64 6c 6c 00 5a ee 59 b8 38 d8 5b 4b a2 e8 1a dc 7d 93 db 48 44 57 72 69 74 65 43 72 65 61 74 65 46 61 63 74 6f 72 79 00 44 00 57 00 72 00 69 00 74 00 65 00 2e 00 64 00 6c 00 6c 00 00 00 00 00 44 32 44 31 4d 61 6b 65 52 6f 74 61 74 65 4d 61 74 72 69 78 00 00 00 00 47 22 15 06 50 6f 5a 46 92 45 11 8b fd 3b 60 07 44 32 44 31 43 72 65 61 74 65 46 61 63 74 6f 72 79 00 00 00 44 00 32 00 44 00 31 00 2e 00 64 00 6c 00 6c 00 00 00 00 00 25 73 3a 25 78 3a 25 78 3a 25 78 3a 25 78 00 00 18 f1 55 00 f7 11
+
+TARGET: vWININET.DLL
+OCCURRENCES: 0
+
+TARGET: BWININET.DLL
+OCCURRENCES: 0
+
+
+END OF REPORT
