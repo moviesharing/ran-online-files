@@ -1,0 +1,322 @@
+
+==============================================================================
+Release_EP9
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\ServerAgent.exe
+IMAGE BASE: 0x00400000
+CALLEE VA: 0x00515DBE
+CALLEE RVA: 0x00115DBE
+SECTION: .text
+SECTION EXECUTABLE: True
+
+--- DISASSEMBLY AT CALLEE ADDRESS (up to 256 bytes) ---
+00515DBE  mov      edi, edi
+00515DC0  push     ebp
+00515DC1  mov      ebp, esp
+00515DC3  push     esi
+00515DC4  jmp      0x515dd9
+00515DC6  mov      eax, dword ptr [0x99607c]
+00515DCB  test     eax, eax
+00515DCD  je       0x515de8
+00515DCF  push     dword ptr [ebp + 8]
+00515DD2  call     eax
+00515DD4  pop      ecx
+00515DD5  test     eax, eax
+00515DD7  je       0x515de8
+00515DD9  push     dword ptr [ebp + 8]
+00515DDC  call     0x6100f1
+00515DE1  mov      esi, eax
+00515DE3  pop      ecx
+00515DE4  test     esi, esi
+00515DE6  je       0x515dc6
+00515DE8  mov      eax, esi
+00515DEA  pop      esi
+00515DEB  pop      ebp
+00515DEC  ret      
+
+--- DIRECT CALL/JMP REFERENCES TO THIS ADDRESS ---
+00401481  call 0x515dbe
+00401FC0  call 0x515dbe
+004039B2  call 0x515dbe
+00403A2B  call 0x515dbe
+00403ACB  call 0x515dbe
+00409DC5  call 0x515dbe
+0040A143  call 0x515dbe
+0040AD18  call 0x515dbe
+0040AD51  call 0x515dbe
+0040C6A5  call 0x515dbe
+0040C6E0  call 0x515dbe
+0040C71B  call 0x515dbe
+0040C756  call 0x515dbe
+0040C791  call 0x515dbe
+0040C7CC  call 0x515dbe
+0040C807  call 0x515dbe
+0040C842  call 0x515dbe
+0040C87D  call 0x515dbe
+0040C8B8  call 0x515dbe
+0040C8F3  call 0x515dbe
+0040C92E  call 0x515dbe
+0040C965  call 0x515dbe
+0040CDA4  call 0x515dbe
+0040CF9C  call 0x515dbe
+0040D21A  call 0x515dbe
+0040D400  call 0x515dbe
+0040D7D5  call 0x515dbe
+0040D898  call 0x515dbe
+0040D8F0  call 0x515dbe
+0040DD95  call 0x515dbe
+0040E56D  call 0x515dbe
+0040E855  call 0x515dbe
+00410095  call 0x515dbe
+00410ABA  call 0x515dbe
+00410B05  call 0x515dbe
+00410D06  call 0x515dbe
+004118A2  call 0x515dbe
+00411A53  call 0x515dbe
+004123E4  call 0x515dbe
+004124F4  call 0x515dbe
+00412692  call 0x515dbe
+00416B61  call 0x515dbe
+00416FCF  call 0x515dbe
+00417CCB  call 0x515dbe
+00417E29  call 0x515dbe
+0041876E  call 0x515dbe
+00418A3A  call 0x515dbe
+00418C85  call 0x515dbe
+0041AE3C  call 0x515dbe
+0041AFE3  call 0x515dbe
+0041B24C  call 0x515dbe
+0041B73A  call 0x515dbe
+0041DD7D  call 0x515dbe
+0041E189  call 0x515dbe
+0041EB34  call 0x515dbe
+0041F255  call 0x515dbe
+004204F6  call 0x515dbe
+004205FF  call 0x515dbe
+00420D79  call 0x515dbe
+00421AD9  call 0x515dbe
+00422315  call 0x515dbe
+004224C5  call 0x515dbe
+00422C10  call 0x515dbe
+00422CD4  call 0x515dbe
+00425657  call 0x515dbe
+00425B88  call 0x515dbe
+00425CA8  call 0x515dbe
+004261E0  call 0x515dbe
+0042B46E  call 0x515dbe
+0042B4A6  call 0x515dbe
+0042B4DE  call 0x515dbe
+0042B516  call 0x515dbe
+0042B54E  call 0x515dbe
+0042B586  call 0x515dbe
+0042B5BE  call 0x515dbe
+0042B5F6  call 0x515dbe
+0042B62E  call 0x515dbe
+0042B666  call 0x515dbe
+0042B69E  call 0x515dbe
+0042B6D6  call 0x515dbe
+0042B70E  call 0x515dbe
+0042B746  call 0x515dbe
+0042B77E  call 0x515dbe
+0042B7B6  call 0x515dbe
+0042B7EE  call 0x515dbe
+0042B826  call 0x515dbe
+0042B85E  call 0x515dbe
+0042B896  call 0x515dbe
+0042B8CE  call 0x515dbe
+0042B906  call 0x515dbe
+0042B93E  call 0x515dbe
+0042B976  call 0x515dbe
+0042B9AE  call 0x515dbe
+0042B9E6  call 0x515dbe
+0042BA1E  call 0x515dbe
+0042BA52  call 0x515dbe
+0042BA86  call 0x515dbe
+0042BC4F  call 0x515dbe
+0042C3AC  call 0x515dbe
+0042FA52  call 0x515dbe
+0042FC71  call 0x515dbe
+00436085  call 0x515dbe
+004369A5  call 0x515dbe
+0043B365  call 0x515dbe
+0043D342  call 0x515dbe
+0043D405  call 0x515dbe
+004406F5  call 0x515dbe
+00442422  call 0x515dbe
+004424D5  call 0x515dbe
+004455A5  call 0x515dbe
+00446222  call 0x515dbe
+0044626B  call 0x515dbe
+004462B4  call 0x515dbe
+004464B5  call 0x515dbe
+00446678  call 0x515dbe
+00446C65  call 0x515dbe
+00446D88  call 0x515dbe
+0044763B  call 0x515dbe
+0044C4F5  call 0x515dbe
+0044D6D5  call 0x515dbe
+0044F2F5  call 0x515dbe
+0044FF35  call 0x515dbe
+00451215  call 0x515dbe
+00452459  call 0x515dbe
+00452483  call 0x515dbe
+00452720  call 0x515dbe
+00455365  call 0x515dbe
+00455846  call 0x515dbe
+004558AC  call 0x515dbe
+00457B15  call 0x515dbe
+00457BE7  call 0x515dbe
+0045D156  call 0x515dbe
+0045D1D9  call 0x515dbe
+0045DDA9  call 0x515dbe
+0045EE07  call 0x515dbe
+
+--- RAW BYTES AT CALLEE ---
+8b ff 55 8b ec 56 eb 13 a1 7c 60 99 00 85 c0 74 19 ff 75 08 ff d0 59 85 c0 74 0f ff 75 08 e8 10 a3 0f 00 8b f0 59 85 f6 74 de 8b c6 5e 5d c3 8b ff 55 8b ec 5d e9 c6 ff ff ff 8b ff 55 8b ec 5d
+
+==============================================================================
+v.822
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\ServerAgent.exe
+IMAGE BASE: 0x00400000
+CALLEE VA: 0x00514C9E
+CALLEE RVA: 0x00114C9E
+SECTION: .text
+SECTION EXECUTABLE: True
+
+--- DISASSEMBLY AT CALLEE ADDRESS (up to 256 bytes) ---
+00514C9E  mov      edi, edi
+00514CA0  push     ebp
+00514CA1  mov      ebp, esp
+00514CA3  push     esi
+00514CA4  jmp      0x514cb9
+00514CA6  mov      eax, dword ptr [0x99407c]
+00514CAB  test     eax, eax
+00514CAD  je       0x514cc8
+00514CAF  push     dword ptr [ebp + 8]
+00514CB2  call     eax
+00514CB4  pop      ecx
+00514CB5  test     eax, eax
+00514CB7  je       0x514cc8
+00514CB9  push     dword ptr [ebp + 8]
+00514CBC  call     0x60f7a1
+00514CC1  mov      esi, eax
+00514CC3  pop      ecx
+00514CC4  test     esi, esi
+00514CC6  je       0x514ca6
+00514CC8  mov      eax, esi
+00514CCA  pop      esi
+00514CCB  pop      ebp
+00514CCC  ret      
+
+--- DIRECT CALL/JMP REFERENCES TO THIS ADDRESS ---
+00401441  call 0x514c9e
+00401F80  call 0x514c9e
+00403A32  call 0x514c9e
+00403AAB  call 0x514c9e
+00403B4B  call 0x514c9e
+00409C25  call 0x514c9e
+00409FA3  call 0x514c9e
+0040ABA8  call 0x514c9e
+0040ABE1  call 0x514c9e
+0040C535  call 0x514c9e
+0040C570  call 0x514c9e
+0040C5AB  call 0x514c9e
+0040C5E6  call 0x514c9e
+0040C621  call 0x514c9e
+0040C65C  call 0x514c9e
+0040C697  call 0x514c9e
+0040C6D2  call 0x514c9e
+0040C70D  call 0x514c9e
+0040C748  call 0x514c9e
+0040C783  call 0x514c9e
+0040C7BE  call 0x514c9e
+0040C7F5  call 0x514c9e
+0040CC64  call 0x514c9e
+0040CEFC  call 0x514c9e
+0040D17A  call 0x514c9e
+0040D360  call 0x514c9e
+0040D6F5  call 0x514c9e
+0040D7B8  call 0x514c9e
+0040D810  call 0x514c9e
+0040DCB5  call 0x514c9e
+0040E48D  call 0x514c9e
+0040E775  call 0x514c9e
+0040FFB5  call 0x514c9e
+004109E6  call 0x514c9e
+0041149A  call 0x514c9e
+004114E5  call 0x514c9e
+00411702  call 0x514c9e
+004118B3  call 0x514c9e
+00412244  call 0x514c9e
+00412354  call 0x514c9e
+004124F2  call 0x514c9e
+00416981  call 0x514c9e
+00416DEF  call 0x514c9e
+00417AEB  call 0x514c9e
+00417C49  call 0x514c9e
+0041858E  call 0x514c9e
+0041885A  call 0x514c9e
+00418AA5  call 0x514c9e
+0041B2AC  call 0x514c9e
+0041B453  call 0x514c9e
+0041B6BC  call 0x514c9e
+0041BBBA  call 0x514c9e
+0041E23D  call 0x514c9e
+0041E679  call 0x514c9e
+0041F034  call 0x514c9e
+0041F755  call 0x514c9e
+004209F6  call 0x514c9e
+00420B3F  call 0x514c9e
+004212E9  call 0x514c9e
+00422049  call 0x514c9e
+00422885  call 0x514c9e
+00422A35  call 0x514c9e
+00422BAD  call 0x514c9e
+004231E0  call 0x514c9e
+004232A4  call 0x514c9e
+00425CD7  call 0x514c9e
+00426218  call 0x514c9e
+00426338  call 0x514c9e
+00426870  call 0x514c9e
+0042BA8E  call 0x514c9e
+0042BAC6  call 0x514c9e
+0042BAFE  call 0x514c9e
+0042BB36  call 0x514c9e
+0042BB6E  call 0x514c9e
+0042BBA6  call 0x514c9e
+0042BBDE  call 0x514c9e
+0042BC16  call 0x514c9e
+0042BC4E  call 0x514c9e
+0042BC86  call 0x514c9e
+0042BCBE  call 0x514c9e
+0042BCF6  call 0x514c9e
+0042BD2E  call 0x514c9e
+0042BD66  call 0x514c9e
+0042BD9E  call 0x514c9e
+0042BDD6  call 0x514c9e
+0042BE0E  call 0x514c9e
+0042BE46  call 0x514c9e
+0042BE7E  call 0x514c9e
+0042BEB6  call 0x514c9e
+0042BEEE  call 0x514c9e
+0042BF26  call 0x514c9e
+0042BF5E  call 0x514c9e
+0042BF96  call 0x514c9e
+0042BFCE  call 0x514c9e
+0042C006  call 0x514c9e
+0042C03E  call 0x514c9e
+0042C072  call 0x514c9e
+0042C0A6  call 0x514c9e
+0042C26F  call 0x514c9e
+0042C95C  call 0x514c9e
+0042FD32  call 0x514c9e
+0042FE71  call 0x514c9e
+004319E8  call 0x514c9e
+004342D5  call 0x514c9e
+00436315  call 0x514c9e
+00436C35  call 0x514c9e
+0043B5F5  call 0x514c9e
+0043D5C2  call 0x514c9e
+0043D685  call 0x514c9e
+
+--- RAW BYTES AT CALLEE ---
+8b ff 55 8b ec 56 eb 13 a1 7c 40 99 00 85 c0 74 19 ff 75 08 ff d0 59 85 c0 74 0f ff 75 08 e8 e0 aa 0f 00 8b f0 59 85 f6 74 de 8b c6 5e 5d c3 8b ff 55 8b ec 5d e9 87 6b 0f 00 8b ff 55 8b ec 5d
