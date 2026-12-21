@@ -1,0 +1,387 @@
+RAN SERVER DYNAMIC DLL STRING SCAN
+======================================================================
+NOTE: Embedded DLL strings are clues, not proof of runtime loading.
+
+
+EXECUTABLE: ServerLogin.exe
+======================================================================
+
+PACKAGE: Release_EP9
+UNIQUE DLL-NAME STRINGS: 25
+  ADVAPI32.dll
+  BugTrap.dll
+  comctl32.dll
+  COMDLG32.dll
+  d3dx9_43.dll
+  dwmapi.dll
+  ekernel32.dll
+  GDI32.dll
+  gdiplus.dll
+  IMM32.dll
+  KERNEL32.dll
+  mscoree.dll
+  MSIMG32.dll
+  ODBC32.dll
+  ole32.dll
+  OLEACC.dll
+  OLEAUT32.dll
+  QRICHED20.DLL
+  s.dll
+  SHELL32.dll
+  SHLWAPI.dll
+  USER32.DLL
+  UxTheme.dll
+  WINMM.dll
+  WS2_32.dll
+
+PACKAGE: ranonline_full_v.822
+UNIQUE DLL-NAME STRINGS: 27
+  ADVAPI32.dll
+  BugTrap.dll
+  comctl32.dll
+  COMDLG32.dll
+  D2D1.dll
+  d3dx9_43.dll
+  dwmapi.dll
+  ekernel32.dll
+  GDI32.dll
+  gdiplus.dll
+  IMM32.dll
+  KERNEL32.dll
+  mscoree.dll
+  MSIMG32.dll
+  ODBC32.dll
+  ole32.dll
+  OLEACC.dll
+  OLEAUT32.dll
+  QRICHED20.DLL
+  s.dll
+  SHELL32.dll
+  SHLWAPI.dll
+  USER32.DLL
+  UxTheme.dll
+  WINMM.dll
+  WS2_32.dll
+  yDWrite.dll
+
+DLL STRING DIFFERENCES
+--------------------------------------------------
+
+ONLY Release_EP9:
+  None
+
+ONLY v.822:
+  d2d1.dll
+  ydwrite.dll
+
+
+EXECUTABLE: ServerAgent.exe
+======================================================================
+
+PACKAGE: Release_EP9
+UNIQUE DLL-NAME STRINGS: 32
+  ADVAPI32.dll
+  BugTrap.dll
+  comctl32.dll
+  COMDLG32.dll
+  d.dll
+  d3dx9_43.dll
+  d3dxof.dll
+  dbghelp.dll
+  dwmapi.dll
+  ekernel32.dll
+  GDI32.dll
+  gdiplus.dll
+  IMM32.dll
+  KERNEL32.dll
+  mscoree.dll
+  MSIMG32.dll
+  ODBC32.dll
+  ole32.dll
+  OLEACC.dll
+  OLEAUT32.dll
+  PSAPI.DLL
+  RICHED20.DLL
+  s.dll
+  SHELL32.dll
+  SHLWAPI.dll
+  USER32.DLL
+  UxTheme.dll
+  VERSION.dll
+  vWININET.DLL
+  WININET.dll
+  WINMM.dll
+  WS2_32.dll
+
+PACKAGE: ranonline_full_v.822
+UNIQUE DLL-NAME STRINGS: 34
+  ADVAPI32.dll
+  BugTrap.dll
+  BWININET.DLL
+  comctl32.dll
+  COMDLG32.dll
+  d.dll
+  D2D1.dll
+  d3dx9_43.dll
+  d3dxof.dll
+  dbghelp.dll
+  dwmapi.dll
+  ekernel32.dll
+  GDI32.dll
+  gdiplus.dll
+  IMM32.dll
+  KERNEL32.dll
+  mscoree.dll
+  MSIMG32.dll
+  ODBC32.dll
+  ole32.dll
+  OLEACC.dll
+  OLEAUT32.dll
+  PSAPI.DLL
+  RICHED20.DLL
+  s.dll
+  SHELL32.dll
+  SHLWAPI.dll
+  USER32.DLL
+  UxTheme.dll
+  VERSION.dll
+  WININET.dll
+  WINMM.dll
+  WS2_32.dll
+  yDWrite.dll
+
+DLL STRING DIFFERENCES
+--------------------------------------------------
+
+ONLY Release_EP9:
+  vwininet.dll
+
+ONLY v.822:
+  bwininet.dll
+  d2d1.dll
+  ydwrite.dll
+
+
+EXECUTABLE: ServerField.exe
+======================================================================
+
+PACKAGE: Release_EP9
+UNIQUE DLL-NAME STRINGS: 29
+  ADVAPI32.dll
+  BugTrap.dll
+  comctl32.dll
+  COMDLG32.dll
+  d.dll
+  d3dx9_43.dll
+  d3dxof.dll
+  dbghelp.dll
+  dwmapi.dll
+  ekernel32.dll
+  GDI32.dll
+  gdiplus.dll
+  IMM32.dll
+  KERNEL32.dll
+  mscoree.dll
+  MSIMG32.dll
+  ODBC32.dll
+  ole32.dll
+  OLEACC.dll
+  OLEAUT32.dll
+  RICHED20.DLL
+  s.dll
+  SHELL32.dll
+  SHLWAPI.dll
+  USER32.DLL
+  UxTheme.dll
+  VERSION.dll
+  WINMM.dll
+  WS2_32.dll
+
+PACKAGE: ranonline_full_v.822
+UNIQUE DLL-NAME STRINGS: 31
+  ADVAPI32.dll
+  BugTrap.dll
+  comctl32.dll
+  COMDLG32.dll
+  d.dll
+  D2D1.dll
+  d3dx9_43.dll
+  d3dxof.dll
+  dbghelp.dll
+  dwmapi.dll
+  ekernel32.dll
+  GDI32.dll
+  gdiplus.dll
+  IMM32.dll
+  KERNEL32.dll
+  mscoree.dll
+  MSIMG32.dll
+  ODBC32.dll
+  ole32.dll
+  OLEACC.dll
+  OLEAUT32.dll
+  RICHED20.DLL
+  s.dll
+  SHELL32.dll
+  SHLWAPI.dll
+  USER32.DLL
+  UxTheme.dll
+  VERSION.dll
+  WINMM.dll
+  WS2_32.dll
+  yDWrite.dll
+
+DLL STRING DIFFERENCES
+--------------------------------------------------
+
+ONLY Release_EP9:
+  None
+
+ONLY v.822:
+  d2d1.dll
+  ydwrite.dll
+
+
+EXECUTABLE: ServerSession.exe
+======================================================================
+
+PACKAGE: Release_EP9
+UNIQUE DLL-NAME STRINGS: 25
+  ADVAPI32.dll
+  BugTrap.dll
+  comctl32.dll
+  COMDLG32.dll
+  d3dx9_43.dll
+  dwmapi.dll
+  ekernel32.dll
+  GDI32.dll
+  gdiplus.dll
+  IMM32.dll
+  KERNEL32.dll
+  mscoree.dll
+  MSIMG32.dll
+  ODBC32.dll
+  ole32.dll
+  OLEACC.dll
+  OLEAUT32.dll
+  QRICHED20.DLL
+  s.dll
+  SHELL32.dll
+  SHLWAPI.dll
+  USER32.DLL
+  UxTheme.dll
+  WINMM.dll
+  WS2_32.dll
+
+PACKAGE: ranonline_full_v.822
+UNIQUE DLL-NAME STRINGS: 27
+  ADVAPI32.dll
+  BugTrap.dll
+  comctl32.dll
+  COMDLG32.dll
+  D2D1.dll
+  d3dx9_43.dll
+  dwmapi.dll
+  ekernel32.dll
+  GDI32.dll
+  gdiplus.dll
+  IMM32.dll
+  KERNEL32.dll
+  mscoree.dll
+  MSIMG32.dll
+  ODBC32.dll
+  ole32.dll
+  OLEACC.dll
+  OLEAUT32.dll
+  QRICHED20.DLL
+  s.dll
+  SHELL32.dll
+  SHLWAPI.dll
+  USER32.DLL
+  UxTheme.dll
+  WINMM.dll
+  WS2_32.dll
+  yDWrite.dll
+
+DLL STRING DIFFERENCES
+--------------------------------------------------
+
+ONLY Release_EP9:
+  None
+
+ONLY v.822:
+  d2d1.dll
+  ydwrite.dll
+
+
+EXECUTABLE: ServerManager.exe
+======================================================================
+
+PACKAGE: Release_EP9
+UNIQUE DLL-NAME STRINGS: 24
+  ADVAPI32.dll
+  comctl32.dll
+  COMDLG32.dll
+  dwmapi.dll
+  ekernel32.dll
+  GDI32.dll
+  gdiplus.dll
+  IMM32.dll
+  KERNEL32.dll
+  mfcm100.dll
+  mscoree.dll
+  MSIMG32.dll
+  NRICHED20.DLL
+  ole32.dll
+  OLEACC.dll
+  OLEAUT32.dll
+  oledlg.dll
+  s.dll
+  SHELL32.dll
+  SHLWAPI.dll
+  USER32.DLL
+  UxTheme.dll
+  WINMM.dll
+  WS2_32.dll
+
+PACKAGE: ranonline_full_v.822
+UNIQUE DLL-NAME STRINGS: 26
+  ADVAPI32.dll
+  comctl32.dll
+  COMDLG32.dll
+  D2D1.dll
+  dwmapi.dll
+  ekernel32.dll
+  GDI32.dll
+  gdiplus.dll
+  IMM32.dll
+  KERNEL32.dll
+  mfcm100.dll
+  mscoree.dll
+  MSIMG32.dll
+  NRICHED20.DLL
+  ole32.dll
+  OLEACC.dll
+  OLEAUT32.dll
+  oledlg.dll
+  s.dll
+  SHELL32.dll
+  SHLWAPI.dll
+  USER32.DLL
+  UxTheme.dll
+  WINMM.dll
+  WS2_32.dll
+  yDWrite.dll
+
+DLL STRING DIFFERENCES
+--------------------------------------------------
+
+ONLY Release_EP9:
+  None
+
+ONLY v.822:
+  d2d1.dll
+  ydwrite.dll
+
+
+END OF REPORT
