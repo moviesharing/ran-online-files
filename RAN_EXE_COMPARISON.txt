@@ -1,0 +1,260 @@
+﻿RAN ONLINE EXECUTABLE COMPARISON
+Date: 12/21/2026 14:47:45
+Release folder: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9
+Compiled folder: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822
+
+Release EXEs: 31
+Compiled EXEs: 31
+Identical: 0
+Different: 31
+Missing: 0
+
+DETAILED COMPARISON:
+
+Name: EditorActivity.exe
+Result: DIFFERENT
+Release size: 5237760
+Compiled size: 5216256
+Release SHA256: EBB96F724E1DD36DADBC04C36ABA8BADF1CF7A047235F0AD4865B07F4A1420E1
+Compiled SHA256: 27834F025C97C73CB4E2A02EF9B26B9582BFB9F441E65895BB29F8AE5F7D30CC
+Compiled path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\EditorActivity.exe
+
+Name: EditorItem.exe
+Result: DIFFERENT
+Release size: 5335040
+Compiled size: 5314560
+Release SHA256: 3E296E452C8A73CA02CD3A534F7231028F3DAFACFB78842C80428794103529FD
+Compiled SHA256: 9B78AF29898322703BB5A33C5D62611A13D5F61BDF07EA009EFFEC62F27D9A6A
+Compiled path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\EditorItem.exe
+
+Name: EditorItemMix.exe
+Result: DIFFERENT
+Release size: 5037056
+Compiled size: 5016576
+Release SHA256: 8EC9EFCBCC60C3C41C31350A9DB62DDEEC65353390FE4767C60439DF01D59BD7
+Compiled SHA256: 2AAD0EC0B0286DEC57A27C372F5B872CCF715D581631FB05FDFC1CF42F40E2F3
+Compiled path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\EditorItemMix.exe
+
+Name: EditorLevel.exe
+Result: DIFFERENT
+Release size: 6618112
+Compiled size: 6597120
+Release SHA256: 9285B720A81B500FEFAABA17D523473F82C21798B1496ED2F604F9E174800A80
+Compiled SHA256: 37755CB54668E61E5F9F0BEB2B1A1E64C50DA91BF33F02F8B2D11C580E04B94D
+Compiled path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\EditorLevel.exe
+
+Name: EditorMapsList.exe
+Result: DIFFERENT
+Release size: 5361152
+Compiled size: 5325312
+Release SHA256: 2C0F403738262AA3E817DE7F2C535318BB605443F322C35058CCA95D53AE1881
+Compiled SHA256: FD054D64172087ADF7F79FE5093900F91672BFA13C75CCC668CF7BE3AC9F23B0
+Compiled path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\EditorMapsList.exe
+
+Name: EditorMobNpc.exe
+Result: DIFFERENT
+Release size: 5066240
+Compiled size: 5045248
+Release SHA256: 57F9308F53888A1AD367520A38B0701B63A8EEFC599FDDB50E192BD96F5232DD
+Compiled SHA256: F8240AE8BAF1333057DF6B364FA58BB700D1E186984B9F3875DF3C67B5C4EC30
+Compiled path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\EditorMobNpc.exe
+
+Name: EditorNpcAction.exe
+Result: DIFFERENT
+Release size: 4983808
+Compiled size: 4962816
+Release SHA256: 350BBB6B0729AA7A3FE77504F3620A844F02DD792FF06330EC4E3C3C053427BE
+Compiled SHA256: 4F5391F89414189ABBE4AD366E66CE198568EFEC6F5D409F642D5CE29710BCC6
+Compiled path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\EditorNpcAction.exe
+
+Name: EditorQuest.exe
+Result: DIFFERENT
+Release size: 5268480
+Compiled size: 5247488
+Release SHA256: D0B9248B154C968743E7446037AA0886CE004EA9E0529B563EB6143C75F58BC0
+Compiled SHA256: 080427BDD6789C8F51A7AFC9202BF4EDC7490E38A1612019E1A20C4D8FD90A27
+Compiled path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\EditorQuest.exe
+
+Name: EditorRandomOption.exe
+Result: DIFFERENT
+Release size: 5042176
+Compiled size: 5021696
+Release SHA256: DFFE6A5CEEE748199BEDA41BC84BC1D62A26E504DD8111988B44F67B7B0641DC
+Compiled SHA256: F355943593D96333CF86964436027D82190BE8B0DB5B84B0CEC9E5FBC8003968
+Compiled path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\EditorRandomOption.exe
+
+Name: EditorSetOption.exe
+Result: DIFFERENT
+Release size: 5026304
+Compiled size: 5005312
+Release SHA256: 1BB00C134285E1FBB30C3AE9542D0267BB1251FD54A160E4B4C7B8A642352063
+Compiled SHA256: 3A47E27721D31BC9FCC62A4BEDB30467CFA1F5C3BF28EEF849A7862A297E6484
+Compiled path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\EditorSetOption.exe
+
+Name: EditorSkill.exe
+Result: DIFFERENT
+Release size: 5079552
+Compiled size: 5058048
+Release SHA256: 44BE150AA438ABFCF39EB8C2E9EA6ABFB56C165AC3B6D299B6DBC53FE1643969
+Compiled SHA256: E5C60AB7313A1BF620BB636551ADA60CEBA1AC62B5F68DE1CD6A57B7E90F8D1B
+Compiled path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\EditorSkill.exe
+
+Name: EditorSkinChar.exe
+Result: DIFFERENT
+Release size: 5460480
+Compiled size: 5440000
+Release SHA256: 9C5C5C91806D1AB8E24F4C10D82664985B9987FFAFE907B0A8BF9D3CE65CA554
+Compiled SHA256: 4071C6C3C56C6CC71501FAA1366CF43ABF62398E0F150FE7AB9F6200BB852582
+Compiled path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\EditorSkinChar.exe
+
+Name: EditorSkinPiece.exe
+Result: DIFFERENT
+Release size: 5620224
+Compiled size: 5599744
+Release SHA256: 721C81070BBA6D2FE9DEF5DB2292172A6429612F023C73EEE98115C11F732A86
+Compiled SHA256: 096029AA087473BE9CE4CF8D2ADC1EB655B029A4C8243E033BB7B32E4C4F2DE2
+Compiled path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\EditorSkinPiece.exe
+
+Name: EditorTaxi.exe
+Result: DIFFERENT
+Release size: 5219840
+Compiled size: 5199360
+Release SHA256: 79B1B2937CDFC3F701B6E5F60A60CDF787B83390B56A0C542AAA87D1C2A40FCB
+Compiled SHA256: 0AA5519F42B20565907E0692012FFF066C3C595AF95EE6F251DC0A43414BCFAA
+Compiled path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\EditorTaxi.exe
+
+Name: EditorText.exe
+Result: DIFFERENT
+Release size: 1769984
+Compiled size: 1773568
+Release SHA256: 391DB36E5D25647691D53EF7B59D799BB993ABF81B796CF5FD80B3B7A4D48C83
+Compiled SHA256: D8F5BC6B30518F4E0C92F0C340BFC60FD821ADDAA03702037E269B8BAFFD0DE4
+Compiled path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\EditorText.exe
+
+Name: EffectTool.exe
+Result: DIFFERENT
+Release size: 5337600
+Compiled size: 5316608
+Release SHA256: 03AF4F80203884366160464D45A66DCBFA3CBD3F9519C389BA1F45E951D80624
+Compiled SHA256: FA94ADB5789F0CA84AF296C6FD6A18DAFC2CC877FF3DAC9ABEB98DEFD7B0FCEC
+Compiled path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\EffectTool.exe
+
+Name: FileCrypt.exe
+Result: DIFFERENT
+Release size: 3599872
+Compiled size: 3590656
+Release SHA256: 39BE6849222096DC0310B9261216D626A1A2FFB40DFC54CD0F701EFB3EC3A294
+Compiled SHA256: EB61E619A80BA99B87325A70A58AE90FAD55F71960EC5936C77837C4FA1F22E1
+Compiled path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\FileCrypt.exe
+
+Name: GameClient.exe
+Result: DIFFERENT
+Release size: 9587200
+Compiled size: 9359872
+Release SHA256: 85765ABEF21E69A2645818109B886A92A6E34CA20AA0813DEB3F757B0FF8A779
+Compiled SHA256: E20A9A2BF9E1313BDFC90DD87E5DD63278E37B051169039D7B02CEEA396914D8
+Compiled path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\GameClient.exe
+
+Name: GameEmulator.exe
+Result: DIFFERENT
+Release size: 9958400
+Compiled size: 9725952
+Release SHA256: 52F830B78DB8FC4878072EE5C2B80DBF1A5569E21445DD4F63A8F9A597C338A1
+Compiled SHA256: D7EECF61CACCF79FFC493BDCCB7D9BC3D30F1951EE455FA0EBBBA518336D2682
+Compiled path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\GameEmulator.exe
+
+Name: GameViewer.exe
+Result: DIFFERENT
+Release size: 5385216
+Compiled size: 5377536
+Release SHA256: 333409C3CC9B948384E16CE9F527188F5596CE1EF081A96865CFB5ED6D24D05F
+Compiled SHA256: 036C435CA65ED5047AF34D628A28753C313D69E2B7F6ABC139007A6D59E93363
+Compiled path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\GameViewer.exe
+
+Name: GMTool.exe
+Result: DIFFERENT
+Release size: 5745664
+Compiled size: 5737472
+Release SHA256: 2AA9D38248251D86AE4D57B71819BFF65F82F8DD5E6FD357760FD5D6A0B582B4
+Compiled SHA256: 5F1E3539C10772E6B036D09430B2E49843F45CC348A226683611B4DEB194F182
+Compiled path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\GMTool.exe
+
+Name: Launcher.exe
+Result: DIFFERENT
+Release size: 2958848
+Compiled size: 2961920
+Release SHA256: 95E39B5738F3509F0D7BD8DA3A29F0D2A24CD262F95BCF961513062BD675F0B9
+Compiled SHA256: 4731B34132E1B2C2802CCAA35217860356A2E9BEF66215ECC21FE7847F0D8089
+Compiled path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\Launcher.exe
+
+Name: MiniA.exe
+Result: DIFFERENT
+Release size: 9586688
+Compiled size: 9358848
+Release SHA256: C085F1E7027B6772073C25F2151847D441941626E2BFAD180FA32A5F21B34C73
+Compiled SHA256: 011934ED60A9E92294A25B0C9B4228CAF30F0BC0DA7AD744E71BA1655656B69B
+Compiled path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\MiniA.exe
+
+Name: PatchBuilder.exe
+Result: DIFFERENT
+Release size: 1916416
+Compiled size: 1906688
+Release SHA256: E3D8D21ED41B85E05B8289A9706C6E11CAB4C95322F48ADA1A07355CF4E94D89
+Compiled SHA256: 928828CD3B064B963D12C57DD83B1382B274D22C702FC32CF8EEE95C8B4DD234
+Compiled path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\PatchBuilder.exe
+
+Name: RanClient.exe
+Result: DIFFERENT
+Release size: 9587200
+Compiled size: 9359872
+Release SHA256: AF1A87877922E4F3790627453AB78108CB21E21AB9DAE7DF4AD853912272079E
+Compiled SHA256: 663ED5CC856325B18D8EB58DBA1A6C3243DFE99B599AAEF8D1AFBB3A28770A3C
+Compiled path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\RanClient.exe
+
+Name: ServerAgent.exe
+Result: DIFFERENT
+Release size: 5981696
+Compiled size: 5973504
+Release SHA256: 12E0C9E9203D0650C9621CEACC5B5C04C17C2CF64564A28AF97221528B2E8228
+Compiled SHA256: 8407CE79C8D2FF636DE235FD9C1E1E1A307F773168CB61EFB298394163CB8331
+Compiled path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\ServerAgent.exe
+
+Name: ServerField.exe
+Result: DIFFERENT
+Release size: 6275072
+Compiled size: 6268928
+Release SHA256: B3EECC2B51AF591D275E1E30366AEECEC372A60C8985EAB07305B297C78F911B
+Compiled SHA256: AF0FCE358C22FF2DFE7B5433B8E34FA0FEBE80EC11C4A0281D9DCE08E43A1766
+Compiled path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\ServerField.exe
+
+Name: ServerLogin.exe
+Result: DIFFERENT
+Release size: 3716096
+Compiled size: 3708928
+Release SHA256: 4F93DEE0B2DE97B67533DD2B76180C892DA861F39D554F3A05A2B2F5F9FECAA6
+Compiled SHA256: 01F1DD18C9B4193F330C2A5E5F721CFE5727921BEA08EEA45C5A6A7BD5A24487
+Compiled path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\ServerLogin.exe
+
+Name: ServerManager.exe
+Result: DIFFERENT
+Release size: 1653760
+Compiled size: 1656832
+Release SHA256: 22D436828EC358262CFBC022684FFD198260B30323DB9CC44399D96E0E06E51F
+Compiled SHA256: 6B67D4DC07CBF353EB33B476848C06AA9B26BCE33557B22273CC03C1A0C280C6
+Compiled path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\ServerManager.exe
+
+Name: ServerSession.exe
+Result: DIFFERENT
+Release size: 3721216
+Compiled size: 3714048
+Release SHA256: E71AB7C56D98FEE2F648F10B3C5A784315ED08CA6920C29A713529EA50FFA461
+Compiled SHA256: 2B649D41963E7BE2C2E64268F1B45902FF3E89357B1D5CD02586E831ED4F0399
+Compiled path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\ServerSession.exe
+
+Name: WorldTool.exe
+Result: DIFFERENT
+Release size: 5961728
+Compiled size: 5954048
+Release SHA256: 9B32E4C3CC6E2565A3C285CAEC6AF5750A81A91238C3F98763962F7D4DAB63E8
+Compiled SHA256: BB0E25FAC40B0712CDA248B2810950191E2A91E4E02F98D6B5F940C7A2E6B840
+Compiled path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\WorldTool.exe
