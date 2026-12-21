@@ -1,0 +1,56 @@
+﻿========================================
+PACKAGE: Release_EP9
+========================================
+
+EXE: ServerLogin.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\ServerLogin.exe
+DELAY-IMPORTED DLLS:
+  NO DELAY-IMPORT TABLE
+
+EXE: ServerAgent.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\ServerAgent.exe
+DELAY-IMPORTED DLLS:
+  NO DELAY-IMPORT TABLE
+
+EXE: ServerField.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\ServerField.exe
+DELAY-IMPORTED DLLS:
+  NO DELAY-IMPORT TABLE
+
+EXE: ServerSession.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\ServerSession.exe
+DELAY-IMPORTED DLLS:
+  NO DELAY-IMPORT TABLE
+
+EXE: ServerManager.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\ServerManager.exe
+DELAY-IMPORTED DLLS:
+  NO DELAY-IMPORT TABLE
+========================================
+PACKAGE: ranonline_full_v.822
+========================================
+
+EXE: ServerLogin.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\ServerLogin.exe
+DELAY-IMPORTED DLLS:
+  NO DELAY-IMPORT TABLE
+
+EXE: ServerAgent.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\ServerAgent.exe
+DELAY-IMPORTED DLLS:
+  NO DELAY-IMPORT TABLE
+
+EXE: ServerField.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\ServerField.exe
+DELAY-IMPORTED DLLS:
+  NO DELAY-IMPORT TABLE
+
+EXE: ServerSession.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\ServerSession.exe
+DELAY-IMPORTED DLLS:
+  NO DELAY-IMPORT TABLE
+
+EXE: ServerManager.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\ServerManager.exe
+DELAY-IMPORTED DLLS:
+  NO DELAY-IMPORT TABLE
