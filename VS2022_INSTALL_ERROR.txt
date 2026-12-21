@@ -1,0 +1,322 @@
+﻿VISUAL STUDIO 2022 INSTALL FAILURE
+Date: 12/21/2026 16:50:56
+Winget exit code: 1
+
+=== INSTALLER STATUS ===
+Visual Studio Installer: FOUND
+Visual Studio installations:
+C:\Program Files\Microsoft SQL Server Management Studio 22\Release
+
+=== LATEST INSTALLER LOGS ===
+
+FILE: C:\Users\jphabskhalifa.Jphabs\AppData\Local\Temp\dd_installer_20261218154427.log
+MODIFIED: 12/18/2026 16:03:48
+--- LAST 100 LINES ---
+[39f0:0015][2026-12-18T15:45:00] Telemetry property VS.SetupEngine.EngineVersion : 4.13.39.59135
+[39f0:0015][2026-12-18T15:45:00] Package directory for Microsoft.VisualStudio.Product.Community,version=18.13.12514.329,chip=x64,productarch=x64 was not found.
+[39f0:0015][2026-12-18T15:45:01] Compatible ProductCode '{4F91293C-541D-4561-BD33-C0342F993E96}' found for package 'Microsoft.VisualStudio.Setup.Configuration,version=4.13.9.5698'
+[39f0:0015][2026-12-18T15:45:01] Compatible package version is less than or equal to the package version. Code '{4F91293C-541D-4561-BD33-C0342F993E96}' will not be used for repair/uninstall attempts.
+[39f0:0015][2026-12-18T15:45:01] Compatible ProductCode '{7A59C3E4-C4CB-452B-BA0F-C8738F3C9392}' found for package 'Microsoft.VisualStudio.Setup.WMIProvider,version=4.13.9.5698'
+[39f0:0015][2026-12-18T15:45:01] Compatible package is not installed. Code '{7A59C3E4-C4CB-452B-BA0F-C8738F3C9392}' will not be used for repair/uninstall attempts.
+[39f0:0015][2026-12-18T15:45:01] Compatible ProductCode '{F5796163-6EC6-488A-B2DE-E1E94477F6AD}' found for package 'Microsoft.VisualStudio.Debugger.Script.Msi,version=18.13.12501.278,machinearch=x64'
+[39f0:0015][2026-12-18T15:45:01] Compatible package version is less than or equal to the package version. Code '{F5796163-6EC6-488A-B2DE-E1E94477F6AD}' will not be used for repair/uninstall attempts.
+[39f0:0015][2026-12-18T15:45:01] Compatible ProductCode '{2B48BBFA-3DBA-4525-AEBB-37F25940F016}' found for package 'Microsoft.Build.FileTracker.Msi,version=18.12.12405.243'
+[39f0:0015][2026-12-18T15:45:01] Compatible package is not installed. Code '{2B48BBFA-3DBA-4525-AEBB-37F25940F016}' will not be used for repair/uninstall attempts.
+[39f0:0015][2026-12-18T15:45:01] Warning: Windows Installer found the package 'msodbcsql,version=18.6.0.2,chip=x64,language=en-US' superseded but corresponding compatible package information was not found. Attempts to repair will be skipped and that to uninstall may leave the cache behind.
+[39f0:0015][2026-12-18T15:45:01] Compatible ProductCode '{C8891AD2-C223-45CD-A9BE-617A68923B61}' found for package 'Microsoft.IntelliTrace.ProfilerProxy.Msi,version=15.0.26282.3,chip=neutral'
+[39f0:0015][2026-12-18T15:45:01] Compatible package is not installed. Code '{C8891AD2-C223-45CD-A9BE-617A68923B61}' will not be used for repair/uninstall attempts.
+[39f0:0015][2026-12-18T15:45:01] Compatible ProductCode '{F8B9E8C8-61E8-4E9E-879D-F3F498AD0230}' found for package 'Microsoft.IntelliTrace.ProfilerProxy.Msi.x64,version=15.0.26282.3,chip=x64'
+[39f0:0015][2026-12-18T15:45:01] Compatible package is not installed. Code '{F8B9E8C8-61E8-4E9E-879D-F3F498AD0230}' will not be used for repair/uninstall attempts.
+[39f0:0015][2026-12-18T15:45:01] Compatible ProductCode '{6CFFD8C5-5A95-4518-9852-1775826BF9BE}' found for package 'Microsoft.Icecap.Collection.Msi.Targeted,version=18.13.12501.278,chip=x64'
+[39f0:0015][2026-12-18T15:45:01] Compatible package is not installed. Code '{6CFFD8C5-5A95-4518-9852-1775826BF9BE}' will not be used for repair/uninstall attempts.
+[39f0:0015][2026-12-18T15:45:01] Compatible ProductCode '{16D8AED0-BB0E-4BCA-8505-98163476092E}' found for package 'Microsoft.Icecap.Collection.Msi,version=18.13.12501.278'
+[39f0:0015][2026-12-18T15:45:01] Compatible package is not installed. Code '{16D8AED0-BB0E-4BCA-8505-98163476092E}' will not be used for repair/uninstall attempts.
+[39f0:0015][2026-12-18T15:45:02] Compatible ProductCode '{4F91293C-541D-4561-BD33-C0342F993E96}' found for package 'Microsoft.VisualStudio.Setup.Configuration,version=4.13.9.5698'
+[39f0:0015][2026-12-18T15:45:02] Compatible package version is less than or equal to the package version. Code '{4F91293C-541D-4561-BD33-C0342F993E96}' will not be used for repair/uninstall attempts.
+[39f0:0015][2026-12-18T15:45:02] Compatible ProductCode '{7A59C3E4-C4CB-452B-BA0F-C8738F3C9392}' found for package 'Microsoft.VisualStudio.Setup.WMIProvider,version=4.13.9.5698'
+[39f0:0015][2026-12-18T15:45:02] Compatible package is not installed. Code '{7A59C3E4-C4CB-452B-BA0F-C8738F3C9392}' will not be used for repair/uninstall attempts.
+[39f0:0015][2026-12-18T15:45:02] Compatible ProductCode '{F5796163-6EC6-488A-B2DE-E1E94477F6AD}' found for package 'Microsoft.VisualStudio.Debugger.Script.Msi,version=18.13.12501.278,machinearch=x64'
+[39f0:0015][2026-12-18T15:45:02] Compatible package version is less than or equal to the package version. Code '{F5796163-6EC6-488A-B2DE-E1E94477F6AD}' will not be used for repair/uninstall attempts.
+[39f0:0015][2026-12-18T15:45:02] Compatible ProductCode '{2B48BBFA-3DBA-4525-AEBB-37F25940F016}' found for package 'Microsoft.Build.FileTracker.Msi,version=18.12.12405.243'
+[39f0:0015][2026-12-18T15:45:02] Compatible package is not installed. Code '{2B48BBFA-3DBA-4525-AEBB-37F25940F016}' will not be used for repair/uninstall attempts.
+[39f0:0015][2026-12-18T15:45:02] Package Microsoft.Net.4.8.FullRedist.20H2 is not applicable: The current OS Version '10.0.26300.0' is not in the supported version range '[10.0.19042,10.0.22000]'.
+[39f0:0015][2026-12-18T15:45:02] Package Microsoft.Net.4.8.FullRedist is not applicable: The current OS Version '10.0.26300.0' is not in the supported version range '[6.1.1,10.0.17763]'.
+[39f0:0015][2026-12-18T15:45:02] Package Microsoft.VisualStudio.NuGet.PowershellBindingRedirect is not applicable: The current OS Version '10.0.26300.0' is not in the supported version range '[6.1,6.2)'.
+[39f0:0015][2026-12-18T15:45:02] Warning: Windows Installer found the package 'msodbcsql,version=18.6.0.2,chip=x64,language=en-US' superseded but corresponding compatible package information was not found. Attempts to repair will be skipped and that to uninstall may leave the cache behind.
+[39f0:0015][2026-12-18T15:45:02] Compatible ProductCode '{C8891AD2-C223-45CD-A9BE-617A68923B61}' found for package 'Microsoft.IntelliTrace.ProfilerProxy.Msi,version=15.0.26282.3,chip=neutral'
+[39f0:0015][2026-12-18T15:45:02] Compatible package is not installed. Code '{C8891AD2-C223-45CD-A9BE-617A68923B61}' will not be used for repair/uninstall attempts.
+[39f0:0015][2026-12-18T15:45:02] Compatible ProductCode '{F8B9E8C8-61E8-4E9E-879D-F3F498AD0230}' found for package 'Microsoft.IntelliTrace.ProfilerProxy.Msi.x64,version=15.0.26282.3,chip=x64'
+[39f0:0015][2026-12-18T15:45:02] Compatible package is not installed. Code '{F8B9E8C8-61E8-4E9E-879D-F3F498AD0230}' will not be used for repair/uninstall attempts.
+[39f0:0015][2026-12-18T15:45:02] Compatible ProductCode '{6CFFD8C5-5A95-4518-9852-1775826BF9BE}' found for package 'Microsoft.Icecap.Collection.Msi.Targeted,version=18.13.12501.278,chip=x64'
+[39f0:0015][2026-12-18T15:45:02] Compatible package is not installed. Code '{6CFFD8C5-5A95-4518-9852-1775826BF9BE}' will not be used for repair/uninstall attempts.
+[39f0:0015][2026-12-18T15:45:02] Compatible ProductCode '{16D8AED0-BB0E-4BCA-8505-98163476092E}' found for package 'Microsoft.Icecap.Collection.Msi,version=18.13.12501.278'
+[39f0:0015][2026-12-18T15:45:02] Compatible package is not installed. Code '{16D8AED0-BB0E-4BCA-8505-98163476092E}' will not be used for repair/uninstall attempts.
+[39f0:0015][2026-12-18T15:45:02] Package Microsoft.Ancm.IIS.Msi is not applicable: Required conditions are not satisfied: IISCoreWebEngineInstalledx64 And IISW3SvcInstalledx64
+[39f0:0015][2026-12-18T15:45:02] Package Microsoft.Ancmv2.IIS.Msi is not applicable: Required conditions are not satisfied: IISCoreWebEngineInstalledx64 And IISW3SvcInstalledx64
+[39f0:0015][2026-12-18T15:45:02] Package Microsoft.VisualStudio.ComponentGroup.IISDevelopment is not applicable: Required conditions are not satisfied: IISCoreWebEngineInstalledx64 And IISW3SvcInstalledx64
+[39f0:0015][2026-12-18T15:45:02] Package Microsoft.Net.4.8.1.FullRedist is not applicable: The current OS Version '10.0.26300.0' is not in the supported version range '[10.0.19042,10.0.22000]'.
+[39f0:0015][2026-12-18T15:45:02] Compatible ProductCode '{4F91293C-541D-4561-BD33-C0342F993E96}' found for package 'Microsoft.VisualStudio.Setup.Configuration,version=4.13.9.5698'
+[39f0:0015][2026-12-18T15:45:02] Compatible package version is less than or equal to the package version. Code '{4F91293C-541D-4561-BD33-C0342F993E96}' will not be used for repair/uninstall attempts.
+[39f0:0015][2026-12-18T15:45:02] Compatible ProductCode '{7A59C3E4-C4CB-452B-BA0F-C8738F3C9392}' found for package 'Microsoft.VisualStudio.Setup.WMIProvider,version=4.13.9.5698'
+[39f0:0015][2026-12-18T15:45:02] Compatible package is not installed. Code '{7A59C3E4-C4CB-452B-BA0F-C8738F3C9392}' will not be used for repair/uninstall attempts.
+[39f0:0015][2026-12-18T15:45:02] Compatible ProductCode '{F5796163-6EC6-488A-B2DE-E1E94477F6AD}' found for package 'Microsoft.VisualStudio.Debugger.Script.Msi,version=18.13.12501.278,machinearch=x64'
+[39f0:0015][2026-12-18T15:45:02] Compatible package version is less than or equal to the package version. Code '{F5796163-6EC6-488A-B2DE-E1E94477F6AD}' will not be used for repair/uninstall attempts.
+[39f0:0015][2026-12-18T15:45:02] Compatible ProductCode '{2B48BBFA-3DBA-4525-AEBB-37F25940F016}' found for package 'Microsoft.Build.FileTracker.Msi,version=18.12.12405.243'
+[39f0:0015][2026-12-18T15:45:02] Compatible package is not installed. Code '{2B48BBFA-3DBA-4525-AEBB-37F25940F016}' will not be used for repair/uninstall attempts.
+[39f0:0015][2026-12-18T15:45:02] Package Microsoft.Net.4.8.FullRedist.20H2 is not applicable: The current OS Version '10.0.26300.0' is not in the supported version range '[10.0.19042,10.0.22000]'.
+[39f0:0015][2026-12-18T15:45:02] Package Microsoft.Net.4.8.FullRedist is not applicable: The current OS Version '10.0.26300.0' is not in the supported version range '[6.1.1,10.0.17763]'.
+[39f0:0015][2026-12-18T15:45:02] Package Microsoft.VisualStudio.NuGet.PowershellBindingRedirect is not applicable: The current OS Version '10.0.26300.0' is not in the supported version range '[6.1,6.2)'.
+[39f0:0015][2026-12-18T15:45:02] Warning: Windows Installer found the package 'msodbcsql,version=18.6.0.2,chip=x64,language=en-US' superseded but corresponding compatible package information was not found. Attempts to repair will be skipped and that to uninstall may leave the cache behind.
+[39f0:0015][2026-12-18T15:45:02] Compatible ProductCode '{C8891AD2-C223-45CD-A9BE-617A68923B61}' found for package 'Microsoft.IntelliTrace.ProfilerProxy.Msi,version=15.0.26282.3,chip=neutral'
+[39f0:0015][2026-12-18T15:45:02] Compatible package is not installed. Code '{C8891AD2-C223-45CD-A9BE-617A68923B61}' will not be used for repair/uninstall attempts.
+[39f0:0015][2026-12-18T15:45:02] Compatible ProductCode '{F8B9E8C8-61E8-4E9E-879D-F3F498AD0230}' found for package 'Microsoft.IntelliTrace.ProfilerProxy.Msi.x64,version=15.0.26282.3,chip=x64'
+[39f0:0015][2026-12-18T15:45:02] Compatible package is not installed. Code '{F8B9E8C8-61E8-4E9E-879D-F3F498AD0230}' will not be used for repair/uninstall attempts.
+[39f0:0015][2026-12-18T15:45:02] Compatible ProductCode '{6CFFD8C5-5A95-4518-9852-1775826BF9BE}' found for package 'Microsoft.Icecap.Collection.Msi.Targeted,version=18.13.12501.278,chip=x64'
+[39f0:0015][2026-12-18T15:45:02] Compatible package is not installed. Code '{6CFFD8C5-5A95-4518-9852-1775826BF9BE}' will not be used for repair/uninstall attempts.
+[39f0:0015][2026-12-18T15:45:02] Compatible ProductCode '{16D8AED0-BB0E-4BCA-8505-98163476092E}' found for package 'Microsoft.Icecap.Collection.Msi,version=18.13.12501.278'
+[39f0:0015][2026-12-18T15:45:02] Compatible package is not installed. Code '{16D8AED0-BB0E-4BCA-8505-98163476092E}' will not be used for repair/uninstall attempts.
+[39f0:0015][2026-12-18T15:45:02] Package Microsoft.Ancm.IIS.Msi is not applicable: Required conditions are not satisfied: IISCoreWebEngineInstalledx64 And IISW3SvcInstalledx64
+[39f0:0015][2026-12-18T15:45:02] Package Microsoft.Ancmv2.IIS.Msi is not applicable: Required conditions are not satisfied: IISCoreWebEngineInstalledx64 And IISW3SvcInstalledx64
+[39f0:0015][2026-12-18T15:45:02] Package Microsoft.VisualStudio.ComponentGroup.IISDevelopment is not applicable: Required conditions are not satisfied: IISCoreWebEngineInstalledx64 And IISW3SvcInstalledx64
+[39f0:0015][2026-12-18T15:45:02] Package Microsoft.Net.4.8.1.FullRedist is not applicable: The current OS Version '10.0.26300.0' is not in the supported version range '[10.0.19042,10.0.22000]'.
+[39f0:0005][2026-12-18T15:45:29] Error 0x80131500: Failed to deserialize instance state: An instance of the product cannot be loaded. You can uninstall the product, or visit https://aka.ms/vs/cleanup for more help with this issue.
+
+[39f0:0005][2026-12-18T15:45:29] Error 0x80004003: Failed to read instance b17d64ca
+   at Microsoft.VisualStudio.Setup.ChannelManager.GetChannel(String channelId, Boolean localChannelOnly)
+   at Microsoft.VisualStudio.Setup.Installer.Models.Readers.ChannelReader.ReadFromInstance(IInstance instance)
+   at Microsoft.VisualStudio.Setup.Installer.Models.Readers.ProductSummaryReader.ReadFromInstance(IInstance instance)
+   at Microsoft.VisualStudio.Setup.Installer.Services.ProductsProviderService.TryGetInstalledProductSummary(IInstance instance)
+[39f0:001b][2026-12-18T15:45:29] Showing error: The install operation failed.
+[39f0:000d][2026-12-18T15:45:30] Warning: No previous catalog found at 'C:\ProgramData\Microsoft\VisualStudio\Packages\_Instances\a0c69cdb\catalog.previous.json'
+[39f0:000c][2026-12-18T15:45:30] ManifestVerifier Result: Success
+[39f0:0010][2026-12-18T15:45:30] Status changed to UpdateAvailable
+[39f0:0001][2026-12-18T15:45:30] No eligible source products found for automatic migration to target major version 18.
+[39f0:0001][2026-12-18T15:45:30] No eligible source products found for automatic migration to target major version 18.
+[39f0:0001][2026-12-18T15:45:30] No eligible source products found for automatic migration to target major version 18.
+[39f0:0001][2026-12-18T15:45:30] No eligible source products found for automatic migration to target major version 18.
+[39f0:0001][2026-12-18T15:45:30] No eligible source products found for automatic migration to target major version 18.
+[39f0:0001][2026-12-18T15:45:30] No eligible source products found for automatic migration to target major version 18.
+[39f0:0001][2026-12-18T15:45:31] Button selected: ok
+[39f0:0001][2026-12-18T16:03:48] Shutting down the application with exit code 0
+[39f0:0001][2026-12-18T16:03:48] Releasing singleton lock.
+[39f0:0001][2026-12-18T16:03:48] Releasing singleton lock succeed.
+[39f0:0001][2026-12-18T16:03:48] Releasing singleton lock.
+[39f0:0001][2026-12-18T16:03:48] Singleton lock does not exist. Releasing singleton lock skipped.
+[39f0:0001][2026-12-18T16:03:48] ManifestVerifier Result: Success
+[39f0:0001][2026-12-18T16:03:48] Closing the installer with exit code 0
+[39f0:0001][2026-12-18T16:03:48] Exit Code: 0
+[39f0:0001][2026-12-18T16:03:48] Cleared previous session ID.
+[39f0:0001][2026-12-18T16:03:48] Trying to remove channel manifest: C:\Users\jphabskhalifa.Jphabs\AppData\Local\Microsoft\VisualStudio\Packages\_Channels\2170a007\installChannelManifest.json
+[39f0:0001][2026-12-18T16:03:48] Trying to remove product manifest: C:\Users\jphabskhalifa.Jphabs\AppData\Local\Microsoft\VisualStudio\Packages\_Channels\2170a007\install_catalog.json
+[39f0:0001][2026-12-18T16:03:48] Trying to remove channel manifest: C:\Users\jphabskhalifa.Jphabs\AppData\Local\Microsoft\VisualStudio\Packages\_Channels\6180b7a6\installChannelManifest.json
+[39f0:0001][2026-12-18T16:03:48] Trying to remove product manifest: C:\Users\jphabskhalifa.Jphabs\AppData\Local\Microsoft\VisualStudio\Packages\_Channels\6180b7a6\install_catalog.json
+[39f0:0001][2026-12-18T16:03:48] ManifestVerifier Result: Success
+[39f0:0001][2026-12-18T16:03:48] ManifestVerifier Result: Success
+
+FILE: C:\Users\jphabskhalifa.Jphabs\AppData\Local\Temp\dd_installer_elevated_20261218154457.log
+MODIFIED: 12/18/2026 15:45:29
+--- LAST 100 LINES ---
+[2d44:0005][2026-12-18T15:45:29] Environment variable: CommonProgramW6432, value: C:\Program Files\Common Files
+[2d44:0005][2026-12-18T15:45:29] Environment variable: COMPUTERNAME, value: JPHABS
+[2d44:0005][2026-12-18T15:45:29] Environment variable: ComSpec, value: C:\Windows\system32\cmd.exe
+[2d44:0005][2026-12-18T15:45:29] Environment variable: DriverData, value: C:\Windows\System32\Drivers\DriverData
+[2d44:0005][2026-12-18T15:45:29] Environment variable: FPS_BROWSER_APP_PROFILE_STRING, value: Internet Explorer
+[2d44:0005][2026-12-18T15:45:29] Environment variable: FPS_BROWSER_USER_PROFILE_STRING, value: Default
+[2d44:0005][2026-12-18T15:45:29] Environment variable: HOMEDRIVE, value: C:
+[2d44:0005][2026-12-18T15:45:29] Environment variable: HOMEPATH, value: \Users\jphabskhalifa.Jphabs
+[2d44:0005][2026-12-18T15:45:29] Environment variable: LOCALAPPDATA, value: C:\Users\jphabskhalifa.Jphabs\AppData\Local
+[2d44:0005][2026-12-18T15:45:29] Environment variable: LOGONSERVER, value: \\JPHABS
+[2d44:0005][2026-12-18T15:45:29] Environment variable: NUMBER_OF_PROCESSORS, value: 16
+[2d44:0005][2026-12-18T15:45:29] Environment variable: NVM_HOME, value: C:\Users\jphabskhalifa.Jphabs\AppData\Local\nvm
+[2d44:0005][2026-12-18T15:45:29] Environment variable: NVM_SYMLINK, value: C:\nvm4w\nodejs
+[2d44:0005][2026-12-18T15:45:29] Environment variable: OS, value: Windows_NT
+[2d44:0005][2026-12-18T15:45:29] Environment variable: Path, value: C:\Python313\Scripts\;C:\Python313\;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\ProgramData\chocolatey\bin;C:\Users\jphabskhalifa.Jphabs\AppData\Local\nvm;C:\nvm4w\nodejs;C:\Program Files\dotnet\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files (x86)\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files\Microsoft SQL Server\150\DTS\Binn\;C:\Program Files (x86)\Microsoft SQL Server\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\180\Tools\Binn\;C:\Program Files\Microsoft SQL Server\170\DTS\Binn\;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Users\jphabskhalifa.Jphabs\AppData\Local\hermes\bin;C:\Users\jphabskhalifa.Jphabs\AppData\Local\Microsoft\WindowsApps;C:\Users\jphabskhalifa.Jphabs\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\jphabskhalifa.Jphabs\AppData\Local\Programs\Antigravity\bin;C:\Users\jphabskhalifa.Jphabs\AppData\Local\Programs\Antigravity IDE\bin;C:\Users\jphabskhalifa.Jphabs\AppData\Roaming\npm;C:\Users\jphabskhalifa.Jphabs\.dotnet\tools;C:\Users\jphabskhalifa.Jphabs\AppData\Local\Programs\Microsoft VS Code\bin\copilot-shim;C:\Users\jphabskhalifa.Jphabs\AppData\Local\Programs\Ollama;C:\Users\jphabskhalifa.Jphabs\AppData\Local\Microsoft\WinGet\Packages\UPX.UPX_Microsoft.Winget.Source_8wekyb3d8bbwe\upx-5.3.0-win64;C:\Users\jphabskhalifa.Jphabs\AppData\Local\Microsoft\WinGet\Packages\horsicq.DIE-engine_Microsoft.Winget.Source_8wekyb3d8bbwe\die
+[2d44:0005][2026-12-18T15:45:29] Environment variable: PATHEXT, value: .COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW
+[2d44:0005][2026-12-18T15:45:29] Environment variable: POWERSHELL_TELEMETRY_OPTOUT, value: 1
+[2d44:0005][2026-12-18T15:45:29] Environment variable: PROCESSOR_ARCHITECTURE, value: AMD64
+[2d44:0005][2026-12-18T15:45:29] Environment variable: PROCESSOR_IDENTIFIER, value: AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD
+[2d44:0005][2026-12-18T15:45:29] Environment variable: PROCESSOR_LEVEL, value: 25
+[2d44:0005][2026-12-18T15:45:29] Environment variable: PROCESSOR_REVISION, value: 5000
+[2d44:0005][2026-12-18T15:45:29] Environment variable: ProgramData, value: C:\ProgramData
+[2d44:0005][2026-12-18T15:45:29] Environment variable: ProgramFiles, value: C:\Program Files
+[2d44:0005][2026-12-18T15:45:29] Environment variable: ProgramFiles(x86), value: C:\Program Files (x86)
+[2d44:0005][2026-12-18T15:45:29] Environment variable: ProgramW6432, value: C:\Program Files
+[2d44:0005][2026-12-18T15:45:29] Environment variable: PSModulePath, value: C:\Program Files\WindowsPowerShell\Modules;C:\Windows\system32\WindowsPowerShell\v1.0\Modules;C:\Program Files (x86)\Microsoft SQL Server\150\Tools\PowerShell\Modules\;C:\Program Files\Microsoft SQL Server\170\Tools\PowerShell\Modules\
+[2d44:0005][2026-12-18T15:45:29] Environment variable: PUBLIC, value: C:\Users\Public
+[2d44:0005][2026-12-18T15:45:29] Environment variable: SystemDrive, value: C:
+[2d44:0005][2026-12-18T15:45:29] Environment variable: SystemRoot, value: C:\Windows
+[2d44:0005][2026-12-18T15:45:29] Environment variable: TEMP, value: C:\Users\JPHABS~1.JPH\AppData\Local\Temp
+[2d44:0005][2026-12-18T15:45:29] Environment variable: TMP, value: C:\Users\JPHABS~1.JPH\AppData\Local\Temp
+[2d44:0005][2026-12-18T15:45:29] Environment variable: USERDOMAIN, value: Jphabs
+[2d44:0005][2026-12-18T15:45:29] Environment variable: USERDOMAIN_ROAMINGPROFILE, value: Jphabs
+[2d44:0005][2026-12-18T15:45:29] Environment variable: USERNAME, value: jphabskhalifa
+[2d44:0005][2026-12-18T15:45:29] Environment variable: USERPROFILE, value: C:\Users\jphabskhalifa.Jphabs
+[2d44:0005][2026-12-18T15:45:29] Environment variable: VBOX_MSI_INSTALL_PATH, value: C:\Program Files\Oracle\VirtualBox\
+[2d44:0005][2026-12-18T15:45:29] Environment variable: windir, value: C:\Windows
+[2d44:0005][2026-12-18T15:45:29] Policy setting: AdministratorPromptToClose, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: AdministratorUpdateOnCloseOptOut, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: AdministratorUpdatesEnabled, value: Blocked
+[2d44:0005][2026-12-18T15:45:29] Policy setting: AdministratorUpdatesNotificationsEnabled, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: AdministratorUpdatesOptOut, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: AutoUpdateDisabled, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: AvailableTabProducts, value: System.String[]
+[2d44:0005][2026-12-18T15:45:29] Policy setting: BackgroundDownloadDisabled, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: CachePath, value: C:\ProgramData\Microsoft\VisualStudio\Packages
+[2d44:0005][2026-12-18T15:45:29] Policy setting: ChannelUpdateDisabled, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: CompatibilityInstallationPath, value: C:\Program Files (x86)\Microsoft Visual Studio\Compatibility
+[2d44:0005][2026-12-18T15:45:29] Policy setting: ConcurrentDownloads, value: 6
+[2d44:0005][2026-12-18T15:45:29] Policy setting: DiagnosticMode, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: DisableBlockedOSCheck, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: DisableMicrosoftChannelFeed, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: DisableRollback, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: DisableSound, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: ElevationServiceSupport, value: Blocked
+[2d44:0005][2026-12-18T15:45:29] Policy setting: HideAvailableTab, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: IgnoreChannelFeedProductRestriction, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: IsCachePathSettable, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: KeepDownloadedPayloads, value: True
+[2d44:0005][2026-12-18T15:45:29] Policy setting: PreviewAutomaticUpdates, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: ProductFeedbackDisabled, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: RemoveOos, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: SharedInstallationPath, value: C:\Program Files (x86)\Microsoft Visual Studio\Shared
+[2d44:0005][2026-12-18T15:45:29] Policy setting: SkipNgenAfterSetup, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: SurveysDisabled, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: UpdateConfigurationFile, value: C:\ProgramData\Microsoft\VisualStudio\updates.config
+[2d44:0005][2026-12-18T15:45:29] Policy setting: UpdateNotificationsOptOut, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: VSthroughMUUpdatesOptOut, value: False
+[2d44:0005][2026-12-18T15:45:29] Completed uninstall
+[2d44:0005][2026-12-18T15:45:29] Releasing singleton lock.
+[2d44:0005][2026-12-18T15:45:29] Releasing singleton lock succeed.
+[2d44:0005][2026-12-18T15:45:29] Error 0x643: Engine threw an exception that is not being rethrown: Package 'Microsoft.VisualStudio.Debugger.JustInTime.Msi' failed to install;Package 'Microsoft.VisualStudio.Debugger.ImmersiveActivateHelper.Msi' failed to install
+   at Microsoft.VisualStudio.Setup.InstallOperation.Run(CancellationToken token)
+   at Microsoft.VisualStudio.Setup.Engine.RunOperation(InstallOperation installOperation, CancellationToken token, ExecuteAction action, ITelemetryOperation telemetryOperation)
+   at Microsoft.VisualStudio.Setup.Engine.RunCoreOperation(InstallOperation coreOperation, ExecuteAction action, ITelemetryOperation telemetryOperation, CancellationToken token)
+   at Microsoft.VisualStudio.Setup.Engine.Uninstall(CancellationToken token)
+   at Microsoft.VisualStudio.Setup.Services.Installer.ProductUninstaller.<>c__DisplayClass2_0.<InvokeAsyncImpl>b__0(IEngine engine)
+   at Microsoft.VisualStudio.Setup.Services.Installer.InstallerBase.<InvokeEngineAsync>d__43.MoveNext()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at Microsoft.VisualStudio.Setup.Services.Installer.ProductUninstaller.<InvokeAsyncImpl>d__2.MoveNext()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at Microsoft.VisualStudio.Setup.Services.Installer.InstallerBase.<InvokeAsync>d__18.MoveNext()
+[2d44:0005][2026-12-18T15:45:29] Synchronizing read only channels after operation completion.
+[2d44:0005][2026-12-18T15:45:29] Synchronizing readonly channel: https://aka.ms/ssms/22/release/channel
+[2d44:0005][2026-12-18T15:45:29] Removing readonly channel: https://aka.ms/vs/18/stable/channel
+[2d44:0013][2026-12-18T15:45:29] RPC Disconnected: RemotePartyTerminated, Description: Reached end of stream.
+[2d44:0013][2026-12-18T15:45:29] RPC Disconnected: RemotePartyTerminated, Description: Reached end of stream.
+[2d44:0013][2026-12-18T15:45:29] RPC Disconnected: RemotePartyTerminated, Description: Reached end of stream.
+[2d44:0013][2026-12-18T15:45:29] RPC Disconnected: RemotePartyTerminated, Description: Reached end of stream.
+[2d44:0001][2026-12-18T15:45:29] ManifestVerifier Result: Success
+[2d44:0001][2026-12-18T15:45:29] Closing the installer with exit code 0
+[2d44:0001][2026-12-18T15:45:29] Exit Code: 0
+[2d44:0001][2026-12-18T15:45:29] ManifestVerifier Result: Success
+[2d44:0001][2026-12-18T15:45:29] Releasing singleton lock.
+[2d44:0001][2026-12-18T15:45:29] Singleton lock does not exist. Releasing singleton lock skipped.
+[2d44:0001][2026-12-18T15:45:29] ManifestVerifier Result: Success
+
+FILE: C:\Users\jphabskhalifa.Jphabs\AppData\Local\Temp\dd_setup_20261218154459.log
+MODIFIED: 12/18/2026 15:45:29
+--- LAST 100 LINES ---
+[2d44:0005][2026-12-18T15:45:29] END: RemoveARPEntry
+[2d44:0005][2026-12-18T15:45:29] BEGIN: Remove Software Identification (SWID) tag
+[2d44:0005][2026-12-18T15:45:29] Removed SWID tag: C:\ProgramData\regid.1991-06.com.microsoft\regid.1991-06.com.microsoft.b17d64ca.swidtag
+[2d44:0005][2026-12-18T15:45:29] END: Remove Software Identification (SWID) tag
+[2d44:0005][2026-12-18T15:45:29] BEGIN: Syncing DCAT product registration
+[2d44:0005][2026-12-18T15:45:29] Removing DCAT registration for 'VisualStudio.Stable.x64'.
+[2d44:0005][2026-12-18T15:45:29] END: Syncing DCAT product registration
+[2d44:0005][2026-12-18T15:45:29] BEGIN: Notifying system of changes
+[2d44:0005][2026-12-18T15:45:29] END: Notifying system of changes
+[2d44:0005][2026-12-18T15:45:29] BEGIN: Removing RunOnce value for path: C:\Program Files (x86)\Microsoft Visual Studio\Installer\setup.exe
+[2d44:0005][2026-12-18T15:45:29] END: Removing RunOnce value for path: C:\Program Files (x86)\Microsoft Visual Studio\Installer\setup.exe
+[2d44:0005][2026-12-18T15:45:29] BEGIN: Cleaning previous catalogs
+[2d44:0005][2026-12-18T15:45:29] END: Cleaning previous catalogs
+[2d44:0005][2026-12-18T15:45:29] BEGIN: Cleaning up the temporary cache
+[2d44:0005][2026-12-18T15:45:29] END: Cleaning up the temporary cache
+[2d44:0005][2026-12-18T15:45:29] BEGIN: Generate Report
+[2d44:0005][2026-12-18T15:45:29] END: Generate Report
+[2d44:0005][2026-12-18T15:45:29] BEGIN: Persisting extension manifests to the Extensions/ directory.
+[2d44:0005][2026-12-18T15:45:29] Skipping extension manifest persist since there are no extensions.
+[2d44:0005][2026-12-18T15:45:29] END: Persisting extension manifests to the Extensions/ directory.
+[2d44:0005][2026-12-18T15:45:29] Completed uninstall operation
+[2d44:0005][2026-12-18T15:45:29] Environment variable: ALLUSERSPROFILE, value: C:\ProgramData
+[2d44:0005][2026-12-18T15:45:29] Environment variable: APPDATA, value: C:\Users\jphabskhalifa.Jphabs\AppData\Roaming
+[2d44:0005][2026-12-18T15:45:29] Environment variable: asl.log, value: Destination=file
+[2d44:0005][2026-12-18T15:45:29] Environment variable: BBR_TEST_MYSQL_OPTION_FILE, value: C:\Users\jphabskhalifa.Jphabs\AppData\Local\BBR-Test\mysql-test.ini
+[2d44:0005][2026-12-18T15:45:29] Environment variable: ChocolateyInstall, value: C:\ProgramData\chocolatey
+[2d44:0005][2026-12-18T15:45:29] Environment variable: ChocolateyLastPathUpdate, value: 133938784402037347
+[2d44:0005][2026-12-18T15:45:29] Environment variable: CommonProgramFiles, value: C:\Program Files\Common Files
+[2d44:0005][2026-12-18T15:45:29] Environment variable: CommonProgramFiles(x86), value: C:\Program Files (x86)\Common Files
+[2d44:0005][2026-12-18T15:45:29] Environment variable: CommonProgramW6432, value: C:\Program Files\Common Files
+[2d44:0005][2026-12-18T15:45:29] Environment variable: COMPUTERNAME, value: JPHABS
+[2d44:0005][2026-12-18T15:45:29] Environment variable: ComSpec, value: C:\Windows\system32\cmd.exe
+[2d44:0005][2026-12-18T15:45:29] Environment variable: DriverData, value: C:\Windows\System32\Drivers\DriverData
+[2d44:0005][2026-12-18T15:45:29] Environment variable: FPS_BROWSER_APP_PROFILE_STRING, value: Internet Explorer
+[2d44:0005][2026-12-18T15:45:29] Environment variable: FPS_BROWSER_USER_PROFILE_STRING, value: Default
+[2d44:0005][2026-12-18T15:45:29] Environment variable: HOMEDRIVE, value: C:
+[2d44:0005][2026-12-18T15:45:29] Environment variable: HOMEPATH, value: \Users\jphabskhalifa.Jphabs
+[2d44:0005][2026-12-18T15:45:29] Environment variable: LOCALAPPDATA, value: C:\Users\jphabskhalifa.Jphabs\AppData\Local
+[2d44:0005][2026-12-18T15:45:29] Environment variable: LOGONSERVER, value: \\JPHABS
+[2d44:0005][2026-12-18T15:45:29] Environment variable: NUMBER_OF_PROCESSORS, value: 16
+[2d44:0005][2026-12-18T15:45:29] Environment variable: NVM_HOME, value: C:\Users\jphabskhalifa.Jphabs\AppData\Local\nvm
+[2d44:0005][2026-12-18T15:45:29] Environment variable: NVM_SYMLINK, value: C:\nvm4w\nodejs
+[2d44:0005][2026-12-18T15:45:29] Environment variable: OS, value: Windows_NT
+[2d44:0005][2026-12-18T15:45:29] Environment variable: Path, value: C:\Python313\Scripts\;C:\Python313\;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\ProgramData\chocolatey\bin;C:\Users\jphabskhalifa.Jphabs\AppData\Local\nvm;C:\nvm4w\nodejs;C:\Program Files\dotnet\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files (x86)\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files\Microsoft SQL Server\150\DTS\Binn\;C:\Program Files (x86)\Microsoft SQL Server\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\180\Tools\Binn\;C:\Program Files\Microsoft SQL Server\170\DTS\Binn\;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Users\jphabskhalifa.Jphabs\AppData\Local\hermes\bin;C:\Users\jphabskhalifa.Jphabs\AppData\Local\Microsoft\WindowsApps;C:\Users\jphabskhalifa.Jphabs\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\jphabskhalifa.Jphabs\AppData\Local\Programs\Antigravity\bin;C:\Users\jphabskhalifa.Jphabs\AppData\Local\Programs\Antigravity IDE\bin;C:\Users\jphabskhalifa.Jphabs\AppData\Roaming\npm;C:\Users\jphabskhalifa.Jphabs\.dotnet\tools;C:\Users\jphabskhalifa.Jphabs\AppData\Local\Programs\Microsoft VS Code\bin\copilot-shim;C:\Users\jphabskhalifa.Jphabs\AppData\Local\Programs\Ollama;C:\Users\jphabskhalifa.Jphabs\AppData\Local\Microsoft\WinGet\Packages\UPX.UPX_Microsoft.Winget.Source_8wekyb3d8bbwe\upx-5.3.0-win64;C:\Users\jphabskhalifa.Jphabs\AppData\Local\Microsoft\WinGet\Packages\horsicq.DIE-engine_Microsoft.Winget.Source_8wekyb3d8bbwe\die
+[2d44:0005][2026-12-18T15:45:29] Environment variable: PATHEXT, value: .COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW
+[2d44:0005][2026-12-18T15:45:29] Environment variable: POWERSHELL_TELEMETRY_OPTOUT, value: 1
+[2d44:0005][2026-12-18T15:45:29] Environment variable: PROCESSOR_ARCHITECTURE, value: AMD64
+[2d44:0005][2026-12-18T15:45:29] Environment variable: PROCESSOR_IDENTIFIER, value: AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD
+[2d44:0005][2026-12-18T15:45:29] Environment variable: PROCESSOR_LEVEL, value: 25
+[2d44:0005][2026-12-18T15:45:29] Environment variable: PROCESSOR_REVISION, value: 5000
+[2d44:0005][2026-12-18T15:45:29] Environment variable: ProgramData, value: C:\ProgramData
+[2d44:0005][2026-12-18T15:45:29] Environment variable: ProgramFiles, value: C:\Program Files
+[2d44:0005][2026-12-18T15:45:29] Environment variable: ProgramFiles(x86), value: C:\Program Files (x86)
+[2d44:0005][2026-12-18T15:45:29] Environment variable: ProgramW6432, value: C:\Program Files
+[2d44:0005][2026-12-18T15:45:29] Environment variable: PSModulePath, value: C:\Program Files\WindowsPowerShell\Modules;C:\Windows\system32\WindowsPowerShell\v1.0\Modules;C:\Program Files (x86)\Microsoft SQL Server\150\Tools\PowerShell\Modules\;C:\Program Files\Microsoft SQL Server\170\Tools\PowerShell\Modules\
+[2d44:0005][2026-12-18T15:45:29] Environment variable: PUBLIC, value: C:\Users\Public
+[2d44:0005][2026-12-18T15:45:29] Environment variable: SystemDrive, value: C:
+[2d44:0005][2026-12-18T15:45:29] Environment variable: SystemRoot, value: C:\Windows
+[2d44:0005][2026-12-18T15:45:29] Environment variable: TEMP, value: C:\Users\JPHABS~1.JPH\AppData\Local\Temp
+[2d44:0005][2026-12-18T15:45:29] Environment variable: TMP, value: C:\Users\JPHABS~1.JPH\AppData\Local\Temp
+[2d44:0005][2026-12-18T15:45:29] Environment variable: USERDOMAIN, value: Jphabs
+[2d44:0005][2026-12-18T15:45:29] Environment variable: USERDOMAIN_ROAMINGPROFILE, value: Jphabs
+[2d44:0005][2026-12-18T15:45:29] Environment variable: USERNAME, value: jphabskhalifa
+[2d44:0005][2026-12-18T15:45:29] Environment variable: USERPROFILE, value: C:\Users\jphabskhalifa.Jphabs
+[2d44:0005][2026-12-18T15:45:29] Environment variable: VBOX_MSI_INSTALL_PATH, value: C:\Program Files\Oracle\VirtualBox\
+[2d44:0005][2026-12-18T15:45:29] Environment variable: windir, value: C:\Windows
+[2d44:0005][2026-12-18T15:45:29] Policy setting: AdministratorPromptToClose, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: AdministratorUpdateOnCloseOptOut, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: AdministratorUpdatesEnabled, value: Blocked
+[2d44:0005][2026-12-18T15:45:29] Policy setting: AdministratorUpdatesNotificationsEnabled, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: AdministratorUpdatesOptOut, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: AutoUpdateDisabled, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: AvailableTabProducts, value: System.String[]
+[2d44:0005][2026-12-18T15:45:29] Policy setting: BackgroundDownloadDisabled, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: CachePath, value: C:\ProgramData\Microsoft\VisualStudio\Packages
+[2d44:0005][2026-12-18T15:45:29] Policy setting: ChannelUpdateDisabled, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: CompatibilityInstallationPath, value: C:\Program Files (x86)\Microsoft Visual Studio\Compatibility
+[2d44:0005][2026-12-18T15:45:29] Policy setting: ConcurrentDownloads, value: 6
+[2d44:0005][2026-12-18T15:45:29] Policy setting: DiagnosticMode, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: DisableBlockedOSCheck, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: DisableMicrosoftChannelFeed, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: DisableRollback, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: DisableSound, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: ElevationServiceSupport, value: Blocked
+[2d44:0005][2026-12-18T15:45:29] Policy setting: HideAvailableTab, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: IgnoreChannelFeedProductRestriction, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: IsCachePathSettable, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: KeepDownloadedPayloads, value: True
+[2d44:0005][2026-12-18T15:45:29] Policy setting: PreviewAutomaticUpdates, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: ProductFeedbackDisabled, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: RemoveOos, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: SharedInstallationPath, value: C:\Program Files (x86)\Microsoft Visual Studio\Shared
+[2d44:0005][2026-12-18T15:45:29] Policy setting: SkipNgenAfterSetup, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: SurveysDisabled, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: UpdateConfigurationFile, value: C:\ProgramData\Microsoft\VisualStudio\updates.config
+[2d44:0005][2026-12-18T15:45:29] Policy setting: UpdateNotificationsOptOut, value: False
+[2d44:0005][2026-12-18T15:45:29] Policy setting: VSthroughMUUpdatesOptOut, value: False
+[2d44:0005][2026-12-18T15:45:29] Completed uninstall
+[2d44:0005][2026-12-18T15:45:29] Releasing singleton lock.
+[2d44:0005][2026-12-18T15:45:29] Releasing singleton lock succeed.
