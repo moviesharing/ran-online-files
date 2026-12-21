@@ -1,0 +1,100 @@
+
+
+###########################################################################
+EXECUTABLE: ServerLogin.exe
+===========================================================================
+PACKAGE: Release_EP9
+FILE: ServerLogin.exe
+MACHINE: 0x014C
+COFF SYMBOL COUNT: 0
+EXPORT COUNT: 0
+DEBUG ENTRY COUNT: 1
+ERROR: 'DebugData' object has no attribute 'Type'
+===========================================================================
+PACKAGE: ranonline_full_v.822
+FILE: ServerLogin.exe
+MACHINE: 0x014C
+COFF SYMBOL COUNT: 0
+EXPORT COUNT: 0
+DEBUG ENTRY COUNT: 1
+ERROR: 'DebugData' object has no attribute 'Type'
+
+
+###########################################################################
+EXECUTABLE: ServerAgent.exe
+===========================================================================
+PACKAGE: Release_EP9
+FILE: ServerAgent.exe
+MACHINE: 0x014C
+COFF SYMBOL COUNT: 0
+EXPORT COUNT: 0
+DEBUG ENTRY COUNT: 1
+ERROR: 'DebugData' object has no attribute 'Type'
+===========================================================================
+PACKAGE: ranonline_full_v.822
+FILE: ServerAgent.exe
+MACHINE: 0x014C
+COFF SYMBOL COUNT: 0
+EXPORT COUNT: 0
+DEBUG ENTRY COUNT: 1
+ERROR: 'DebugData' object has no attribute 'Type'
+
+
+###########################################################################
+EXECUTABLE: ServerField.exe
+===========================================================================
+PACKAGE: Release_EP9
+FILE: ServerField.exe
+MACHINE: 0x014C
+COFF SYMBOL COUNT: 0
+EXPORT COUNT: 0
+DEBUG ENTRY COUNT: 1
+ERROR: 'DebugData' object has no attribute 'Type'
+===========================================================================
+PACKAGE: ranonline_full_v.822
+FILE: ServerField.exe
+MACHINE: 0x014C
+COFF SYMBOL COUNT: 0
+EXPORT COUNT: 0
+DEBUG ENTRY COUNT: 1
+ERROR: 'DebugData' object has no attribute 'Type'
+
+
+###########################################################################
+EXECUTABLE: ServerSession.exe
+===========================================================================
+PACKAGE: Release_EP9
+FILE: ServerSession.exe
+MACHINE: 0x014C
+COFF SYMBOL COUNT: 0
+EXPORT COUNT: 0
+DEBUG ENTRY COUNT: 1
+ERROR: 'DebugData' object has no attribute 'Type'
+===========================================================================
+PACKAGE: ranonline_full_v.822
+FILE: ServerSession.exe
+MACHINE: 0x014C
+COFF SYMBOL COUNT: 0
+EXPORT COUNT: 0
+DEBUG ENTRY COUNT: 1
+ERROR: 'DebugData' object has no attribute 'Type'
+
+
+###########################################################################
+EXECUTABLE: ServerManager.exe
+===========================================================================
+PACKAGE: Release_EP9
+FILE: ServerManager.exe
+MACHINE: 0x014C
+COFF SYMBOL COUNT: 0
+EXPORT COUNT: 0
+DEBUG ENTRY COUNT: 1
+ERROR: 'DebugData' object has no attribute 'Type'
+===========================================================================
+PACKAGE: ranonline_full_v.822
+FILE: ServerManager.exe
+MACHINE: 0x014C
+COFF SYMBOL COUNT: 0
+EXPORT COUNT: 0
+DEBUG ENTRY COUNT: 1
+ERROR: 'DebugData' object has no attribute 'Type'
