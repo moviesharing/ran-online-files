@@ -1,0 +1,297 @@
+
+============================================================================
+Release_EP9
+============================================================================
+
+CONTEXT AROUND 0x0040147C
+     0040144C  add       edi, edi
+     0040144E  shr       byte ptr [eax - 0x12], cl
+     00401451  add       eax, dword ptr [eax]
+     00401453  add       byte ptr [esi - 0x77], dl
+     00401456  sbb       eax, 0x9f1118
+     0040145B  call      dword ptr [0x8a27ec]
+     00401461  push      ebx
+     00401462  push      eax
+     00401463  call      dword ptr [0x8a27f4]
+     00401469  pop       esi
+     0040146A  pop       ebx
+     0040146B  mov       ecx, dword ptr [esp + 4]
+     0040146F  mov       dword ptr fs:[0], ecx
+     00401476  add       esp, 0x10
+     00401479  ret       
+     0040147A  push      ebp
+     0040147B  push      edi
+ >>> 0040147C  push      0x4630
+     00401481  call      0x515dbe
+     00401486  mov       ebp, eax
+     00401488  add       esp, 4
+     0040148B  mov       dword ptr [esp + 0x10], ebp
+     0040148F  mov       esi, dword ptr [esp + 0x24]
+     00401493  mov       edi, dword ptr [0x8a27ec]
+     00401499  mov       dword ptr [esp + 0x1c], ebx
+     0040149D  cmp       ebp, ebx
+     0040149F  je        0x4014c6
+     004014A1  push      0x3f1
+     004014A6  push      esi
+     004014A7  call      edi
+     004014A9  push      eax
+     004014AA  push      0x3ed
+     004014AF  push      esi
+     004014B0  call      edi
+     004014B2  push      eax
+     004014B3  push      0x3e9
+     004014B8  push      esi
+     004014B9  call      edi
+     004014BB  push      eax
+     004014BC  push      esi
+     004014BD  mov       ecx, ebp
+     004014BF  call      0x4d19a0
+     004014C4  jmp       0x4014c8
+     004014C6  xor       eax, eax
+
+CONTEXT AROUND 0x00401481
+     00401451  add       eax, dword ptr [eax]
+     00401453  add       byte ptr [esi - 0x77], dl
+     00401456  sbb       eax, 0x9f1118
+     0040145B  call      dword ptr [0x8a27ec]
+     00401461  push      ebx
+     00401462  push      eax
+     00401463  call      dword ptr [0x8a27f4]
+     00401469  pop       esi
+     0040146A  pop       ebx
+     0040146B  mov       ecx, dword ptr [esp + 4]
+     0040146F  mov       dword ptr fs:[0], ecx
+     00401476  add       esp, 0x10
+     00401479  ret       
+     0040147A  push      ebp
+     0040147B  push      edi
+     0040147C  push      0x4630
+ >>> 00401481  call      0x515dbe
+     00401486  mov       ebp, eax
+     00401488  add       esp, 4
+     0040148B  mov       dword ptr [esp + 0x10], ebp
+     0040148F  mov       esi, dword ptr [esp + 0x24]
+     00401493  mov       edi, dword ptr [0x8a27ec]
+     00401499  mov       dword ptr [esp + 0x1c], ebx
+     0040149D  cmp       ebp, ebx
+     0040149F  je        0x4014c6
+     004014A1  push      0x3f1
+     004014A6  push      esi
+     004014A7  call      edi
+     004014A9  push      eax
+     004014AA  push      0x3ed
+     004014AF  push      esi
+     004014B0  call      edi
+     004014B2  push      eax
+     004014B3  push      0x3e9
+     004014B8  push      esi
+     004014B9  call      edi
+     004014BB  push      eax
+     004014BC  push      esi
+     004014BD  mov       ecx, ebp
+     004014BF  call      0x4d19a0
+     004014C4  jmp       0x4014c8
+     004014C6  xor       eax, eax
+     004014C8  mov       dword ptr [0x9f1118], eax
+     004014CD  mov       edx, dword ptr [eax]
+     004014CF  mov       ecx, eax
+
+CONTEXT AROUND 0x004014BF
+     0040148F  mov       esi, dword ptr [esp + 0x24]
+     00401493  mov       edi, dword ptr [0x8a27ec]
+     00401499  mov       dword ptr [esp + 0x1c], ebx
+     0040149D  cmp       ebp, ebx
+     0040149F  je        0x4014c6
+     004014A1  push      0x3f1
+     004014A6  push      esi
+     004014A7  call      edi
+     004014A9  push      eax
+     004014AA  push      0x3ed
+     004014AF  push      esi
+     004014B0  call      edi
+     004014B2  push      eax
+     004014B3  push      0x3e9
+     004014B8  push      esi
+     004014B9  call      edi
+     004014BB  push      eax
+     004014BC  push      esi
+     004014BD  mov       ecx, ebp
+ >>> 004014BF  call      0x4d19a0
+     004014C4  jmp       0x4014c8
+     004014C6  xor       eax, eax
+     004014C8  mov       dword ptr [0x9f1118], eax
+     004014CD  mov       edx, dword ptr [eax]
+     004014CF  mov       ecx, eax
+     004014D1  mov       eax, dword ptr [edx + 4]
+     004014D4  mov       dword ptr [esp + 0x1c], 0xffffffff
+     004014DC  call      eax
+     004014DE  cmp       eax, 1
+     004014E1  jne       0x401500
+     004014E3  push      0x8b42e0
+     004014E8  push      0x3ec
+     004014ED  push      esi
+     004014EE  call      dword ptr [0x8a27fc]
+     004014F4  push      0x3ee
+     004014F9  push      esi
+     004014FA  call      edi
+     004014FC  push      1
+     004014FE  jmp       0x401533
+     00401500  mov       ecx, dword ptr [0x9f1118]
+     00401506  cmp       eax, 0xa
+     00401509  je        0x401518
+     0040150B  mov       edx, dword ptr [ecx]
+
+ALL REFERENCES TO 0x4630 AND 0xE30
+0x0040147C  push      0x4630
+
+============================================================================
+v.822
+============================================================================
+
+CONTEXT AROUND 0x0040143C
+     0040140C  add       edi, edi
+     0040140E  shr       byte ptr [eax - 0x12], cl
+     00401411  add       eax, dword ptr [eax]
+     00401413  add       byte ptr [esi - 0x77], dl
+     00401416  sbb       eax, 0x9ef718
+     0040141B  call      dword ptr [0x8a07f0]
+     00401421  push      ebx
+     00401422  push      eax
+     00401423  call      dword ptr [0x8a07f8]
+     00401429  pop       esi
+     0040142A  pop       ebx
+     0040142B  mov       ecx, dword ptr [esp + 4]
+     0040142F  mov       dword ptr fs:[0], ecx
+     00401436  add       esp, 0x10
+     00401439  ret       
+     0040143A  push      ebp
+     0040143B  push      edi
+ >>> 0040143C  push      0xe30
+     00401441  call      0x514c9e
+     00401446  mov       ebp, eax
+     00401448  add       esp, 4
+     0040144B  mov       dword ptr [esp + 0x10], ebp
+     0040144F  mov       esi, dword ptr [esp + 0x24]
+     00401453  mov       edi, dword ptr [0x8a07f0]
+     00401459  mov       dword ptr [esp + 0x1c], ebx
+     0040145D  cmp       ebp, ebx
+     0040145F  je        0x401486
+     00401461  push      0x3f1
+     00401466  push      esi
+     00401467  call      edi
+     00401469  push      eax
+     0040146A  push      0x3ed
+     0040146F  push      esi
+     00401470  call      edi
+     00401472  push      eax
+     00401473  push      0x3e9
+     00401478  push      esi
+     00401479  call      edi
+     0040147B  push      eax
+     0040147C  push      esi
+     0040147D  mov       ecx, ebp
+     0040147F  call      0x4d12b0
+     00401484  jmp       0x401488
+     00401486  xor       eax, eax
+
+CONTEXT AROUND 0x00401441
+     00401411  add       eax, dword ptr [eax]
+     00401413  add       byte ptr [esi - 0x77], dl
+     00401416  sbb       eax, 0x9ef718
+     0040141B  call      dword ptr [0x8a07f0]
+     00401421  push      ebx
+     00401422  push      eax
+     00401423  call      dword ptr [0x8a07f8]
+     00401429  pop       esi
+     0040142A  pop       ebx
+     0040142B  mov       ecx, dword ptr [esp + 4]
+     0040142F  mov       dword ptr fs:[0], ecx
+     00401436  add       esp, 0x10
+     00401439  ret       
+     0040143A  push      ebp
+     0040143B  push      edi
+     0040143C  push      0xe30
+ >>> 00401441  call      0x514c9e
+     00401446  mov       ebp, eax
+     00401448  add       esp, 4
+     0040144B  mov       dword ptr [esp + 0x10], ebp
+     0040144F  mov       esi, dword ptr [esp + 0x24]
+     00401453  mov       edi, dword ptr [0x8a07f0]
+     00401459  mov       dword ptr [esp + 0x1c], ebx
+     0040145D  cmp       ebp, ebx
+     0040145F  je        0x401486
+     00401461  push      0x3f1
+     00401466  push      esi
+     00401467  call      edi
+     00401469  push      eax
+     0040146A  push      0x3ed
+     0040146F  push      esi
+     00401470  call      edi
+     00401472  push      eax
+     00401473  push      0x3e9
+     00401478  push      esi
+     00401479  call      edi
+     0040147B  push      eax
+     0040147C  push      esi
+     0040147D  mov       ecx, ebp
+     0040147F  call      0x4d12b0
+     00401484  jmp       0x401488
+     00401486  xor       eax, eax
+     00401488  mov       dword ptr [0x9ef718], eax
+     0040148D  mov       edx, dword ptr [eax]
+     0040148F  mov       ecx, eax
+
+CONTEXT AROUND 0x0040147F
+     0040144F  mov       esi, dword ptr [esp + 0x24]
+     00401453  mov       edi, dword ptr [0x8a07f0]
+     00401459  mov       dword ptr [esp + 0x1c], ebx
+     0040145D  cmp       ebp, ebx
+     0040145F  je        0x401486
+     00401461  push      0x3f1
+     00401466  push      esi
+     00401467  call      edi
+     00401469  push      eax
+     0040146A  push      0x3ed
+     0040146F  push      esi
+     00401470  call      edi
+     00401472  push      eax
+     00401473  push      0x3e9
+     00401478  push      esi
+     00401479  call      edi
+     0040147B  push      eax
+     0040147C  push      esi
+     0040147D  mov       ecx, ebp
+ >>> 0040147F  call      0x4d12b0
+     00401484  jmp       0x401488
+     00401486  xor       eax, eax
+     00401488  mov       dword ptr [0x9ef718], eax
+     0040148D  mov       edx, dword ptr [eax]
+     0040148F  mov       ecx, eax
+     00401491  mov       eax, dword ptr [edx + 4]
+     00401494  mov       dword ptr [esp + 0x1c], 0xffffffff
+     0040149C  call      eax
+     0040149E  cmp       eax, 1
+     004014A1  jne       0x4014c0
+     004014A3  push      0x8b1d44
+     004014A8  push      0x3ec
+     004014AD  push      esi
+     004014AE  call      dword ptr [0x8a0800]
+     004014B4  push      0x3ee
+     004014B9  push      esi
+     004014BA  call      edi
+     004014BC  push      1
+     004014BE  jmp       0x4014f3
+     004014C0  mov       ecx, dword ptr [0x9ef718]
+     004014C6  cmp       eax, 0xa
+     004014C9  je        0x4014d8
+     004014CB  mov       edx, dword ptr [ecx]
+
+ALL REFERENCES TO 0x4630 AND 0xE30
+0x0040143C  push      0xe30
+
+============================================================================
+LIMITATIONS
+============================================================================
+A constant's meaning cannot be established from its numeric value alone.
+Call targets and surrounding instructions need separate analysis.
+No executable was run and no package file was modified.
