@@ -1,0 +1,48 @@
+﻿========================================
+PACKAGE: Release_EP9
+Physical DLL count: 0
+========================================
+BugTrap.dll : NOT FOUND IN PACKAGE
+d3dx9_43.dll : NOT FOUND IN PACKAGE
+d3dxof.dll : NOT FOUND IN PACKAGE
+dbghelp.dll : NOT FOUND IN PACKAGE
+ijl15.dll : NOT FOUND IN PACKAGE
+D3DCompiler_43.dll : NOT FOUND IN PACKAGE
+D3dx9d_43.dll : NOT FOUND IN PACKAGE
+tbb.dll : NOT FOUND IN PACKAGE
+tbbmalloc.dll : NOT FOUND IN PACKAGE
+tbbmalloc_proxy.dll : NOT FOUND IN PACKAGE
+
+========================================
+PACKAGE: ranonline_full_v.822
+Physical DLL count: 9
+========================================
+BugTrap.dll : FOUND
+Path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\bugtrap.dll
+Size: 287232
+d3dx9_43.dll : FOUND
+Path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\d3dx9_43.dll
+Size: 1998168
+d3dxof.dll : NOT FOUND IN PACKAGE
+dbghelp.dll : FOUND
+Path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\dbghelp.dll
+Size: 1069584
+ijl15.dll : FOUND
+Path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\ijl15.dll
+Size: 352256
+D3DCompiler_43.dll : FOUND
+Path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\D3DCompiler_43.dll
+Size: 2106216
+D3dx9d_43.dll : FOUND
+Path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\D3dx9d_43.dll
+Size: 2261336
+tbb.dll : FOUND
+Path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\tbb.dll
+Size: 262144
+tbbmalloc.dll : FOUND
+Path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\tbbmalloc.dll
+Size: 123904
+tbbmalloc_proxy.dll : FOUND
+Path: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\tbbmalloc_proxy.dll
+Size: 65024
+
