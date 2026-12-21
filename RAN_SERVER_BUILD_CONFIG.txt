@@ -1,0 +1,701 @@
+﻿===== ServerLogin =====
+<ProjectConfiguration Include="Debug_EP4|Win32">
+<ProjectConfiguration Include="Debug_EP9|Win32">
+<ProjectConfiguration Include="Debug_MEP7|Win32">
+<ProjectConfiguration Include="Release_EP4|Win32">
+<ProjectConfiguration Include="Release_EP9|Win32">
+<ProjectConfiguration Include="Debug_EP6|Win32">
+<ProjectConfiguration Include="Debug_EP7|Win32">
+<ProjectConfiguration Include="Debug|Win32">
+<ProjectConfiguration Include="Release_EP6|Win32">
+<ProjectConfiguration Include="Release_EP7|Win32">
+<ProjectConfiguration Include="Release_MEP7|Win32">
+<ProjectConfiguration Include="Release|Win32">
+<Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_release.props" />
+<Import Project="..\_Props\common_release.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_release.props" />
+<Import Project="..\_Props\common_release.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_release.props" />
+<Import Project="..\_Props\common_release.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_release.props" />
+<Import Project="..\_Props\common_release.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_release.props" />
+<Import Project="..\_Props\common_release.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_debug.props" />
+<Import Project="..\_Props\common_debug.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_debug.props" />
+<Import Project="..\_Props\common_debug.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_debug.props" />
+<Import Project="..\_Props\common_debug.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_debug.props" />
+<Import Project="..\_Props\common_debug.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_debug.props" />
+<Import Project="..\_Props\common_debug.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_release.props" />
+<Import Project="..\_Props\common_release.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_debug.props" />
+<Import Project="..\_Props\common_debug.props" />
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP7|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Debug_MEP7|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP9|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP6|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP4|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP7|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Debug_MEP7|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP9|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP6|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP4|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Release_EP7|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Release_MEP7|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Release_EP9|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Release_EP6|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Release_EP4|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Release_EP7|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Release_MEP7|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Release_EP9|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Release_EP6|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Release_EP4|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+
+===== ServerAgent =====
+<ProjectConfiguration Include="Debug_EP4|Win32">
+<ProjectConfiguration Include="Debug_EP9|Win32">
+<ProjectConfiguration Include="Debug_MEP7|Win32">
+<ProjectConfiguration Include="Release_EP4|Win32">
+<ProjectConfiguration Include="Release_EP9|Win32">
+<ProjectConfiguration Include="Debug_EP6|Win32">
+<ProjectConfiguration Include="Debug_EP7|Win32">
+<ProjectConfiguration Include="Debug|Win32">
+<ProjectConfiguration Include="Release_EP6|Win32">
+<ProjectConfiguration Include="Release_EP7|Win32">
+<ProjectConfiguration Include="Release_MEP7|Win32">
+<ProjectConfiguration Include="Release|Win32">
+<Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_release.props" />
+<Import Project="..\_Props\common_release.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_release.props" />
+<Import Project="..\_Props\common_release.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_release.props" />
+<Import Project="..\_Props\common_release.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_release.props" />
+<Import Project="..\_Props\common_release.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_release.props" />
+<Import Project="..\_Props\common_release.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_debug.props" />
+<Import Project="..\_Props\common_debug.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_debug.props" />
+<Import Project="..\_Props\common_debug.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_debug.props" />
+<Import Project="..\_Props\common_debug.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_debug.props" />
+<Import Project="..\_Props\common_debug.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_debug.props" />
+<Import Project="..\_Props\common_debug.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_release.props" />
+<Import Project="..\_Props\common_release.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_debug.props" />
+<Import Project="..\_Props\common_debug.props" />
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP7|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Debug_MEP7|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP9|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP6|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP4|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP7|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Debug_MEP7|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP9|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP6|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP4|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Release_EP7|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Release_MEP7|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Release_EP9|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Release_EP6|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Release_EP4|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Release_EP7|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Release_MEP7|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Release_EP9|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Release_EP6|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Release_EP4|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+
+===== ServerField =====
+<ProjectConfiguration Include="Debug_EP4|Win32">
+<ProjectConfiguration Include="Debug_EP9|Win32">
+<ProjectConfiguration Include="Debug_MEP7|Win32">
+<ProjectConfiguration Include="Release_EP4|Win32">
+<ProjectConfiguration Include="Release_EP9|Win32">
+<ProjectConfiguration Include="Debug_EP6|Win32">
+<ProjectConfiguration Include="Debug_EP7|Win32">
+<ProjectConfiguration Include="Debug|Win32">
+<ProjectConfiguration Include="Release_EP6|Win32">
+<ProjectConfiguration Include="Release_EP7|Win32">
+<ProjectConfiguration Include="Release_MEP7|Win32">
+<ProjectConfiguration Include="Release|Win32">
+<Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_release.props" />
+<Import Project="..\_Props\common_release.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_release.props" />
+<Import Project="..\_Props\common_release.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_release.props" />
+<Import Project="..\_Props\common_release.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_release.props" />
+<Import Project="..\_Props\common_release.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_release.props" />
+<Import Project="..\_Props\common_release.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_debug.props" />
+<Import Project="..\_Props\common_debug.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_debug.props" />
+<Import Project="..\_Props\common_debug.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_debug.props" />
+<Import Project="..\_Props\common_debug.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_debug.props" />
+<Import Project="..\_Props\common_debug.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_debug.props" />
+<Import Project="..\_Props\common_debug.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_release.props" />
+<Import Project="..\_Props\common_release.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_debug.props" />
+<Import Project="..\_Props\common_debug.props" />
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP7|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Debug_MEP7|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP9|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP6|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP4|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP7|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Debug_MEP7|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP9|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP6|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP4|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Release_EP7|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Release_MEP7|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Release_EP9|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Release_EP6|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Release_EP4|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Release_EP7|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Release_MEP7|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Release_EP9|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Release_EP6|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Release_EP4|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+
+===== ServerSession =====
+<ProjectConfiguration Include="Debug_EP4|Win32">
+<ProjectConfiguration Include="Debug_EP9|Win32">
+<ProjectConfiguration Include="Debug_MEP7|Win32">
+<ProjectConfiguration Include="Release_EP4|Win32">
+<ProjectConfiguration Include="Release_EP9|Win32">
+<ProjectConfiguration Include="Debug_EP6|Win32">
+<ProjectConfiguration Include="Debug_EP7|Win32">
+<ProjectConfiguration Include="Debug|Win32">
+<ProjectConfiguration Include="Release_EP6|Win32">
+<ProjectConfiguration Include="Release_EP7|Win32">
+<ProjectConfiguration Include="Release_MEP7|Win32">
+<ProjectConfiguration Include="Release|Win32">
+<Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_release.props" />
+<Import Project="..\_Props\common_release.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_release.props" />
+<Import Project="..\_Props\common_release.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_release.props" />
+<Import Project="..\_Props\common_release.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_release.props" />
+<Import Project="..\_Props\common_release.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_release.props" />
+<Import Project="..\_Props\common_release.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_debug.props" />
+<Import Project="..\_Props\common_debug.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_debug.props" />
+<Import Project="..\_Props\common_debug.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_debug.props" />
+<Import Project="..\_Props\common_debug.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_debug.props" />
+<Import Project="..\_Props\common_debug.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_debug.props" />
+<Import Project="..\_Props\common_debug.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_release.props" />
+<Import Project="..\_Props\common_release.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_debug.props" />
+<Import Project="..\_Props\common_debug.props" />
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP7|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Debug_MEP7|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP9|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP6|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP4|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP7|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Debug_MEP7|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP9|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP6|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP4|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Release_EP7|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Release_MEP7|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Release_EP9|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Release_EP6|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Release_EP4|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Release_EP7|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Release_MEP7|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Release_EP9|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Release_EP6|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Release_EP4|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+
+===== ServerManager =====
+<ProjectConfiguration Include="Debug_EP4|Win32">
+<ProjectConfiguration Include="Debug_EP9|Win32">
+<ProjectConfiguration Include="Debug_MEP7|Win32">
+<ProjectConfiguration Include="Release_EP4|Win32">
+<ProjectConfiguration Include="Release_EP9|Win32">
+<ProjectConfiguration Include="Debug_EP6|Win32">
+<ProjectConfiguration Include="Debug_EP7|Win32">
+<ProjectConfiguration Include="Debug|Win32">
+<ProjectConfiguration Include="Release_EP6|Win32">
+<ProjectConfiguration Include="Release_EP7|Win32">
+<ProjectConfiguration Include="Release_MEP7|Win32">
+<ProjectConfiguration Include="Release|Win32">
+<Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<ConfigurationType>Application</ConfigurationType>
+<Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_release.props" />
+<Import Project="..\_Props\common_release.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_release.props" />
+<Import Project="..\_Props\common_release.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_release.props" />
+<Import Project="..\_Props\common_release.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_release.props" />
+<Import Project="..\_Props\common_release.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_release.props" />
+<Import Project="..\_Props\common_release.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_debug.props" />
+<Import Project="..\_Props\common_debug.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_debug.props" />
+<Import Project="..\_Props\common_debug.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_debug.props" />
+<Import Project="..\_Props\common_debug.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_debug.props" />
+<Import Project="..\_Props\common_debug.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_debug.props" />
+<Import Project="..\_Props\common_debug.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_release.props" />
+<Import Project="..\_Props\common_release.props" />
+<Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+<Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+<Import Project="..\_Props\link_debug.props" />
+<Import Project="..\_Props\common_debug.props" />
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP7|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Debug_MEP7|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP9|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP6|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP4|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP7|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Debug_MEP7|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP9|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP6|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Debug_EP4|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Release_EP7|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Release_MEP7|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Release_EP9|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Release_EP6|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<OutDir Condition="'$(Configuration)|$(Platform)'=='Release_EP4|Win32'">$(SolutionDir)_Bin\$(Configuration)\</OutDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Release_EP7|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Release_MEP7|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Release_EP9|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Release_EP6|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<IntDir Condition="'$(Configuration)|$(Platform)'=='Release_EP4|Win32'">$(SolutionDir)_Build\$(Configuration)\$(ProjectName)\</IntDir>
+<RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+<AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+<Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+
+===== PROPERTY SHEET: common_debug.props =====
+<AdditionalIncludeDirectories>..\_Include;$(SolutionDir)_Build\$(Configuration)\Lib_Import\;..\..\RanSDK\BugTrap;..\..\RanSDK\DirectX\Include;..\..\RanSDK\ZLib\Source;..\..\RanSDK\OggVorbis\Include;..\..\RanSDK\LZO\lzo\include;..\..\RanSDK\LZO\lzo;..\..\RanSDK\Boost;..\..\RanSDK\LuaPlus\src;..\..\RanSDK\libcpuid\libcpuid;..\..\RanSDK\ETC\Include\;..\..\RanSDK\Freetype\Include\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+
+===== PROPERTY SHEET: common_release.props =====
+<AdditionalIncludeDirectories>..\_Include;$(SolutionDir)_Build\$(Configuration)\Lib_Import\;..\..\RanSDK\BugTrap;..\..\RanSDK\DirectX\Include;..\..\RanSDK\ZLib\Source;..\..\RanSDK\OggVorbis\Include;..\..\RanSDK\LZO\lzo\include;..\..\RanSDK\LZO\lzo;..\..\RanSDK\Boost;..\..\RanSDK\LuaPlus\src;..\..\RanSDK\libcpuid\libcpuid;..\..\RanSDK\ETC\Include\;..\..\RanSDK\Freetype\Include\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+
+===== PROPERTY SHEET: lib_debug.props =====
+
+===== PROPERTY SHEET: lib_release.props =====
+
+===== PROPERTY SHEET: link_debug.props =====
+<AdditionalDependencies>winmm.lib;imm32.lib;DbgHelp.Lib;version.lib;../_Library/ggsrvlib.lib;../_Library/ijl15.lib;../../RanSDK/DirectX/Lib/dsound.lib;../../RanSDK/DirectX/Lib/dinput8.lib;../../RanSDK/DirectX/Lib/dxerr.lib;../../RanSDK/DirectX/Lib/d3dx9.lib;../../RanSDK/DirectX/Lib/d3d9.lib;../../RanSDK/DirectX/Lib/d3dxof.lib;../../RanSDK/DirectX/Lib/dxguid.lib;../../RanSDK/ETC/lib32/fci.lib;../../RanSDK/ETC/lib32/fdi.lib;../../RanSDK/_Bin/Debug/BugTrap.lib;../../RanSDK/_Lib/Debug/libogg_static.lib;../../RanSDK/_Lib/Debug/libvorbis_static.lib;../../RanSDK/_Lib/Debug/libvorbisfile_static.lib;../../RanSDK/_Lib/Debug/lzolib.lib;../../RanSDK/_Lib/Debug/zlibstatic.lib;../../RanSDK/_Lib/Debug/luaplus.lib;../../RanSDK/_Lib/Debug/libcpuid.lib;../../RanSDK/_Lib/Debug/freetype.lib;../../RanSDK/Boost/Lib32/libboost_filesystem-vc100-mt-sgd-x32-1_70.lib;../../RanSDK/Boost/Lib32/libboost_chrono-vc100-mt-sgd-x32-1_70.lib;%(AdditionalDependencies)</AdditionalDependencies>
+
+===== PROPERTY SHEET: link_release.props =====
+<AdditionalDependencies>winmm.lib;imm32.lib;DbgHelp.Lib;version.lib;../_Library/ggsrvlib.lib;../_Library/ijl15.lib;../../RanSDK/DirectX/Lib/dsound.lib;../../RanSDK/DirectX/Lib/dinput8.lib;../../RanSDK/DirectX/Lib/dxerr.lib;../../RanSDK/DirectX/Lib/d3dx9.lib;../../RanSDK/DirectX/Lib/d3d9.lib;../../RanSDK/DirectX/Lib/d3dxof.lib;../../RanSDK/DirectX/Lib/dxguid.lib;../../RanSDK/ETC/lib32/fci.lib;../../RanSDK/ETC/lib32/fdi.lib;../../RanSDK/_Bin/Release/BugTrap.lib;../../RanSDK/_Lib/Release/libogg_static.lib;../../RanSDK/_Lib/Release/libvorbis_static.lib;../../RanSDK/_Lib/Release/libvorbisfile_static.lib;../../RanSDK/_Lib/Release/lzolib.lib;../../RanSDK/_Lib/Release/zlibstatic.lib;../../RanSDK/_Lib/Release/luaplus.lib;../../RanSDK/_Lib/Release/libcpuid.lib;../../RanSDK/_Lib/Release/freetype.lib;../../RanSDK/Boost/Lib32/libboost_filesystem-vc100-mt-s-x32-1_70.lib;../../RanSDK/Boost/Lib32/libboost_chrono-vc100-mt-s-x32-1_70.lib;%(AdditionalDependencies)</AdditionalDependencies>
+
