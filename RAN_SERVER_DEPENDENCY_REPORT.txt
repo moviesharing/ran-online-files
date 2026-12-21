@@ -1,0 +1,318 @@
+﻿==================================================
+PACKAGE: Release_EP9
+==================================================
+
+----------------------------------------
+EXE: ServerLogin.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\ServerLogin.exe
+SIZE: 3716096
+ARCHITECTURE: x86 (32-bit)
+FILE VERSION: 1.0.0.1
+PRODUCT VERSION: 1.0.0.1
+SHA256: 4F93DEE0B2DE97B67533DD2B76180C892DA861F39D554F3A05A2B2F5F9FECAA6
+IMPORTED DLLS:
+  ADVAPI32.dll
+  BugTrap.dll
+  COMCTL32.dll
+  COMDLG32.dll
+  d3dx9_43.dll
+  GDI32.dll
+  gdiplus.dll
+  IMM32.dll
+  KERNEL32.dll
+  MSIMG32.dll
+  ODBC32.dll
+  ole32.dll
+  OLEACC.dll
+  OLEAUT32.dll
+  SHELL32.dll
+  SHLWAPI.dll
+  USER32.dll
+  WINMM.dll
+  WINSPOOL.DRV
+  WS2_32.dll
+
+----------------------------------------
+EXE: ServerAgent.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\ServerAgent.exe
+SIZE: 5981696
+ARCHITECTURE: x86 (32-bit)
+FILE VERSION: 1.0.0.1
+PRODUCT VERSION: 1.0.0.1
+SHA256: 12E0C9E9203D0650C9621CEACC5B5C04C17C2CF64564A28AF97221528B2E8228
+IMPORTED DLLS:
+  ADVAPI32.dll
+  BugTrap.dll
+  COMCTL32.dll
+  COMDLG32.dll
+  d3dx9_43.dll
+  d3dxof.dll
+  dbghelp.dll
+  GDI32.dll
+  gdiplus.dll
+  IMM32.dll
+  KERNEL32.dll
+  MSIMG32.dll
+  ODBC32.dll
+  ole32.dll
+  OLEACC.dll
+  OLEAUT32.dll
+  PSAPI.DLL
+  SHELL32.dll
+  SHLWAPI.dll
+  USER32.dll
+  VERSION.dll
+  WININET.dll
+  WINMM.dll
+  WINSPOOL.DRV
+  WS2_32.dll
+
+----------------------------------------
+EXE: ServerField.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\ServerField.exe
+SIZE: 6275072
+ARCHITECTURE: x86 (32-bit)
+FILE VERSION: 1.0.0.1
+PRODUCT VERSION: 1.0.0.1
+SHA256: B3EECC2B51AF591D275E1E30366AEECEC372A60C8985EAB07305B297C78F911B
+IMPORTED DLLS:
+  ADVAPI32.dll
+  BugTrap.dll
+  COMCTL32.dll
+  COMDLG32.dll
+  d3dx9_43.dll
+  d3dxof.dll
+  dbghelp.dll
+  GDI32.dll
+  gdiplus.dll
+  IMM32.dll
+  KERNEL32.dll
+  MSIMG32.dll
+  ODBC32.dll
+  ole32.dll
+  OLEACC.dll
+  OLEAUT32.dll
+  SHELL32.dll
+  SHLWAPI.dll
+  USER32.dll
+  VERSION.dll
+  WINMM.dll
+  WINSPOOL.DRV
+  WS2_32.dll
+
+----------------------------------------
+EXE: ServerSession.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\ServerSession.exe
+SIZE: 3721216
+ARCHITECTURE: x86 (32-bit)
+FILE VERSION: 1.0.0.1
+PRODUCT VERSION: 1.0.0.1
+SHA256: E71AB7C56D98FEE2F648F10B3C5A784315ED08CA6920C29A713529EA50FFA461
+IMPORTED DLLS:
+  ADVAPI32.dll
+  BugTrap.dll
+  COMCTL32.dll
+  COMDLG32.dll
+  d3dx9_43.dll
+  GDI32.dll
+  gdiplus.dll
+  IMM32.dll
+  KERNEL32.dll
+  MSIMG32.dll
+  ODBC32.dll
+  ole32.dll
+  OLEACC.dll
+  OLEAUT32.dll
+  SHELL32.dll
+  SHLWAPI.dll
+  USER32.dll
+  WINMM.dll
+  WINSPOOL.DRV
+  WS2_32.dll
+
+----------------------------------------
+EXE: ServerManager.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Release_EP9\ServerManager.exe
+SIZE: 1653760
+ARCHITECTURE: x86 (32-bit)
+FILE VERSION: 1.0.0.1
+PRODUCT VERSION: 1.0.0.1
+SHA256: 22D436828EC358262CFBC022684FFD198260B30323DB9CC44399D96E0E06E51F
+IMPORTED DLLS:
+  ADVAPI32.dll
+  COMCTL32.dll
+  COMDLG32.dll
+  GDI32.dll
+  gdiplus.dll
+  IMM32.dll
+  KERNEL32.dll
+  MSIMG32.dll
+  ole32.dll
+  OLEACC.dll
+  OLEAUT32.dll
+  oledlg.dll
+  SHELL32.dll
+  SHLWAPI.dll
+  USER32.dll
+  WINMM.dll
+  WINSPOOL.DRV
+  WS2_32.dll
+==================================================
+PACKAGE: ranonline_full_v.822
+==================================================
+
+----------------------------------------
+EXE: ServerLogin.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\ServerLogin.exe
+SIZE: 3708928
+ARCHITECTURE: x86 (32-bit)
+FILE VERSION: 1.0.0.1
+PRODUCT VERSION: 1.0.0.1
+SHA256: 01F1DD18C9B4193F330C2A5E5F721CFE5727921BEA08EEA45C5A6A7BD5A24487
+IMPORTED DLLS:
+  ADVAPI32.dll
+  BugTrap.dll
+  COMCTL32.dll
+  COMDLG32.dll
+  d3dx9_43.dll
+  GDI32.dll
+  gdiplus.dll
+  IMM32.dll
+  KERNEL32.dll
+  MSIMG32.dll
+  ODBC32.dll
+  ole32.dll
+  OLEACC.dll
+  OLEAUT32.dll
+  SHELL32.dll
+  SHLWAPI.dll
+  USER32.dll
+  WINMM.dll
+  WINSPOOL.DRV
+  WS2_32.dll
+
+----------------------------------------
+EXE: ServerAgent.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\ServerAgent.exe
+SIZE: 5973504
+ARCHITECTURE: x86 (32-bit)
+FILE VERSION: 1.0.0.1
+PRODUCT VERSION: 1.0.0.1
+SHA256: 8407CE79C8D2FF636DE235FD9C1E1E1A307F773168CB61EFB298394163CB8331
+IMPORTED DLLS:
+  ADVAPI32.dll
+  BugTrap.dll
+  COMCTL32.dll
+  COMDLG32.dll
+  d3dx9_43.dll
+  d3dxof.dll
+  dbghelp.dll
+  GDI32.dll
+  gdiplus.dll
+  IMM32.dll
+  KERNEL32.dll
+  MSIMG32.dll
+  ODBC32.dll
+  ole32.dll
+  OLEACC.dll
+  OLEAUT32.dll
+  PSAPI.DLL
+  SHELL32.dll
+  SHLWAPI.dll
+  USER32.dll
+  VERSION.dll
+  WININET.dll
+  WINMM.dll
+  WINSPOOL.DRV
+  WS2_32.dll
+
+----------------------------------------
+EXE: ServerField.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\ServerField.exe
+SIZE: 6268928
+ARCHITECTURE: x86 (32-bit)
+FILE VERSION: 1.0.0.1
+PRODUCT VERSION: 1.0.0.1
+SHA256: AF0FCE358C22FF2DFE7B5433B8E34FA0FEBE80EC11C4A0281D9DCE08E43A1766
+IMPORTED DLLS:
+  ADVAPI32.dll
+  BugTrap.dll
+  COMCTL32.dll
+  COMDLG32.dll
+  d3dx9_43.dll
+  d3dxof.dll
+  dbghelp.dll
+  GDI32.dll
+  gdiplus.dll
+  IMM32.dll
+  KERNEL32.dll
+  MSIMG32.dll
+  ODBC32.dll
+  ole32.dll
+  OLEACC.dll
+  OLEAUT32.dll
+  SHELL32.dll
+  SHLWAPI.dll
+  USER32.dll
+  VERSION.dll
+  WINMM.dll
+  WINSPOOL.DRV
+  WS2_32.dll
+
+----------------------------------------
+EXE: ServerSession.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\ServerSession.exe
+SIZE: 3714048
+ARCHITECTURE: x86 (32-bit)
+FILE VERSION: 1.0.0.1
+PRODUCT VERSION: 1.0.0.1
+SHA256: 2B649D41963E7BE2C2E64268F1B45902FF3E89357B1D5CD02586E831ED4F0399
+IMPORTED DLLS:
+  ADVAPI32.dll
+  BugTrap.dll
+  COMCTL32.dll
+  COMDLG32.dll
+  d3dx9_43.dll
+  GDI32.dll
+  gdiplus.dll
+  IMM32.dll
+  KERNEL32.dll
+  MSIMG32.dll
+  ODBC32.dll
+  ole32.dll
+  OLEACC.dll
+  OLEAUT32.dll
+  SHELL32.dll
+  SHLWAPI.dll
+  USER32.dll
+  WINMM.dll
+  WINSPOOL.DRV
+  WS2_32.dll
+
+----------------------------------------
+EXE: ServerManager.exe
+PATH: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\ranonline_full_v.822\ranonline_full_v.822\ServerManager.exe
+SIZE: 1656832
+ARCHITECTURE: x86 (32-bit)
+FILE VERSION: 1.0.0.1
+PRODUCT VERSION: 1.0.0.1
+SHA256: 6B67D4DC07CBF353EB33B476848C06AA9B26BCE33557B22273CC03C1A0C280C6
+IMPORTED DLLS:
+  ADVAPI32.dll
+  COMCTL32.dll
+  COMDLG32.dll
+  GDI32.dll
+  gdiplus.dll
+  IMM32.dll
+  KERNEL32.dll
+  MSIMG32.dll
+  ole32.dll
+  OLEACC.dll
+  OLEAUT32.dll
+  oledlg.dll
+  SHELL32.dll
+  SHLWAPI.dll
+  USER32.dll
+  WINMM.dll
+  WINSPOOL.DRV
+  WS2_32.dll
