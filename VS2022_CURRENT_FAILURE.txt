@@ -1,0 +1,105 @@
+﻿LATEST VISUAL STUDIO INSTALLER ERRORS
+Generated: 12/21/2026 16:52:00
+
+FILE: dd_BackgroundDownload_20261221152120.log
+DATE: 12/21/2026 15:23:59
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+[2880:0020][2026-12-21T15:23:32] Warning: Failed to get existing dependents for package Microsoft.WebView2,version=148.0.3967.54,productarch=neutral,machinearch=x64. Error - Requested registry access is not allowed.
+[2880:0020][2026-12-21T15:23:32] Warning: Failed to get existing dependents for package Microsoft.VisualCpp.Redist.14,version=14.52.37029,chip=x86. Error - Requested registry access is not allowed.
+[2880:0020][2026-12-21T15:23:32] Warning: Failed to get existing dependents for package Microsoft.VisualCpp.Redist.14,version=14.52.37029,chip=x64. Error - Requested registry access is not allowed.
+[2880:0020][2026-12-21T15:23:35] Warning: Failed to get existing dependents for package Microsoft.WebView2,version=148.0.3967.54,productarch=neutral,machinearch=x64. Error - Requested registry access is not allowed.
+[2880:0020][2026-12-21T15:23:35] Warning: Failed to get existing dependents for package Microsoft.VisualCpp.Redist.14,version=14.52.37029,chip=x86. Error - Requested registry access is not allowed.
+[2880:0020][2026-12-21T15:23:35] Warning: Failed to get existing dependents for package Microsoft.VisualCpp.Redist.14,version=14.52.37029,chip=x64. Error - Requested registry access is not allowed.
+[2880:0020][2026-12-21T15:23:36] Package: Microsoft.VisualStudio.ErrorList,version=18.7.72.30074,productarch=neutral, CurrentState: Superseded, RequestedState: Absent, DetectionState: Present, PlannedAction: Uninstall.
+[2880:0020][2026-12-21T15:23:36] Package: Microsoft.VisualStudio.ErrorList,version=18.13.67.37623,productarch=neutral,sdk=18.0, CurrentState: Absent, RequestedState: Present, DetectionState: Absent, PlannedAction: Install.
+[2880:001a][2026-12-21T15:23:37] BEGIN: Downloading package "Microsoft.VisualStudio.ErrorList,version=18.13.67.37623,productarch=neutral,sdk=18.0"
+[2880:001a][2026-12-21T15:23:37] END: Downloading package "Microsoft.VisualStudio.ErrorList,version=18.13.67.37623,productarch=neutral,sdk=18.0"
+
+FILE: dd_BackgroundDownload_20261221152120_result_Success.log
+DATE: 12/21/2026 15:23:59
+No matching errors.
+
+FILE: dd_BackgroundDownload_20261221152120_00_setup.log
+DATE: 12/21/2026 15:23:59
+[2880:0020][2026-12-21T15:23:32] Warning: Failed to get existing dependents for package Microsoft.WebView2,version=148.0.3967.54,productarch=neutral,machinearch=x64. Error - Requested registry access is not allowed.
+[2880:0020][2026-12-21T15:23:32] Warning: Failed to get existing dependents for package Microsoft.VisualCpp.Redist.14,version=14.52.37029,chip=x86. Error - Requested registry access is not allowed.
+[2880:0020][2026-12-21T15:23:32] Warning: Failed to get existing dependents for package Microsoft.VisualCpp.Redist.14,version=14.52.37029,chip=x64. Error - Requested registry access is not allowed.
+[2880:0020][2026-12-21T15:23:35] Warning: Failed to get existing dependents for package Microsoft.WebView2,version=148.0.3967.54,productarch=neutral,machinearch=x64. Error - Requested registry access is not allowed.
+[2880:0020][2026-12-21T15:23:35] Warning: Failed to get existing dependents for package Microsoft.VisualCpp.Redist.14,version=14.52.37029,chip=x86. Error - Requested registry access is not allowed.
+[2880:0020][2026-12-21T15:23:35] Warning: Failed to get existing dependents for package Microsoft.VisualCpp.Redist.14,version=14.52.37029,chip=x64. Error - Requested registry access is not allowed.
+[2880:0020][2026-12-21T15:23:36] Package: Microsoft.VisualStudio.ErrorList,version=18.7.72.30074,productarch=neutral, CurrentState: Superseded, RequestedState: Absent, DetectionState: Present, PlannedAction: Uninstall.
+[2880:0020][2026-12-21T15:23:36] Package: Microsoft.VisualStudio.ErrorList,version=18.13.67.37623,productarch=neutral,sdk=18.0, CurrentState: Absent, RequestedState: Present, DetectionState: Absent, PlannedAction: Install.
+[2880:001a][2026-12-21T15:23:37] BEGIN: Downloading package "Microsoft.VisualStudio.ErrorList,version=18.13.67.37623,productarch=neutral,sdk=18.0"
+[2880:001a][2026-12-21T15:23:37] END: Downloading package "Microsoft.VisualStudio.ErrorList,version=18.13.67.37623,productarch=neutral,sdk=18.0"
+
+FILE: dd_BackgroundDownload_20261221152120_00_setup_errors.log
+DATE: 12/21/2026 15:23:25
+No matching errors.
+
+FILE: dd_BackgroundDownload_20261221122119.log
+DATE: 12/21/2026 12:21:50
+[0804:0017][2026-12-21T12:21:22] WmiValidatorResult: Failure
+[0804:0017][2026-12-21T12:21:22] Telemetry property VS.SetupEngine.HasFunctionalWmiProvider : Failure
+[0804:0017][2026-12-21T12:21:22] Precheck: Failure in checking if the drive exists: Value cannot be null.
+[0804:0020][2026-12-21T12:21:33] Warning: Failed to get existing dependents for package Microsoft.WebView2,version=148.0.3967.54,productarch=neutral,machinearch=x64. Error - Requested registry access is not allowed.
+[0804:0020][2026-12-21T12:21:33] Warning: Failed to get existing dependents for package Microsoft.VisualCpp.Redist.14,version=14.52.37029,chip=x86. Error - Requested registry access is not allowed.
+[0804:0020][2026-12-21T12:21:33] Warning: Failed to get existing dependents for package Microsoft.VisualCpp.Redist.14,version=14.52.37029,chip=x64. Error - Requested registry access is not allowed.
+[0804:0020][2026-12-21T12:21:36] Warning: Failed to get existing dependents for package Microsoft.WebView2,version=148.0.3967.54,productarch=neutral,machinearch=x64. Error - Requested registry access is not allowed.
+[0804:0020][2026-12-21T12:21:37] Warning: Failed to get existing dependents for package Microsoft.VisualCpp.Redist.14,version=14.52.37029,chip=x86. Error - Requested registry access is not allowed.
+[0804:0020][2026-12-21T12:21:37] Warning: Failed to get existing dependents for package Microsoft.VisualCpp.Redist.14,version=14.52.37029,chip=x64. Error - Requested registry access is not allowed.
+[0804:0020][2026-12-21T12:21:37] Package: Microsoft.VisualStudio.ErrorList,version=18.7.72.30074,productarch=neutral, CurrentState: Superseded, RequestedState: Absent, DetectionState: Present, PlannedAction: Uninstall.
+[0804:0020][2026-12-21T12:21:37] Package: Microsoft.VisualStudio.ErrorList,version=18.13.67.37623,productarch=neutral,sdk=18.0, CurrentState: Absent, RequestedState: Present, DetectionState: Absent, PlannedAction: Install.
+[0804:0025][2026-12-21T12:21:38] BEGIN: Downloading package "Microsoft.VisualStudio.ErrorList,version=18.13.67.37623,productarch=neutral,sdk=18.0"
+[0804:0025][2026-12-21T12:21:38] END: Downloading package "Microsoft.VisualStudio.ErrorList,version=18.13.67.37623,productarch=neutral,sdk=18.0"
+
+FILE: dd_BackgroundDownload_20261221122119_result_Success.log
+DATE: 12/21/2026 12:21:50
+No matching errors.
+
+FILE: dd_BackgroundDownload_20261221122119_00_setup.log
+DATE: 12/21/2026 12:21:50
+[0804:0020][2026-12-21T12:21:33] Warning: Failed to get existing dependents for package Microsoft.WebView2,version=148.0.3967.54,productarch=neutral,machinearch=x64. Error - Requested registry access is not allowed.
+[0804:0020][2026-12-21T12:21:33] Warning: Failed to get existing dependents for package Microsoft.VisualCpp.Redist.14,version=14.52.37029,chip=x86. Error - Requested registry access is not allowed.
+[0804:0020][2026-12-21T12:21:33] Warning: Failed to get existing dependents for package Microsoft.VisualCpp.Redist.14,version=14.52.37029,chip=x64. Error - Requested registry access is not allowed.
+[0804:0020][2026-12-21T12:21:36] Warning: Failed to get existing dependents for package Microsoft.WebView2,version=148.0.3967.54,productarch=neutral,machinearch=x64. Error - Requested registry access is not allowed.
+[0804:0020][2026-12-21T12:21:37] Warning: Failed to get existing dependents for package Microsoft.VisualCpp.Redist.14,version=14.52.37029,chip=x86. Error - Requested registry access is not allowed.
+[0804:0020][2026-12-21T12:21:37] Warning: Failed to get existing dependents for package Microsoft.VisualCpp.Redist.14,version=14.52.37029,chip=x64. Error - Requested registry access is not allowed.
+[0804:0020][2026-12-21T12:21:37] Package: Microsoft.VisualStudio.ErrorList,version=18.7.72.30074,productarch=neutral, CurrentState: Superseded, RequestedState: Absent, DetectionState: Present, PlannedAction: Uninstall.
+[0804:0020][2026-12-21T12:21:37] Package: Microsoft.VisualStudio.ErrorList,version=18.13.67.37623,productarch=neutral,sdk=18.0, CurrentState: Absent, RequestedState: Present, DetectionState: Absent, PlannedAction: Install.
+[0804:0025][2026-12-21T12:21:38] BEGIN: Downloading package "Microsoft.VisualStudio.ErrorList,version=18.13.67.37623,productarch=neutral,sdk=18.0"
+[0804:0025][2026-12-21T12:21:38] END: Downloading package "Microsoft.VisualStudio.ErrorList,version=18.13.67.37623,productarch=neutral,sdk=18.0"
+
+FILE: dd_BackgroundDownload_20261221122119_00_setup_errors.log
+DATE: 12/21/2026 12:21:24
+No matching errors.
+
+FILE: dd_installer_20261218154427.log
+DATE: 12/18/2026 16:03:48
+[39f0:000d][2026-12-18T15:44:55] Showing error: You are about to uninstall the following product:  
+[39f0:000e][2026-12-18T15:44:58] Authenticode verification returned 0x00000000 for path: C:\Program Files (x86)\Microsoft Visual Studio\Installer\setup.exe.
+[39f0:0005][2026-12-18T15:45:29] Error 0x80131500: Failed to deserialize instance state: An instance of the product cannot be loaded. You can uninstall the product, or visit https://aka.ms/vs/cleanup for more help with this issue.
+[39f0:0005][2026-12-18T15:45:29] Error 0x80004003: Failed to read instance b17d64ca
+[39f0:001b][2026-12-18T15:45:29] Showing error: The install operation failed.
+
+FILE: dd_installer_elevated_20261218154457.log
+DATE: 12/18/2026 15:45:29
+[2d44:0001][2026-12-18T15:44:57] Parsed command line options: elevate --activityId e9163d74-1c84-40c2-9b44-4a8b1f41663e --handle 2229816 --locale en-US --pid 14832 --pipeName cc59d2f4bc11469dae9c7880cc7871bf --serializedSession "{\"TelemetryLevel\":null,\"IsOptedIn\":true,\"HostName\":\"Default\",\"AppInsightsInstrumentationKey\":\"f144292e-e3b2-4011-ac90-20e5c03fbce5\",\"AsimovInstrumentationKey\":\"AIF-312cbd79-9dbb-4c48-a7da-3cc2a931cb70\",\"CollectorApiKey\":\"f3e86b4023cc43f0be495508d51f588a-f70d0e59-0fb0-4473-9f19-b4024cc340be-7296\",\"AppId\":1000,\"UserId\":\"7394cd74-8813-4786-b648-c524ae557fa1\",\"Id\":\"749f9443-ab96-4c56-b355-ce7348377080\",\"ProcessStartTime\":639331946677122918,\"SkuName\":null,\"VSExeVersion\":null,\"BucketFiltersToEnableWatsonForFaults\":[{\"AdditionalProperties\":[],\"Id\":\"a02930d9-c607-41c3-8698-0fd9196735a5\",\"WatsonEventType\":\"VisualStudioNonFatalErrors2\",\"BucketParameterFilters\":[null,null,\"(?i)vs\\.setup.*\",null,null,null,null,null,null,null]},{\"AdditionalProperties\":[],\"Id\":\"64a13603-6d89-42e4-a299-13f77e5ad306\",\"WatsonEventType\":\"VisualStudioNonFatalErrors2\",\"BucketParameterFilters\":[null,null,\"(?i)vs\\.willow.*\",null,null,null,null,null,null,null]}],\"BucketFiltersToAddDumpsToFaults\":[]}"
+[2d44:0001][2026-12-18T15:44:58] Authenticode verification returned 0x00000000 for path: C:\Program Files (x86)\Microsoft Visual Studio\Installer\setup.exe.
+[2d44:0005][2026-12-18T15:44:59] Command line: "C:\Program Files (x86)\Microsoft Visual Studio\Installer\setup.exe" elevate --activityId e9163d74-1c84-40c2-9b44-4a8b1f41663e --handle 2229816 --locale en-US --pid 14832 --pipeName cc59d2f4bc11469dae9c7880cc7871bf --serializedSession "{\"TelemetryLevel\":null,\"IsOptedIn\":true,\"HostName\":\"Default\",\"AppInsightsInstrumentationKey\":\"f144292e-e3b2-4011-ac90-20e5c03fbce5\",\"AsimovInstrumentationKey\":\"AIF-312cbd79-9dbb-4c48-a7da-3cc2a931cb70\",\"CollectorApiKey\":\"f3e86b4023cc43f0be495508d51f588a-f70d0e59-0fb0-4473-9f19-b4024cc340be-7296\",\"AppId\":1000,\"UserId\":\"7394cd74-8813-4786-b648-c524ae557fa1\",\"Id\":\"749f9443-ab96-4c56-b355-ce7348377080\",\"ProcessStartTime\":639331946677122918,\"SkuName\":null,\"VSExeVersion\":null,\"BucketFiltersToEnableWatsonForFaults\":[{\"AdditionalProperties\":[],\"Id\":\"a02930d9-c607-41c3-8698-0fd9196735a5\",\"WatsonEventType\":\"VisualStudioNonFatalErrors2\",\"BucketParameterFilters\":[null,null,\"(?i)vs\\.setup.*\",null,null,null,null,null,null,null]},{\"AdditionalProperties\":[],\"Id\":\"64a13603-6d89-42e4-a299-13f77e5ad306\",\"WatsonEventType\":\"VisualStudioNonFatalErrors2\",\"BucketParameterFilters\":[null,null,\"(?i)vs\\.willow.*\",null,null,null,null,null,null,null]}],\"BucketFiltersToAddDumpsToFaults\":[]}"
+[2d44:0005][2026-12-18T15:45:15] Package: Microsoft.VisualStudio.ErrorList,version=18.13.67.37623,productarch=neutral,sdk=18.0, CurrentState: Absent, RequestedState: Absent, DetectionState: Absent, PlannedAction: None.
+[2d44:0005][2026-12-18T15:45:20] Error: Package 'Microsoft.VisualStudio.Debugger.JustInTime.Msi,version=18.9.11925.268,chip=x64,machinearch=x64' failed to uninstall. MSI ProductCode: {6C1EDC0A-E71D-44D2-821C-213A5CD15498}, Properties:  REBOOT=ReallySuppress ARPSYSTEMCOMPONENT=1  IGNOREDEPENDENCIES=ALL , Return code: 1612, Details: The installation source for this product is not available. Verify that the source exists and that you can access it., Signature: PackageId=Microsoft.VisualStudio.Debugger.JustInTime.Msi;PackageAction=uninstall;ReturnCode=1612
+[2d44:0005][2026-12-18T15:45:20] Adding Install Log to Watson=C:\Users\jphabskhalifa.Jphabs\AppData\Local\Temp\dd_setup_20261218154459_errors.log
+[2d44:0005][2026-12-18T15:45:20] Error: Package 'Microsoft.VisualStudio.Debugger.ImmersiveActivateHelper.Msi,version=18.9.11925.268' failed to uninstall. MSI ProductCode: {BE00F49A-2FA1-46E6-B30F-A2653BF7CD75}, Properties:  REBOOT=ReallySuppress ARPSYSTEMCOMPONENT=1  IGNOREDEPENDENCIES=ALL , Return code: 1612, Details: The installation source for this product is not available. Verify that the source exists and that you can access it., Signature: PackageId=Microsoft.VisualStudio.Debugger.ImmersiveActivateHelper.Msi;PackageAction=uninstall;ReturnCode=1612
+[2d44:0005][2026-12-18T15:45:20] Adding Install Log to Watson=C:\Users\jphabskhalifa.Jphabs\AppData\Local\Temp\dd_setup_20261218154459_errors.log
+[2d44:0005][2026-12-18T15:45:28] BEGIN: Removing package 'Microsoft.VisualStudio.ErrorList,version=18.13.67.37623,productarch=neutral,sdk=18.0' from cache
+[2d44:0005][2026-12-18T15:45:28] END: Removing package 'Microsoft.VisualStudio.ErrorList,version=18.13.67.37623,productarch=neutral,sdk=18.0' from cache
+[2d44:0005][2026-12-18T15:45:29] Error 0x643: Engine threw an exception that is not being rethrown: Package 'Microsoft.VisualStudio.Debugger.JustInTime.Msi' failed to install;Package 'Microsoft.VisualStudio.Debugger.ImmersiveActivateHelper.Msi' failed to install
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+
