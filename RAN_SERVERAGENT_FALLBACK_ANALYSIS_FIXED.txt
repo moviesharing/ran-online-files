@@ -1,0 +1,206 @@
+SERVERAGENT FALLBACK FUNCTION ANALYSIS
+Read-only inspection. No package files modified.
+
+=====================================================================================
+PACKAGE: Release_EP9
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Check Later - Broken (Review)\Release_EP9\ServerAgent.exe
+IMAGE BASE: 0x00400000
+CONSTANT: 0x4630 (17968)
+
+--- FALLBACK FUNCTION ---
+VA: 0x006100F1 | RVA: 0x002100F1
+006100F1  mov      edi, edi
+006100F3  push     ebp
+006100F4  mov      ebp, esp
+006100F6  push     ebx
+006100F7  mov      ebx, dword ptr [ebp + 8]
+006100FA  cmp      ebx, -0x20
+006100FD  ja       0x61016e
+006100FF  push     esi
+00610100  push     edi
+00610101  cmp      dword ptr [0x2a31dd8], 0
+00610108  jne      0x610122
+0061010A  call     0x617172
+0061010F  push     0x1e
+00610111  call     0x616fc3
+00610116  push     0xff
+0061011B  call     0x610996
+00610120  pop      ecx
+00610121  pop      ecx
+00610122  test     ebx, ebx
+00610124  je       0x61012a
+00610126  mov      eax, ebx
+00610128  jmp      0x61012d
+0061012A  xor      eax, eax
+0061012C  inc      eax
+0061012D  push     eax
+0061012E  push     0
+00610130  push     dword ptr [0x2a31dd8]
+00610136  call     dword ptr [0x8a2428]
+0061013C  mov      edi, eax
+0061013E  test     edi, edi
+00610140  jne      0x610168
+00610142  push     0xc
+00610144  pop      esi
+00610145  cmp      dword ptr [0x2a31ffc], eax
+0061014B  je       0x61015a
+0061014D  push     ebx
+0061014E  call     0x621c1a
+00610153  pop      ecx
+00610154  test     eax, eax
+00610156  jne      0x610101
+00610158  jmp      0x610161
+0061015A  call     0x60beee
+0061015F  mov      dword ptr [eax], esi
+00610161  call     0x60beee
+00610166  mov      dword ptr [eax], esi
+00610168  mov      eax, edi
+0061016A  pop      edi
+0061016B  pop      esi
+0061016C  jmp      0x610182
+0061016E  push     ebx
+0061016F  call     0x621c1a
+00610174  pop      ecx
+00610175  call     0x60beee
+0061017A  mov      dword ptr [eax], 0xc
+00610180  xor      eax, eax
+00610182  pop      ebx
+00610183  pop      ebp
+00610184  ret      
+
+--- CALLSITE CONTEXT ---
+Target instruction: 0x00401481
+     00401461  push     ebx
+     00401462  push     eax
+     00401463  call     dword ptr [0x8a27f4]
+     00401469  pop      esi
+     0040146A  pop      ebx
+     0040146B  mov      ecx, dword ptr [esp + 4]
+     0040146F  mov      dword ptr fs:[0], ecx
+     00401476  add      esp, 0x10
+     00401479  ret      
+     0040147A  push     ebp
+     0040147B  push     edi
+     0040147C  push     0x4630
+ >>> 00401481  call     0x515dbe
+     00401486  mov      ebp, eax
+     00401488  add      esp, 4
+     0040148B  mov      dword ptr [esp + 0x10], ebp
+     0040148F  mov      esi, dword ptr [esp + 0x24]
+     00401493  mov      edi, dword ptr [0x8a27ec]
+     00401499  mov      dword ptr [esp + 0x1c], ebx
+     0040149D  cmp      ebp, ebx
+     0040149F  je       0x4014c6
+     004014A1  push     0x3f1
+     004014A6  push     esi
+     004014A7  call     edi
+     004014A9  push     eax
+
+--- DIRECT CALL/JMP REFERENCES TO 0x006100F1 ---
+No direct references found.
+
+--- FALLBACK SECTION ---
+SECTION: .text
+EXECUTABLE: True
+
+=====================================================================================
+PACKAGE: v.822
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\TEST MODE RAN\Developer Side\Compiled Server and Dev Tools\ranonline_full_v.822\ranonline_full_v.822\ServerAgent.exe
+IMAGE BASE: 0x00400000
+CONSTANT: 0xE30 (3632)
+
+--- FALLBACK FUNCTION ---
+VA: 0x0060F7A1 | RVA: 0x0020F7A1
+0060F7A1  mov      edi, edi
+0060F7A3  push     ebp
+0060F7A4  mov      ebp, esp
+0060F7A6  push     ebx
+0060F7A7  mov      ebx, dword ptr [ebp + 8]
+0060F7AA  cmp      ebx, -0x20
+0060F7AD  ja       0x60f81e
+0060F7AF  push     esi
+0060F7B0  push     edi
+0060F7B1  cmp      dword ptr [0x2a30410], 0
+0060F7B8  jne      0x60f7d2
+0060F7BA  call     0x616885
+0060F7BF  push     0x1e
+0060F7C1  call     0x6166d6
+0060F7C6  push     0xff
+0060F7CB  call     0x610046
+0060F7D0  pop      ecx
+0060F7D1  pop      ecx
+0060F7D2  test     ebx, ebx
+0060F7D4  je       0x60f7da
+0060F7D6  mov      eax, ebx
+0060F7D8  jmp      0x60f7dd
+0060F7DA  xor      eax, eax
+0060F7DC  inc      eax
+0060F7DD  push     eax
+0060F7DE  push     0
+0060F7E0  push     dword ptr [0x2a30410]
+0060F7E6  call     dword ptr [0x8a042c]
+0060F7EC  mov      edi, eax
+0060F7EE  test     edi, edi
+0060F7F0  jne      0x60f818
+0060F7F2  push     0xc
+0060F7F4  pop      esi
+0060F7F5  cmp      dword ptr [0x2a30634], eax
+0060F7FB  je       0x60f80a
+0060F7FD  push     ebx
+0060F7FE  call     0x6213cc
+0060F803  pop      ecx
+0060F804  test     eax, eax
+0060F806  jne      0x60f7b1
+0060F808  jmp      0x60f811
+0060F80A  call     0x60b59e
+0060F80F  mov      dword ptr [eax], esi
+0060F811  call     0x60b59e
+0060F816  mov      dword ptr [eax], esi
+0060F818  mov      eax, edi
+0060F81A  pop      edi
+0060F81B  pop      esi
+0060F81C  jmp      0x60f832
+0060F81E  push     ebx
+0060F81F  call     0x6213cc
+0060F824  pop      ecx
+0060F825  call     0x60b59e
+0060F82A  mov      dword ptr [eax], 0xc
+0060F830  xor      eax, eax
+0060F832  pop      ebx
+0060F833  pop      ebp
+0060F834  ret      
+
+--- CALLSITE CONTEXT ---
+Target instruction: 0x00401441
+     00401421  push     ebx
+     00401422  push     eax
+     00401423  call     dword ptr [0x8a07f8]
+     00401429  pop      esi
+     0040142A  pop      ebx
+     0040142B  mov      ecx, dword ptr [esp + 4]
+     0040142F  mov      dword ptr fs:[0], ecx
+     00401436  add      esp, 0x10
+     00401439  ret      
+     0040143A  push     ebp
+     0040143B  push     edi
+     0040143C  push     0xe30
+ >>> 00401441  call     0x514c9e
+     00401446  mov      ebp, eax
+     00401448  add      esp, 4
+     0040144B  mov      dword ptr [esp + 0x10], ebp
+     0040144F  mov      esi, dword ptr [esp + 0x24]
+     00401453  mov      edi, dword ptr [0x8a07f0]
+     00401459  mov      dword ptr [esp + 0x1c], ebx
+     0040145D  cmp      ebp, ebx
+     0040145F  je       0x401486
+     00401461  push     0x3f1
+     00401466  push     esi
+     00401467  call     edi
+     00401469  push     eax
+
+--- DIRECT CALL/JMP REFERENCES TO 0x0060F7A1 ---
+No direct references found.
+
+--- FALLBACK SECTION ---
+SECTION: .text
+EXECUTABLE: True
