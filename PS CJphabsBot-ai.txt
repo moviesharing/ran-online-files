@@ -1,0 +1,1799 @@
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> $ErrorActionPreference = "Stop"
+PS C:\JphabsBot-ai> Set-Location "C:\JphabsBot-ai"
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> Write-Host "`n========== STEP 8 AUDIT: PROJECT INVENTORY ==========" -ForegroundColor Cyan
+
+========== STEP 8 AUDIT: PROJECT INVENTORY ==========
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> Get-ChildItem "src\jphabsbot" -Recurse -File |
+>>     Select-Object -ExpandProperty FullName
+C:\JphabsBot-ai\src\jphabsbot\config.py
+C:\JphabsBot-ai\src\jphabsbot\legal.py
+C:\JphabsBot-ai\src\jphabsbot\logging_config.py
+C:\JphabsBot-ai\src\jphabsbot\main.py
+C:\JphabsBot-ai\src\jphabsbot\__init__.py
+C:\JphabsBot-ai\src\jphabsbot\api\routes.py
+C:\JphabsBot-ai\src\jphabsbot\api\__init__.py
+C:\JphabsBot-ai\src\jphabsbot\api\__pycache__\routes.cpython-313.pyc
+C:\JphabsBot-ai\src\jphabsbot\api\__pycache__\__init__.cpython-313.pyc
+C:\JphabsBot-ai\src\jphabsbot\database\backup.py
+C:\JphabsBot-ai\src\jphabsbot\database\connection.py
+C:\JphabsBot-ai\src\jphabsbot\database\models.py
+C:\JphabsBot-ai\src\jphabsbot\database\models.py.stage2d6-cycle-validation.bak
+C:\JphabsBot-ai\src\jphabsbot\database\recovery.py
+C:\JphabsBot-ai\src\jphabsbot\database\__init__.py
+C:\JphabsBot-ai\src\jphabsbot\database\migrations\runner.py
+C:\JphabsBot-ai\src\jphabsbot\database\migrations\__init__.py
+C:\JphabsBot-ai\src\jphabsbot\database\migrations\market\001_initial.sql
+C:\JphabsBot-ai\src\jphabsbot\database\migrations\practice\001_initial.sql
+C:\JphabsBot-ai\src\jphabsbot\database\migrations\system\001_initial.sql
+C:\JphabsBot-ai\src\jphabsbot\database\migrations\__pycache__\runner.cpython-313.pyc
+C:\JphabsBot-ai\src\jphabsbot\database\migrations\__pycache__\__init__.cpython-313.pyc
+C:\JphabsBot-ai\src\jphabsbot\database\repositories\core.py
+C:\JphabsBot-ai\src\jphabsbot\database\repositories\core.py.stage2d6.bak
+C:\JphabsBot-ai\src\jphabsbot\database\repositories\__init__.py
+C:\JphabsBot-ai\src\jphabsbot\database\repositories\__pycache__\core.cpython-313.pyc
+C:\JphabsBot-ai\src\jphabsbot\database\repositories\__pycache__\__init__.cpython-313.pyc
+C:\JphabsBot-ai\src\jphabsbot\database\__pycache__\backup.cpython-313.pyc
+C:\JphabsBot-ai\src\jphabsbot\database\__pycache__\connection.cpython-313.pyc
+C:\JphabsBot-ai\src\jphabsbot\database\__pycache__\models.cpython-313.pyc
+C:\JphabsBot-ai\src\jphabsbot\database\__pycache__\recovery.cpython-313.pyc
+C:\JphabsBot-ai\src\jphabsbot\database\__pycache__\__init__.cpython-313.pyc
+C:\JphabsBot-ai\src\jphabsbot\market_data\mt5_connector.py
+C:\JphabsBot-ai\src\jphabsbot\market_data\real_mt5_adapter.py
+C:\JphabsBot-ai\src\jphabsbot\market_data\runtime_login.py
+C:\JphabsBot-ai\src\jphabsbot\market_data\__init__.py
+C:\JphabsBot-ai\src\jphabsbot\market_data\__pycache__\mt5_connector.cpython-313.pyc
+C:\JphabsBot-ai\src\jphabsbot\market_data\__pycache__\real_mt5_adapter.cpython-313.pyc
+C:\JphabsBot-ai\src\jphabsbot\market_data\__pycache__\runtime_login.cpython-313.pyc
+C:\JphabsBot-ai\src\jphabsbot\market_data\__pycache__\__init__.cpython-313.pyc
+C:\JphabsBot-ai\src\jphabsbot\__pycache__\config.cpython-313.pyc
+C:\JphabsBot-ai\src\jphabsbot\__pycache__\legal.cpython-313.pyc
+C:\JphabsBot-ai\src\jphabsbot\__pycache__\logging_config.cpython-313.pyc
+C:\JphabsBot-ai\src\jphabsbot\__pycache__\main.cpython-313.pyc
+C:\JphabsBot-ai\src\jphabsbot\__pycache__\__init__.cpython-313.pyc
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> Write-Host "`n========== MARKET DATA MODULES ==========" -ForegroundColor Cyan
+
+========== MARKET DATA MODULES ==========
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> Get-ChildItem "src\jphabsbot\market_data" -Recurse -File -Filter "*.py" |
+>>     ForEach-Object {
+>>         Write-Host "`n--- $($_.FullName) ---" -ForegroundColor Yellow
+>>         Get-Content $_.FullName
+>>     }
+
+--- C:\JphabsBot-ai\src\jphabsbot\market_data\mt5_connector.py ---
+"""Isolated, explicitly controlled, read-only MT5 connector foundation.
+
+This module deliberately does not import or initialize the MetaTrader5 package.
+A real adapter will be added only after the offline connector is approved.
+"""
+
+from dataclasses import dataclass
+import math
+from typing import Protocol
+
+
+EXPECTED_MT5_SERVER = "XMGlobal-MT5 6"
+EXPECTED_MT5_CURRENCY = "USD"
+
+ALLOWED_SYMBOLS = frozenset({
+    "EURUSD",
+    "GBPUSD",
+    "GOLD#",
+})
+
+
+@dataclass(frozen=True)
+class AccountIdentity:
+    login: int
+    server: str
+    currency: str
+
+
+@dataclass(frozen=True)
+class ValidatedMarketTick:
+    symbol: str
+    bid: float
+    ask: float
+    time: int
+
+
+class MT5ReadOnlyAdapter(Protocol):
+    """Only the read operations required by this connector."""
+
+    def initialize(self) -> bool:
+        ...
+
+    def shutdown(self) -> None:
+        ...
+
+    def account_info(self) -> object | None:
+        ...
+
+    def symbol_info_tick(self, symbol: str) -> object | None:
+        ...
+
+
+class MT5ReadOnlyConnector:
+    """Verifies broker identity and exposes validated market reads."""
+
+    def __init__(
+        self,
+        adapter: MT5ReadOnlyAdapter,
+        expected_login: int,
+    ) -> None:
+        if type(expected_login) is not int or expected_login <= 0:
+            raise ValueError("A valid expected MT5 login is required.")
+
+        self._adapter = adapter
+        self._expected_login = expected_login
+        self._connected = False
+
+    @property
+    def connected(self) -> bool:
+        return self._connected
+
+    def _shutdown_safely(self) -> None:
+        """Attempt cleanup without replacing the original failure."""
+        try:
+            self._adapter.shutdown()
+        except Exception:
+            pass
+
+    @staticmethod
+    def _read_identity(account: object) -> AccountIdentity:
+        login = getattr(account, "login", None)
+        server = getattr(account, "server", None)
+        currency = getattr(account, "currency", None)
+
+        if type(login) is not int or login <= 0:
+            raise ValueError("MT5 account login has an invalid type or value.")
+
+        if type(server) is not str or not server.strip():
+            raise ValueError("MT5 account server is invalid.")
+
+        if type(currency) is not str or not currency.strip():
+            raise ValueError("MT5 account currency is invalid.")
+
+        return AccountIdentity(
+            login=login,
+            server=server,
+            currency=currency,
+        )
+
+    @staticmethod
+    def _validate_tick(symbol: str, tick: object) -> ValidatedMarketTick:
+        bid = getattr(tick, "bid", None)
+        ask = getattr(tick, "ask", None)
+        timestamp = getattr(tick, "time", None)
+
+        if type(bid) not in (int, float) or not math.isfinite(bid):
+            raise ValueError("MT5 tick bid is invalid.")
+
+        if type(ask) not in (int, float) or not math.isfinite(ask):
+            raise ValueError("MT5 tick ask is invalid.")
+
+        if bid <= 0 or ask <= 0:
+            raise ValueError("MT5 tick prices must be positive.")
+
+        if ask < bid:
+            raise ValueError("MT5 tick ask cannot be below bid.")
+
+        if type(timestamp) is not int or timestamp <= 0:
+            raise ValueError("MT5 tick timestamp is invalid.")
+
+        return ValidatedMarketTick(
+            symbol=symbol,
+            bid=float(bid),
+            ask=float(ask),
+            time=timestamp,
+        )
+
+    def connect(self) -> AccountIdentity:
+        if self._connected:
+            raise RuntimeError("Connector is already connected.")
+
+        try:
+            if self._adapter.initialize() is not True:
+                raise ConnectionError("MT5 initialization failed.")
+
+            account = self._adapter.account_info()
+
+            if account is None:
+                raise ConnectionError("MT5 account information is unavailable.")
+
+            identity = self._read_identity(account)
+
+            if identity.login != self._expected_login:
+                raise PermissionError("MT5 account identity verification failed.")
+
+            if identity.server != EXPECTED_MT5_SERVER:
+                raise PermissionError("MT5 server verification failed.")
+
+            if identity.currency != EXPECTED_MT5_CURRENCY:
+                raise PermissionError("MT5 account currency verification failed.")
+
+            self._connected = True
+            return identity
+
+        except Exception:
+            self._connected = False
+            self._shutdown_safely()
+            raise
+
+    def get_tick(self, symbol: str) -> ValidatedMarketTick:
+        if not self._connected:
+            raise ConnectionError("MT5 connector is not connected.")
+
+        if type(symbol) is not str or symbol not in ALLOWED_SYMBOLS:
+            raise ValueError("Symbol is not in the approved market-data allowlist.")
+
+        try:
+            tick = self._adapter.symbol_info_tick(symbol)
+
+            if tick is None:
+                raise ConnectionError("Market tick is unavailable.")
+
+            return self._validate_tick(symbol, tick)
+
+        except Exception:
+            self._connected = False
+            self._shutdown_safely()
+            raise
+
+    def disconnect(self) -> None:
+        if not self._connected:
+            return
+
+        self._connected = False
+        self._adapter.shutdown()
+
+--- C:\JphabsBot-ai\src\jphabsbot\market_data\real_mt5_adapter.py ---
+"""Lazy, read-only adapter for the MetaTrader5 Python package.
+
+This adapter does not authenticate, switch accounts, or place trades.
+It initializes the selected terminal and exposes only read operations.
+"""
+
+import importlib
+from pathlib import Path
+from types import ModuleType
+
+
+DEFAULT_MT5_TERMINAL_PATH = Path(
+    r"C:\Program Files\MetaTrader 5\terminal64.exe"
+)
+
+ALLOWED_SYMBOLS = frozenset({"EURUSD", "GBPUSD", "GOLD#"})
+
+
+class RealMT5ReadOnlyAdapter:
+    """Real MT5 implementation of the read-only adapter protocol."""
+
+    def __init__(
+        self,
+        terminal_path: str | Path = DEFAULT_MT5_TERMINAL_PATH,
+    ) -> None:
+        self._terminal_path = Path(terminal_path)
+        self._mt5: ModuleType | None = None
+        self._initialized = False
+
+    @property
+    def initialized(self) -> bool:
+        return self._initialized
+
+    def initialize(self) -> bool:
+        if self._initialized:
+            raise RuntimeError("MT5 adapter is already initialized.")
+
+        if not self._terminal_path.is_file():
+            raise FileNotFoundError("Configured MT5 terminal executable was not found.")
+
+        module = importlib.import_module("MetaTrader5")
+        self._mt5 = module
+
+        try:
+            result = module.initialize(path=str(self._terminal_path))
+        except Exception:
+            try:
+                module.shutdown()
+            except Exception:
+                pass
+            self._mt5 = None
+            self._initialized = False
+            raise
+
+        if result is not True:
+            try:
+                module.shutdown()
+            except Exception:
+                pass
+            self._mt5 = None
+            self._initialized = False
+            return False
+
+        self._initialized = True
+        return True
+
+    def _require_initialized(self) -> ModuleType:
+        if not self._initialized or self._mt5 is None:
+            raise ConnectionError("MT5 adapter is not initialized.")
+        return self._mt5
+
+    def account_info(self) -> object | None:
+        module = self._require_initialized()
+        return module.account_info()
+
+    def symbol_info_tick(self, symbol: str) -> object | None:
+        if type(symbol) is not str or symbol not in ALLOWED_SYMBOLS:
+            raise ValueError("Symbol is not permitted by the MT5 read-only adapter.")
+
+        module = self._require_initialized()
+        return module.symbol_info_tick(symbol)
+
+    def shutdown(self) -> None:
+        if not self._initialized or self._mt5 is None:
+            return
+
+        module = self._mt5
+        self._initialized = False
+        self._mt5 = None
+        module.shutdown()
+
+--- C:\JphabsBot-ai\src\jphabsbot\market_data\runtime_login.py ---
+"""Secure, non-persistent local input for the expected MT5 login."""
+
+import getpass
+import warnings
+
+
+def read_expected_login(
+    prompt: str = "Enter expected MT5 account login (input hidden): ",
+) -> int:
+    """Read and validate an MT5 login without echoing or persisting it."""
+    if type(prompt) is not str or not prompt.strip():
+        raise ValueError("A valid hidden-input prompt is required.")
+
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", getpass.GetPassWarning)
+            value = getpass.getpass(prompt)
+    except getpass.GetPassWarning:
+        raise RuntimeError(
+            "Hidden terminal input is unavailable; visible input is not permitted."
+        ) from None
+
+    if type(value) is not str:
+        raise ValueError("MT5 login input must be numeric.")
+
+    value = value.strip()
+
+    if not value or not value.isascii() or not value.isdigit():
+        raise ValueError("MT5 login must contain ASCII digits only.")
+
+    login = int(value)
+
+    if login <= 0:
+        raise ValueError("MT5 login must be a positive integer.")
+
+    return login
+
+--- C:\JphabsBot-ai\src\jphabsbot\market_data\__init__.py ---
+"""Market data connectors and services."""
+
+from .real_mt5_adapter import RealMT5ReadOnlyAdapter
+
+from .mt5_connector import (
+    ALLOWED_SYMBOLS,
+    EXPECTED_MT5_CURRENCY,
+    EXPECTED_MT5_SERVER,
+    AccountIdentity,
+    MT5ReadOnlyAdapter,
+    MT5ReadOnlyConnector,
+)
+
+__all__ = [
+    "ALLOWED_SYMBOLS",
+    "EXPECTED_MT5_CURRENCY",
+    "EXPECTED_MT5_SERVER",
+    "AccountIdentity",
+    "MT5ReadOnlyAdapter",
+    "MT5ReadOnlyConnector",
+    "RealMT5ReadOnlyAdapter",
+]
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> Write-Host "`n========== DATABASE FILE INVENTORY ==========" -ForegroundColor Cyan
+
+========== DATABASE FILE INVENTORY ==========
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> Get-ChildItem "src\jphabsbot\database" -Recurse -File |
+>>     Select-Object -ExpandProperty FullName
+C:\JphabsBot-ai\src\jphabsbot\database\backup.py
+C:\JphabsBot-ai\src\jphabsbot\database\connection.py
+C:\JphabsBot-ai\src\jphabsbot\database\models.py
+C:\JphabsBot-ai\src\jphabsbot\database\models.py.stage2d6-cycle-validation.bak
+C:\JphabsBot-ai\src\jphabsbot\database\recovery.py
+C:\JphabsBot-ai\src\jphabsbot\database\__init__.py
+C:\JphabsBot-ai\src\jphabsbot\database\migrations\runner.py
+C:\JphabsBot-ai\src\jphabsbot\database\migrations\__init__.py
+C:\JphabsBot-ai\src\jphabsbot\database\migrations\market\001_initial.sql
+C:\JphabsBot-ai\src\jphabsbot\database\migrations\practice\001_initial.sql
+C:\JphabsBot-ai\src\jphabsbot\database\migrations\system\001_initial.sql
+C:\JphabsBot-ai\src\jphabsbot\database\migrations\__pycache__\runner.cpython-313.pyc
+C:\JphabsBot-ai\src\jphabsbot\database\migrations\__pycache__\__init__.cpython-313.pyc
+C:\JphabsBot-ai\src\jphabsbot\database\repositories\core.py
+C:\JphabsBot-ai\src\jphabsbot\database\repositories\core.py.stage2d6.bak
+C:\JphabsBot-ai\src\jphabsbot\database\repositories\__init__.py
+C:\JphabsBot-ai\src\jphabsbot\database\repositories\__pycache__\core.cpython-313.pyc
+C:\JphabsBot-ai\src\jphabsbot\database\repositories\__pycache__\__init__.cpython-313.pyc
+C:\JphabsBot-ai\src\jphabsbot\database\__pycache__\backup.cpython-313.pyc
+C:\JphabsBot-ai\src\jphabsbot\database\__pycache__\connection.cpython-313.pyc
+C:\JphabsBot-ai\src\jphabsbot\database\__pycache__\models.cpython-313.pyc
+C:\JphabsBot-ai\src\jphabsbot\database\__pycache__\recovery.cpython-313.pyc
+C:\JphabsBot-ai\src\jphabsbot\database\__pycache__\__init__.cpython-313.pyc
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> Write-Host "`n========== DATABASE MODEL REFERENCES ==========" -ForegroundColor Cyan
+
+========== DATABASE MODEL REFERENCES ==========
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> Get-ChildItem "src\jphabsbot\database" -Recurse -File -Filter "*.py" |
+>>     Select-String -Pattern "class MarketTick|class MarketCandle|class MarketSnapshot|class Symbol|captured_at_ms|process_boot_id"
+
+src\jphabsbot\database\models.py:24:class Symbol(DatabaseModel):
+src\jphabsbot\database\models.py:46:class MarketTick(DatabaseModel):
+src\jphabsbot\database\models.py:65:class MarketCandle(DatabaseModel):
+src\jphabsbot\database\models.py:97:class MarketSnapshot(DatabaseModel):
+src\jphabsbot\database\models.py:99:    captured_at_ms: int = Field(ge=0)
+src\jphabsbot\database\models.py:100:    process_boot_id: str = Field(min_length=1)
+src\jphabsbot\database\models.py:214:    process_boot_id: str = Field(min_length=1)
+src\jphabsbot\database\repositories\core.py:125:class SymbolRepository:
+src\jphabsbot\database\repositories\core.py:161:class MarketTickRepository:
+src\jphabsbot\database\repositories\core.py:197:class MarketCandleRepository:
+src\jphabsbot\database\repositories\core.py:266:class MarketSnapshotRepository:
+src\jphabsbot\database\repositories\core.py:272:            "snapshot_id, captured_at_ms, process_boot_id, "
+src\jphabsbot\database\repositories\core.py:278:            item.captured_at_ms,
+src\jphabsbot\database\repositories\core.py:279:            item.process_boot_id,
+src\jphabsbot\database\repositories\core.py:322:                cycle_id, process_boot_id, started_at_ms,
+src\jphabsbot\database\repositories\core.py:328:                item.cycle_id, item.process_boot_id,
+item.started_at_ms,
+
+
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> Write-Host "`n========== REPOSITORY REFERENCES ==========" -ForegroundColor Cyan
+
+========== REPOSITORY REFERENCES ==========
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> Get-ChildItem "src\jphabsbot\database" -Recurse -File -Filter "*.py" |
+>>     Select-String -Pattern "class MarketTickRepository|class MarketCandleRepository|class MarketSnapshotRepository|def insert|def create|def get_latest|def list"
+
+src\jphabsbot\database\backup.py:61:def create_backup(
+src\jphabsbot\database\repositories\core.py:129:    def create(self, item: Symbol) -> Symbol:
+src\jphabsbot\database\repositories\core.py:161:class MarketTickRepository:
+src\jphabsbot\database\repositories\core.py:165:    def create(self, item: MarketTick) -> MarketTick:
+src\jphabsbot\database\repositories\core.py:197:class MarketCandleRepository:
+src\jphabsbot\database\repositories\core.py:201:    def create(self, item: MarketCandle) -> MarketCandle:
+src\jphabsbot\database\repositories\core.py:266:class MarketSnapshotRepository:
+src\jphabsbot\database\repositories\core.py:270:    def create(self, item: MarketSnapshot) -> MarketSnapshot:
+src\jphabsbot\database\repositories\core.py:316:    def create(self, item: AnalysisCycle) -> AnalysisCycle:
+src\jphabsbot\database\repositories\core.py:381:    def create(self, item: TradeProposal) -> TradeProposal:
+src\jphabsbot\database\repositories\core.py:419:    def create(self, item: RiskDecision) -> RiskDecision:
+src\jphabsbot\database\repositories\core.py:455:    def create(self, item: VirtualAccount) -> VirtualAccount:
+src\jphabsbot\database\repositories\core.py:515:    def create(self, item: VirtualOrder) -> VirtualOrder:
+
+
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> Write-Host "`n========== DATABASE MIGRATIONS ==========" -ForegroundColor Cyan
+
+========== DATABASE MIGRATIONS ==========
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> Get-ChildItem "src\jphabsbot" -Recurse -File |
+>>     Where-Object { $_.FullName -match "migration|schema" } |
+>>     ForEach-Object {
+>>         Write-Host "`n--- $($_.FullName) ---" -ForegroundColor Yellow
+>>         Get-Content $_.FullName
+>>     }
+
+--- C:\JphabsBot-ai\src\jphabsbot\database\migrations\runner.py ---
+from __future__ import annotations
+
+import hashlib
+import sqlite3
+from pathlib import Path
+
+from jphabsbot.database import DatabaseName, DatabaseManager
+
+
+MIGRATION_DIRECTORIES = {
+    DatabaseName.MARKET: "market",
+    DatabaseName.PRACTICE: "practice",
+    DatabaseName.SYSTEM: "system",
+}
+def _migration_statements(sql: str) -> list[str]:
+    """Split SQL safely, including multi-statement trigger definitions."""
+    statements = []
+    buffer = ""
+
+    for line in sql.splitlines():
+        buffer += line + "\n"
+
+        if sqlite3.complete_statement(buffer):
+            statement = buffer.strip()
+
+            if statement:
+                statements.append(statement)
+
+            buffer = ""
+
+    if buffer.strip():
+        raise ValueError("Incomplete SQL statement in migration.")
+
+    return statements
+
+
+def _migration_files(database_name: DatabaseName) -> list[Path]:
+    directory_name = MIGRATION_DIRECTORIES.get(database_name)
+
+    if directory_name is None:
+        raise ValueError("Unknown database migration directory.")
+
+    directory = Path(__file__).parent / directory_name
+
+    if not directory.is_dir():
+        raise FileNotFoundError(
+            f"Migration directory does not exist: {directory}"
+        )
+
+    files = sorted(directory.glob("[0-9][0-9][0-9]_*.sql"))
+
+    versions = [path.name[:3] for path in files]
+
+    if len(versions) != len(set(versions)):
+        raise ValueError("Duplicate migration versions detected.")
+
+    return files
+
+
+def apply_migrations(
+    manager: DatabaseManager,
+    database_name: DatabaseName,
+) -> list[str]:
+    """Apply verified migrations to an already initialized database."""
+    applied_now = []
+    files = _migration_files(database_name)
+
+    with manager.transaction(database_name) as connection:
+        connection.execute(
+            """
+            CREATE TABLE IF NOT EXISTS schema_migrations (
+                version TEXT PRIMARY KEY,
+                filename TEXT NOT NULL,
+                checksum TEXT NOT NULL,
+                applied_at_utc TEXT NOT NULL
+                    DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+            )
+            """
+        )
+
+        existing = {
+            row["version"]: row
+            for row in connection.execute(
+                "SELECT version, filename, checksum FROM schema_migrations"
+            ).fetchall()
+        }
+
+        known_versions = set()
+
+        for path in files:
+            version = path.name[:3]
+            known_versions.add(version)
+
+            raw_sql = path.read_bytes()
+            checksum = hashlib.sha256(raw_sql).hexdigest()
+            sql = raw_sql.decode("utf-8")
+
+            if version in existing:
+                record = existing[version]
+
+                if (
+                    record["filename"] != path.name
+                    or record["checksum"] != checksum
+                ):
+                    raise RuntimeError(
+                        f"Migration history mismatch for {path.name}. "
+                        "Applied migrations must never be modified."
+                    )
+
+                continue
+
+            for statement in _migration_statements(sql):
+                connection.execute(statement)
+
+            connection.execute(
+                """
+                INSERT INTO schema_migrations
+                    (version, filename, checksum)
+                VALUES (?, ?, ?)
+                """,
+                (version, path.name, checksum),
+            )
+
+            applied_now.append(path.name)
+
+        unknown_applied = set(existing) - known_versions
+
+        if unknown_applied:
+            raise RuntimeError(
+                "Database contains migration versions missing from source: "
+                + ", ".join(sorted(unknown_applied))
+            )
+
+    return applied_now
+
+
+def verify_migrations(
+    manager: DatabaseManager,
+    database_name: DatabaseName,
+) -> bool:
+    """Verify recorded migration checksums without changing the database."""
+    files = _migration_files(database_name)
+
+    with manager.connection(database_name) as connection:
+        table = connection.execute(
+            """
+            SELECT name FROM sqlite_master
+            WHERE type = 'table' AND name = 'schema_migrations'
+            """
+        ).fetchone()
+
+        if table is None:
+            return False
+
+        records = {
+            row["version"]: row
+            for row in connection.execute(
+                "SELECT version, filename, checksum FROM schema_migrations"
+            ).fetchall()
+        }
+
+    if len(records) != len(files):
+        return False
+
+    for path in files:
+        version = path.name[:3]
+        record = records.get(version)
+
+        if record is None or record["filename"] != path.name:
+            return False
+
+        checksum = hashlib.sha256(
+            path.read_bytes()
+        ).hexdigest()
+
+        if record["checksum"] != checksum:
+            return False
+
+    return True
+
+--- C:\JphabsBot-ai\src\jphabsbot\database\migrations\__init__.py ---
+
+--- C:\JphabsBot-ai\src\jphabsbot\database\migrations\market\001_initial.sql ---
+CREATE TABLE symbols (
+    symbol TEXT PRIMARY KEY,
+    broker TEXT NOT NULL,
+    base_currency TEXT,
+    quote_currency TEXT,
+    digits INTEGER NOT NULL CHECK (digits BETWEEN 0 AND 12),
+    price_scale INTEGER NOT NULL CHECK (price_scale > 0),
+    point_scaled INTEGER NOT NULL CHECK (point_scaled > 0),
+    contract_size_scaled INTEGER NOT NULL CHECK (contract_size_scaled > 0),
+    volume_min_units INTEGER NOT NULL CHECK (volume_min_units > 0),
+    volume_step_units INTEGER NOT NULL CHECK (volume_step_units > 0),
+    volume_max_units INTEGER NOT NULL CHECK (volume_max_units >= volume_min_units),
+    enabled INTEGER NOT NULL DEFAULT 1 CHECK (enabled IN (0, 1)),
+    updated_at_ms INTEGER NOT NULL CHECK (updated_at_ms >= 0)
+);
+
+CREATE TABLE market_ticks (
+    tick_id INTEGER PRIMARY KEY,
+    symbol TEXT NOT NULL REFERENCES symbols(symbol),
+    timestamp_ms INTEGER NOT NULL CHECK (timestamp_ms >= 0),
+    received_at_ms INTEGER NOT NULL CHECK (received_at_ms >= 0),
+    bid_scaled INTEGER NOT NULL CHECK (bid_scaled > 0),
+    ask_scaled INTEGER NOT NULL CHECK (ask_scaled > 0),
+    last_scaled INTEGER,
+    volume_scaled INTEGER CHECK (volume_scaled IS NULL OR volume_scaled >= 0),
+    flags INTEGER NOT NULL DEFAULT 0,
+    source_event_id TEXT UNIQUE,
+    CHECK (ask_scaled >= bid_scaled)
+);
+
+CREATE INDEX idx_market_ticks_symbol_time
+ON market_ticks(symbol, timestamp_ms DESC);
+
+CREATE TABLE market_candles (
+    candle_id INTEGER PRIMARY KEY,
+    symbol TEXT NOT NULL REFERENCES symbols(symbol),
+    timeframe TEXT NOT NULL,
+    open_time_ms INTEGER NOT NULL CHECK (open_time_ms >= 0),
+    close_time_ms INTEGER NOT NULL CHECK (close_time_ms > open_time_ms),
+    open_scaled INTEGER NOT NULL CHECK (open_scaled > 0),
+    high_scaled INTEGER NOT NULL CHECK (high_scaled > 0),
+    low_scaled INTEGER NOT NULL CHECK (low_scaled > 0),
+    close_scaled INTEGER NOT NULL CHECK (close_scaled > 0),
+    tick_volume INTEGER NOT NULL DEFAULT 0 CHECK (tick_volume >= 0),
+    spread_points INTEGER CHECK (spread_points IS NULL OR spread_points >= 0),
+    real_volume INTEGER CHECK (real_volume IS NULL OR real_volume >= 0),
+    source TEXT NOT NULL,
+    UNIQUE(symbol, timeframe, open_time_ms),
+    CHECK (high_scaled >= open_scaled AND high_scaled >= close_scaled),
+    CHECK (low_scaled <= open_scaled AND low_scaled <= close_scaled),
+    CHECK (high_scaled >= low_scaled)
+);
+
+CREATE INDEX idx_market_candles_lookup
+ON market_candles(symbol, timeframe, open_time_ms DESC);
+
+CREATE TABLE market_snapshots (
+    snapshot_id TEXT PRIMARY KEY,
+    captured_at_ms INTEGER NOT NULL CHECK (captured_at_ms >= 0),
+    process_boot_id TEXT NOT NULL,
+    source TEXT NOT NULL,
+    quality_status TEXT NOT NULL
+        CHECK (quality_status IN ('valid', 'degraded', 'rejected')),
+    snapshot_data_json TEXT NOT NULL CHECK (json_valid(snapshot_data_json)),
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+
+CREATE INDEX idx_market_snapshots_time
+ON market_snapshots(captured_at_ms DESC);
+
+CREATE TABLE data_quality_logs (
+    quality_log_id INTEGER PRIMARY KEY,
+    symbol TEXT,
+    detected_at_ms INTEGER NOT NULL CHECK (detected_at_ms >= 0),
+    issue_type TEXT NOT NULL,
+    severity TEXT NOT NULL
+        CHECK (severity IN ('info', 'warning', 'critical')),
+    details_json TEXT NOT NULL CHECK (json_valid(details_json)),
+    resolved_at_ms INTEGER
+);
+
+CREATE INDEX idx_data_quality_symbol_time
+ON data_quality_logs(symbol, detected_at_ms DESC);
+
+CREATE TABLE market_sessions (
+    session_id INTEGER PRIMARY KEY,
+    broker TEXT NOT NULL,
+    symbol TEXT NOT NULL REFERENCES symbols(symbol),
+    session_start_utc TEXT NOT NULL,
+    session_end_utc TEXT NOT NULL,
+    broker_timezone TEXT NOT NULL,
+    source TEXT NOT NULL,
+    effective_from_ms INTEGER NOT NULL CHECK (effective_from_ms >= 0),
+    effective_until_ms INTEGER,
+    CHECK (
+        effective_until_ms IS NULL
+        OR effective_until_ms > effective_from_ms
+    )
+);
+
+CREATE INDEX idx_market_sessions_symbol
+ON market_sessions(symbol, effective_from_ms);
+
+--- C:\JphabsBot-ai\src\jphabsbot\database\migrations\practice\001_initial.sql ---
+CREATE TABLE virtual_accounts (
+    account_id TEXT PRIMARY KEY,
+    account_name TEXT NOT NULL,
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    starting_balance_minor INTEGER NOT NULL CHECK (starting_balance_minor >= 0),
+    account_status TEXT NOT NULL DEFAULT 'active'
+        CHECK (account_status IN ('active', 'paused', 'closed')),
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+
+CREATE TABLE virtual_orders (
+    order_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    proposal_id TEXT,
+    symbol TEXT NOT NULL,
+    side TEXT NOT NULL CHECK (side IN ('buy', 'sell')),
+    order_type TEXT NOT NULL
+        CHECK (order_type IN ('market', 'limit', 'stop')),
+    volume_units INTEGER NOT NULL CHECK (volume_units > 0),
+    requested_price_scaled INTEGER,
+    stop_loss_scaled INTEGER,
+    take_profit_scaled INTEGER,
+    order_status TEXT NOT NULL
+        CHECK (order_status IN (
+            'pending', 'partially_filled', 'filled',
+            'cancelled', 'rejected', 'expired'
+        )),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+    updated_at_ms INTEGER NOT NULL CHECK (updated_at_ms >= created_at_ms),
+    idempotency_key TEXT NOT NULL UNIQUE
+);
+
+CREATE INDEX idx_virtual_orders_account_time
+ON virtual_orders(account_id, created_at_ms DESC);
+
+CREATE TABLE execution_fills (
+    fill_id TEXT PRIMARY KEY,
+    order_id TEXT NOT NULL REFERENCES virtual_orders(order_id),
+    fill_sequence INTEGER NOT NULL CHECK (fill_sequence > 0),
+    volume_units INTEGER NOT NULL CHECK (volume_units > 0),
+    fill_price_scaled INTEGER NOT NULL CHECK (fill_price_scaled > 0),
+    market_snapshot_id TEXT NOT NULL,
+    filled_at_ms INTEGER NOT NULL CHECK (filled_at_ms >= 0),
+    execution_status TEXT NOT NULL
+        CHECK (execution_status IN ('filled', 'reversed')),
+    UNIQUE(order_id, fill_sequence)
+);
+
+CREATE INDEX idx_execution_fills_order
+ON execution_fills(order_id, fill_sequence);
+
+CREATE TABLE virtual_positions (
+    position_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    symbol TEXT NOT NULL,
+    side TEXT NOT NULL CHECK (side IN ('buy', 'sell')),
+    volume_units INTEGER NOT NULL CHECK (volume_units > 0),
+    average_entry_price_scaled INTEGER NOT NULL
+        CHECK (average_entry_price_scaled > 0),
+    stop_loss_scaled INTEGER,
+    take_profit_scaled INTEGER,
+    opened_at_ms INTEGER NOT NULL CHECK (opened_at_ms >= 0),
+    position_status TEXT NOT NULL
+        CHECK (position_status IN ('open', 'partially_closed', 'closed')),
+    version INTEGER NOT NULL DEFAULT 1 CHECK (version > 0)
+);
+
+CREATE INDEX idx_virtual_positions_account_status
+ON virtual_positions(account_id, position_status);
+
+CREATE TABLE position_events (
+    event_id TEXT PRIMARY KEY,
+    position_id TEXT NOT NULL REFERENCES virtual_positions(position_id),
+    event_type TEXT NOT NULL,
+    volume_units INTEGER CHECK (volume_units IS NULL OR volume_units >= 0),
+    price_scaled INTEGER,
+    event_time_ms INTEGER NOT NULL CHECK (event_time_ms >= 0),
+    event_data_json TEXT NOT NULL CHECK (json_valid(event_data_json))
+);
+
+CREATE INDEX idx_position_events_position_time
+ON position_events(position_id, event_time_ms);
+
+CREATE TABLE ledger_accounts (
+    ledger_account_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    account_code TEXT NOT NULL,
+    account_type TEXT NOT NULL
+        CHECK (account_type IN (
+            'asset', 'liability', 'equity', 'income', 'expense'
+        )),
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    is_active INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1)),
+    UNIQUE(account_id, account_code, currency)
+);
+
+CREATE TABLE journal_entries (
+    journal_entry_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    reference_type TEXT NOT NULL,
+    reference_id TEXT NOT NULL,
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    entry_status TEXT NOT NULL DEFAULT 'draft'
+        CHECK (entry_status IN ('draft', 'posted')),
+    description TEXT NOT NULL,
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+    posted_at_utc TEXT,
+    UNIQUE(reference_type, reference_id),
+    CHECK (
+        (
+            entry_status = 'draft'
+            AND posted_at_utc IS NULL
+        )
+        OR
+        (
+            entry_status = 'posted'
+            AND posted_at_utc IS NOT NULL
+            AND length(trim(posted_at_utc)) > 0
+            AND posted_at_utc GLOB '????-??-??T??:??:??*Z'
+            AND julianday(posted_at_utc) IS NOT NULL
+        )
+    )
+);
+
+CREATE TABLE journal_lines (
+    journal_line_id TEXT PRIMARY KEY,
+    journal_entry_id TEXT NOT NULL
+        REFERENCES journal_entries(journal_entry_id),
+    ledger_account_id TEXT NOT NULL
+        REFERENCES ledger_accounts(ledger_account_id),
+    side TEXT NOT NULL CHECK (side IN ('debit', 'credit')),
+    amount_minor INTEGER NOT NULL CHECK (amount_minor > 0),
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    memo TEXT
+);
+
+CREATE INDEX idx_journal_lines_entry
+ON journal_lines(journal_entry_id);
+
+CREATE INDEX idx_journal_lines_account
+ON journal_lines(ledger_account_id);
+
+CREATE TRIGGER journal_post_requires_balanced_lines
+BEFORE UPDATE OF entry_status ON journal_entries
+WHEN OLD.entry_status = 'draft' AND NEW.entry_status = 'posted'
+BEGIN
+    SELECT CASE
+        WHEN (
+            SELECT COUNT(*)
+            FROM journal_lines
+            WHERE journal_entry_id = NEW.journal_entry_id
+        ) < 2
+        THEN RAISE(ABORT, 'Posted journal requires at least two lines.')
+    END;
+
+    SELECT CASE
+        WHEN (
+            SELECT COALESCE(SUM(
+                CASE WHEN side = 'debit' THEN amount_minor ELSE 0 END
+            ), 0)
+            FROM journal_lines
+            WHERE journal_entry_id = NEW.journal_entry_id
+        ) != (
+            SELECT COALESCE(SUM(
+                CASE WHEN side = 'credit' THEN amount_minor ELSE 0 END
+            ), 0)
+            FROM journal_lines
+            WHERE journal_entry_id = NEW.journal_entry_id
+        )
+        THEN RAISE(ABORT, 'Journal debits and credits do not balance.')
+    END;
+
+    SELECT CASE
+        WHEN EXISTS (
+            SELECT 1
+            FROM journal_lines AS jl
+            JOIN ledger_accounts AS la
+                ON la.ledger_account_id = jl.ledger_account_id
+            WHERE jl.journal_entry_id = NEW.journal_entry_id
+              AND (
+                  jl.currency != NEW.currency
+                  OR la.currency != NEW.currency
+                  OR la.account_id != NEW.account_id
+                  OR la.is_active != 1
+              )
+        )
+        THEN RAISE(ABORT, 'Journal line account or currency mismatch.')
+    END;
+END;
+
+CREATE TRIGGER posted_journal_cannot_update
+BEFORE UPDATE ON journal_entries
+WHEN OLD.entry_status = 'posted'
+BEGIN
+    SELECT RAISE(ABORT, 'Posted journal entries are immutable.');
+END;
+
+CREATE TRIGGER posted_journal_cannot_delete
+BEFORE DELETE ON journal_entries
+WHEN OLD.entry_status = 'posted'
+BEGIN
+    SELECT RAISE(ABORT, 'Posted journal entries cannot be deleted.');
+END;
+
+CREATE TRIGGER posted_journal_lines_cannot_insert
+BEFORE INSERT ON journal_lines
+WHEN (
+    SELECT entry_status FROM journal_entries
+    WHERE journal_entry_id = NEW.journal_entry_id
+) = 'posted'
+BEGIN
+    SELECT RAISE(ABORT, 'Cannot add lines to a posted journal.');
+END;
+
+CREATE TRIGGER posted_journal_lines_cannot_update
+BEFORE UPDATE ON journal_lines
+WHEN (
+    SELECT entry_status FROM journal_entries
+    WHERE journal_entry_id = OLD.journal_entry_id
+) = 'posted'
+BEGIN
+    SELECT RAISE(ABORT, 'Cannot modify posted journal lines.');
+END;
+
+CREATE TRIGGER posted_journal_lines_cannot_delete
+BEFORE DELETE ON journal_lines
+WHEN (
+    SELECT entry_status FROM journal_entries
+    WHERE journal_entry_id = OLD.journal_entry_id
+) = 'posted'
+BEGIN
+    SELECT RAISE(ABORT, 'Cannot delete posted journal lines.');
+END;
+
+CREATE TABLE virtual_transactions (
+    transaction_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    journal_entry_id TEXT NOT NULL UNIQUE
+        REFERENCES journal_entries(journal_entry_id),
+    transaction_type TEXT NOT NULL,
+    amount_minor INTEGER NOT NULL CHECK (amount_minor >= 0),
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0)
+);
+
+CREATE TABLE virtual_execution_events (
+    execution_event_id TEXT PRIMARY KEY,
+    order_id TEXT REFERENCES virtual_orders(order_id),
+    fill_id TEXT REFERENCES execution_fills(fill_id),
+    event_type TEXT NOT NULL,
+    event_time_ms INTEGER NOT NULL CHECK (event_time_ms >= 0),
+    event_data_json TEXT NOT NULL CHECK (json_valid(event_data_json)),
+    idempotency_key TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE virtual_cost_records (
+    cost_record_id TEXT PRIMARY KEY,
+    order_id TEXT REFERENCES virtual_orders(order_id),
+    fill_id TEXT REFERENCES execution_fills(fill_id),
+    position_id TEXT REFERENCES virtual_positions(position_id),
+    cost_type TEXT NOT NULL
+        CHECK (cost_type IN ('spread', 'commission', 'swap', 'slippage', 'other')),
+    amount_minor INTEGER NOT NULL CHECK (amount_minor >= 0),
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    calculated_at_ms INTEGER NOT NULL CHECK (calculated_at_ms >= 0),
+    calculation_details_json TEXT NOT NULL
+        CHECK (json_valid(calculation_details_json))
+);
+
+CREATE TABLE virtual_trade_history (
+    trade_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    position_id TEXT NOT NULL REFERENCES virtual_positions(position_id),
+    symbol TEXT NOT NULL,
+    side TEXT NOT NULL CHECK (side IN ('buy', 'sell')),
+    opened_at_ms INTEGER NOT NULL CHECK (opened_at_ms >= 0),
+    closed_at_ms INTEGER NOT NULL CHECK (closed_at_ms >= opened_at_ms),
+    volume_units INTEGER NOT NULL CHECK (volume_units > 0),
+    gross_pnl_minor INTEGER NOT NULL,
+    total_cost_minor INTEGER NOT NULL CHECK (total_cost_minor >= 0),
+    net_pnl_minor INTEGER NOT NULL,
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    CHECK (net_pnl_minor = gross_pnl_minor - total_cost_minor)
+);
+
+CREATE INDEX idx_trade_history_account_closed
+ON virtual_trade_history(account_id, closed_at_ms DESC);
+
+CREATE TABLE equity_snapshots (
+    snapshot_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    captured_at_ms INTEGER NOT NULL CHECK (captured_at_ms >= 0),
+    balance_minor INTEGER NOT NULL,
+    equity_minor INTEGER NOT NULL,
+    unrealized_pnl_minor INTEGER NOT NULL,
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    UNIQUE(account_id, captured_at_ms)
+);
+
+CREATE INDEX idx_equity_snapshots_account_time
+ON equity_snapshots(account_id, captured_at_ms DESC);
+
+CREATE TABLE practice_settings (
+    account_id TEXT PRIMARY KEY REFERENCES virtual_accounts(account_id),
+    settings_json TEXT NOT NULL CHECK (json_valid(settings_json)),
+    version INTEGER NOT NULL DEFAULT 1 CHECK (version > 0),
+    updated_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+
+CREATE TRIGGER journal_cannot_insert_as_posted
+BEFORE INSERT ON journal_entries
+WHEN NEW.entry_status = 'posted'
+BEGIN
+    SELECT RAISE(
+        ABORT,
+        'Journal entries must be inserted as drafts.'
+    );
+END;
+
+CREATE TRIGGER journal_lines_cannot_move_into_posted
+BEFORE UPDATE OF journal_entry_id ON journal_lines
+WHEN EXISTS (
+    SELECT 1
+    FROM journal_entries
+    WHERE journal_entry_id = NEW.journal_entry_id
+      AND entry_status = 'posted'
+)
+BEGIN
+    SELECT RAISE(
+        ABORT,
+        'Cannot move journal lines into a posted journal.'
+    );
+END;
+
+--- C:\JphabsBot-ai\src\jphabsbot\database\migrations\system\001_initial.sql ---
+CREATE TABLE agents (
+    agent_id TEXT PRIMARY KEY,
+    agent_name TEXT NOT NULL UNIQUE,
+    role TEXT NOT NULL,
+    is_enabled INTEGER NOT NULL DEFAULT 1 CHECK (is_enabled IN (0, 1)),
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+
+CREATE TABLE agent_versions (
+    agent_version_id TEXT PRIMARY KEY,
+    agent_id TEXT NOT NULL REFERENCES agents(agent_id),
+    version TEXT NOT NULL,
+    prompt_version TEXT NOT NULL,
+    model_name TEXT,
+    configuration_hash TEXT NOT NULL,
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+    UNIQUE(agent_id, version, prompt_version)
+);
+
+CREATE TABLE analysis_cycles (
+    cycle_id TEXT PRIMARY KEY,
+    process_boot_id TEXT NOT NULL,
+    started_at_ms INTEGER NOT NULL CHECK (started_at_ms >= 0),
+    finished_at_ms INTEGER,
+    cycle_status TEXT NOT NULL
+        CHECK (cycle_status IN (
+            'running', 'completed', 'rejected', 'failed', 'timed_out'
+        )),
+    market_snapshot_id TEXT NOT NULL,
+    account_state_version INTEGER NOT NULL CHECK (account_state_version >= 0),
+    risk_config_version INTEGER NOT NULL CHECK (risk_config_version >= 0)
+);
+
+CREATE INDEX idx_analysis_cycles_started
+ON analysis_cycles(started_at_ms DESC);
+
+CREATE TABLE agent_messages (
+    message_id TEXT PRIMARY KEY,
+    cycle_id TEXT NOT NULL REFERENCES analysis_cycles(cycle_id),
+    sender_agent_id TEXT NOT NULL REFERENCES agents(agent_id),
+    recipient_agent_id TEXT REFERENCES agents(agent_id),
+    message_type TEXT NOT NULL,
+    schema_version TEXT NOT NULL,
+    payload_json TEXT NOT NULL CHECK (json_valid(payload_json)),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+    idempotency_key TEXT NOT NULL UNIQUE,
+    delivery_status TEXT NOT NULL DEFAULT 'pending'
+        CHECK (delivery_status IN (
+            'pending', 'delivered', 'acknowledged',
+            'failed', 'dead_letter'
+        ))
+);
+
+CREATE INDEX idx_agent_messages_cycle
+ON agent_messages(cycle_id, created_at_ms);
+
+CREATE TABLE agent_decisions (
+    decision_id TEXT PRIMARY KEY,
+    cycle_id TEXT NOT NULL REFERENCES analysis_cycles(cycle_id),
+    agent_id TEXT NOT NULL REFERENCES agents(agent_id),
+    agent_version_id TEXT NOT NULL REFERENCES agent_versions(agent_version_id),
+    decision_type TEXT NOT NULL,
+    decision_json TEXT NOT NULL CHECK (json_valid(decision_json)),
+    confidence_value TEXT,
+    confidence_status TEXT NOT NULL DEFAULT 'uncalibrated'
+        CHECK (confidence_status IN ('uncalibrated', 'calibrated')),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0)
+);
+
+CREATE TABLE trade_proposals (
+    proposal_id TEXT PRIMARY KEY,
+    cycle_id TEXT NOT NULL REFERENCES analysis_cycles(cycle_id),
+    proposal_version INTEGER NOT NULL CHECK (proposal_version > 0),
+    symbol TEXT NOT NULL,
+    direction TEXT NOT NULL CHECK (direction IN ('buy', 'sell', 'no_trade')),
+    entry_price_scaled INTEGER,
+    stop_loss_scaled INTEGER,
+    take_profit_scaled INTEGER,
+    volume_units INTEGER,
+    market_snapshot_id TEXT NOT NULL,
+    account_state_version INTEGER NOT NULL CHECK (account_state_version >= 0),
+    risk_config_version INTEGER NOT NULL CHECK (risk_config_version >= 0),
+    expires_at_ms INTEGER NOT NULL CHECK (expires_at_ms >= 0),
+    rationale_json TEXT NOT NULL CHECK (json_valid(rationale_json)),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+    UNIQUE(cycle_id, proposal_version)
+);
+
+CREATE TABLE risk_decisions (
+    risk_decision_id TEXT PRIMARY KEY,
+    proposal_id TEXT NOT NULL REFERENCES trade_proposals(proposal_id),
+    proposal_version INTEGER NOT NULL CHECK (proposal_version > 0),
+    market_snapshot_id TEXT NOT NULL,
+    account_state_version INTEGER NOT NULL CHECK (account_state_version >= 0),
+    risk_config_version INTEGER NOT NULL CHECK (risk_config_version >= 0),
+    decision TEXT NOT NULL
+        CHECK (decision IN ('approved', 'rejected', 'expired')),
+    reason_json TEXT NOT NULL CHECK (json_valid(reason_json)),
+    decided_at_ms INTEGER NOT NULL CHECK (decided_at_ms >= 0),
+    expires_at_ms INTEGER NOT NULL CHECK (expires_at_ms >= decided_at_ms),
+    deterministic_engine_version TEXT NOT NULL
+);
+
+CREATE INDEX idx_risk_decisions_proposal
+ON risk_decisions(proposal_id, decided_at_ms DESC);
+
+CREATE TABLE risk_events (
+    risk_event_id TEXT PRIMARY KEY,
+    cycle_id TEXT REFERENCES analysis_cycles(cycle_id),
+    event_type TEXT NOT NULL,
+    severity TEXT NOT NULL
+        CHECK (severity IN ('info', 'warning', 'critical')),
+    details_json TEXT NOT NULL CHECK (json_valid(details_json)),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0)
+);
+
+CREATE TABLE system_events (
+    system_event_id TEXT PRIMARY KEY,
+    event_type TEXT NOT NULL,
+    source TEXT NOT NULL,
+    payload_json TEXT NOT NULL CHECK (json_valid(payload_json)),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+    idempotency_key TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE audit_logs (
+    audit_id INTEGER PRIMARY KEY,
+    actor_type TEXT NOT NULL,
+    actor_id TEXT,
+    action TEXT NOT NULL,
+    entity_type TEXT NOT NULL,
+    entity_id TEXT,
+    details_json TEXT NOT NULL CHECK (json_valid(details_json)),
+    previous_hash TEXT,
+    record_hash TEXT NOT NULL,
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+
+CREATE INDEX idx_audit_logs_entity
+ON audit_logs(entity_type, entity_id, audit_id);
+
+CREATE TABLE emergency_events (
+    emergency_event_id TEXT PRIMARY KEY,
+    event_type TEXT NOT NULL,
+    reason TEXT NOT NULL,
+    activated_at_ms INTEGER NOT NULL CHECK (activated_at_ms >= 0),
+    released_at_ms INTEGER,
+    release_authority TEXT,
+    details_json TEXT NOT NULL CHECK (json_valid(details_json)),
+    CHECK (
+        released_at_ms IS NULL OR released_at_ms >= activated_at_ms
+    )
+);
+
+CREATE TABLE system_settings (
+    setting_key TEXT PRIMARY KEY,
+    setting_value_json TEXT NOT NULL CHECK (json_valid(setting_value_json)),
+    version INTEGER NOT NULL DEFAULT 1 CHECK (version > 0),
+    updated_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+
+CREATE TABLE outbox_events (
+    event_id TEXT PRIMARY KEY,
+    destination TEXT NOT NULL,
+    event_type TEXT NOT NULL,
+    payload_json TEXT NOT NULL CHECK (json_valid(payload_json)),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+    delivery_status TEXT NOT NULL DEFAULT 'pending'
+        CHECK (delivery_status IN ('pending', 'delivered', 'dead_letter')),
+    attempt_count INTEGER NOT NULL DEFAULT 0 CHECK (attempt_count >= 0),
+    delivered_at_ms INTEGER
+);
+
+CREATE INDEX idx_outbox_pending
+ON outbox_events(delivery_status, created_at_ms);
+
+CREATE TABLE inbox_events (
+    event_id TEXT PRIMARY KEY,
+    source TEXT NOT NULL,
+    event_type TEXT NOT NULL,
+    payload_json TEXT NOT NULL CHECK (json_valid(payload_json)),
+    received_at_ms INTEGER NOT NULL CHECK (received_at_ms >= 0),
+    processing_status TEXT NOT NULL DEFAULT 'received'
+        CHECK (processing_status IN (
+            'received', 'processed', 'failed'
+        )),
+    processed_at_ms INTEGER
+);
+
+CREATE INDEX idx_inbox_status
+ON inbox_events(processing_status, received_at_ms);
+
+--- C:\JphabsBot-ai\src\jphabsbot\database\migrations\__pycache__\runner.cpython-313.pyc ---
+ó
+
+cÅ*kOãóÈ•SSKJr SSKrSSKrSSKJr SSKJr \RS\RS\RS0r
+                                              S
+                                               ␦jr
+S
+S       ␦jrSS
+␦jrSS
+     ␦jrg)é)Ú
+             annotationsN)ÚPath)Ú
+                                 DatabaseNameÚDatabaseManagerÚmarketpracticeÚsystemcó•/nSnUR5HQnX#S--
+n[R"U5(dM'UR5nU(aUR     U5 SnMS
+                                UR5(a
+                                     [
+                                      S5eU$)z@Split SQL safely, including multi-statement trigger definitions.ÚÚ
+z&Incomplete SQL statement in migration.)Ú
+splitlinesÚsqlite3Úcomplete_statementÚstripÚappendÚ
+ValueError)ÚsqlÚ
+statementsÚbufferÚlineÚ statements     Ú;C:\JphabsBot-ai\src\jphabsbot\database\migrations\runner.pyÚ_migration_statementsrsz€à€JØ
+€Fà—‘Ö ˆ˜‘+ˆä
+             ×
+              %Ò
+                % f×
+                    -Ó
+                      -ØŸ
+                         ™
+                          ›ˆIæØ␦×!Ñ! )Ô,àŠFñ!‡||‡~~ÜÐAÓBBà
+                                                          Ðócóš•[RU5nUc
+                                                                       [S5e[5R
+U-
+  nUR
+5(d[SU35e[URS55nUVs/sHoDRSSPM
+                              nn[U5[[U55:wa
+                                           [S5eU$s snf)Nz%Unknown database migration directory.z$Migration directory does not exist: z[0-9][0-9][0-9]_*.sqléz&Duplicate migration versions detected.)
+ÚMIGRATION_DIRECTORIESÚgetrr__file__ÚparentÚis_dirÚFileNotFoundErrorÚsortedÚglobÚnameÚlenÚset)Ú
+database_nameÚdirectory_nameÚ   directoryÚfilesÚpathversionss      rÚ_migration_filesr.%s»€Ü*×.Ñ.¨}Ó=€NàÑÜÐ@ÓAAä”X“×%Ñ%¨Ñ6€Ià
+     ×
+
+
+      Ñ
+       ÜØ2°9°+Ð
+               >ó
+ð
+ô
+9—>‘>Ð"9Ó:Ó
+           ;€Eà*/Ó0ª% $—        ‘       ˜"˜1“
+©%€HÐ0ä
+ˆ8ƒ}œœC›MÓ*Ó*ÜÐAÓBBà
+                    €Lùò
+                        1sÂc    ó¬•/n[U5nURU5nURS5 URS5R5Vs0sH  nUSU_M
+
+                                                                       nn[      5nUGHR
+SSn     UR
+U       5 R5n
+[R"U
+5R5n
+    U
+RS5n
+    X–;a;Xin
+U
+SR
+:wd     U
+U
+ :wa[S  R
+S
+35eM©[
+      5HnURU5 M
+                URS
+                   X˜R
+U
+ 45 URR
+5 GM
+    [   U5U-
+nU(a&[S
+       S
+R[!U55-5eSSS5 U$s snf!,(df   U$=f)z=Apply verified migrations to an already initialized database.aA
+            CREATE TABLE IF NOT EXISTS schema_migrations (
+                version TEXT PRIMARY KEY,
+                filename TEXT NOT NULL,
+                checksum TEXT NOT NULL,
+                applied_at_utc TEXT NOT NULL
+                    DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+            )
+            ú9SELECT version, filename, checksum FROM schema_migrationsÚversionNrzutf-8filenamechecksumzMigration history mismatch for z,. Applied migrations must never be modified.z’
+                INSERT INTO schema_migrations
+                    (version, filename, checksum)
+                VALUES (?, ?, ?)
+                z:Database contains migration versions missing from source: z, )r.Ú
+                                                                                   transactionÚexecutefetchallr'r%ÚaddÚ
+read_bytesÚhashlibÚsha256Ú      hexdigestÚdecodeÚ
+                                                 RuntimeErrorrrÚjoinr#)Úmanagerr(Ú
+                                                                                  applied_nowr+Ú
+connectionÚrowexistingÚknown_versionsr,r1Úraw_sqlr3rÚrecordrÚunknown_applieds                rÚapply_migrationsrH<sî€ð
+€KÜ
+   ˜]Ó
+      +€Eà      ×       Ñ       ˜]Ô     +¨z␦␦ð
+ô
+
+ð"×)Ñ)ØKóç‰h‹jó
+òð
+        ‰N˜CÒ
+             ñð ð
+ô␦›ˆäˆDØ␦—i‘i  mˆGØ
+                   ␦×
+                     Ñ
+                      ˜wÔ
+                         'à␦—o‘oÓ'ˆGÜ—~’~ gÓ.×8Ñ8Ó:ˆHØ—.‘. Ó)ˆCàÓ"Ø!Ñ*ð:Ñ&¨$¯)©)Ó3Ø˜jÑ)¨XÓ5ä␦&Ø␦9¸$¿)¹)¸EEðEóñ
+ä2°3Ö7  Ø␦×"Ñ" 9Ö-ñ8ð
+×
+ Ñ
+  ðð
+Ÿ)™) XÐ.ô
+
+ð
+×
+ Ñ
+  ˜tŸy™y×
+         )ñE␦ôHh›-¨.Ñ␦8ˆæ
+                         ␦ÜØLØ—)‘)œF ?Ó3Ó4ñ5óð
+ð
+ y
+,ðD
+   Ðùòk
+÷
+        +ðD
+           ÐúsŸ2GÁF?Á!EGÆ?GÇ
+Gcód•[U5nURU5nURS5R5nUc
+SSS5 gURS5R     5Vs0sH  nUSU_M
+
+                               nnSSS5 [
+                                       W5[
+                                          U5:wagUHxnUR
+                                                      SSUR5n    U       bU      SUR
+                                                                                   :wa g[R"UR55R5n
+U       U
+:wdMx g
+        g       s snf!,(df   N«=f)
+zBVerify recorded migration checksums without changing the database.zx
+            SELECT name FROM sqlite_master
+            WHERE type = 'table' AND name = 'schema_migrations'
+            NFr0r1rr2r3T)
+                         r.rAr5fetchoner6r&r%rr9r:r8r;)
+                                                       r?r(r+rAÚtablerBÚrecordsr,r1rFr3s
+                                                                                                   rÚverify_migrationsrM‰s5€ô
+
+˜]Ó
+   +€Eà ×               MÔ      *¨jØ␦×"Ñ"ð
+ó
+÷
+
+‰(‹*ð
+        ð
+         ‰=Ø÷
++Ð      *ð␦"×)Ñ)ØKóç‰h‹jó
+òð
+        ‰N˜CÒ
+             ñð ð
+÷
++ô$
+  ˆ7ƒ|”s˜5“zÓ!ØãˆØ—)‘)˜B˜Q-ˆØ—WÓ%ˆà
+                                   ‰>˜V JÑ/°4·9±9Ó<Ùä␦—>’>Ø
+                                                           O‰OÓ
+                                                               ó
+ç
+‰)‹+ð   ð
+        *Ñ
+           Õ
+            )Ùñð
+                ùò1
+÷
++Õ      *ús#$D!Á
+ D!Á*DÁ:D!ÄD!Ä!
+D/)rÚstrÚreturnú        list[str])r(rrOz
+list[Path])r?rr(rrOrP)r?rr(rrOÚbool)Ú
+__future__rr9rÚpathlibrÚjphabsbot.databaserrÚMARKETPRACTICEÚSYSTEMrrr.rHrM©r␦r<module>rYsŒðÝ"ãÛÝç<×Ñ˜Ø×Ñ˜:Ø×Ñ˜ðÐô
+ô,ð.JØ
+ðJàðJðôJðZ*Ø
+ð*àð*ð
+õ*r␦
+
+--- C:\JphabsBot-ai\src\jphabsbot\database\migrations\__pycache__\__init__.cpython-313.pyc ---
+ó
+
+¾Ä*kãó•g)N©róÚ=C:\JphabsBot-ai\src\jphabsbot\database\migrations\__init__.py<module>rsñr
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> Write-Host "`n========== CONFIGURATION AND STARTUP ==========" -ForegroundColor Cyan
+
+========== CONFIGURATION AND STARTUP ==========
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> $inspectFiles = @(
+>>     "src\jphabsbot\config.py",
+>>     "src\jphabsbot\main.py",
+>>     "src\jphabsbot\api\routes.py",
+>>     "src\jphabsbot\database\manager.py"
+>> )
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> foreach ($file in $inspectFiles) {
+>>     if (Test-Path $file) {
+>>         Write-Host "`n--- $file ---" -ForegroundColor Yellow
+>>         Get-Content $file
+>>     }
+>> }
+
+--- src\jphabsbot\config.py ---
+"""Application configuration and mandatory safety defaults."""
+
+import os
+from dataclasses import dataclass
+
+
+def _read_bool(name: str, default: bool) -> bool:
+    raw = os.getenv(name)
+
+    if raw is None:
+        return default
+
+    value = raw.strip().lower()
+
+    if value in {"true", "1", "yes", "on"}:
+        return True
+
+    if value in {"false", "0", "no", "off"}:
+        return False
+
+    raise ValueError(f"Invalid boolean configuration: {name}")
+
+
+@dataclass(frozen=True)
+class Settings:
+    app_name: str = "JphabsBot"
+    app_version: str = "0.1.0"
+    app_env: str = "development"
+    host: str = "127.0.0.1"
+    port: int = 8765
+
+    practice_mode: bool = True
+    mt5_read_only: bool = True
+    real_trading_enabled: bool = False
+
+    log_level: str = "INFO"
+
+    @classmethod
+    def from_env(cls) -> "Settings":
+        host = os.getenv("JPHABSBOT_HOST", "127.0.0.1").strip()
+
+        if host not in {"127.0.0.1", "localhost", "::1"}:
+            raise ValueError(
+                "Only localhost binding is permitted in this release."
+            )
+
+        port = int(os.getenv("JPHABSBOT_PORT", "8765"))
+
+        if not 1 <= port <= 65535:
+            raise ValueError("Application port is outside the valid range.")
+
+        practice_mode = _read_bool("JPHABSBOT_PRACTICE_MODE", True)
+        mt5_read_only = _read_bool("JPHABSBOT_MT5_READ_ONLY", True)
+        real_trading_enabled = _read_bool(
+            "JPHABSBOT_REAL_TRADING_ENABLED", False
+        )
+
+        if not practice_mode:
+            raise ValueError("Practice Mode cannot be disabled in this release.")
+
+        if not mt5_read_only:
+            raise ValueError("MT5 must remain read-only in this release.")
+
+        if real_trading_enabled:
+            raise ValueError("Real trading is prohibited in this release.")
+
+        log_level = os.getenv("JPHABSBOT_LOG_LEVEL", "INFO").upper()
+
+        if log_level not in {"DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"}:
+            raise ValueError("Invalid logging level.")
+
+        return cls(
+            host=host,
+            port=port,
+            practice_mode=practice_mode,
+            mt5_read_only=mt5_read_only,
+            real_trading_enabled=real_trading_enabled,
+            log_level=log_level,
+        )
+
+
+settings = Settings.from_env()
+
+--- src\jphabsbot\main.py ---
+"""JphabsBot application entry point."""
+
+import logging
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+
+from jphabsbot.api.routes import router
+from jphabsbot.config import settings
+from jphabsbot.logging_config import configure_logging
+
+configure_logging()
+logger = logging.getLogger("jphabsbot")
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    logger.info("JphabsBot application starting.")
+    logger.info("Mode: Practice")
+    logger.info("MT5 connector policy: read-only")
+    logger.info("Real trading: disabled")
+
+    yield
+
+    logger.info("JphabsBot application stopped.")
+
+
+app = FastAPI(
+    title=settings.app_name,
+    version=settings.app_version,
+    description="Local AI forex practice application.",
+    lifespan=lifespan,
+)
+
+app.include_router(router)
+
+
+@app.get("/")
+def root() -> dict:
+    return {
+        "application": settings.app_name,
+        "version": settings.app_version,
+        "message": "JphabsBot API is running.",
+        "mode": "practice",
+    }
+
+--- src\jphabsbot\api\routes.py ---
+"""Initial API routes."""
+
+from fastapi import APIRouter
+
+from jphabsbot.config import settings
+
+router = APIRouter()
+
+
+@router.get("/health")
+def health_check() -> dict:
+    return {
+        "application": settings.app_name,
+        "version": settings.app_version,
+        "status": "ok",
+        "mode": "practice",
+        "practice_mode": settings.practice_mode,
+        "mt5_read_only": settings.mt5_read_only,
+        "real_trading_enabled": settings.real_trading_enabled,
+    }
+
+from jphabsbot.legal import legal_status
+
+
+@router.get("/legal")
+def get_legal_status() -> dict:
+    """Return ownership attribution and legal-document publication status."""
+    return legal_status()
+
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> Write-Host "`n========== STREAMING AND BACKGROUND INFRASTRUCTURE SCAN ==========" -ForegroundColor Cyan
+
+========== STREAMING AND BACKGROUND INFRASTRUCTURE SCAN ==========
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> $streamPatterns = "WebSocket|websocket|BackgroundTasks|asyncio|create_task|asyncio.Queue|Queue\(|subscribe|publish|collector|stream|scheduler|heartbeat"
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> Get-ChildItem "src\jphabsbot" -Recurse -File -Filter "*.py" |
+>>     Select-String -Pattern $streamPatterns |
+>>     Select-Object Path, LineNumber, Line
+
+Path                                             LineNumber Line
+----                                             ---------- ----
+C:\JphabsBot-ai\src\jphabsbot\logging_config.py          20             logging.StreamHandler(),
+C:\JphabsBot-ai\src\jphabsbot\database\backup.py        156         # Publish only after all three database snapshot...
+C:\JphabsBot-ai\src\jphabsbot\database\backup.py        348         # Publish only after every restored database has...
+
+
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> Write-Host "`n========== MT5 ACCESS AND SAFETY SCAN ==========" -ForegroundColor Cyan
+
+========== MT5 ACCESS AND SAFETY SCAN ==========
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> $mt5Patterns = "MetaTrader5|symbol_info_tick|copy_ticks|copy_rates|initialize\(|shutdown\(|order_send|order_modify|order_close"
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> Get-ChildItem "src\jphabsbot" -Recurse -File -Filter "*.py" |
+>>     Select-String -Pattern $mt5Patterns |
+>>     Select-Object Path, LineNumber, Line
+
+Path                                                          LineNumber Line
+----                                                          ---------- ----
+C:\JphabsBot-ai\src\jphabsbot\database\connection.py                  60     def initialize(self, name: DatabaseName...
+C:\JphabsBot-ai\src\jphabsbot\database\connection.py                 105             name: self.initialize(name)
+C:\JphabsBot-ai\src\jphabsbot\market_data\mt5_connector.py             3 This module deliberately does not import or...
+C:\JphabsBot-ai\src\jphabsbot\market_data\mt5_connector.py            40     def initialize(self) -> bool:
+C:\JphabsBot-ai\src\jphabsbot\market_data\mt5_connector.py            43     def shutdown(self) -> None:
+C:\JphabsBot-ai\src\jphabsbot\market_data\mt5_connector.py            49     def symbol_info_tick(self, symbol: str)...
+C:\JphabsBot-ai\src\jphabsbot\market_data\mt5_connector.py            75             self._adapter.shutdown()
+C:\JphabsBot-ai\src\jphabsbot\market_data\mt5_connector.py           133             if self._adapter.initialize() i...
+C:\JphabsBot-ai\src\jphabsbot\market_data\mt5_connector.py           168             tick = self._adapter.symbol_inf...
+C:\JphabsBot-ai\src\jphabsbot\market_data\mt5_connector.py           185         self._adapter.shutdown()
+C:\JphabsBot-ai\src\jphabsbot\market_data\real_mt5_adapter.py          1 """Lazy, read-only adapter for the MetaTrad...
+C:\JphabsBot-ai\src\jphabsbot\market_data\real_mt5_adapter.py         34     def initialize(self) -> bool:
+C:\JphabsBot-ai\src\jphabsbot\market_data\real_mt5_adapter.py         41         module = importlib.import_module("M...
+C:\JphabsBot-ai\src\jphabsbot\market_data\real_mt5_adapter.py         45             result = module.initialize(path...
+C:\JphabsBot-ai\src\jphabsbot\market_data\real_mt5_adapter.py         48                 module.shutdown()
+C:\JphabsBot-ai\src\jphabsbot\market_data\real_mt5_adapter.py         57                 module.shutdown()
+C:\JphabsBot-ai\src\jphabsbot\market_data\real_mt5_adapter.py         76     def symbol_info_tick(self, symbol: str)...
+C:\JphabsBot-ai\src\jphabsbot\market_data\real_mt5_adapter.py         81         return module.symbol_info_tick(symbol)
+C:\JphabsBot-ai\src\jphabsbot\market_data\real_mt5_adapter.py         83     def shutdown(self) -> None:
+C:\JphabsBot-ai\src\jphabsbot\market_data\real_mt5_adapter.py         90         module.shutdown()
+
+
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> Write-Host "`n========== DEPENDENCY INVENTORY ==========" -ForegroundColor Cyan
+
+========== DEPENDENCY INVENTORY ==========
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> Select-String -Path "pyproject.toml" -Pattern "dependencies|fastapi|uvicorn|MetaTrader5|numpy|pandas|websocket|redis|apscheduler|sqlalchemy"
+
+pyproject.toml:11:dependencies = [
+pyproject.toml:12:    "fastapi",
+pyproject.toml:13:    "uvicorn",
+pyproject.toml:15:    "MetaTrader5",
+pyproject.toml:16:    "numpy",
+pyproject.toml:17:    "pandas"
+pyproject.toml:20:[project.optional-dependencies]
+
+
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> Write-Host "`n========== MARKET DATA TEST INVENTORY ==========" -ForegroundColor Cyan
+
+========== MARKET DATA TEST INVENTORY ==========
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> Get-ChildItem "tests" -Recurse -File -Filter "*.py" |
+>>     Where-Object { $_.Name -match "market|mt5|tick|candle|snapshot|stream|collector" } |
+>>     Select-Object -ExpandProperty FullName
+C:\JphabsBot-ai\tests\unit\test_market_data_persistence.py
+C:\JphabsBot-ai\tests\unit\test_mt5_readonly_connector.py
+C:\JphabsBot-ai\tests\unit\test_real_mt5_adapter.py
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> Write-Host "`n========== BASELINE FULL TEST SUITE ==========" -ForegroundColor Cyan
+
+========== BASELINE FULL TEST SUITE ==========
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> .\.venv\Scripts\python.exe -m pytest -q -o addopts=""
+................................................................................................................ [ 44%]
+................................................................................................................ [ 89%]
+...........................                                                                                      [100%]
+251 passed in 8.88s
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> if ($LASTEXITCODE -ne 0) {
+>>     throw "Baseline test suite failed."
+>> }
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> Write-Host "`n========== BASELINE PYTHON COMPILATION ==========" -ForegroundColor Cyan
+
+========== BASELINE PYTHON COMPILATION ==========
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> .\.venv\Scripts\python.exe -m compileall -q src tests
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> if ($LASTEXITCODE -ne 0) {
+>>     throw "Python compilation failed."
+>> }
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> Write-Host "`n========== STEP 8 AUDIT COLLECTION COMPLETE ==========" -ForegroundColor Green
+
+========== STEP 8 AUDIT COLLECTION COMPLETE ==========
+PS C:\JphabsBot-ai> Write-Host "Read-only inspection only. No live MT5 connection was made." -ForegroundColor Yellow
+Read-only inspection only. No live MT5 connection was made.
+PS C:\JphabsBot-ai> Write-Host "No implementation or database changes were performed." -ForegroundColor Yellow
+No implementation or database changes were performed.
+PS C:\JphabsBot-ai>
