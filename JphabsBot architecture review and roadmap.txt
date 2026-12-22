@@ -1,0 +1,286 @@
+JPHABSBOT ARCHITECTURE REVIEW AND ROADMAP
+22 December 2026
+
+
+VERDICT
+=======
+
+Build one engine with swappable brokers, and ship it first with a virtual broker only. The first design was a sound skeleton, but it could not yet show whether any strategy makes money. No code is written for Stage 1 until you approve this review.
+
+Gaps in the first design, and the change for each:
+
+- Indicators only, no market structure -> Structure engine: swings, BOS, CHOCH, sweeps, levels, regime
+- Timeframe conflicts undefined -> Explicit top-down gating rules
+- One blended strategy -> Independent strategies, each logged and measured separately
+- Confidence = count of agreeing rules -> No confidence figure until validated on unseen trades
+- Basic backtest -> Walk-forward, locked final test, cost stress, Monte Carlo
+- Order tracking undefined -> Order state machine, duplicate prevention, broker reconciliation
+- Paper mode was a side feature -> Live AI Practice Mode is the first release
+- Real order code present from the start -> No real order code exists in the Practice release
+
+"Autonomous AI" at launch means a rule-based engine that decides and acts without you. It does not learn by itself.
+
+
+ARCHITECTURE AND MODULES
+========================
+
+Every trade idea passes one risk gate before any broker sees it. Practice, backtest and later demo use the same engine; only the data feed and broker differ.
+
+Each module: purpose (depends on).
+
+- core: shared data types, settings, clock, structured logs (none)
+- storage: SQLite state, event journal, trade history (core)
+- mt5_gateway: read-only link to MT5: ticks, candles, symbol specs, account type (core)
+- market_data: builds closed candles, detects gaps and stale prices (mt5_gateway, storage)
+- indicators: RSI, EMA, MACD, ATR (core)
+- market_structure: swings, BOS, CHOCH, sweeps, support and resistance (indicators)
+- regime_analyzer: classifies trend, range, high volatility, uncertain (indicators, market_structure)
+- mtf_context: combines the timeframes, blocks conflicts (market_structure, regime_analyzer)
+- strategies: independent plug-ins that propose trades with reasons (mtf_context)
+- opportunity_ranker: orders competing proposals, rejects opposing ones (strategies)
+- news_guard: blackout windows from the MT5 calendar export (core)
+- spread_monitor: blocks entries when spread is abnormal (market_data)
+- escape_plan: halts entries on drawdown, losses or disconnects (storage, market_data)
+- risk_manager: sizes each trade and can veto it (news_guard, spread_monitor, escape_plan)
+- execution_engine: order state machine, duplicate prevention (risk_manager, broker interface, storage)
+- virtual_broker: simulated fills, positions, balance, margin, costs (market_data, storage)
+- position_manager: stops, exits and open-position monitoring (execution_engine)
+- basket_manager: closes a group at a combined profit target (position_manager)
+- recovery_monitor: reports exposure and break-even distance; never adds size (position_manager)
+- reconciliation: compares local records with the broker after restarts (execution_engine)
+- backtester: replays history through the same engine (strategies, risk_manager, virtual_broker)
+- performance: metrics by strategy, symbol, timeframe, regime (storage)
+- api_server: local REST and WebSocket, access token (engine services)
+- dashboard: display and controls only, no trading logic (api_server)
+- mt5_executor (later): sends demo orders; separate package, added only after Practice passes (execution_engine)
+
+The brief's modules map onto these: ai_market_analyzer is regime_analyzer plus opportunity_ranker, and mt5_connector is split into read and write halves.
+
+
+MARKET INTELLIGENCE AND STRATEGIES
+==================================
+
+Structure is defined by fixed rules on closed candles, so it can be tested and cannot repaint.
+
+- Swing high or low: extreme with 3 lower (or higher) candles each side; known only after the third closes
+- HH, HL, LH, LL: each swing compared with the previous swing of the same kind
+- Break of Structure: candle closes beyond the last swing in the trend direction
+- Change of Character: first close beyond the last swing against the trend
+- Liquidity sweep: wick passes a swing level, candle closes back inside
+- Support and resistance: clusters of swings within a fraction of ATR
+- Regime: swing sequence for trend or range; ATR percentile for high volatility
+
+Timeframes
+----------
+
+Defaults are H4 for direction, H1 for confirmation and M15 for entry, all configurable. Only closed candles count.
+
+- H4 bullish: only buys, and only when H1 is not bearish.
+- H4 bearish: only sells, and only when H1 is not bullish.
+- H4 ranging: only the range strategy may trade.
+- High volatility or uncertain: no new entries by default.
+
+Strategies
+----------
+
+Start with three, each tested alone:
+
+1. Trend pullback after a Break of Structure.
+2. Range reversal at support or resistance, using RSI Timing.
+3. Liquidity sweep reversal. It runs counter to the trend only if you enable that.
+
+Each evaluation logs the inputs, the rules that passed or failed, and the outcome. An indicator or filter stays only if it improves results on unseen data.
+
+AI analyzer
+-----------
+
+Version 1 uses rules to classify the regime and rank opportunities. The dashboard shows Confidence as NOT VALIDATED.
+
+A later optional model, a simple logistic regression, may estimate each trade's chance of success. It is trained on development data and must be well calibrated on unseen trades before a figure appears. It can only skip or rank trades, never create orders or raise size. No language model sits in the decision path.
+
+Losing trades get tags such as "against higher timeframe" or "wide spread". You review the tags; any rule change becomes a new strategy version and is retested.
+
+
+RISK, RELIABILITY AND PRACTICE MODE
+===================================
+
+Risk limits are calculated from current equity (virtual equity in Practice) and can veto any trade.
+
+Proposed default limits:
+
+- Risk per trade, including expected costs: 0.5% of equity
+- Daily loss, floating included, per broker server day: 2%
+- Drawdown from peak equity, then halt until you reset: 8%
+- Open positions: 2
+- Total open risk: 1%
+- Open risk sharing one currency, for example USD: 0.75%
+- Consecutive losses, then halt for the day: 3
+
+Lot size rounds down; if the minimum lot risks too much, the trade is rejected. Correlated symbols are caught by shared currency and by recent price correlation. A stop-loss is required on every entry. These defaults are starting points, not tested values.
+
+Order safety
+------------
+
+- Each signal has a unique ID from strategy, symbol, timeframe and candle time.
+- The intent is saved before sending: INTENT, SENT, then FILLED, REJECTED or UNKNOWN.
+- UNKNOWN blocks new entries until the broker's records settle it. No blind retries.
+- On restart, the engine reloads state, reconciles, and stays paused until checks pass.
+- On the later demo executor, the stop-loss travels with the order and is verified afterwards.
+
+Practice isolation
+------------------
+
+- The Practice release contains no order_send call anywhere.
+- A read-only gateway exposes only data and calculation functions.
+- Log MT5 in with the demo account's investor (read-only) password, so the broker itself refuses trades.
+- In MT5, also disable algorithmic trading through the Python API.
+- Practice has its own database file.
+- Tests use a fake MT5 that fails the run if any trading function is touched.
+
+Virtual broker
+--------------
+
+- Starts at $10,000, with reset that archives the old account.
+- Buys fill at ask and exit at bid; sells the reverse.
+- Applies delay, slippage, commission, overnight swap, margin and stop-out.
+- Reads all ticks since the last poll, so stops are not missed between polls.
+- Price gaps fill at the next available price, not at the stop.
+- Stale or disconnected data pauses new entries.
+
+DECISION FOR YOU: if the PC or connection drops with a virtual trade open, its stop may have been hit meanwhile. I recommend settling it from MT5's tick history and marking it "settled after outage". That history would never drive a new decision.
+
+
+BACKTESTING AND PERFORMANCE
+===========================
+
+A strategy passes only on data that played no part in designing it.
+
+1. Download MT5 ticks and candles, and report gaps and coverage.
+2. Split by time. Lock the most recent part away as the final test.
+3. Tune and walk forward on the earlier data only.
+4. Run the final test once per strategy version. A change after seeing it needs new unseen data.
+5. Stress costs: wider spread, more slippage, longer delay.
+6. Run Monte Carlo on trade order and samples to see the range of drawdowns. It does not prove an edge.
+7. Forward test in Live Practice with the strategy version frozen.
+
+At each step the engine sees only what was known at that moment, including higher-timeframe candles. If a stop and target both fall inside one candle without tick data, assume the stop.
+
+Metrics
+-------
+
+Win rate, profit factor, net profit, expectancy per trade (money and R, where R is the amount risked), average reward-to-risk, maximum drawdown, recovery factor, longest losing run, and Sharpe from daily returns once history is long enough. Each is split by strategy, symbol, timeframe and regime, with the trade count beside it. Backtest, Practice and broker results are never mixed.
+
+How much evidence is enough
+---------------------------
+
+About 600 trades are needed to tell a 0.1R average edge from luck. This assumes a 45% win rate, 1.5 reward-to-risk and a rough two-standard-error test. At 2 trades a day, an assumed pace, that is about 300 trading days. A few good weeks of Practice prove little.
+
+
+DASHBOARD
+=========
+
+The layout follows your reference image: matte black, thin gold panel borders, large green or red money figures, and a narrow Execution column on the right. It carries JPHABS branding and its own mark, not JFX's logo or artwork.
+
+- Top row, Account: balance, equity, floating PnL and %
+- Middle left, AI Algorithm: RSI Timing level, recovery status, basket TP
+- Middle right, News and Escape Plan: armed or triggered, News Guard, next event
+- Bottom row, Profit: today, month and total, each with trade count
+- Right column, Execution: trades open, lot size, trend, spread, system state
+
+The image's "Recovery Step 200 pts" suggests adding trades as price moves against you; an ad cannot confirm that. JphabsBot shows recovery status only and never adds to a loser. The "Rbt" figures look like broker rebates, so they are left out unless you have a rebate to record.
+
+The Practice screen carries a permanent banner: LIVE MARKET DATA | SIMULATED EXECUTION. It shows virtual balance and equity, floating PnL, open positions, trade count, win rate, profit factor, maximum drawdown, AI status, connection status, trade history, decision log and account reset.
+
+Additions I suggest, for you to keep or drop after seeing them:
+
+- A "why no trade" panel showing what is blocking entries now.
+- A timeframe strip with H4, H1 and M15 direction and regime.
+- Risk meters for daily loss, drawdown and open risk.
+- Data age and last-heartbeat time.
+- Strategy comparison with sample size.
+- Total costs paid: spread, slippage, commission and swap.
+
+
+RISKS
+=====
+
+The largest risk is that no strategy has an edge after costs. Good engineering cannot fix that; it can only show it early.
+
+Financial
+- No real edge -> Locked final test; accept "do not trade" as a result
+- Costs eat the edge (1.5 pips on a 10-pip stop is 0.15R) -> Cost stress; reject setups with high cost per R
+- Overfitting from many variants -> Few parameters, log every variant tried
+- Practice fills better than real fills -> Pessimistic slippage; compare with demo later
+- Gaps and news jump past stops -> Small size, news and weekend rules
+
+Technical
+- Look-ahead through swings or unfinished candles -> Confirmation timestamps and replay tests
+- Broker server time mistaken for local or UTC -> Measure the offset, store both
+- Broker symbol names, lot rules and fills differ -> Read specs from MT5, never hard-code
+- PC sleep, MT5 restart or update -> Heartbeat, pause, reconcile; disable sleep
+- News export stops silently -> Freshness check, show DATA UNAVAILABLE; you choose whether entries stop
+
+Security
+- Another web page or person reaches the controls -> Local-only API, token, origin checks
+
+Basket take profit and early exits run only while the app runs. A broker-side stop can still slip in a fast market.
+
+
+ROADMAP
+=======
+
+Risk and safety come first, and Live Practice arrives at Stage 5. Each stage ends only when its check passes.
+
+Stage 1: core, storage, indicators, risk_manager
+  Passes when: calculations match hand-worked cases; every limit vetoes
+  Needs your PC: no
+
+Stage 2: execution_engine, virtual_broker, escape_plan
+  Passes when: duplicate, crash and isolation tests pass with simulated ticks
+  Needs your PC: no
+
+Stage 3: mt5_gateway, market_data
+  Passes when: real ticks flow; disconnect pauses entries
+  Needs your PC: yes
+
+Stage 4: structure, regime, timeframes, first strategy
+  Passes when: no-look-ahead tests pass; every decision has reasons
+  Needs your PC: no
+
+Stage 5: Live Practice, API, dashboard
+  Passes when: a full virtual trade cycle runs on live prices with no real orders
+  Needs your PC: yes
+
+Stage 6: backtester, walk-forward, Monte Carlo
+  Passes when: reports reproduce; final test data stays locked
+  Needs your PC: for history
+
+Stage 7: other strategies, ranker, basket, recovery, news, analytics
+  Passes when: each strategy is reported alone, with costs
+  Needs your PC: for news
+
+Stage 8: optional probability model
+  Passes when: calibrated on unseen trades, or dropped
+  Needs your PC: no
+
+Stage 9: demo executor and reconciliation
+  Passes when: rejections, requotes and restarts are handled on a demo account
+  Needs your PC: yes
+
+Stage 10: live trading
+  Passes when: separate approval, after evidence from stages 6, 7 and 9
+  Needs your PC: yes
+
+Practice results before Stage 6 test the machinery, not the strategy's profitability. Stages 1, 2 and 4 use test data that is clearly labelled and never shown as results.
+
+
+APPROVE OR CHANGE
+=================
+
+[ ] This architecture and roadmap
+[ ] The risk defaults
+[ ] EURUSD on H4, H1 and M15 as the first market
+[ ] Settling open virtual stops from tick history after an outage
+[ ] Dashboard layout as described, following your reference image
+
+Stage 1 starts only after you approve.
