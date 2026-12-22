@@ -2,684 +2,1216 @@ PS C:\JphabsBot-ai>
 PS C:\JphabsBot-ai> $ErrorActionPreference = "Stop"
 PS C:\JphabsBot-ai> Set-Location "C:\JphabsBot-ai"
 PS C:\JphabsBot-ai>
-PS C:\JphabsBot-ai> Write-Host "`n========== STEP 8 AUDIT: PROJECT INVENTORY ==========" -ForegroundColor Cyan
-
-========== STEP 8 AUDIT: PROJECT INVENTORY ==========
+PS C:\JphabsBot-ai> $Python = "C:\JphabsBot-ai\.venv\Scripts\python.exe"
+PS C:\JphabsBot-ai> $env:PYTHONPATH = "C:\JphabsBot-ai\src"
 PS C:\JphabsBot-ai>
-PS C:\JphabsBot-ai> Get-ChildItem "src\jphabsbot" -Recurse -File |
->>     Select-Object -ExpandProperty FullName
-C:\JphabsBot-ai\src\jphabsbot\config.py
-C:\JphabsBot-ai\src\jphabsbot\legal.py
-C:\JphabsBot-ai\src\jphabsbot\logging_config.py
-C:\JphabsBot-ai\src\jphabsbot\main.py
-C:\JphabsBot-ai\src\jphabsbot\__init__.py
-C:\JphabsBot-ai\src\jphabsbot\api\routes.py
-C:\JphabsBot-ai\src\jphabsbot\api\__init__.py
-C:\JphabsBot-ai\src\jphabsbot\api\__pycache__\routes.cpython-313.pyc
-C:\JphabsBot-ai\src\jphabsbot\api\__pycache__\__init__.cpython-313.pyc
-C:\JphabsBot-ai\src\jphabsbot\database\backup.py
-C:\JphabsBot-ai\src\jphabsbot\database\connection.py
-C:\JphabsBot-ai\src\jphabsbot\database\models.py
-C:\JphabsBot-ai\src\jphabsbot\database\models.py.stage2d6-cycle-validation.bak
-C:\JphabsBot-ai\src\jphabsbot\database\recovery.py
-C:\JphabsBot-ai\src\jphabsbot\database\__init__.py
-C:\JphabsBot-ai\src\jphabsbot\database\migrations\runner.py
-C:\JphabsBot-ai\src\jphabsbot\database\migrations\__init__.py
-C:\JphabsBot-ai\src\jphabsbot\database\migrations\market\001_initial.sql
-C:\JphabsBot-ai\src\jphabsbot\database\migrations\practice\001_initial.sql
-C:\JphabsBot-ai\src\jphabsbot\database\migrations\system\001_initial.sql
-C:\JphabsBot-ai\src\jphabsbot\database\migrations\__pycache__\runner.cpython-313.pyc
-C:\JphabsBot-ai\src\jphabsbot\database\migrations\__pycache__\__init__.cpython-313.pyc
-C:\JphabsBot-ai\src\jphabsbot\database\repositories\core.py
-C:\JphabsBot-ai\src\jphabsbot\database\repositories\core.py.stage2d6.bak
-C:\JphabsBot-ai\src\jphabsbot\database\repositories\__init__.py
-C:\JphabsBot-ai\src\jphabsbot\database\repositories\__pycache__\core.cpython-313.pyc
-C:\JphabsBot-ai\src\jphabsbot\database\repositories\__pycache__\__init__.cpython-313.pyc
-C:\JphabsBot-ai\src\jphabsbot\database\__pycache__\backup.cpython-313.pyc
-C:\JphabsBot-ai\src\jphabsbot\database\__pycache__\connection.cpython-313.pyc
-C:\JphabsBot-ai\src\jphabsbot\database\__pycache__\models.cpython-313.pyc
-C:\JphabsBot-ai\src\jphabsbot\database\__pycache__\recovery.cpython-313.pyc
-C:\JphabsBot-ai\src\jphabsbot\database\__pycache__\__init__.cpython-313.pyc
-C:\JphabsBot-ai\src\jphabsbot\market_data\mt5_connector.py
-C:\JphabsBot-ai\src\jphabsbot\market_data\real_mt5_adapter.py
-C:\JphabsBot-ai\src\jphabsbot\market_data\runtime_login.py
-C:\JphabsBot-ai\src\jphabsbot\market_data\__init__.py
-C:\JphabsBot-ai\src\jphabsbot\market_data\__pycache__\mt5_connector.cpython-313.pyc
-C:\JphabsBot-ai\src\jphabsbot\market_data\__pycache__\real_mt5_adapter.cpython-313.pyc
-C:\JphabsBot-ai\src\jphabsbot\market_data\__pycache__\runtime_login.cpython-313.pyc
-C:\JphabsBot-ai\src\jphabsbot\market_data\__pycache__\__init__.cpython-313.pyc
-C:\JphabsBot-ai\src\jphabsbot\__pycache__\config.cpython-313.pyc
-C:\JphabsBot-ai\src\jphabsbot\__pycache__\legal.cpython-313.pyc
-C:\JphabsBot-ai\src\jphabsbot\__pycache__\logging_config.cpython-313.pyc
-C:\JphabsBot-ai\src\jphabsbot\__pycache__\main.cpython-313.pyc
-C:\JphabsBot-ai\src\jphabsbot\__pycache__\__init__.cpython-313.pyc
+PS C:\JphabsBot-ai> $AuditPython = @'
+>> import ast
+>> import sqlite3
+>> from pathlib import Path
+>>
+>> root = Path.cwd()
+>> package = root / "src" / "jphabsbot"
+>> db_path = root / "data" / "jphabsbot_market.db"
+>> failed = False
+>>
+>> def show_python(relative):
+>>     global failed
+>>     path = package / relative
+>>     print(f"\n--- {path.relative_to(root)} ---")
+>>
+>>     if not path.is_file():
+>>         print("[MISSING]")
+>>         failed = True
+>>         return
+>>
+>>     try:
+>>         source = path.read_text(encoding="utf-8-sig")
+>>         tree = ast.parse(source, filename=str(path))
+>>         print(f"[PASS] Parsed successfully ({len(source.splitlines())} lines)")
+>>         for node in tree.body:
+>>             if isinstance(node, ast.ClassDef):
+>>                 methods = [
+>>                     item.name for item in node.body
+>>                     if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef))
+>>                 ]
+>>                 print(f"CLASS {node.name}: {', '.join(methods)}")
+>>             elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+>>                 print(f"FUNCTION {node.name}")
+>>         print("\nSOURCE:")
+>>         for number, line in enumerate(source.splitlines(), 1):
+>>             print(f"{number:04d}: {line}")
+>>     except Exception as exc:
+>>         failed = True
+>>         print(f"[FAIL] {type(exc).__name__}: {exc}")
+>>
+>> print("=" * 72)
+>> print("STEP 8.1 - CORRECTED DATABASE AND MIGRATION AUDIT")
+>> print("=" * 72)
+>>
+>> print("\n1. DATABASE SOURCE FILES")
+>> show_python(Path("database") / "models.py")
+>> show_python(Path("database") / "connection.py")
+>>
+>> print("\n2. DATABASE REPOSITORY SOURCE")
+>> show_python(Path("database") / "repositories" / "core.py")
+>>
+>> print("\n3. ACTUAL MIGRATION DIRECTORY SEARCH")
+>> migration_root = package / "database"
+>>
+>> if migration_root.exists():
+>>     migrations = sorted(migration_root.rglob("*.sql"))
+>>     if migrations:
+>>         for path in migrations:
+>>             print(f"\nMIGRATION FILE: {path.relative_to(root)}")
+>>             try:
+>>                 sql = path.read_text(encoding="utf-8-sig")
+>>                 print(sql)
+>>             except Exception as exc:
+>>                 failed = True
+>>                 print(f"[FAIL] {type(exc).__name__}: {exc}")
+>>     else:
+>>         print("[REVIEW] No SQL migration files found under database directory.")
+>> else:
+>>     print("[FAIL] Database source directory missing.")
+>>     failed = True
+>>
+>> print("\n4. APPLIED DATABASE MIGRATIONS")
+>>
+>> if db_path.is_file():
+>>     try:
+>>         conn = sqlite3.connect(
+>>             f"file:{db_path.as_posix()}?mode=ro",
+>>             uri=True
+>>         )
+>>         conn.execute("PRAGMA query_only = ON")
+>>
+>>         exists = conn.execute("""
+>>             SELECT 1 FROM sqlite_master
+>>             WHERE type='table' AND name='schema_migrations'
+>>         """).fetchone()
+>>
+>>         if exists:
+>>             rows = conn.execute("""
+>>                 SELECT version, filename, checksum, applied_at_utc
+>>                 FROM schema_migrations
+>>                 ORDER BY version
+>>             """).fetchall()
+>>
+>>             for row in rows:
+>>                 print(
+>>                     f"version={row[0]} | filename={row[1]} | "
+>>                     f"checksum={row[2]} | applied={row[3]}"
+>>                 )
+>>             if not rows:
+>>                 print("[REVIEW] No applied migration records.")
+>>         else:
+>>             print("[FAIL] schema_migrations table missing.")
+>>             failed = True
+>>
+>>         print("\nINTEGRITY:", conn.execute("PRAGMA integrity_check").fetchone()[0])
+>>         fk = conn.execute("PRAGMA foreign_key_check").fetchall()
+>>         print("FOREIGN KEYS:", "PASS" if not fk else fk)
+>>         conn.close()
+>>     except Exception as exc:
+>>         failed = True
+>>         print(f"[FAIL] Database read: {type(exc).__name__}: {exc}")
+>> else:
+>>     print("[FAIL] Market database missing.")
+>>     failed = True
+>>
+>> print("\n5. DATABASE-RELATED PYTHON FILE INVENTORY")
+>> for path in sorted((package / "database").rglob("*.py")):
+>>     if "__pycache__" not in str(path):
+>>         print(f"{path.relative_to(root)} | {path.stat().st_size} bytes")
+>>
+>> print("\n" + "=" * 72)
+>> if failed:
+>>     print("[REVIEW REQUIRED] One or more inspection checks failed.")
+>>     raise SystemExit(1)
+>>
+>> print("[PASS] Corrected database and migration inspection completed.")
+>> print("READ ONLY: No files or database records changed.")
+>> print("MT5: No connection attempted.")
+>> '@
 PS C:\JphabsBot-ai>
-PS C:\JphabsBot-ai> Write-Host "`n========== MARKET DATA MODULES ==========" -ForegroundColor Cyan
-
-========== MARKET DATA MODULES ==========
+PS C:\JphabsBot-ai> $Bytes = [System.Text.Encoding]::UTF8.GetBytes($AuditPython)
+PS C:\JphabsBot-ai> $Encoded = [Convert]::ToBase64String($Bytes)
 PS C:\JphabsBot-ai>
-PS C:\JphabsBot-ai> Get-ChildItem "src\jphabsbot\market_data" -Recurse -File -Filter "*.py" |
->>     ForEach-Object {
->>         Write-Host "`n--- $($_.FullName) ---" -ForegroundColor Yellow
->>         Get-Content $_.FullName
->>     }
+PS C:\JphabsBot-ai> Write-Host "`nRunning corrected read-only inspection..." -ForegroundColor Cyan
 
---- C:\JphabsBot-ai\src\jphabsbot\market_data\mt5_connector.py ---
-"""Isolated, explicitly controlled, read-only MT5 connector foundation.
-
-This module deliberately does not import or initialize the MetaTrader5 package.
-A real adapter will be added only after the offline connector is approved.
-"""
-
-from dataclasses import dataclass
-import math
-from typing import Protocol
-
-
-EXPECTED_MT5_SERVER = "XMGlobal-MT5 6"
-EXPECTED_MT5_CURRENCY = "USD"
-
-ALLOWED_SYMBOLS = frozenset({
-    "EURUSD",
-    "GBPUSD",
-    "GOLD#",
-})
-
-
-@dataclass(frozen=True)
-class AccountIdentity:
-    login: int
-    server: str
-    currency: str
-
-
-@dataclass(frozen=True)
-class ValidatedMarketTick:
-    symbol: str
-    bid: float
-    ask: float
-    time: int
-
-
-class MT5ReadOnlyAdapter(Protocol):
-    """Only the read operations required by this connector."""
-
-    def initialize(self) -> bool:
-        ...
-
-    def shutdown(self) -> None:
-        ...
-
-    def account_info(self) -> object | None:
-        ...
-
-    def symbol_info_tick(self, symbol: str) -> object | None:
-        ...
-
-
-class MT5ReadOnlyConnector:
-    """Verifies broker identity and exposes validated market reads."""
-
-    def __init__(
-        self,
-        adapter: MT5ReadOnlyAdapter,
-        expected_login: int,
-    ) -> None:
-        if type(expected_login) is not int or expected_login <= 0:
-            raise ValueError("A valid expected MT5 login is required.")
-
-        self._adapter = adapter
-        self._expected_login = expected_login
-        self._connected = False
-
-    @property
-    def connected(self) -> bool:
-        return self._connected
-
-    def _shutdown_safely(self) -> None:
-        """Attempt cleanup without replacing the original failure."""
-        try:
-            self._adapter.shutdown()
-        except Exception:
-            pass
-
-    @staticmethod
-    def _read_identity(account: object) -> AccountIdentity:
-        login = getattr(account, "login", None)
-        server = getattr(account, "server", None)
-        currency = getattr(account, "currency", None)
-
-        if type(login) is not int or login <= 0:
-            raise ValueError("MT5 account login has an invalid type or value.")
-
-        if type(server) is not str or not server.strip():
-            raise ValueError("MT5 account server is invalid.")
-
-        if type(currency) is not str or not currency.strip():
-            raise ValueError("MT5 account currency is invalid.")
-
-        return AccountIdentity(
-            login=login,
-            server=server,
-            currency=currency,
-        )
-
-    @staticmethod
-    def _validate_tick(symbol: str, tick: object) -> ValidatedMarketTick:
-        bid = getattr(tick, "bid", None)
-        ask = getattr(tick, "ask", None)
-        timestamp = getattr(tick, "time", None)
-
-        if type(bid) not in (int, float) or not math.isfinite(bid):
-            raise ValueError("MT5 tick bid is invalid.")
-
-        if type(ask) not in (int, float) or not math.isfinite(ask):
-            raise ValueError("MT5 tick ask is invalid.")
-
-        if bid <= 0 or ask <= 0:
-            raise ValueError("MT5 tick prices must be positive.")
-
-        if ask < bid:
-            raise ValueError("MT5 tick ask cannot be below bid.")
-
-        if type(timestamp) is not int or timestamp <= 0:
-            raise ValueError("MT5 tick timestamp is invalid.")
-
-        return ValidatedMarketTick(
-            symbol=symbol,
-            bid=float(bid),
-            ask=float(ask),
-            time=timestamp,
-        )
-
-    def connect(self) -> AccountIdentity:
-        if self._connected:
-            raise RuntimeError("Connector is already connected.")
-
-        try:
-            if self._adapter.initialize() is not True:
-                raise ConnectionError("MT5 initialization failed.")
-
-            account = self._adapter.account_info()
-
-            if account is None:
-                raise ConnectionError("MT5 account information is unavailable.")
-
-            identity = self._read_identity(account)
-
-            if identity.login != self._expected_login:
-                raise PermissionError("MT5 account identity verification failed.")
-
-            if identity.server != EXPECTED_MT5_SERVER:
-                raise PermissionError("MT5 server verification failed.")
-
-            if identity.currency != EXPECTED_MT5_CURRENCY:
-                raise PermissionError("MT5 account currency verification failed.")
-
-            self._connected = True
-            return identity
-
-        except Exception:
-            self._connected = False
-            self._shutdown_safely()
-            raise
-
-    def get_tick(self, symbol: str) -> ValidatedMarketTick:
-        if not self._connected:
-            raise ConnectionError("MT5 connector is not connected.")
-
-        if type(symbol) is not str or symbol not in ALLOWED_SYMBOLS:
-            raise ValueError("Symbol is not in the approved market-data allowlist.")
-
-        try:
-            tick = self._adapter.symbol_info_tick(symbol)
-
-            if tick is None:
-                raise ConnectionError("Market tick is unavailable.")
-
-            return self._validate_tick(symbol, tick)
-
-        except Exception:
-            self._connected = False
-            self._shutdown_safely()
-            raise
-
-    def disconnect(self) -> None:
-        if not self._connected:
-            return
-
-        self._connected = False
-        self._adapter.shutdown()
-
---- C:\JphabsBot-ai\src\jphabsbot\market_data\real_mt5_adapter.py ---
-"""Lazy, read-only adapter for the MetaTrader5 Python package.
-
-This adapter does not authenticate, switch accounts, or place trades.
-It initializes the selected terminal and exposes only read operations.
-"""
-
-import importlib
-from pathlib import Path
-from types import ModuleType
-
-
-DEFAULT_MT5_TERMINAL_PATH = Path(
-    r"C:\Program Files\MetaTrader 5\terminal64.exe"
-)
-
-ALLOWED_SYMBOLS = frozenset({"EURUSD", "GBPUSD", "GOLD#"})
-
-
-class RealMT5ReadOnlyAdapter:
-    """Real MT5 implementation of the read-only adapter protocol."""
-
-    def __init__(
-        self,
-        terminal_path: str | Path = DEFAULT_MT5_TERMINAL_PATH,
-    ) -> None:
-        self._terminal_path = Path(terminal_path)
-        self._mt5: ModuleType | None = None
-        self._initialized = False
-
-    @property
-    def initialized(self) -> bool:
-        return self._initialized
-
-    def initialize(self) -> bool:
-        if self._initialized:
-            raise RuntimeError("MT5 adapter is already initialized.")
-
-        if not self._terminal_path.is_file():
-            raise FileNotFoundError("Configured MT5 terminal executable was not found.")
-
-        module = importlib.import_module("MetaTrader5")
-        self._mt5 = module
-
-        try:
-            result = module.initialize(path=str(self._terminal_path))
-        except Exception:
-            try:
-                module.shutdown()
-            except Exception:
-                pass
-            self._mt5 = None
-            self._initialized = False
-            raise
-
-        if result is not True:
-            try:
-                module.shutdown()
-            except Exception:
-                pass
-            self._mt5 = None
-            self._initialized = False
-            return False
-
-        self._initialized = True
-        return True
-
-    def _require_initialized(self) -> ModuleType:
-        if not self._initialized or self._mt5 is None:
-            raise ConnectionError("MT5 adapter is not initialized.")
-        return self._mt5
-
-    def account_info(self) -> object | None:
-        module = self._require_initialized()
-        return module.account_info()
-
-    def symbol_info_tick(self, symbol: str) -> object | None:
-        if type(symbol) is not str or symbol not in ALLOWED_SYMBOLS:
-            raise ValueError("Symbol is not permitted by the MT5 read-only adapter.")
-
-        module = self._require_initialized()
-        return module.symbol_info_tick(symbol)
-
-    def shutdown(self) -> None:
-        if not self._initialized or self._mt5 is None:
-            return
-
-        module = self._mt5
-        self._initialized = False
-        self._mt5 = None
-        module.shutdown()
-
---- C:\JphabsBot-ai\src\jphabsbot\market_data\runtime_login.py ---
-"""Secure, non-persistent local input for the expected MT5 login."""
-
-import getpass
-import warnings
-
-
-def read_expected_login(
-    prompt: str = "Enter expected MT5 account login (input hidden): ",
-) -> int:
-    """Read and validate an MT5 login without echoing or persisting it."""
-    if type(prompt) is not str or not prompt.strip():
-        raise ValueError("A valid hidden-input prompt is required.")
-
-    try:
-        with warnings.catch_warnings():
-            warnings.simplefilter("error", getpass.GetPassWarning)
-            value = getpass.getpass(prompt)
-    except getpass.GetPassWarning:
-        raise RuntimeError(
-            "Hidden terminal input is unavailable; visible input is not permitted."
-        ) from None
-
-    if type(value) is not str:
-        raise ValueError("MT5 login input must be numeric.")
-
-    value = value.strip()
-
-    if not value or not value.isascii() or not value.isdigit():
-        raise ValueError("MT5 login must contain ASCII digits only.")
-
-    login = int(value)
-
-    if login <= 0:
-        raise ValueError("MT5 login must be a positive integer.")
-
-    return login
-
---- C:\JphabsBot-ai\src\jphabsbot\market_data\__init__.py ---
-"""Market data connectors and services."""
-
-from .real_mt5_adapter import RealMT5ReadOnlyAdapter
-
-from .mt5_connector import (
-    ALLOWED_SYMBOLS,
-    EXPECTED_MT5_CURRENCY,
-    EXPECTED_MT5_SERVER,
-    AccountIdentity,
-    MT5ReadOnlyAdapter,
-    MT5ReadOnlyConnector,
-)
-
-__all__ = [
-    "ALLOWED_SYMBOLS",
-    "EXPECTED_MT5_CURRENCY",
-    "EXPECTED_MT5_SERVER",
-    "AccountIdentity",
-    "MT5ReadOnlyAdapter",
-    "MT5ReadOnlyConnector",
-    "RealMT5ReadOnlyAdapter",
-]
+Running corrected read-only inspection...
 PS C:\JphabsBot-ai>
-PS C:\JphabsBot-ai> Write-Host "`n========== DATABASE FILE INVENTORY ==========" -ForegroundColor Cyan
+PS C:\JphabsBot-ai> & $Python -c "import base64; exec(base64.b64decode('$Encoded').decode('utf-8'))"
+========================================================================
+STEP 8.1 - CORRECTED DATABASE AND MIGRATION AUDIT
+========================================================================
 
-========== DATABASE FILE INVENTORY ==========
-PS C:\JphabsBot-ai>
-PS C:\JphabsBot-ai> Get-ChildItem "src\jphabsbot\database" -Recurse -File |
->>     Select-Object -ExpandProperty FullName
-C:\JphabsBot-ai\src\jphabsbot\database\backup.py
-C:\JphabsBot-ai\src\jphabsbot\database\connection.py
-C:\JphabsBot-ai\src\jphabsbot\database\models.py
-C:\JphabsBot-ai\src\jphabsbot\database\models.py.stage2d6-cycle-validation.bak
-C:\JphabsBot-ai\src\jphabsbot\database\recovery.py
-C:\JphabsBot-ai\src\jphabsbot\database\__init__.py
-C:\JphabsBot-ai\src\jphabsbot\database\migrations\runner.py
-C:\JphabsBot-ai\src\jphabsbot\database\migrations\__init__.py
-C:\JphabsBot-ai\src\jphabsbot\database\migrations\market\001_initial.sql
-C:\JphabsBot-ai\src\jphabsbot\database\migrations\practice\001_initial.sql
-C:\JphabsBot-ai\src\jphabsbot\database\migrations\system\001_initial.sql
-C:\JphabsBot-ai\src\jphabsbot\database\migrations\__pycache__\runner.cpython-313.pyc
-C:\JphabsBot-ai\src\jphabsbot\database\migrations\__pycache__\__init__.cpython-313.pyc
-C:\JphabsBot-ai\src\jphabsbot\database\repositories\core.py
-C:\JphabsBot-ai\src\jphabsbot\database\repositories\core.py.stage2d6.bak
-C:\JphabsBot-ai\src\jphabsbot\database\repositories\__init__.py
-C:\JphabsBot-ai\src\jphabsbot\database\repositories\__pycache__\core.cpython-313.pyc
-C:\JphabsBot-ai\src\jphabsbot\database\repositories\__pycache__\__init__.cpython-313.pyc
-C:\JphabsBot-ai\src\jphabsbot\database\__pycache__\backup.cpython-313.pyc
-C:\JphabsBot-ai\src\jphabsbot\database\__pycache__\connection.cpython-313.pyc
-C:\JphabsBot-ai\src\jphabsbot\database\__pycache__\models.cpython-313.pyc
-C:\JphabsBot-ai\src\jphabsbot\database\__pycache__\recovery.cpython-313.pyc
-C:\JphabsBot-ai\src\jphabsbot\database\__pycache__\__init__.cpython-313.pyc
-PS C:\JphabsBot-ai>
-PS C:\JphabsBot-ai> Write-Host "`n========== DATABASE MODEL REFERENCES ==========" -ForegroundColor Cyan
+1. DATABASE SOURCE FILES
 
-========== DATABASE MODEL REFERENCES ==========
-PS C:\JphabsBot-ai>
-PS C:\JphabsBot-ai> Get-ChildItem "src\jphabsbot\database" -Recurse -File -Filter "*.py" |
->>     Select-String -Pattern "class MarketTick|class MarketCandle|class MarketSnapshot|class Symbol|captured_at_ms|process_boot_id"
+--- src\jphabsbot\database\models.py ---
+[PASS] Parsed successfully (243 lines)
+FUNCTION _validate_json_text
+CLASS DatabaseModel:
+CLASS Symbol: validate_volume_range
+CLASS MarketTick: validate_prices
+CLASS MarketCandle: validate_candle
+CLASS MarketSnapshot: validate_created_at_utc
+CLASS VirtualAccount:
+CLASS VirtualOrder: validate_timestamps
+CLASS TradeProposal:
+CLASS RiskDecision: validate_expiry
+CLASS AnalysisCycle: validate_cycle_timestamps
 
-src\jphabsbot\database\models.py:24:class Symbol(DatabaseModel):
-src\jphabsbot\database\models.py:46:class MarketTick(DatabaseModel):
-src\jphabsbot\database\models.py:65:class MarketCandle(DatabaseModel):
-src\jphabsbot\database\models.py:97:class MarketSnapshot(DatabaseModel):
-src\jphabsbot\database\models.py:99:    captured_at_ms: int = Field(ge=0)
-src\jphabsbot\database\models.py:100:    process_boot_id: str = Field(min_length=1)
-src\jphabsbot\database\models.py:214:    process_boot_id: str = Field(min_length=1)
-src\jphabsbot\database\repositories\core.py:125:class SymbolRepository:
-src\jphabsbot\database\repositories\core.py:161:class MarketTickRepository:
-src\jphabsbot\database\repositories\core.py:197:class MarketCandleRepository:
-src\jphabsbot\database\repositories\core.py:266:class MarketSnapshotRepository:
-src\jphabsbot\database\repositories\core.py:272:            "snapshot_id, captured_at_ms, process_boot_id, "
-src\jphabsbot\database\repositories\core.py:278:            item.captured_at_ms,
-src\jphabsbot\database\repositories\core.py:279:            item.process_boot_id,
-src\jphabsbot\database\repositories\core.py:322:                cycle_id, process_boot_id, started_at_ms,
-src\jphabsbot\database\repositories\core.py:328:                item.cycle_id, item.process_boot_id,
-item.started_at_ms,
+SOURCE:
+0001: import json
+0002: from datetime import datetime, timedelta
+0003: from typing import Any, Literal
+0004:
+0005: from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+0006:
+0007:
+0008: def _validate_json_text(value: str) -> str:
+0009:     try:
+0010:         json.loads(value)
+0011:     except (TypeError, ValueError) as exc:
+0012:         raise ValueError("Must contain valid JSON text") from exc
+0013:     return value
+0014:
+0015:
+0016: class DatabaseModel(BaseModel):
+0017:     model_config = ConfigDict(
+0018:         extra="forbid",
+0019:         strict=True,
+0020:         frozen=True,
+0021:     )
+0022:
+0023:
+0024: class Symbol(DatabaseModel):
+0025:     symbol: str = Field(min_length=1)
+0026:     broker: str = Field(min_length=1)
+0027:     base_currency: str | None = None
+0028:     quote_currency: str | None = None
+0029:     digits: int = Field(ge=0, le=12)
+0030:     price_scale: int = Field(gt=0)
+0031:     point_scaled: int = Field(gt=0)
+0032:     contract_size_scaled: int = Field(gt=0)
+0033:     volume_min_units: int = Field(gt=0)
+0034:     volume_step_units: int = Field(gt=0)
+0035:     volume_max_units: int = Field(gt=0)
+0036:     enabled: Literal[0, 1] = 1
+0037:     updated_at_ms: int = Field(ge=0)
+0038:
+0039:     @model_validator(mode="after")
+0040:     def validate_volume_range(self):
+0041:         if self.volume_max_units < self.volume_min_units:
+0042:             raise ValueError("Maximum volume cannot be below minimum volume")
+0043:         return self
+0044:
+0045:
+0046: class MarketTick(DatabaseModel):
+0047:     tick_id: int | None = None
+0048:     symbol: str = Field(min_length=1)
+0049:     timestamp_ms: int = Field(ge=0)
+0050:     received_at_ms: int = Field(ge=0)
+0051:     bid_scaled: int = Field(gt=0)
+0052:     ask_scaled: int = Field(gt=0)
+0053:     last_scaled: int | None = None
+0054:     volume_scaled: int | None = Field(default=None, ge=0)
+0055:     flags: int = 0
+0056:     source_event_id: str | None = None
+0057:
+0058:     @model_validator(mode="after")
+0059:     def validate_prices(self):
+0060:         if self.ask_scaled < self.bid_scaled:
+0061:             raise ValueError("Ask price cannot be below bid price")
+0062:         return self
+0063:
+0064:
+0065: class MarketCandle(DatabaseModel):
+0066:     candle_id: int | None = None
+0067:     symbol: str = Field(min_length=1)
+0068:     timeframe: str = Field(min_length=1)
+0069:     open_time_ms: int = Field(ge=0)
+0070:     close_time_ms: int = Field(gt=0)
+0071:     open_scaled: int = Field(gt=0)
+0072:     high_scaled: int = Field(gt=0)
+0073:     low_scaled: int = Field(gt=0)
+0074:     close_scaled: int = Field(gt=0)
+0075:     tick_volume: int = Field(default=0, ge=0)
+0076:     spread_points: int | None = Field(default=None, ge=0)
+0077:     real_volume: int | None = Field(default=None, ge=0)
+0078:     source: str = Field(min_length=1)
+0079:
+0080:     @model_validator(mode="after")
+0081:     def validate_candle(self):
+0082:         if self.close_time_ms <= self.open_time_ms:
+0083:             raise ValueError("Candle close time must follow open time")
+0084:
+0085:         if self.high_scaled < max(self.open_scaled, self.close_scaled):
+0086:             raise ValueError("Candle high is below open or close")
+0087:
+0088:         if self.low_scaled > min(self.open_scaled, self.close_scaled):
+0089:             raise ValueError("Candle low is above open or close")
+0090:
+0091:         if self.high_scaled < self.low_scaled:
+0092:             raise ValueError("Candle high cannot be below candle low")
+0093:
+0094:         return self
+0095:
+0096:
+0097: class MarketSnapshot(DatabaseModel):
+0098:     snapshot_id: str = Field(min_length=1)
+0099:     captured_at_ms: int = Field(ge=0)
+0100:     process_boot_id: str = Field(min_length=1)
+0101:     source: str = Field(min_length=1)
+0102:     quality_status: Literal["valid", "degraded", "rejected"]
+0103:     snapshot_data_json: str
+0104:     created_at_utc: str | None = None
+0105:
+0106:     _validate_snapshot_data = field_validator("snapshot_data_json")(
+0107:         _validate_json_text
+0108:     )
+0109:
+0110:     @field_validator("created_at_utc")
+0111:     @classmethod
+0112:     def validate_created_at_utc(cls, value: str | None) -> str | None:
+0113:         if value is None:
+0114:             return value
+0115:
+0116:         try:
+0117:             parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+0118:         except (TypeError, ValueError) as exc:
+0119:             raise ValueError("created_at_utc must be a valid ISO 8601 timestamp.") from exc
+0120:
+0121:         if parsed.tzinfo is None or parsed.utcoffset() != timedelta(0):
+0122:             raise ValueError("created_at_utc must include a UTC timezone.")
+0123:
+0124:         return value
+0125:
+0126:
+0127: class VirtualAccount(DatabaseModel):
+0128:     account_id: str = Field(min_length=1)
+0129:     account_name: str = Field(min_length=1)
+0130:     currency: str = Field(min_length=3, max_length=3)
+0131:     starting_balance_minor: int = Field(ge=0)
+0132:     account_status: Literal["active", "paused", "closed"] = "active"
+0133:     created_at_utc: str | None = None
+0134:
+0135:
+0136: class VirtualOrder(DatabaseModel):
+0137:     order_id: str = Field(min_length=1)
+0138:     account_id: str = Field(min_length=1)
+0139:     proposal_id: str | None = None
+0140:     symbol: str = Field(min_length=1)
+0141:     side: Literal["buy", "sell"]
+0142:     order_type: Literal["market", "limit", "stop"]
+0143:     volume_units: int = Field(gt=0)
+0144:     requested_price_scaled: int | None = None
+0145:     stop_loss_scaled: int | None = None
+0146:     take_profit_scaled: int | None = None
+0147:     order_status: Literal[
+0148:         "pending",
+0149:         "partially_filled",
+0150:         "filled",
+0151:         "cancelled",
+0152:         "rejected",
+0153:         "expired",
+0154:     ]
+0155:     created_at_ms: int = Field(ge=0)
+0156:     updated_at_ms: int = Field(ge=0)
+0157:     idempotency_key: str = Field(min_length=1)
+0158:
+0159:     @model_validator(mode="after")
+0160:     def validate_timestamps(self):
+0161:         if self.updated_at_ms < self.created_at_ms:
+0162:             raise ValueError("Order update time cannot precede creation time")
+0163:         return self
+0164:
+0165:
+0166: class TradeProposal(DatabaseModel):
+0167:     proposal_id: str = Field(min_length=1)
+0168:     cycle_id: str = Field(min_length=1)
+0169:     proposal_version: int = Field(gt=0)
+0170:     symbol: str = Field(min_length=1)
+0171:     direction: Literal["buy", "sell", "no_trade"]
+0172:     entry_price_scaled: int | None = None
+0173:     stop_loss_scaled: int | None = None
+0174:     take_profit_scaled: int | None = None
+0175:     volume_units: int | None = None
+0176:     market_snapshot_id: str = Field(min_length=1)
+0177:     account_state_version: int = Field(ge=0)
+0178:     risk_config_version: int = Field(ge=0)
+0179:     expires_at_ms: int = Field(ge=0)
+0180:     rationale_json: str
+0181:     created_at_ms: int = Field(ge=0)
+0182:
+0183:     _validate_rationale = field_validator("rationale_json")(
+0184:         _validate_json_text
+0185:     )
+0186:
+0187:
+0188: class RiskDecision(DatabaseModel):
+0189:     risk_decision_id: str = Field(min_length=1)
+0190:     proposal_id: str = Field(min_length=1)
+0191:     proposal_version: int = Field(gt=0)
+0192:     market_snapshot_id: str = Field(min_length=1)
+0193:     account_state_version: int = Field(ge=0)
+0194:     risk_config_version: int = Field(ge=0)
+0195:     decision: Literal["approved", "rejected", "expired"]
+0196:     reason_json: str
+0197:     decided_at_ms: int = Field(ge=0)
+0198:     expires_at_ms: int = Field(ge=0)
+0199:     deterministic_engine_version: str = Field(min_length=1)
+0200:
+0201:     _validate_reason = field_validator("reason_json")(
+0202:         _validate_json_text
+0203:     )
+0204:
+0205:     @model_validator(mode="after")
+0206:     def validate_expiry(self):
+0207:         if self.expires_at_ms < self.decided_at_ms:
+0208:             raise ValueError("Expiry cannot precede decision time")
+0209:         return self
+0210:
+0211:
+0212: class AnalysisCycle(DatabaseModel):
+0213:     cycle_id: str = Field(min_length=1)
+0214:     process_boot_id: str = Field(min_length=1)
+0215:     started_at_ms: int = Field(ge=0)
+0216:     finished_at_ms: int | None = Field(default=None, ge=0)
+0217:     cycle_status: Literal[
+0218:         "running", "completed", "rejected", "failed", "timed_out"
+0219:     ]
+0220:     market_snapshot_id: str = Field(min_length=1)
+0221:     account_state_version: int = Field(ge=0)
+0222:     risk_config_version: int = Field(ge=0)
+0223:
+0224:     @model_validator(mode="after")
+0225:     def validate_cycle_timestamps(self):
+0226:         if self.cycle_status == "running":
+0227:             if self.finished_at_ms is not None:
+0228:                 raise ValueError(
+0229:                     "Running cycles must not have a finish timestamp"
+0230:                 )
+0231:         else:
+0232:             if self.finished_at_ms is None:
+0233:                 raise ValueError(
+0234:                     "Terminal cycles must have a finish timestamp"
+0235:                 )
+0236:
+0237:             if self.finished_at_ms < self.started_at_ms:
+0238:                 raise ValueError(
+0239:                     "Cycle finish timestamp cannot precede start timestamp"
+0240:                 )
+0241:
+0242:         return self
+0243:
 
+--- src\jphabsbot\database\connection.py ---
+[PASS] Parsed successfully (187 lines)
+CLASS DatabaseName:
+CLASS DatabaseManager: __init__, _get_shared_lock, database_path, initialize, initialize_all, connection, transaction, maintenance_lock, integrity_check, foreign_keys_enabled
 
-PS C:\JphabsBot-ai>
-PS C:\JphabsBot-ai> Write-Host "`n========== REPOSITORY REFERENCES ==========" -ForegroundColor Cyan
+SOURCE:
+0001: from __future__ import annotations
+0002:
+0003: import sqlite3
+0004: import threading
+0005: from contextlib import contextmanager, ExitStack
+0006: from enum import Enum
+0007: from pathlib import Path
+0008: from typing import ClassVar, Iterator
+0009:
+0010:
+0011: class DatabaseName(str, Enum):
+0012:     MARKET = "jphabsbot_market.db"
+0013:     PRACTICE = "jphabsbot_practice.db"
+0014:     SYSTEM = "jphabsbot_system.db"
+0015:
+0016:
+0017: class DatabaseManager:
+0018:     """Manages three isolated SQLite databases."""
+0019:
+0020:     _lock_registry: ClassVar[dict[str, threading.Lock]] = {}
+0021:     _registry_guard: ClassVar[threading.Lock] = threading.Lock()
+0022:
+0023:     def __init__(
+0024:         self,
+0025:         data_dir: str | Path,
+0026:         timeout_seconds: float = 10.0,
+0027:     ) -> None:
+0028:         if timeout_seconds <= 0:
+0029:             raise ValueError("Database timeout must be positive.")
+0030:
+0031:         self.data_dir = Path(data_dir).resolve()
+0032:         self.timeout_seconds = float(timeout_seconds)
+0033:         self.busy_timeout_ms = max(1, int(timeout_seconds * 1000))
+0034:
+0035:         self._write_locks = {
+0036:             name: self._get_shared_lock(self.database_path(name))
+0037:             for name in DatabaseName
+0038:         }
+0039:
+0040:     @classmethod
+0041:     def _get_shared_lock(cls, database_path: Path) -> threading.Lock:
+0042:         """Return one process-wide write lock for each resolved database path."""
+0043:         key = str(database_path.resolve()).casefold()
+0044:
+0045:         with cls._registry_guard:
+0046:             lock = cls._lock_registry.get(key)
+0047:
+0048:             if lock is None:
+0049:                 lock = threading.Lock()
+0050:                 cls._lock_registry[key] = lock
+0051:
+0052:             return lock
+0053:
+0054:     def database_path(self, name: DatabaseName) -> Path:
+0055:         if not isinstance(name, DatabaseName):
+0056:             raise TypeError("A valid DatabaseName is required.")
+0057:
+0058:         return self.data_dir / name.value
+0059:
+0060:     def initialize(self, name: DatabaseName) -> Path:
+0061:         """Create one database and enable persistent WAL mode."""
+0062:         path = self.database_path(name)
+0063:         self.data_dir.mkdir(parents=True, exist_ok=True)
+0064:
+0065:         with self._write_locks[name]:
+0066:             connection = sqlite3.connect(
+0067:                 str(path),
+0068:                 timeout=self.timeout_seconds,
+0069:                 isolation_level=None,
+0070:             )
+0071:
+0072:             try:
+0073:                 connection.execute(
+0074:                     f"PRAGMA busy_timeout = {self.busy_timeout_ms}"
+0075:                 )
+0076:
+0077:                 result = connection.execute(
+0078:                     "PRAGMA journal_mode = WAL"
+0079:                 ).fetchone()
+0080:
+0081:                 if not result or str(result[0]).lower() != "wal":
+0082:                     raise RuntimeError(
+0083:                         f"Could not enable WAL mode for {name.value}."
+0084:                     )
+0085:
+0086:                 connection.execute("PRAGMA foreign_keys = ON")
+0087:                 connection.execute("PRAGMA synchronous = FULL")
+0088:
+0089:                 enabled = connection.execute(
+0090:                     "PRAGMA foreign_keys"
+0091:                 ).fetchone()[0]
+0092:
+0093:                 if enabled != 1:
+0094:                     raise RuntimeError(
+0095:                         f"Foreign-key enforcement unavailable for {name.value}."
+0096:                     )
+0097:             finally:
+0098:                 connection.close()
+0099:
+0100:         return path
+0101:
+0102:     def initialize_all(self) -> dict[DatabaseName, Path]:
+0103:         """Explicitly initialize all three independent databases."""
+0104:         return {
+0105:             name: self.initialize(name)
+0106:             for name in DatabaseName
+0107:         }
+0108:
+0109:     @contextmanager
+0110:     def connection(
+0111:         self,
+0112:         name: DatabaseName,
+0113:     ) -> Iterator[sqlite3.Connection]:
+0114:         """Open an existing database connection."""
+0115:         path = self.database_path(name)
+0116:
+0117:         if not path.is_file():
+0118:             raise FileNotFoundError(
+0119:                 f"{path} does not exist. Initialize the database first."
+0120:             )
+0121:
+0122:         connection = sqlite3.connect(
+0123:             str(path),
+0124:             timeout=self.timeout_seconds,
+0125:             isolation_level=None,
+0126:         )
+0127:
+0128:         try:
+0129:             connection.row_factory = sqlite3.Row
+0130:             connection.execute(
+0131:                 f"PRAGMA busy_timeout = {self.busy_timeout_ms}"
+0132:             )
+0133:             connection.execute("PRAGMA foreign_keys = ON")
+0134:             connection.execute("PRAGMA synchronous = FULL")
+0135:
+0136:             yield connection
+0137:         finally:
+0138:             connection.close()
+0139:
+0140:     @contextmanager
+0141:     def transaction(
+0142:         self,
+0143:         name: DatabaseName,
+0144:     ) -> Iterator[sqlite3.Connection]:
+0145:         """Run a process-serialized write transaction with rollback on failure."""
+0146:         if not isinstance(name, DatabaseName):
+0147:             raise TypeError("A valid DatabaseName is required.")
+0148:
+0149:         with self._write_locks[name]:
+0150:             with self.connection(name) as connection:
+0151:                 connection.execute("BEGIN IMMEDIATE")
+0152:
+0153:                 try:
+0154:                     yield connection
+0155:                     connection.commit()
+0156:                 except BaseException:
+0157:                     connection.rollback()
+0158:                     raise
+0159:
+0160:     @contextmanager
+0161:     def maintenance_lock(self) -> Iterator[None]:
+0162:         """
+0163:         Lock all three databases in a stable order.
+0164:
+0165:         This coordinates DatabaseManager writers within this process.
+0166:         It does not prevent external processes or direct SQLite writers.
+0167:         """
+0168:         with ExitStack() as stack:
+0169:             for name in DatabaseName:
+0170:                 stack.enter_context(self._write_locks[name])
+0171:             yield
+0172:
+0173:     def integrity_check(self, name: DatabaseName) -> list[str]:
+0174:         with self.connection(name) as connection:
+0175:             rows = connection.execute(
+0176:                 "PRAGMA integrity_check"
+0177:             ).fetchall()
+0178:
+0179:             return [str(row[0]) for row in rows]
+0180:
+0181:     def foreign_keys_enabled(self, name: DatabaseName) -> bool:
+0182:         with self.connection(name) as connection:
+0183:             result = connection.execute(
+0184:                 "PRAGMA foreign_keys"
+0185:             ).fetchone()
+0186:
+0187:             return bool(result[0])
 
-========== REPOSITORY REFERENCES ==========
-PS C:\JphabsBot-ai>
-PS C:\JphabsBot-ai> Get-ChildItem "src\jphabsbot\database" -Recurse -File -Filter "*.py" |
->>     Select-String -Pattern "class MarketTickRepository|class MarketCandleRepository|class MarketSnapshotRepository|def insert|def create|def get_latest|def list"
+2. DATABASE REPOSITORY SOURCE
 
-src\jphabsbot\database\backup.py:61:def create_backup(
-src\jphabsbot\database\repositories\core.py:129:    def create(self, item: Symbol) -> Symbol:
-src\jphabsbot\database\repositories\core.py:161:class MarketTickRepository:
-src\jphabsbot\database\repositories\core.py:165:    def create(self, item: MarketTick) -> MarketTick:
-src\jphabsbot\database\repositories\core.py:197:class MarketCandleRepository:
-src\jphabsbot\database\repositories\core.py:201:    def create(self, item: MarketCandle) -> MarketCandle:
-src\jphabsbot\database\repositories\core.py:266:class MarketSnapshotRepository:
-src\jphabsbot\database\repositories\core.py:270:    def create(self, item: MarketSnapshot) -> MarketSnapshot:
-src\jphabsbot\database\repositories\core.py:316:    def create(self, item: AnalysisCycle) -> AnalysisCycle:
-src\jphabsbot\database\repositories\core.py:381:    def create(self, item: TradeProposal) -> TradeProposal:
-src\jphabsbot\database\repositories\core.py:419:    def create(self, item: RiskDecision) -> RiskDecision:
-src\jphabsbot\database\repositories\core.py:455:    def create(self, item: VirtualAccount) -> VirtualAccount:
-src\jphabsbot\database\repositories\core.py:515:    def create(self, item: VirtualOrder) -> VirtualOrder:
+--- src\jphabsbot\database\repositories\core.py ---
+[PASS] Parsed successfully (588 lines)
+FUNCTION _fetch_one
+FUNCTION _insert_and_fetch
+FUNCTION _transition_and_fetch
+CLASS SymbolRepository: __init__, create, get
+CLASS MarketTickRepository: __init__, create, get
+CLASS MarketCandleRepository: __init__, create, get, get_by_key
+CLASS MarketSnapshotRepository: __init__, create, get
+CLASS AnalysisCycleRepository: __init__, create, transition_status, get
+CLASS TradeProposalRepository: __init__, create, get
+CLASS RiskDecisionRepository: __init__, create, get
+CLASS VirtualAccountRepository: __init__, create, transition_status, get
+CLASS VirtualOrderRepository: __init__, create, transition_status, get, get_by_idempotency_key
 
+SOURCE:
+0001: from __future__ import annotations
+0002:
+0003: import sqlite3
+0004: from typing import TypeVar
+0005:
+0006: from pydantic import BaseModel
+0007:
+0008: from ..connection import DatabaseManager, DatabaseName
+0009: from ..models import (
+0010:     AnalysisCycle,
+0011:     MarketCandle,
+0012:     MarketSnapshot,
+0013:     MarketTick,
+0014:     RiskDecision,
+0015:     Symbol,
+0016:     TradeProposal,
+0017:     VirtualAccount,
+0018:     VirtualOrder,
+0019: )
+0020:
+0021: ModelT = TypeVar("ModelT", bound=BaseModel)
+0022:
+0023:
+0024: def _fetch_one(
+0025:     manager: DatabaseManager,
+0026:     database: DatabaseName,
+0027:     sql: str,
+0028:     parameters: tuple,
+0029:     model_type: type[ModelT],
+0030: ) -> ModelT | None:
+0031:     with manager.connection(database) as connection:
+0032:         row = connection.execute(sql, parameters).fetchone()
+0033:
+0034:     if row is None:
+0035:         return None
+0036:
+0037:     return model_type.model_validate(dict(row))
+0038:
+0039:
+0040: def _insert_and_fetch(
+0041:     manager: DatabaseManager,
+0042:     database: DatabaseName,
+0043:     insert_sql: str,
+0044:     insert_parameters: tuple,
+0045:     select_sql: str,
+0046:     select_parameters: tuple,
+0047:     model_type: type[ModelT],
+0048: ) -> ModelT:
+0049:     with manager.transaction(database) as connection:
+0050:         connection.execute(insert_sql, insert_parameters)
+0051:         row = connection.execute(select_sql, select_parameters).fetchone()
+0052:
+0053:         if row is None:
+0054:             raise RuntimeError("Inserted record could not be retrieved.")
+0055:
+0056:         return model_type.model_validate(dict(row))
+0057:
+0058:
+0059: def _transition_and_fetch(
+0060:     manager: DatabaseManager,
+0061:     database: DatabaseName,
+0062:     table: str,
+0063:     key_column: str,
+0064:     key_value: str,
+0065:     status_column: str,
+0066:     expected_status: str,
+0067:     new_status: str,
+0068:     allowed_transitions: dict[str, set[str]],
+0069:     model_type: type[ModelT],
+0070:     extra_updates: dict[str, object] | None = None,
+0071: ) -> ModelT:
+0072:     allowed_targets = allowed_transitions.get(expected_status, set())
+0073:
+0074:     if new_status not in allowed_targets:
+0075:         raise ValueError(
+0076:             f"Invalid {table} transition: "
+0077:             f"{expected_status!r} -> {new_status!r}"
+0078:         )
+0079:
+0080:     updates = {status_column: new_status}
+0081:     if extra_updates:
+0082:         updates.update(extra_updates)
+0083:
+0084:     assignments = ", ".join(f"{column} = ?" for column in updates)
+0085:     values = tuple(updates.values())
+0086:
+0087:     with manager.transaction(database) as connection:
+0088:         row = connection.execute(
+0089:             f"SELECT * FROM {table} WHERE {key_column} = ?",
+0090:             (key_value,),
+0091:         ).fetchone()
+0092:
+0093:         if row is None:
+0094:             raise LookupError(f"{table} record not found: {key_value}")
+0095:
+0096:         if row[status_column] != expected_status:
+0097:             raise ValueError(
+0098:                 f"Stale state for {table} record {key_value!r}: "
+0099:                 f"expected {expected_status!r}, "
+0100:                 f"found {row[status_column]!r}"
+0101:             )
+0102:
+0103:         cursor = connection.execute(
+0104:             f"UPDATE {table} SET {assignments} "
+0105:             f"WHERE {key_column} = ? AND {status_column} = ?",
+0106:             values + (key_value, expected_status),
+0107:         )
+0108:
+0109:         if cursor.rowcount != 1:
+0110:             raise RuntimeError(
+0111:                 f"State transition did not update exactly one {table} record."
+0112:             )
+0113:
+0114:         updated = connection.execute(
+0115:             f"SELECT * FROM {table} WHERE {key_column} = ?",
+0116:             (key_value,),
+0117:         ).fetchone()
+0118:
+0119:         if updated is None:
+0120:             raise RuntimeError("Updated record could not be retrieved.")
+0121:
+0122:         return model_type.model_validate(dict(updated))
+0123:
+0124:
+0125: class SymbolRepository:
+0126:     def __init__(self, manager: DatabaseManager):
+0127:         self.manager = manager
+0128:
+0129:     def create(self, item: Symbol) -> Symbol:
+0130:         return _insert_and_fetch(
+0131:             self.manager,
+0132:             DatabaseName.MARKET,
+0133:             """
+0134:             INSERT INTO symbols (
+0135:                 symbol, broker, base_currency, quote_currency,
+0136:                 digits, price_scale, point_scaled, contract_size_scaled,
+0137:                 volume_min_units, volume_step_units, volume_max_units,
+0138:                 enabled, updated_at_ms
+0139:             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+0140:             """,
+0141:             (
+0142:                 item.symbol, item.broker, item.base_currency,
+0143:                 item.quote_currency, item.digits, item.price_scale,
+0144:                 item.point_scaled, item.contract_size_scaled,
+0145:                 item.volume_min_units, item.volume_step_units,
+0146:                 item.volume_max_units, item.enabled, item.updated_at_ms,
+0147:             ),
+0148:             "SELECT * FROM symbols WHERE symbol = ?",
+0149:             (item.symbol,),
+0150:             Symbol,
+0151:         )
+0152:
+0153:     def get(self, symbol: str) -> Symbol | None:
+0154:         return _fetch_one(
+0155:             self.manager, DatabaseName.MARKET,
+0156:             "SELECT * FROM symbols WHERE symbol = ?",
+0157:             (symbol,), Symbol,
+0158:         )
+0159:
+0160:
+0161: class MarketTickRepository:
+0162:     def __init__(self, manager: DatabaseManager):
+0163:         self.manager = manager
+0164:
+0165:     def create(self, item: MarketTick) -> MarketTick:
+0166:         if item.tick_id is not None:
+0167:             raise ValueError("tick_id is database-generated; leave it unset.")
+0168:
+0169:         return _insert_and_fetch(
+0170:             self.manager,
+0171:             DatabaseName.MARKET,
+0172:             """
+0173:             INSERT INTO market_ticks (
+0174:                 symbol, timestamp_ms, received_at_ms,
+0175:                 bid_scaled, ask_scaled, last_scaled,
+0176:                 volume_scaled, flags, source_event_id
+0177:             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+0178:             """,
+0179:             (
+0180:                 item.symbol, item.timestamp_ms, item.received_at_ms,
+0181:                 item.bid_scaled, item.ask_scaled, item.last_scaled,
+0182:                 item.volume_scaled, item.flags, item.source_event_id,
+0183:             ),
+0184:             "SELECT * FROM market_ticks WHERE tick_id = last_insert_rowid()",
+0185:             (),
+0186:             MarketTick,
+0187:         )
+0188:
+0189:     def get(self, tick_id: int) -> MarketTick | None:
+0190:         return _fetch_one(
+0191:             self.manager, DatabaseName.MARKET,
+0192:             "SELECT * FROM market_ticks WHERE tick_id = ?",
+0193:             (tick_id,), MarketTick,
+0194:         )
+0195:
+0196:
+0197: class MarketCandleRepository:
+0198:     def __init__(self, manager: DatabaseManager):
+0199:         self.manager = manager
+0200:
+0201:     def create(self, item: MarketCandle) -> MarketCandle:
+0202:         if item.candle_id is not None:
+0203:             raise ValueError(
+0204:                 "candle_id is database-generated; leave it unset."
+0205:             )
+0206:
+0207:         return _insert_and_fetch(
+0208:             self.manager,
+0209:             DatabaseName.MARKET,
+0210:             """
+0211:             INSERT INTO market_candles (
+0212:                 symbol, timeframe, open_time_ms, close_time_ms,
+0213:                 open_scaled, high_scaled, low_scaled, close_scaled,
+0214:                 tick_volume, spread_points, real_volume, source
+0215:             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+0216:             """,
+0217:             (
+0218:                 item.symbol,
+0219:                 item.timeframe,
+0220:                 item.open_time_ms,
+0221:                 item.close_time_ms,
+0222:                 item.open_scaled,
+0223:                 item.high_scaled,
+0224:                 item.low_scaled,
+0225:                 item.close_scaled,
+0226:                 item.tick_volume,
+0227:                 item.spread_points,
+0228:                 item.real_volume,
+0229:                 item.source,
+0230:             ),
+0231:             """
+0232:             SELECT * FROM market_candles
+0233:             WHERE symbol = ? AND timeframe = ? AND open_time_ms = ?
+0234:             """,
+0235:             (item.symbol, item.timeframe, item.open_time_ms),
+0236:             MarketCandle,
+0237:         )
+0238:
+0239:     def get(self, candle_id: int) -> MarketCandle | None:
+0240:         return _fetch_one(
+0241:             self.manager,
+0242:             DatabaseName.MARKET,
+0243:             "SELECT * FROM market_candles WHERE candle_id = ?",
+0244:             (candle_id,),
+0245:             MarketCandle,
+0246:         )
+0247:
+0248:     def get_by_key(
+0249:         self,
+0250:         symbol: str,
+0251:         timeframe: str,
+0252:         open_time_ms: int,
+0253:     ) -> MarketCandle | None:
+0254:         return _fetch_one(
+0255:             self.manager,
+0256:             DatabaseName.MARKET,
+0257:             """
+0258:             SELECT * FROM market_candles
+0259:             WHERE symbol = ? AND timeframe = ? AND open_time_ms = ?
+0260:             """,
+0261:             (symbol, timeframe, open_time_ms),
+0262:             MarketCandle,
+0263:         )
+0264:
+0265:
+0266: class MarketSnapshotRepository:
+0267:     def __init__(self, manager: DatabaseManager):
+0268:         self.manager = manager
+0269:
+0270:     def create(self, item: MarketSnapshot) -> MarketSnapshot:
+0271:         columns = (
+0272:             "snapshot_id, captured_at_ms, process_boot_id, "
+0273:             "source, quality_status, snapshot_data_json"
+0274:         )
+0275:
+0276:         parameters = (
+0277:             item.snapshot_id,
+0278:             item.captured_at_ms,
+0279:             item.process_boot_id,
+0280:             item.source,
+0281:             item.quality_status,
+0282:             item.snapshot_data_json,
+0283:         )
+0284:
+0285:         if item.created_at_utc is not None:
+0286:             columns += ", created_at_utc"
+0287:             parameters += (item.created_at_utc,)
+0288:
+0289:         placeholders = ", ".join("?" for _ in parameters)
+0290:
+0291:         return _insert_and_fetch(
+0292:             self.manager,
+0293:             DatabaseName.MARKET,
+0294:             f"INSERT INTO market_snapshots ({columns}) "
+0295:             f"VALUES ({placeholders})",
+0296:             parameters,
+0297:             "SELECT * FROM market_snapshots WHERE snapshot_id = ?",
+0298:             (item.snapshot_id,),
+0299:             MarketSnapshot,
+0300:         )
+0301:
+0302:     def get(self, snapshot_id: str) -> MarketSnapshot | None:
+0303:         return _fetch_one(
+0304:             self.manager,
+0305:             DatabaseName.MARKET,
+0306:             "SELECT * FROM market_snapshots WHERE snapshot_id = ?",
+0307:             (snapshot_id,),
+0308:             MarketSnapshot,
+0309:         )
+0310:
+0311:
+0312: class AnalysisCycleRepository:
+0313:     def __init__(self, manager: DatabaseManager):
+0314:         self.manager = manager
+0315:
+0316:     def create(self, item: AnalysisCycle) -> AnalysisCycle:
+0317:         return _insert_and_fetch(
+0318:             self.manager,
+0319:             DatabaseName.SYSTEM,
+0320:             """
+0321:             INSERT INTO analysis_cycles (
+0322:                 cycle_id, process_boot_id, started_at_ms,
+0323:                 finished_at_ms, cycle_status, market_snapshot_id,
+0324:                 account_state_version, risk_config_version
+0325:             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+0326:             """,
+0327:             (
+0328:                 item.cycle_id, item.process_boot_id, item.started_at_ms,
+0329:                 item.finished_at_ms, item.cycle_status,
+0330:                 item.market_snapshot_id, item.account_state_version,
+0331:                 item.risk_config_version,
+0332:             ),
+0333:             "SELECT * FROM analysis_cycles WHERE cycle_id = ?",
+0334:             (item.cycle_id,),
+0335:             AnalysisCycle,
+0336:         )
+0337:
+0338:     def transition_status(
+0339:         self,
+0340:         cycle_id: str,
+0341:         expected_status: str,
+0342:         new_status: str,
+0343:         finished_at_ms: int,
+0344:     ) -> AnalysisCycle:
+0345:         if type(finished_at_ms) is not int or finished_at_ms < 0:
+0346:             raise ValueError("finished_at_ms must be a non-negative integer.")
+0347:
+0348:         current = self.get(cycle_id)
+0349:         if current is None:
+0350:             raise LookupError(f"Analysis cycle not found: {cycle_id}")
+0351:
+0352:         if finished_at_ms < current.started_at_ms:
+0353:             raise ValueError("Cycle finish time cannot precede its start time.")
+0354:
+0355:         return _transition_and_fetch(
+0356:             self.manager,
+0357:             DatabaseName.SYSTEM,
+0358:             "analysis_cycles",
+0359:             "cycle_id",
+0360:             cycle_id,
+0361:             "cycle_status",
+0362:             expected_status,
+0363:             new_status,
+0364:             {"running": {"completed", "rejected", "failed", "timed_out"}},
+0365:             AnalysisCycle,
+0366:             {"finished_at_ms": finished_at_ms},
+0367:         )
+0368:
+0369:     def get(self, cycle_id: str) -> AnalysisCycle | None:
+0370:         return _fetch_one(
+0371:             self.manager, DatabaseName.SYSTEM,
+0372:             "SELECT * FROM analysis_cycles WHERE cycle_id = ?",
+0373:             (cycle_id,), AnalysisCycle,
+0374:         )
+0375:
+0376:
+0377: class TradeProposalRepository:
+0378:     def __init__(self, manager: DatabaseManager):
+0379:         self.manager = manager
+0380:
+0381:     def create(self, item: TradeProposal) -> TradeProposal:
+0382:         return _insert_and_fetch(
+0383:             self.manager,
+0384:             DatabaseName.SYSTEM,
+0385:             """
+0386:             INSERT INTO trade_proposals (
+0387:                 proposal_id, cycle_id, proposal_version, symbol,
+0388:                 direction, entry_price_scaled, stop_loss_scaled,
+0389:                 take_profit_scaled, volume_units, market_snapshot_id,
+0390:                 account_state_version, risk_config_version,
+0391:                 expires_at_ms, rationale_json, created_at_ms
+0392:             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+0393:             """,
+0394:             (
+0395:                 item.proposal_id, item.cycle_id, item.proposal_version,
+0396:                 item.symbol, item.direction, item.entry_price_scaled,
+0397:                 item.stop_loss_scaled, item.take_profit_scaled,
+0398:                 item.volume_units, item.market_snapshot_id,
+0399:                 item.account_state_version, item.risk_config_version,
+0400:                 item.expires_at_ms, item.rationale_json, item.created_at_ms,
+0401:             ),
+0402:             "SELECT * FROM trade_proposals WHERE proposal_id = ?",
+0403:             (item.proposal_id,),
+0404:             TradeProposal,
+0405:         )
+0406:
+0407:     def get(self, proposal_id: str) -> TradeProposal | None:
+0408:         return _fetch_one(
+0409:             self.manager, DatabaseName.SYSTEM,
+0410:             "SELECT * FROM trade_proposals WHERE proposal_id = ?",
+0411:             (proposal_id,), TradeProposal,
+0412:         )
+0413:
+0414:
+0415: class RiskDecisionRepository:
+0416:     def __init__(self, manager: DatabaseManager):
+0417:         self.manager = manager
+0418:
+0419:     def create(self, item: RiskDecision) -> RiskDecision:
+0420:         return _insert_and_fetch(
+0421:             self.manager,
+0422:             DatabaseName.SYSTEM,
+0423:             """
+0424:             INSERT INTO risk_decisions (
+0425:                 risk_decision_id, proposal_id, proposal_version,
+0426:                 market_snapshot_id, account_state_version,
+0427:                 risk_config_version, decision, reason_json,
+0428:                 decided_at_ms, expires_at_ms, deterministic_engine_version
+0429:             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+0430:             """,
+0431:             (
+0432:                 item.risk_decision_id, item.proposal_id,
+0433:                 item.proposal_version, item.market_snapshot_id,
+0434:                 item.account_state_version, item.risk_config_version,
+0435:                 item.decision, item.reason_json, item.decided_at_ms,
+0436:                 item.expires_at_ms, item.deterministic_engine_version,
+0437:             ),
+0438:             "SELECT * FROM risk_decisions WHERE risk_decision_id = ?",
+0439:             (item.risk_decision_id,),
+0440:             RiskDecision,
+0441:         )
+0442:
+0443:     def get(self, risk_decision_id: str) -> RiskDecision | None:
+0444:         return _fetch_one(
+0445:             self.manager, DatabaseName.SYSTEM,
+0446:             "SELECT * FROM risk_decisions WHERE risk_decision_id = ?",
+0447:             (risk_decision_id,), RiskDecision,
+0448:         )
+0449:
+0450:
+0451: class VirtualAccountRepository:
+0452:     def __init__(self, manager: DatabaseManager):
+0453:         self.manager = manager
+0454:
+0455:     def create(self, item: VirtualAccount) -> VirtualAccount:
+0456:         columns = (
+0457:             "account_id, account_name, currency, "
+0458:             "starting_balance_minor, account_status"
+0459:         )
+0460:         parameters = (
+0461:             item.account_id, item.account_name, item.currency,
+0462:             item.starting_balance_minor, item.account_status,
+0463:         )
+0464:
+0465:         if item.created_at_utc is not None:
+0466:             columns += ", created_at_utc"
+0467:             parameters += (item.created_at_utc,)
+0468:
+0469:         placeholders = ", ".join("?" for _ in parameters)
+0470:
+0471:         return _insert_and_fetch(
+0472:             self.manager,
+0473:             DatabaseName.PRACTICE,
+0474:             f"INSERT INTO virtual_accounts ({columns}) VALUES ({placeholders})",
+0475:             parameters,
+0476:             "SELECT * FROM virtual_accounts WHERE account_id = ?",
+0477:             (item.account_id,),
+0478:             VirtualAccount,
+0479:         )
+0480:
+0481:     def transition_status(
+0482:         self,
+0483:         account_id: str,
+0484:         expected_status: str,
+0485:         new_status: str,
+0486:     ) -> VirtualAccount:
+0487:         return _transition_and_fetch(
+0488:             self.manager,
+0489:             DatabaseName.PRACTICE,
+0490:             "virtual_accounts",
+0491:             "account_id",
+0492:             account_id,
+0493:             "account_status",
+0494:             expected_status,
+0495:             new_status,
+0496:             {
+0497:                 "active": {"paused", "closed"},
+0498:                 "paused": {"active", "closed"},
+0499:             },
+0500:             VirtualAccount,
+0501:         )
+0502:
+0503:     def get(self, account_id: str) -> VirtualAccount | None:
+0504:         return _fetch_one(
+0505:             self.manager, DatabaseName.PRACTICE,
+0506:             "SELECT * FROM virtual_accounts WHERE account_id = ?",
+0507:             (account_id,), VirtualAccount,
+0508:         )
+0509:
+0510:
+0511: class VirtualOrderRepository:
+0512:     def __init__(self, manager: DatabaseManager):
+0513:         self.manager = manager
+0514:
+0515:     def create(self, item: VirtualOrder) -> VirtualOrder:
+0516:         return _insert_and_fetch(
+0517:             self.manager,
+0518:             DatabaseName.PRACTICE,
+0519:             """
+0520:             INSERT INTO virtual_orders (
+0521:                 order_id, account_id, proposal_id, symbol,
+0522:                 side, order_type, volume_units, requested_price_scaled,
+0523:                 stop_loss_scaled, take_profit_scaled, order_status,
+0524:                 created_at_ms, updated_at_ms, idempotency_key
+0525:             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+0526:             """,
+0527:             (
+0528:                 item.order_id, item.account_id, item.proposal_id,
+0529:                 item.symbol, item.side, item.order_type, item.volume_units,
+0530:                 item.requested_price_scaled, item.stop_loss_scaled,
+0531:                 item.take_profit_scaled, item.order_status,
+0532:                 item.created_at_ms, item.updated_at_ms,
+0533:                 item.idempotency_key,
+0534:             ),
+0535:             "SELECT * FROM virtual_orders WHERE order_id = ?",
+0536:             (item.order_id,),
+0537:             VirtualOrder,
+0538:         )
+0539:
+0540:     def transition_status(
+0541:         self,
+0542:         order_id: str,
+0543:         expected_status: str,
+0544:         new_status: str,
+0545:         updated_at_ms: int,
+0546:     ) -> VirtualOrder:
+0547:         if type(updated_at_ms) is not int or updated_at_ms < 0:
+0548:             raise ValueError("updated_at_ms must be a non-negative integer.")
+0549:
+0550:         current = self.get(order_id)
+0551:         if current is None:
+0552:             raise LookupError(f"Virtual order not found: {order_id}")
+0553:
+0554:         if updated_at_ms < current.updated_at_ms:
+0555:             raise ValueError("Order update time cannot move backwards.")
+0556:
+0557:         if updated_at_ms < current.created_at_ms:
+0558:             raise ValueError("Order update time cannot precede creation.")
+0559:
+0560:         return _transition_and_fetch(
+0561:             self.manager,
+0562:             DatabaseName.PRACTICE,
+0563:             "virtual_orders",
+0564:             "order_id",
+0565:             order_id,
+0566:             "order_status",
+0567:             expected_status,
+0568:             new_status,
+0569:             {
+0570:                 "pending": {"cancelled", "rejected", "expired"},
+0571:             },
+0572:             VirtualOrder,
+0573:             {"updated_at_ms": updated_at_ms},
+0574:         )
+0575:
+0576:     def get(self, order_id: str) -> VirtualOrder | None:
+0577:         return _fetch_one(
+0578:             self.manager, DatabaseName.PRACTICE,
+0579:             "SELECT * FROM virtual_orders WHERE order_id = ?",
+0580:             (order_id,), VirtualOrder,
+0581:         )
+0582:
+0583:     def get_by_idempotency_key(self, key: str) -> VirtualOrder | None:
+0584:         return _fetch_one(
+0585:             self.manager, DatabaseName.PRACTICE,
+0586:             "SELECT * FROM virtual_orders WHERE idempotency_key = ?",
+0587:             (key,), VirtualOrder,
+0588:         )
 
-PS C:\JphabsBot-ai>
-PS C:\JphabsBot-ai> Write-Host "`n========== DATABASE MIGRATIONS ==========" -ForegroundColor Cyan
+3. ACTUAL MIGRATION DIRECTORY SEARCH
 
-========== DATABASE MIGRATIONS ==========
-PS C:\JphabsBot-ai>
-PS C:\JphabsBot-ai> Get-ChildItem "src\jphabsbot" -Recurse -File |
->>     Where-Object { $_.FullName -match "migration|schema" } |
->>     ForEach-Object {
->>         Write-Host "`n--- $($_.FullName) ---" -ForegroundColor Yellow
->>         Get-Content $_.FullName
->>     }
-
---- C:\JphabsBot-ai\src\jphabsbot\database\migrations\runner.py ---
-from __future__ import annotations
-
-import hashlib
-import sqlite3
-from pathlib import Path
-
-from jphabsbot.database import DatabaseName, DatabaseManager
-
-
-MIGRATION_DIRECTORIES = {
-    DatabaseName.MARKET: "market",
-    DatabaseName.PRACTICE: "practice",
-    DatabaseName.SYSTEM: "system",
-}
-def _migration_statements(sql: str) -> list[str]:
-    """Split SQL safely, including multi-statement trigger definitions."""
-    statements = []
-    buffer = ""
-
-    for line in sql.splitlines():
-        buffer += line + "\n"
-
-        if sqlite3.complete_statement(buffer):
-            statement = buffer.strip()
-
-            if statement:
-                statements.append(statement)
-
-            buffer = ""
-
-    if buffer.strip():
-        raise ValueError("Incomplete SQL statement in migration.")
-
-    return statements
-
-
-def _migration_files(database_name: DatabaseName) -> list[Path]:
-    directory_name = MIGRATION_DIRECTORIES.get(database_name)
-
-    if directory_name is None:
-        raise ValueError("Unknown database migration directory.")
-
-    directory = Path(__file__).parent / directory_name
-
-    if not directory.is_dir():
-        raise FileNotFoundError(
-            f"Migration directory does not exist: {directory}"
-        )
-
-    files = sorted(directory.glob("[0-9][0-9][0-9]_*.sql"))
-
-    versions = [path.name[:3] for path in files]
-
-    if len(versions) != len(set(versions)):
-        raise ValueError("Duplicate migration versions detected.")
-
-    return files
-
-
-def apply_migrations(
-    manager: DatabaseManager,
-    database_name: DatabaseName,
-) -> list[str]:
-    """Apply verified migrations to an already initialized database."""
-    applied_now = []
-    files = _migration_files(database_name)
-
-    with manager.transaction(database_name) as connection:
-        connection.execute(
-            """
-            CREATE TABLE IF NOT EXISTS schema_migrations (
-                version TEXT PRIMARY KEY,
-                filename TEXT NOT NULL,
-                checksum TEXT NOT NULL,
-                applied_at_utc TEXT NOT NULL
-                    DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
-            )
-            """
-        )
-
-        existing = {
-            row["version"]: row
-            for row in connection.execute(
-                "SELECT version, filename, checksum FROM schema_migrations"
-            ).fetchall()
-        }
-
-        known_versions = set()
-
-        for path in files:
-            version = path.name[:3]
-            known_versions.add(version)
-
-            raw_sql = path.read_bytes()
-            checksum = hashlib.sha256(raw_sql).hexdigest()
-            sql = raw_sql.decode("utf-8")
-
-            if version in existing:
-                record = existing[version]
-
-                if (
-                    record["filename"] != path.name
-                    or record["checksum"] != checksum
-                ):
-                    raise RuntimeError(
-                        f"Migration history mismatch for {path.name}. "
-                        "Applied migrations must never be modified."
-                    )
-
-                continue
-
-            for statement in _migration_statements(sql):
-                connection.execute(statement)
-
-            connection.execute(
-                """
-                INSERT INTO schema_migrations
-                    (version, filename, checksum)
-                VALUES (?, ?, ?)
-                """,
-                (version, path.name, checksum),
-            )
-
-            applied_now.append(path.name)
-
-        unknown_applied = set(existing) - known_versions
-
-        if unknown_applied:
-            raise RuntimeError(
-                "Database contains migration versions missing from source: "
-                + ", ".join(sorted(unknown_applied))
-            )
-
-    return applied_now
-
-
-def verify_migrations(
-    manager: DatabaseManager,
-    database_name: DatabaseName,
-) -> bool:
-    """Verify recorded migration checksums without changing the database."""
-    files = _migration_files(database_name)
-
-    with manager.connection(database_name) as connection:
-        table = connection.execute(
-            """
-            SELECT name FROM sqlite_master
-            WHERE type = 'table' AND name = 'schema_migrations'
-            """
-        ).fetchone()
-
-        if table is None:
-            return False
-
-        records = {
-            row["version"]: row
-            for row in connection.execute(
-                "SELECT version, filename, checksum FROM schema_migrations"
-            ).fetchall()
-        }
-
-    if len(records) != len(files):
-        return False
-
-    for path in files:
-        version = path.name[:3]
-        record = records.get(version)
-
-        if record is None or record["filename"] != path.name:
-            return False
-
-        checksum = hashlib.sha256(
-            path.read_bytes()
-        ).hexdigest()
-
-        if record["checksum"] != checksum:
-            return False
-
-    return True
-
---- C:\JphabsBot-ai\src\jphabsbot\database\migrations\__init__.py ---
-
---- C:\JphabsBot-ai\src\jphabsbot\database\migrations\market\001_initial.sql ---
+MIGRATION FILE: src\jphabsbot\database\migrations\market\001_initial.sql
 CREATE TABLE symbols (
     symbol TEXT PRIMARY KEY,
     broker TEXT NOT NULL,
@@ -784,7 +1316,7 @@ CREATE TABLE market_sessions (
 CREATE INDEX idx_market_sessions_symbol
 ON market_sessions(symbol, effective_from_ms);
 
---- C:\JphabsBot-ai\src\jphabsbot\database\migrations\practice\001_initial.sql ---
+MIGRATION FILE: src\jphabsbot\database\migrations\practice\001_initial.sql
 CREATE TABLE virtual_accounts (
     account_id TEXT PRIMARY KEY,
     account_name TEXT NOT NULL,
@@ -1122,7 +1654,8 @@ BEGIN
     );
 END;
 
---- C:\JphabsBot-ai\src\jphabsbot\database\migrations\system\001_initial.sql ---
+
+MIGRATION FILE: src\jphabsbot\database\migrations\system\001_initial.sql
 CREATE TABLE agents (
     agent_id TEXT PRIMARY KEY,
     agent_name TEXT NOT NULL UNIQUE,
@@ -1319,481 +1852,35 @@ CREATE TABLE inbox_events (
 CREATE INDEX idx_inbox_status
 ON inbox_events(processing_status, received_at_ms);
 
---- C:\JphabsBot-ai\src\jphabsbot\database\migrations\__pycache__\runner.cpython-313.pyc ---
-ó
-
-cÅ*kOãóÈ•SSKJr SSKrSSKrSSKJr SSKJr \RS\RS\RS0r
-                                              S
-                                               ␦jr
-S
-S       ␦jrSS
-␦jrSS
-     ␦jrg)é)Ú
-             annotationsN)ÚPath)Ú
-                                 DatabaseNameÚDatabaseManagerÚmarketpracticeÚsystemcó•/nSnUR5HQnX#S--
-n[R"U5(dM'UR5nU(aUR     U5 SnMS
-                                UR5(a
-                                     [
-                                      S5eU$)z@Split SQL safely, including multi-statement trigger definitions.ÚÚ
-z&Incomplete SQL statement in migration.)Ú
-splitlinesÚsqlite3Úcomplete_statementÚstripÚappendÚ
-ValueError)ÚsqlÚ
-statementsÚbufferÚlineÚ statements     Ú;C:\JphabsBot-ai\src\jphabsbot\database\migrations\runner.pyÚ_migration_statementsrsz€à€JØ
-€Fà—‘Ö ˆ˜‘+ˆä
-             ×
-              %Ò
-                % f×
-                    -Ó
-                      -ØŸ
-                         ™
-                          ›ˆIæØ␦×!Ñ! )Ô,àŠFñ!‡||‡~~ÜÐAÓBBà
-                                                          Ðócóš•[RU5nUc
-                                                                       [S5e[5R
-U-
-  nUR
-5(d[SU35e[URS55nUVs/sHoDRSSPM
-                              nn[U5[[U55:wa
-                                           [S5eU$s snf)Nz%Unknown database migration directory.z$Migration directory does not exist: z[0-9][0-9][0-9]_*.sqléz&Duplicate migration versions detected.)
-ÚMIGRATION_DIRECTORIESÚgetrr__file__ÚparentÚis_dirÚFileNotFoundErrorÚsortedÚglobÚnameÚlenÚset)Ú
-database_nameÚdirectory_nameÚ   directoryÚfilesÚpathversionss      rÚ_migration_filesr.%s»€Ü*×.Ñ.¨}Ó=€NàÑÜÐ@ÓAAä”X“×%Ñ%¨Ñ6€Ià
-     ×
-
-
-      Ñ
-       ÜØ2°9°+Ð
-               >ó
-ð
-ô
-9—>‘>Ð"9Ó:Ó
-           ;€Eà*/Ó0ª% $—        ‘       ˜"˜1“
-©%€HÐ0ä
-ˆ8ƒ}œœC›MÓ*Ó*ÜÐAÓBBà
-                    €Lùò
-                        1sÂc    ó¬•/n[U5nURU5nURS5 URS5R5Vs0sH  nUSU_M
-
-                                                                       nn[      5nUGHR
-SSn     UR
-U       5 R5n
-[R"U
-5R5n
-    U
-RS5n
-    X–;a;Xin
-U
-SR
-:wd     U
-U
- :wa[S  R
-S
-35eM©[
-      5HnURU5 M
-                URS
-                   X˜R
-U
- 45 URR
-5 GM
-    [   U5U-
-nU(a&[S
-       S
-R[!U55-5eSSS5 U$s snf!,(df   U$=f)z=Apply verified migrations to an already initialized database.aA
-            CREATE TABLE IF NOT EXISTS schema_migrations (
-                version TEXT PRIMARY KEY,
-                filename TEXT NOT NULL,
-                checksum TEXT NOT NULL,
-                applied_at_utc TEXT NOT NULL
-                    DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
-            )
-            ú9SELECT version, filename, checksum FROM schema_migrationsÚversionNrzutf-8filenamechecksumzMigration history mismatch for z,. Applied migrations must never be modified.z’
-                INSERT INTO schema_migrations
-                    (version, filename, checksum)
-                VALUES (?, ?, ?)
-                z:Database contains migration versions missing from source: z, )r.Ú
-                                                                                   transactionÚexecutefetchallr'r%ÚaddÚ
-read_bytesÚhashlibÚsha256Ú      hexdigestÚdecodeÚ
-                                                 RuntimeErrorrrÚjoinr#)Úmanagerr(Ú
-                                                                                  applied_nowr+Ú
-connectionÚrowexistingÚknown_versionsr,r1Úraw_sqlr3rÚrecordrÚunknown_applieds                rÚapply_migrationsrH<sî€ð
-€KÜ
-   ˜]Ó
-      +€Eà      ×       Ñ       ˜]Ô     +¨z␦␦ð
-ô
-
-ð"×)Ñ)ØKóç‰h‹jó
-òð
-        ‰N˜CÒ
-             ñð ð
-ô␦›ˆäˆDØ␦—i‘i  mˆGØ
-                   ␦×
-                     Ñ
-                      ˜wÔ
-                         'à␦—o‘oÓ'ˆGÜ—~’~ gÓ.×8Ñ8Ó:ˆHØ—.‘. Ó)ˆCàÓ"Ø!Ñ*ð:Ñ&¨$¯)©)Ó3Ø˜jÑ)¨XÓ5ä␦&Ø␦9¸$¿)¹)¸EEðEóñ
-ä2°3Ö7  Ø␦×"Ñ" 9Ö-ñ8ð
-×
- Ñ
-  ðð
-Ÿ)™) XÐ.ô
-
-ð
-×
- Ñ
-  ˜tŸy™y×
-         )ñE␦ôHh›-¨.Ñ␦8ˆæ
-                         ␦ÜØLØ—)‘)œF ?Ó3Ó4ñ5óð
-ð
- y
-,ðD
-   Ðùòk
-÷
-        +ðD
-           ÐúsŸ2GÁF?Á!EGÆ?GÇ
-Gcód•[U5nURU5nURS5R5nUc
-SSS5 gURS5R     5Vs0sH  nUSU_M
-
-                               nnSSS5 [
-                                       W5[
-                                          U5:wagUHxnUR
-                                                      SSUR5n    U       bU      SUR
-                                                                                   :wa g[R"UR55R5n
-U       U
-:wdMx g
-        g       s snf!,(df   N«=f)
-zBVerify recorded migration checksums without changing the database.zx
-            SELECT name FROM sqlite_master
-            WHERE type = 'table' AND name = 'schema_migrations'
-            NFr0r1rr2r3T)
-                         r.rAr5fetchoner6r&r%rr9r:r8r;)
-                                                       r?r(r+rAÚtablerBÚrecordsr,r1rFr3s
-                                                                                                   rÚverify_migrationsrM‰s5€ô
-
-˜]Ó
-   +€Eà ×               MÔ      *¨jØ␦×"Ñ"ð
-ó
-÷
-
-‰(‹*ð
-        ð
-         ‰=Ø÷
-+Ð      *ð␦"×)Ñ)ØKóç‰h‹jó
-òð
-        ‰N˜CÒ
-             ñð ð
-÷
-+ô$
-  ˆ7ƒ|”s˜5“zÓ!ØãˆØ—)‘)˜B˜Q-ˆØ—WÓ%ˆà
-                                   ‰>˜V JÑ/°4·9±9Ó<Ùä␦—>’>Ø
-                                                           O‰OÓ
-                                                               ó
-ç
-‰)‹+ð   ð
-        *Ñ
-           Õ
-            )Ùñð
-                ùò1
-÷
-+Õ      *ús#$D!Á
- D!Á*DÁ:D!ÄD!Ä!
-D/)rÚstrÚreturnú        list[str])r(rrOz
-list[Path])r?rr(rrOrP)r?rr(rrOÚbool)Ú
-__future__rr9rÚpathlibrÚjphabsbot.databaserrÚMARKETPRACTICEÚSYSTEMrrr.rHrM©r␦r<module>rYsŒðÝ"ãÛÝç<×Ñ˜Ø×Ñ˜:Ø×Ñ˜ðÐô
-ô,ð.JØ
-ðJàðJðôJðZ*Ø
-ð*àð*ð
-õ*r␦
-
---- C:\JphabsBot-ai\src\jphabsbot\database\migrations\__pycache__\__init__.cpython-313.pyc ---
-ó
-
-¾Ä*kãó•g)N©róÚ=C:\JphabsBot-ai\src\jphabsbot\database\migrations\__init__.py<module>rsñr
-PS C:\JphabsBot-ai>
-PS C:\JphabsBot-ai> Write-Host "`n========== CONFIGURATION AND STARTUP ==========" -ForegroundColor Cyan
-
-========== CONFIGURATION AND STARTUP ==========
-PS C:\JphabsBot-ai>
-PS C:\JphabsBot-ai> $inspectFiles = @(
->>     "src\jphabsbot\config.py",
->>     "src\jphabsbot\main.py",
->>     "src\jphabsbot\api\routes.py",
->>     "src\jphabsbot\database\manager.py"
->> )
-PS C:\JphabsBot-ai>
-PS C:\JphabsBot-ai> foreach ($file in $inspectFiles) {
->>     if (Test-Path $file) {
->>         Write-Host "`n--- $file ---" -ForegroundColor Yellow
->>         Get-Content $file
->>     }
->> }
-
---- src\jphabsbot\config.py ---
-"""Application configuration and mandatory safety defaults."""
-
-import os
-from dataclasses import dataclass
-
-
-def _read_bool(name: str, default: bool) -> bool:
-    raw = os.getenv(name)
-
-    if raw is None:
-        return default
-
-    value = raw.strip().lower()
-
-    if value in {"true", "1", "yes", "on"}:
-        return True
-
-    if value in {"false", "0", "no", "off"}:
-        return False
-
-    raise ValueError(f"Invalid boolean configuration: {name}")
-
-
-@dataclass(frozen=True)
-class Settings:
-    app_name: str = "JphabsBot"
-    app_version: str = "0.1.0"
-    app_env: str = "development"
-    host: str = "127.0.0.1"
-    port: int = 8765
-
-    practice_mode: bool = True
-    mt5_read_only: bool = True
-    real_trading_enabled: bool = False
-
-    log_level: str = "INFO"
-
-    @classmethod
-    def from_env(cls) -> "Settings":
-        host = os.getenv("JPHABSBOT_HOST", "127.0.0.1").strip()
-
-        if host not in {"127.0.0.1", "localhost", "::1"}:
-            raise ValueError(
-                "Only localhost binding is permitted in this release."
-            )
-
-        port = int(os.getenv("JPHABSBOT_PORT", "8765"))
-
-        if not 1 <= port <= 65535:
-            raise ValueError("Application port is outside the valid range.")
-
-        practice_mode = _read_bool("JPHABSBOT_PRACTICE_MODE", True)
-        mt5_read_only = _read_bool("JPHABSBOT_MT5_READ_ONLY", True)
-        real_trading_enabled = _read_bool(
-            "JPHABSBOT_REAL_TRADING_ENABLED", False
-        )
-
-        if not practice_mode:
-            raise ValueError("Practice Mode cannot be disabled in this release.")
-
-        if not mt5_read_only:
-            raise ValueError("MT5 must remain read-only in this release.")
-
-        if real_trading_enabled:
-            raise ValueError("Real trading is prohibited in this release.")
-
-        log_level = os.getenv("JPHABSBOT_LOG_LEVEL", "INFO").upper()
-
-        if log_level not in {"DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"}:
-            raise ValueError("Invalid logging level.")
-
-        return cls(
-            host=host,
-            port=port,
-            practice_mode=practice_mode,
-            mt5_read_only=mt5_read_only,
-            real_trading_enabled=real_trading_enabled,
-            log_level=log_level,
-        )
-
-
-settings = Settings.from_env()
-
---- src\jphabsbot\main.py ---
-"""JphabsBot application entry point."""
-
-import logging
-from contextlib import asynccontextmanager
-
-from fastapi import FastAPI
-
-from jphabsbot.api.routes import router
-from jphabsbot.config import settings
-from jphabsbot.logging_config import configure_logging
-
-configure_logging()
-logger = logging.getLogger("jphabsbot")
-
-
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    logger.info("JphabsBot application starting.")
-    logger.info("Mode: Practice")
-    logger.info("MT5 connector policy: read-only")
-    logger.info("Real trading: disabled")
-
-    yield
-
-    logger.info("JphabsBot application stopped.")
-
-
-app = FastAPI(
-    title=settings.app_name,
-    version=settings.app_version,
-    description="Local AI forex practice application.",
-    lifespan=lifespan,
-)
-
-app.include_router(router)
-
-
-@app.get("/")
-def root() -> dict:
-    return {
-        "application": settings.app_name,
-        "version": settings.app_version,
-        "message": "JphabsBot API is running.",
-        "mode": "practice",
-    }
-
---- src\jphabsbot\api\routes.py ---
-"""Initial API routes."""
-
-from fastapi import APIRouter
-
-from jphabsbot.config import settings
-
-router = APIRouter()
-
-
-@router.get("/health")
-def health_check() -> dict:
-    return {
-        "application": settings.app_name,
-        "version": settings.app_version,
-        "status": "ok",
-        "mode": "practice",
-        "practice_mode": settings.practice_mode,
-        "mt5_read_only": settings.mt5_read_only,
-        "real_trading_enabled": settings.real_trading_enabled,
-    }
-
-from jphabsbot.legal import legal_status
-
-
-@router.get("/legal")
-def get_legal_status() -> dict:
-    """Return ownership attribution and legal-document publication status."""
-    return legal_status()
-
-PS C:\JphabsBot-ai>
-PS C:\JphabsBot-ai> Write-Host "`n========== STREAMING AND BACKGROUND INFRASTRUCTURE SCAN ==========" -ForegroundColor Cyan
-
-========== STREAMING AND BACKGROUND INFRASTRUCTURE SCAN ==========
-PS C:\JphabsBot-ai>
-PS C:\JphabsBot-ai> $streamPatterns = "WebSocket|websocket|BackgroundTasks|asyncio|create_task|asyncio.Queue|Queue\(|subscribe|publish|collector|stream|scheduler|heartbeat"
-PS C:\JphabsBot-ai>
-PS C:\JphabsBot-ai> Get-ChildItem "src\jphabsbot" -Recurse -File -Filter "*.py" |
->>     Select-String -Pattern $streamPatterns |
->>     Select-Object Path, LineNumber, Line
-
-Path                                             LineNumber Line
-----                                             ---------- ----
-C:\JphabsBot-ai\src\jphabsbot\logging_config.py          20             logging.StreamHandler(),
-C:\JphabsBot-ai\src\jphabsbot\database\backup.py        156         # Publish only after all three database snapshot...
-C:\JphabsBot-ai\src\jphabsbot\database\backup.py        348         # Publish only after every restored database has...
-
-
-PS C:\JphabsBot-ai>
-PS C:\JphabsBot-ai> Write-Host "`n========== MT5 ACCESS AND SAFETY SCAN ==========" -ForegroundColor Cyan
-
-========== MT5 ACCESS AND SAFETY SCAN ==========
-PS C:\JphabsBot-ai>
-PS C:\JphabsBot-ai> $mt5Patterns = "MetaTrader5|symbol_info_tick|copy_ticks|copy_rates|initialize\(|shutdown\(|order_send|order_modify|order_close"
-PS C:\JphabsBot-ai>
-PS C:\JphabsBot-ai> Get-ChildItem "src\jphabsbot" -Recurse -File -Filter "*.py" |
->>     Select-String -Pattern $mt5Patterns |
->>     Select-Object Path, LineNumber, Line
-
-Path                                                          LineNumber Line
-----                                                          ---------- ----
-C:\JphabsBot-ai\src\jphabsbot\database\connection.py                  60     def initialize(self, name: DatabaseName...
-C:\JphabsBot-ai\src\jphabsbot\database\connection.py                 105             name: self.initialize(name)
-C:\JphabsBot-ai\src\jphabsbot\market_data\mt5_connector.py             3 This module deliberately does not import or...
-C:\JphabsBot-ai\src\jphabsbot\market_data\mt5_connector.py            40     def initialize(self) -> bool:
-C:\JphabsBot-ai\src\jphabsbot\market_data\mt5_connector.py            43     def shutdown(self) -> None:
-C:\JphabsBot-ai\src\jphabsbot\market_data\mt5_connector.py            49     def symbol_info_tick(self, symbol: str)...
-C:\JphabsBot-ai\src\jphabsbot\market_data\mt5_connector.py            75             self._adapter.shutdown()
-C:\JphabsBot-ai\src\jphabsbot\market_data\mt5_connector.py           133             if self._adapter.initialize() i...
-C:\JphabsBot-ai\src\jphabsbot\market_data\mt5_connector.py           168             tick = self._adapter.symbol_inf...
-C:\JphabsBot-ai\src\jphabsbot\market_data\mt5_connector.py           185         self._adapter.shutdown()
-C:\JphabsBot-ai\src\jphabsbot\market_data\real_mt5_adapter.py          1 """Lazy, read-only adapter for the MetaTrad...
-C:\JphabsBot-ai\src\jphabsbot\market_data\real_mt5_adapter.py         34     def initialize(self) -> bool:
-C:\JphabsBot-ai\src\jphabsbot\market_data\real_mt5_adapter.py         41         module = importlib.import_module("M...
-C:\JphabsBot-ai\src\jphabsbot\market_data\real_mt5_adapter.py         45             result = module.initialize(path...
-C:\JphabsBot-ai\src\jphabsbot\market_data\real_mt5_adapter.py         48                 module.shutdown()
-C:\JphabsBot-ai\src\jphabsbot\market_data\real_mt5_adapter.py         57                 module.shutdown()
-C:\JphabsBot-ai\src\jphabsbot\market_data\real_mt5_adapter.py         76     def symbol_info_tick(self, symbol: str)...
-C:\JphabsBot-ai\src\jphabsbot\market_data\real_mt5_adapter.py         81         return module.symbol_info_tick(symbol)
-C:\JphabsBot-ai\src\jphabsbot\market_data\real_mt5_adapter.py         83     def shutdown(self) -> None:
-C:\JphabsBot-ai\src\jphabsbot\market_data\real_mt5_adapter.py         90         module.shutdown()
-
-
-PS C:\JphabsBot-ai>
-PS C:\JphabsBot-ai> Write-Host "`n========== DEPENDENCY INVENTORY ==========" -ForegroundColor Cyan
-
-========== DEPENDENCY INVENTORY ==========
-PS C:\JphabsBot-ai>
-PS C:\JphabsBot-ai> Select-String -Path "pyproject.toml" -Pattern "dependencies|fastapi|uvicorn|MetaTrader5|numpy|pandas|websocket|redis|apscheduler|sqlalchemy"
-
-pyproject.toml:11:dependencies = [
-pyproject.toml:12:    "fastapi",
-pyproject.toml:13:    "uvicorn",
-pyproject.toml:15:    "MetaTrader5",
-pyproject.toml:16:    "numpy",
-pyproject.toml:17:    "pandas"
-pyproject.toml:20:[project.optional-dependencies]
-
-
-PS C:\JphabsBot-ai>
-PS C:\JphabsBot-ai> Write-Host "`n========== MARKET DATA TEST INVENTORY ==========" -ForegroundColor Cyan
-
-========== MARKET DATA TEST INVENTORY ==========
-PS C:\JphabsBot-ai>
-PS C:\JphabsBot-ai> Get-ChildItem "tests" -Recurse -File -Filter "*.py" |
->>     Where-Object { $_.Name -match "market|mt5|tick|candle|snapshot|stream|collector" } |
->>     Select-Object -ExpandProperty FullName
-C:\JphabsBot-ai\tests\unit\test_market_data_persistence.py
-C:\JphabsBot-ai\tests\unit\test_mt5_readonly_connector.py
-C:\JphabsBot-ai\tests\unit\test_real_mt5_adapter.py
-PS C:\JphabsBot-ai>
-PS C:\JphabsBot-ai> Write-Host "`n========== BASELINE FULL TEST SUITE ==========" -ForegroundColor Cyan
-
-========== BASELINE FULL TEST SUITE ==========
-PS C:\JphabsBot-ai>
-PS C:\JphabsBot-ai> .\.venv\Scripts\python.exe -m pytest -q -o addopts=""
-................................................................................................................ [ 44%]
-................................................................................................................ [ 89%]
-...........................                                                                                      [100%]
-251 passed in 8.88s
+4. APPLIED DATABASE MIGRATIONS
+version=001 | filename=001_initial.sql | checksum=200410f3a5181f3a3e3cb72d422931b1db763c2f7690f6f50bfb545a63bb782a | applied=2026-12-22T18:49:11.576Z
+
+INTEGRITY: ok
+FOREIGN KEYS: PASS
+
+5. DATABASE-RELATED PYTHON FILE INVENTORY
+src\jphabsbot\database\__init__.py | 275 bytes
+src\jphabsbot\database\backup.py | 12098 bytes
+src\jphabsbot\database\connection.py | 5892 bytes
+src\jphabsbot\database\migrations\__init__.py | 0 bytes
+src\jphabsbot\database\migrations\runner.py | 4943 bytes
+src\jphabsbot\database\models.py | 8254 bytes
+src\jphabsbot\database\recovery.py | 3243 bytes
+src\jphabsbot\database\repositories\__init__.py | 581 bytes
+src\jphabsbot\database\repositories\core.py | 19918 bytes
+
+========================================================================
+[PASS] Corrected database and migration inspection completed.
+READ ONLY: No files or database records changed.
+MT5: No connection attempted.
 PS C:\JphabsBot-ai>
 PS C:\JphabsBot-ai> if ($LASTEXITCODE -ne 0) {
->>     throw "Baseline test suite failed."
+>>     Write-Host "Inspection needs review. Do not make project changes." -ForegroundColor Yellow
 >> }
 PS C:\JphabsBot-ai>
-PS C:\JphabsBot-ai> Write-Host "`n========== BASELINE PYTHON COMPILATION ==========" -ForegroundColor Cyan
+PS C:\JphabsBot-ai> Write-Host "`nInspection command finished." -ForegroundColor Green
 
-========== BASELINE PYTHON COMPILATION ==========
-PS C:\JphabsBot-ai>
-PS C:\JphabsBot-ai> .\.venv\Scripts\python.exe -m compileall -q src tests
-PS C:\JphabsBot-ai>
-PS C:\JphabsBot-ai> if ($LASTEXITCODE -ne 0) {
->>     throw "Python compilation failed."
->> }
-PS C:\JphabsBot-ai>
-PS C:\JphabsBot-ai> Write-Host "`n========== STEP 8 AUDIT COLLECTION COMPLETE ==========" -ForegroundColor Green
-
-========== STEP 8 AUDIT COLLECTION COMPLETE ==========
-PS C:\JphabsBot-ai> Write-Host "Read-only inspection only. No live MT5 connection was made." -ForegroundColor Yellow
-Read-only inspection only. No live MT5 connection was made.
-PS C:\JphabsBot-ai> Write-Host "No implementation or database changes were performed." -ForegroundColor Yellow
-No implementation or database changes were performed.
+Inspection command finished.
+PS C:\JphabsBot-ai> Write-Host "Send the complete output. Type DONE after the final chunk."
+Send the complete output. Type DONE after the final chunk.
 PS C:\JphabsBot-ai>
