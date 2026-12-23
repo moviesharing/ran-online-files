@@ -1,0 +1,4900 @@
+PS C:\JphabsBot-ai> $ErrorActionPreference = "Stop"
+PS C:\JphabsBot-ai> Set-Location "C:\JphabsBot-ai"
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> $python = "C:\JphabsBot-ai\.venv\Scripts\python.exe"
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> if (-not (Test-Path $python)) {
+>>     throw "Project Python environment not found."
+>> }
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> @'
+>> import os
+>> import sqlite3
+>> import hashlib
+>> from pathlib import Path
+>>
+>> root = Path.cwd()
+>>
+>> excluded = {
+>>     ".venv", "__pycache__", "node_modules", ".git",
+>>     ".pytest_cache", ".mypy_cache"
+>> }
+>>
+>> print("=" * 75)
+>> print("JPHABSBOT STAGE 1 - READ-ONLY ARCHITECTURE VERIFICATION")
+>> print("=" * 75)
+>>
+>> # 1. Inspect relevant source files
+>> source_files = [
+>>     "src/jphabsbot/config.py",
+>>     "src/jphabsbot/main.py",
+>>     "src/jphabsbot/api/routes.py",
+>>     "src/jphabsbot/database/connection.py",
+>>     "src/jphabsbot/database/migrations/runner.py",
+>>     "src/jphabsbot/database/models.py",
+>>     "src/jphabsbot/database/repositories/core.py",
+>> ]
+>>
+>> for relative in source_files:
+>>     path = root / relative
+>>     print(f"\n{'=' * 75}\nSOURCE: {relative}\n{'=' * 75}")
+>>     if path.is_file():
+>>         try:
+>>             print(path.read_text(encoding="utf-8-sig"))
+>>         except Exception as exc:
+>>             print("READ ERROR:", repr(exc))
+>>     else:
+>>         print("FILE NOT FOUND")
+>>
+>> # 2. Discover SQL migrations and calculate checksums
+>> print("\n" + "=" * 75)
+>> print("SQL MIGRATION INVENTORY")
+>> print("=" * 75)
+>>
+>> for current, dirs, files in os.walk(root):
+>>     dirs[:] = [d for d in dirs if d not in excluded]
+>>     for filename in sorted(files):
+>>         if filename.lower().endswith(".sql"):
+>>             path = Path(current) / filename
+>>             try:
+>>                 content = path.read_bytes()
+>>                 print(f"\nFILE: {path.relative_to(root)}")
+>>                 print("SHA256:", hashlib.sha256(content).hexdigest())
+>>                 print(content.decode("utf-8-sig", errors="replace"))
+>>             except Exception as exc:
+>>                 print("READ ERROR:", repr(exc))
+>>
+>> # 3. Discover SQLite databases
+>> print("\n" + "=" * 75)
+>> print("SQLITE DATABASE INVENTORY AND SCHEMAS")
+>> print("=" * 75)
+>>
+>> database_files = []
+>>
+>> for current, dirs, files in os.walk(root):
+>>     dirs[:] = [d for d in dirs if d not in excluded]
+>>     for filename in files:
+>>         if filename.lower().endswith((".db", ".sqlite", ".sqlite3")):
+>>             database_files.append(Path(current) / filename)
+>>
+>> if not database_files:
+>>     print("No SQLite database files discovered.")
+>>
+>> for path in sorted(database_files):
+>>     print(f"\n{'=' * 75}")
+>>     print("DATABASE:", path.relative_to(root))
+>>     print("SIZE:", path.stat().st_size)
+>>     print("SHA256:", hashlib.sha256(path.read_bytes()).hexdigest())
+>>     print("=" * 75)
+>>
+>>     try:
+>>         uri = path.resolve().as_uri() + "?mode=ro"
+>>         connection = sqlite3.connect(uri, uri=True)
+>>         connection.execute("PRAGMA query_only = ON")
+>>
+>>         print("INTEGRITY:", connection.execute(
+>>             "PRAGMA integrity_check"
+>>         ).fetchone()[0])
+>>
+>>         print("FOREIGN KEY VIOLATIONS:",
+>>               connection.execute("PRAGMA foreign_key_check").fetchall())
+>>
+>>         tables = connection.execute("""
+>>             SELECT name, sql
+>>             FROM sqlite_master
+>>             WHERE type = 'table'
+>>             AND name NOT LIKE 'sqlite_%'
+>>             ORDER BY name
+>>         """).fetchall()
+>>
+>>         for table_name, create_sql in tables:
+>>             print(f"\nTABLE: {table_name}")
+>>             print(create_sql)
+>>
+>>         print("\nMIGRATION-RELATED TABLES:")
+>>         migration_tables = [
+>>             name for name, _ in tables
+>>             if "migration" in name.lower()
+>>         ]
+>>
+>>         if not migration_tables:
+>>             print("No migration-named tables found.")
+>>
+>>         for table_name in migration_tables:
+>>             print("TABLE:", table_name)
+>>             try:
+>>                 rows = connection.execute(
+>>                     f'SELECT * FROM "{table_name}"'
+>>                 ).fetchall()
+>>                 columns = [
+>>                     item[1] for item in
+>>                     connection.execute(
+>>                         f'PRAGMA table_info("{table_name}")'
+>>                     ).fetchall()
+>>                 ]
+>>                 print("COLUMNS:", columns)
+>>                 for row in rows:
+>>                     print(row)
+>>             except Exception as exc:
+>>                 print("READ ERROR:", repr(exc))
+>>
+>>         connection.close()
+>>
+>>     except Exception as exc:
+>>         print("DATABASE INSPECTION ERROR:", repr(exc))
+>>
+>> print("\n" + "=" * 75)
+>> print("STAGE 1 INSPECTION FINISHED - NO PROJECT FILES INTENTIONALLY MODIFIED")
+>> print("=" * 75)
+>> '@ | & $python -
+===========================================================================
+JPHABSBOT STAGE 1 - READ-ONLY ARCHITECTURE VERIFICATION
+===========================================================================
+
+===========================================================================
+SOURCE: src/jphabsbot/config.py
+===========================================================================
+"""Application configuration and mandatory safety defaults."""
+
+import os
+from dataclasses import dataclass
+
+
+def _read_bool(name: str, default: bool) -> bool:
+    raw = os.getenv(name)
+
+    if raw is None:
+        return default
+
+    value = raw.strip().lower()
+
+    if value in {"true", "1", "yes", "on"}:
+        return True
+
+    if value in {"false", "0", "no", "off"}:
+        return False
+
+    raise ValueError(f"Invalid boolean configuration: {name}")
+
+
+@dataclass(frozen=True)
+class Settings:
+    app_name: str = "JphabsBot"
+    app_version: str = "0.1.0"
+    app_env: str = "development"
+    host: str = "127.0.0.1"
+    port: int = 8765
+
+    practice_mode: bool = True
+    mt5_read_only: bool = True
+    real_trading_enabled: bool = False
+
+    log_level: str = "INFO"
+
+    @classmethod
+    def from_env(cls) -> "Settings":
+        host = os.getenv("JPHABSBOT_HOST", "127.0.0.1").strip()
+
+        if host not in {"127.0.0.1", "localhost", "::1"}:
+            raise ValueError(
+                "Only localhost binding is permitted in this release."
+            )
+
+        port = int(os.getenv("JPHABSBOT_PORT", "8765"))
+
+        if not 1 <= port <= 65535:
+            raise ValueError("Application port is outside the valid range.")
+
+        practice_mode = _read_bool("JPHABSBOT_PRACTICE_MODE", True)
+        mt5_read_only = _read_bool("JPHABSBOT_MT5_READ_ONLY", True)
+        real_trading_enabled = _read_bool(
+            "JPHABSBOT_REAL_TRADING_ENABLED", False
+        )
+
+        if not practice_mode:
+            raise ValueError("Practice Mode cannot be disabled in this release.")
+
+        if not mt5_read_only:
+            raise ValueError("MT5 must remain read-only in this release.")
+
+        if real_trading_enabled:
+            raise ValueError("Real trading is prohibited in this release.")
+
+        log_level = os.getenv("JPHABSBOT_LOG_LEVEL", "INFO").upper()
+
+        if log_level not in {"DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"}:
+            raise ValueError("Invalid logging level.")
+
+        return cls(
+            host=host,
+            port=port,
+            practice_mode=practice_mode,
+            mt5_read_only=mt5_read_only,
+            real_trading_enabled=real_trading_enabled,
+            log_level=log_level,
+        )
+
+
+settings = Settings.from_env()
+
+===========================================================================
+SOURCE: src/jphabsbot/main.py
+===========================================================================
+"""JphabsBot application entry point."""
+
+import logging
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+
+from jphabsbot.api.routes import router
+from jphabsbot.config import settings
+from jphabsbot.logging_config import configure_logging
+
+configure_logging()
+logger = logging.getLogger("jphabsbot")
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    logger.info("JphabsBot application starting.")
+    logger.info("Mode: Practice")
+    logger.info("MT5 connector policy: read-only")
+    logger.info("Real trading: disabled")
+
+    yield
+
+    logger.info("JphabsBot application stopped.")
+
+
+app = FastAPI(
+    title=settings.app_name,
+    version=settings.app_version,
+    description="Local AI forex practice application.",
+    lifespan=lifespan,
+)
+
+app.include_router(router)
+
+
+@app.get("/")
+def root() -> dict:
+    return {
+        "application": settings.app_name,
+        "version": settings.app_version,
+        "message": "JphabsBot API is running.",
+        "mode": "practice",
+    }
+
+===========================================================================
+SOURCE: src/jphabsbot/api/routes.py
+===========================================================================
+"""Initial API routes."""
+
+from fastapi import APIRouter
+
+from jphabsbot.config import settings
+
+router = APIRouter()
+
+
+@router.get("/health")
+def health_check() -> dict:
+    return {
+        "application": settings.app_name,
+        "version": settings.app_version,
+        "status": "ok",
+        "mode": "practice",
+        "practice_mode": settings.practice_mode,
+        "mt5_read_only": settings.mt5_read_only,
+        "real_trading_enabled": settings.real_trading_enabled,
+    }
+
+from jphabsbot.legal import legal_status
+
+
+@router.get("/legal")
+def get_legal_status() -> dict:
+    """Return ownership attribution and legal-document publication status."""
+    return legal_status()
+
+
+
+===========================================================================
+SOURCE: src/jphabsbot/database/connection.py
+===========================================================================
+from __future__ import annotations
+
+import sqlite3
+import threading
+from contextlib import contextmanager, ExitStack
+from enum import Enum
+from pathlib import Path
+from typing import ClassVar, Iterator
+
+
+class DatabaseName(str, Enum):
+    MARKET = "jphabsbot_market.db"
+    PRACTICE = "jphabsbot_practice.db"
+    SYSTEM = "jphabsbot_system.db"
+
+
+class DatabaseManager:
+    """Manages three isolated SQLite databases."""
+
+    _lock_registry: ClassVar[dict[str, threading.Lock]] = {}
+    _registry_guard: ClassVar[threading.Lock] = threading.Lock()
+
+    def __init__(
+        self,
+        data_dir: str | Path,
+        timeout_seconds: float = 10.0,
+    ) -> None:
+        if timeout_seconds <= 0:
+            raise ValueError("Database timeout must be positive.")
+
+        self.data_dir = Path(data_dir).resolve()
+        self.timeout_seconds = float(timeout_seconds)
+        self.busy_timeout_ms = max(1, int(timeout_seconds * 1000))
+
+        self._write_locks = {
+            name: self._get_shared_lock(self.database_path(name))
+            for name in DatabaseName
+        }
+
+    @classmethod
+    def _get_shared_lock(cls, database_path: Path) -> threading.Lock:
+        """Return one process-wide write lock for each resolved database path."""
+        key = str(database_path.resolve()).casefold()
+
+        with cls._registry_guard:
+            lock = cls._lock_registry.get(key)
+
+            if lock is None:
+                lock = threading.Lock()
+                cls._lock_registry[key] = lock
+
+            return lock
+
+    def database_path(self, name: DatabaseName) -> Path:
+        if not isinstance(name, DatabaseName):
+            raise TypeError("A valid DatabaseName is required.")
+
+        return self.data_dir / name.value
+
+    def initialize(self, name: DatabaseName) -> Path:
+        """Create one database and enable persistent WAL mode."""
+        path = self.database_path(name)
+        self.data_dir.mkdir(parents=True, exist_ok=True)
+
+        with self._write_locks[name]:
+            connection = sqlite3.connect(
+                str(path),
+                timeout=self.timeout_seconds,
+                isolation_level=None,
+            )
+
+            try:
+                connection.execute(
+                    f"PRAGMA busy_timeout = {self.busy_timeout_ms}"
+                )
+
+                result = connection.execute(
+                    "PRAGMA journal_mode = WAL"
+                ).fetchone()
+
+                if not result or str(result[0]).lower() != "wal":
+                    raise RuntimeError(
+                        f"Could not enable WAL mode for {name.value}."
+                    )
+
+                connection.execute("PRAGMA foreign_keys = ON")
+                connection.execute("PRAGMA synchronous = FULL")
+
+                enabled = connection.execute(
+                    "PRAGMA foreign_keys"
+                ).fetchone()[0]
+
+                if enabled != 1:
+                    raise RuntimeError(
+                        f"Foreign-key enforcement unavailable for {name.value}."
+                    )
+            finally:
+                connection.close()
+
+        return path
+
+    def initialize_all(self) -> dict[DatabaseName, Path]:
+        """Explicitly initialize all three independent databases."""
+        return {
+            name: self.initialize(name)
+            for name in DatabaseName
+        }
+
+    @contextmanager
+    def connection(
+        self,
+        name: DatabaseName,
+    ) -> Iterator[sqlite3.Connection]:
+        """Open an existing database connection."""
+        path = self.database_path(name)
+
+        if not path.is_file():
+            raise FileNotFoundError(
+                f"{path} does not exist. Initialize the database first."
+            )
+
+        connection = sqlite3.connect(
+            str(path),
+            timeout=self.timeout_seconds,
+            isolation_level=None,
+        )
+
+        try:
+            connection.row_factory = sqlite3.Row
+            connection.execute(
+                f"PRAGMA busy_timeout = {self.busy_timeout_ms}"
+            )
+            connection.execute("PRAGMA foreign_keys = ON")
+            connection.execute("PRAGMA synchronous = FULL")
+
+            yield connection
+        finally:
+            connection.close()
+
+    @contextmanager
+    def transaction(
+        self,
+        name: DatabaseName,
+    ) -> Iterator[sqlite3.Connection]:
+        """Run a process-serialized write transaction with rollback on failure."""
+        if not isinstance(name, DatabaseName):
+            raise TypeError("A valid DatabaseName is required.")
+
+        with self._write_locks[name]:
+            with self.connection(name) as connection:
+                connection.execute("BEGIN IMMEDIATE")
+
+                try:
+                    yield connection
+                    connection.commit()
+                except BaseException:
+                    connection.rollback()
+                    raise
+
+    @contextmanager
+    def maintenance_lock(self) -> Iterator[None]:
+        """
+        Lock all three databases in a stable order.
+
+        This coordinates DatabaseManager writers within this process.
+        It does not prevent external processes or direct SQLite writers.
+        """
+        with ExitStack() as stack:
+            for name in DatabaseName:
+                stack.enter_context(self._write_locks[name])
+            yield
+
+    def integrity_check(self, name: DatabaseName) -> list[str]:
+        with self.connection(name) as connection:
+            rows = connection.execute(
+                "PRAGMA integrity_check"
+            ).fetchall()
+
+            return [str(row[0]) for row in rows]
+
+    def foreign_keys_enabled(self, name: DatabaseName) -> bool:
+        with self.connection(name) as connection:
+            result = connection.execute(
+                "PRAGMA foreign_keys"
+            ).fetchone()
+
+            return bool(result[0])
+
+
+===========================================================================
+SOURCE: src/jphabsbot/database/migrations/runner.py
+===========================================================================
+from __future__ import annotations
+
+import hashlib
+import sqlite3
+from pathlib import Path
+
+from jphabsbot.database import DatabaseName, DatabaseManager
+
+
+MIGRATION_DIRECTORIES = {
+    DatabaseName.MARKET: "market",
+    DatabaseName.PRACTICE: "practice",
+    DatabaseName.SYSTEM: "system",
+}
+def _migration_statements(sql: str) -> list[str]:
+    """Split SQL safely, including multi-statement trigger definitions."""
+    statements = []
+    buffer = ""
+
+    for line in sql.splitlines():
+        buffer += line + "\n"
+
+        if sqlite3.complete_statement(buffer):
+            statement = buffer.strip()
+
+            if statement:
+                statements.append(statement)
+
+            buffer = ""
+
+    if buffer.strip():
+        raise ValueError("Incomplete SQL statement in migration.")
+
+    return statements
+
+
+def _migration_files(database_name: DatabaseName) -> list[Path]:
+    directory_name = MIGRATION_DIRECTORIES.get(database_name)
+
+    if directory_name is None:
+        raise ValueError("Unknown database migration directory.")
+
+    directory = Path(__file__).parent / directory_name
+
+    if not directory.is_dir():
+        raise FileNotFoundError(
+            f"Migration directory does not exist: {directory}"
+        )
+
+    files = sorted(directory.glob("[0-9][0-9][0-9]_*.sql"))
+
+    versions = [path.name[:3] for path in files]
+
+    if len(versions) != len(set(versions)):
+        raise ValueError("Duplicate migration versions detected.")
+
+    return files
+
+
+def apply_migrations(
+    manager: DatabaseManager,
+    database_name: DatabaseName,
+) -> list[str]:
+    """Apply verified migrations to an already initialized database."""
+    applied_now = []
+    files = _migration_files(database_name)
+
+    with manager.transaction(database_name) as connection:
+        connection.execute(
+            """
+            CREATE TABLE IF NOT EXISTS schema_migrations (
+                version TEXT PRIMARY KEY,
+                filename TEXT NOT NULL,
+                checksum TEXT NOT NULL,
+                applied_at_utc TEXT NOT NULL
+                    DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+            )
+            """
+        )
+
+        existing = {
+            row["version"]: row
+            for row in connection.execute(
+                "SELECT version, filename, checksum FROM schema_migrations"
+            ).fetchall()
+        }
+
+        known_versions = set()
+
+        for path in files:
+            version = path.name[:3]
+            known_versions.add(version)
+
+            raw_sql = path.read_bytes()
+            checksum = hashlib.sha256(raw_sql).hexdigest()
+            sql = raw_sql.decode("utf-8")
+
+            if version in existing:
+                record = existing[version]
+
+                if (
+                    record["filename"] != path.name
+                    or record["checksum"] != checksum
+                ):
+                    raise RuntimeError(
+                        f"Migration history mismatch for {path.name}. "
+                        "Applied migrations must never be modified."
+                    )
+
+                continue
+
+            for statement in _migration_statements(sql):
+                connection.execute(statement)
+
+            connection.execute(
+                """
+                INSERT INTO schema_migrations
+                    (version, filename, checksum)
+                VALUES (?, ?, ?)
+                """,
+                (version, path.name, checksum),
+            )
+
+            applied_now.append(path.name)
+
+        unknown_applied = set(existing) - known_versions
+
+        if unknown_applied:
+            raise RuntimeError(
+                "Database contains migration versions missing from source: "
+                + ", ".join(sorted(unknown_applied))
+            )
+
+    return applied_now
+
+
+def verify_migrations(
+    manager: DatabaseManager,
+    database_name: DatabaseName,
+) -> bool:
+    """Verify recorded migration checksums without changing the database."""
+    files = _migration_files(database_name)
+
+    with manager.connection(database_name) as connection:
+        table = connection.execute(
+            """
+            SELECT name FROM sqlite_master
+            WHERE type = 'table' AND name = 'schema_migrations'
+            """
+        ).fetchone()
+
+        if table is None:
+            return False
+
+        records = {
+            row["version"]: row
+            for row in connection.execute(
+                "SELECT version, filename, checksum FROM schema_migrations"
+            ).fetchall()
+        }
+
+    if len(records) != len(files):
+        return False
+
+    for path in files:
+        version = path.name[:3]
+        record = records.get(version)
+
+        if record is None or record["filename"] != path.name:
+            return False
+
+        checksum = hashlib.sha256(
+            path.read_bytes()
+        ).hexdigest()
+
+        if record["checksum"] != checksum:
+            return False
+
+    return True
+
+===========================================================================
+SOURCE: src/jphabsbot/database/models.py
+===========================================================================
+import json
+from decimal import Decimal, InvalidOperation
+from datetime import datetime, timedelta
+from typing import Any, Literal
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+
+def _validate_json_text(value: str) -> str:
+    try:
+        json.loads(value)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("Must contain valid JSON text") from exc
+    return value
+
+
+class DatabaseModel(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        strict=True,
+        frozen=True,
+    )
+
+
+class Symbol(DatabaseModel):
+    symbol: str = Field(min_length=1)
+    broker: str = Field(min_length=1)
+    base_currency: str | None = None
+    quote_currency: str | None = None
+    digits: int = Field(ge=0, le=12)
+    price_scale: int = Field(gt=0)
+    point_scaled: int = Field(gt=0)
+    contract_size_scaled: int = Field(gt=0)
+    volume_min_units: int = Field(gt=0)
+    volume_step_units: int = Field(gt=0)
+    volume_max_units: int = Field(gt=0)
+    enabled: Literal[0, 1] = 1
+    updated_at_ms: int = Field(ge=0)
+
+    @model_validator(mode="after")
+    def validate_volume_range(self):
+        if self.volume_max_units < self.volume_min_units:
+            raise ValueError("Maximum volume cannot be below minimum volume")
+        return self
+
+
+class MarketTick(DatabaseModel):
+    tick_id: int | None = None
+    symbol: str = Field(min_length=1)
+    timestamp_ms: int = Field(ge=0)
+    received_at_ms: int = Field(ge=0)
+    bid_scaled: int = Field(gt=0)
+    ask_scaled: int = Field(gt=0)
+    last_scaled: int | None = None
+    volume_scaled: int | None = Field(default=None, ge=0)
+    flags: int = Field(default=0, ge=0)
+    source_event_id: str | None = None
+
+    # Original MT5 values are stored separately from calculation fields.
+    source_time_s: int | None = Field(default=None, gt=0)
+    bid_raw: str | None = None
+    ask_raw: str | None = None
+    last_raw: str | None = None
+    volume_units: int | None = Field(default=None, ge=0)
+    volume_real_raw: str | None = None
+
+    @field_validator("bid_raw", "ask_raw")
+    @classmethod
+    def validate_raw_prices(cls, value):
+        if value is None:
+            return value
+
+        if type(value) is not str or not value or value.strip() != value:
+            raise ValueError("Raw price must be a non-empty decimal string")
+
+        try:
+            parsed = Decimal(value)
+        except (InvalidOperation, ValueError):
+            raise ValueError("Raw price must be a valid decimal") from None
+
+        if not parsed.is_finite() or parsed <= 0:
+            raise ValueError("Raw price must be finite and positive")
+
+        return value
+
+    @field_validator("last_raw", "volume_real_raw")
+    @classmethod
+    def validate_raw_nonnegative_values(cls, value):
+        if value is None:
+            return value
+
+        if type(value) is not str or not value or value.strip() != value:
+            raise ValueError("Raw value must be a non-empty decimal string")
+
+        try:
+            parsed = Decimal(value)
+        except (InvalidOperation, ValueError):
+            raise ValueError("Raw value must be a valid decimal") from None
+
+        if not parsed.is_finite() or parsed < 0:
+            raise ValueError("Raw value must be finite and nonnegative")
+
+        return value
+
+    @model_validator(mode="after")
+    def validate_prices(self):
+        if self.ask_scaled < self.bid_scaled:
+            raise ValueError("Ask price cannot be below bid price")
+
+        if self.bid_raw is not None and self.ask_raw is not None:
+            if Decimal(self.ask_raw) < Decimal(self.bid_raw):
+                raise ValueError("Raw ask price cannot be below raw bid price")
+
+        return self
+
+
+class MarketCandle(DatabaseModel):
+    candle_id: int | None = None
+    symbol: str = Field(min_length=1)
+    timeframe: str = Field(min_length=1)
+    open_time_ms: int = Field(ge=0)
+    close_time_ms: int = Field(gt=0)
+    open_scaled: int = Field(gt=0)
+    high_scaled: int = Field(gt=0)
+    low_scaled: int = Field(gt=0)
+    close_scaled: int = Field(gt=0)
+    tick_volume: int = Field(default=0, ge=0)
+    spread_points: int | None = Field(default=None, ge=0)
+    real_volume: int | None = Field(default=None, ge=0)
+    source: str = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def validate_candle(self):
+        if self.close_time_ms <= self.open_time_ms:
+            raise ValueError("Candle close time must follow open time")
+
+        if self.high_scaled < max(self.open_scaled, self.close_scaled):
+            raise ValueError("Candle high is below open or close")
+
+        if self.low_scaled > min(self.open_scaled, self.close_scaled):
+            raise ValueError("Candle low is above open or close")
+
+        if self.high_scaled < self.low_scaled:
+            raise ValueError("Candle high cannot be below candle low")
+
+        return self
+
+
+class MarketSnapshot(DatabaseModel):
+    snapshot_id: str = Field(min_length=1)
+    captured_at_ms: int = Field(ge=0)
+    process_boot_id: str = Field(min_length=1)
+    source: str = Field(min_length=1)
+    quality_status: Literal["valid", "degraded", "rejected"]
+    snapshot_data_json: str
+    created_at_utc: str | None = None
+
+    _validate_snapshot_data = field_validator("snapshot_data_json")(
+        _validate_json_text
+    )
+
+    @field_validator("created_at_utc")
+    @classmethod
+    def validate_created_at_utc(cls, value: str | None) -> str | None:
+        if value is None:
+            return value
+
+        try:
+            parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        except (TypeError, ValueError) as exc:
+            raise ValueError("created_at_utc must be a valid ISO 8601 timestamp.") from exc
+
+        if parsed.tzinfo is None or parsed.utcoffset() != timedelta(0):
+            raise ValueError("created_at_utc must include a UTC timezone.")
+
+        return value
+
+
+class DataQualityLog(DatabaseModel):
+    quality_log_id: int | None = None
+    symbol: str | None = None
+    detected_at_ms: int = Field(ge=0)
+    issue_type: str = Field(min_length=1)
+    severity: Literal["info", "warning", "critical"]
+    details_json: str
+    resolved_at_ms: int | None = Field(default=None, ge=0)
+
+    _validate_details = field_validator("details_json")(
+        _validate_json_text
+    )
+
+    @model_validator(mode="after")
+    def validate_resolution_time(self):
+        if (
+            self.resolved_at_ms is not None
+            and self.resolved_at_ms < self.detected_at_ms
+        ):
+            raise ValueError(
+                "Resolution time cannot precede detection time."
+            )
+        return self
+
+
+class VirtualAccount(DatabaseModel):
+    account_id: str = Field(min_length=1)
+    account_name: str = Field(min_length=1)
+    currency: str = Field(min_length=3, max_length=3)
+    starting_balance_minor: int = Field(ge=0)
+    account_status: Literal["active", "paused", "closed"] = "active"
+    created_at_utc: str | None = None
+
+
+class VirtualOrder(DatabaseModel):
+    order_id: str = Field(min_length=1)
+    account_id: str = Field(min_length=1)
+    proposal_id: str | None = None
+    symbol: str = Field(min_length=1)
+    side: Literal["buy", "sell"]
+    order_type: Literal["market", "limit", "stop"]
+    volume_units: int = Field(gt=0)
+    requested_price_scaled: int | None = None
+    stop_loss_scaled: int | None = None
+    take_profit_scaled: int | None = None
+    order_status: Literal[
+        "pending",
+        "partially_filled",
+        "filled",
+        "cancelled",
+        "rejected",
+        "expired",
+    ]
+    created_at_ms: int = Field(ge=0)
+    updated_at_ms: int = Field(ge=0)
+    idempotency_key: str = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def validate_timestamps(self):
+        if self.updated_at_ms < self.created_at_ms:
+            raise ValueError("Order update time cannot precede creation time")
+        return self
+
+
+class TradeProposal(DatabaseModel):
+    proposal_id: str = Field(min_length=1)
+    cycle_id: str = Field(min_length=1)
+    proposal_version: int = Field(gt=0)
+    symbol: str = Field(min_length=1)
+    direction: Literal["buy", "sell", "no_trade"]
+    entry_price_scaled: int | None = None
+    stop_loss_scaled: int | None = None
+    take_profit_scaled: int | None = None
+    volume_units: int | None = None
+    market_snapshot_id: str = Field(min_length=1)
+    account_state_version: int = Field(ge=0)
+    risk_config_version: int = Field(ge=0)
+    expires_at_ms: int = Field(ge=0)
+    rationale_json: str
+    created_at_ms: int = Field(ge=0)
+
+    _validate_rationale = field_validator("rationale_json")(
+        _validate_json_text
+    )
+
+
+class RiskDecision(DatabaseModel):
+    risk_decision_id: str = Field(min_length=1)
+    proposal_id: str = Field(min_length=1)
+    proposal_version: int = Field(gt=0)
+    market_snapshot_id: str = Field(min_length=1)
+    account_state_version: int = Field(ge=0)
+    risk_config_version: int = Field(ge=0)
+    decision: Literal["approved", "rejected", "expired"]
+    reason_json: str
+    decided_at_ms: int = Field(ge=0)
+    expires_at_ms: int = Field(ge=0)
+    deterministic_engine_version: str = Field(min_length=1)
+
+    _validate_reason = field_validator("reason_json")(
+        _validate_json_text
+    )
+
+    @model_validator(mode="after")
+    def validate_expiry(self):
+        if self.expires_at_ms < self.decided_at_ms:
+            raise ValueError("Expiry cannot precede decision time")
+        return self
+
+
+class AnalysisCycle(DatabaseModel):
+    cycle_id: str = Field(min_length=1)
+    process_boot_id: str = Field(min_length=1)
+    started_at_ms: int = Field(ge=0)
+    finished_at_ms: int | None = Field(default=None, ge=0)
+    cycle_status: Literal[
+        "running", "completed", "rejected", "failed", "timed_out"
+    ]
+    market_snapshot_id: str = Field(min_length=1)
+    account_state_version: int = Field(ge=0)
+    risk_config_version: int = Field(ge=0)
+
+    @model_validator(mode="after")
+    def validate_cycle_timestamps(self):
+        if self.cycle_status == "running":
+            if self.finished_at_ms is not None:
+                raise ValueError(
+                    "Running cycles must not have a finish timestamp"
+                )
+        else:
+            if self.finished_at_ms is None:
+                raise ValueError(
+                    "Terminal cycles must have a finish timestamp"
+                )
+
+            if self.finished_at_ms < self.started_at_ms:
+                raise ValueError(
+                    "Cycle finish timestamp cannot precede start timestamp"
+                )
+
+        return self
+
+
+
+===========================================================================
+SOURCE: src/jphabsbot/database/repositories/core.py
+===========================================================================
+from __future__ import annotations
+
+import sqlite3
+from typing import TypeVar
+
+from pydantic import BaseModel
+
+from ..connection import DatabaseManager, DatabaseName
+from ..models import (
+    AnalysisCycle,
+    DataQualityLog,
+    MarketCandle,
+    MarketSnapshot,
+    MarketTick,
+    RiskDecision,
+    Symbol,
+    TradeProposal,
+    VirtualAccount,
+    VirtualOrder,
+)
+
+ModelT = TypeVar("ModelT", bound=BaseModel)
+
+
+def _fetch_one(
+    manager: DatabaseManager,
+    database: DatabaseName,
+    sql: str,
+    parameters: tuple,
+    model_type: type[ModelT],
+) -> ModelT | None:
+    with manager.connection(database) as connection:
+        row = connection.execute(sql, parameters).fetchone()
+
+    if row is None:
+        return None
+
+    return model_type.model_validate(dict(row))
+
+
+def _insert_and_fetch(
+    manager: DatabaseManager,
+    database: DatabaseName,
+    insert_sql: str,
+    insert_parameters: tuple,
+    select_sql: str,
+    select_parameters: tuple,
+    model_type: type[ModelT],
+) -> ModelT:
+    with manager.transaction(database) as connection:
+        connection.execute(insert_sql, insert_parameters)
+        row = connection.execute(select_sql, select_parameters).fetchone()
+
+        if row is None:
+            raise RuntimeError("Inserted record could not be retrieved.")
+
+        return model_type.model_validate(dict(row))
+
+
+def _transition_and_fetch(
+    manager: DatabaseManager,
+    database: DatabaseName,
+    table: str,
+    key_column: str,
+    key_value: str,
+    status_column: str,
+    expected_status: str,
+    new_status: str,
+    allowed_transitions: dict[str, set[str]],
+    model_type: type[ModelT],
+    extra_updates: dict[str, object] | None = None,
+) -> ModelT:
+    allowed_targets = allowed_transitions.get(expected_status, set())
+
+    if new_status not in allowed_targets:
+        raise ValueError(
+            f"Invalid {table} transition: "
+            f"{expected_status!r} -> {new_status!r}"
+        )
+
+    updates = {status_column: new_status}
+    if extra_updates:
+        updates.update(extra_updates)
+
+    assignments = ", ".join(f"{column} = ?" for column in updates)
+    values = tuple(updates.values())
+
+    with manager.transaction(database) as connection:
+        row = connection.execute(
+            f"SELECT * FROM {table} WHERE {key_column} = ?",
+            (key_value,),
+        ).fetchone()
+
+        if row is None:
+            raise LookupError(f"{table} record not found: {key_value}")
+
+        if row[status_column] != expected_status:
+            raise ValueError(
+                f"Stale state for {table} record {key_value!r}: "
+                f"expected {expected_status!r}, "
+                f"found {row[status_column]!r}"
+            )
+
+        cursor = connection.execute(
+            f"UPDATE {table} SET {assignments} "
+            f"WHERE {key_column} = ? AND {status_column} = ?",
+            values + (key_value, expected_status),
+        )
+
+        if cursor.rowcount != 1:
+            raise RuntimeError(
+                f"State transition did not update exactly one {table} record."
+            )
+
+        updated = connection.execute(
+            f"SELECT * FROM {table} WHERE {key_column} = ?",
+            (key_value,),
+        ).fetchone()
+
+        if updated is None:
+            raise RuntimeError("Updated record could not be retrieved.")
+
+        return model_type.model_validate(dict(updated))
+
+
+class SymbolRepository:
+    def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+    def create(self, item: Symbol) -> Symbol:
+        return _insert_and_fetch(
+            self.manager,
+            DatabaseName.MARKET,
+            """
+            INSERT INTO symbols (
+                symbol, broker, base_currency, quote_currency,
+                digits, price_scale, point_scaled, contract_size_scaled,
+                volume_min_units, volume_step_units, volume_max_units,
+                enabled, updated_at_ms
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                item.symbol, item.broker, item.base_currency,
+                item.quote_currency, item.digits, item.price_scale,
+                item.point_scaled, item.contract_size_scaled,
+                item.volume_min_units, item.volume_step_units,
+                item.volume_max_units, item.enabled, item.updated_at_ms,
+            ),
+            "SELECT * FROM symbols WHERE symbol = ?",
+            (item.symbol,),
+            Symbol,
+        )
+
+    def get(self, symbol: str) -> Symbol | None:
+        return _fetch_one(
+            self.manager, DatabaseName.MARKET,
+            "SELECT * FROM symbols WHERE symbol = ?",
+            (symbol,), Symbol,
+        )
+
+    def register(self, item: Symbol) -> Symbol:
+        """
+        Insert a symbol if absent, or return the existing record when its
+        broker metadata matches exactly.
+
+        Existing metadata is never overwritten. The comparison and insert
+        happen inside one serialized write transaction.
+        """
+        metadata_fields = (
+            "symbol",
+            "broker",
+            "base_currency",
+            "quote_currency",
+            "digits",
+            "price_scale",
+            "point_scaled",
+            "contract_size_scaled",
+            "volume_min_units",
+            "volume_step_units",
+            "volume_max_units",
+        )
+
+        with self.manager.transaction(DatabaseName.MARKET) as connection:
+            row = connection.execute(
+                "SELECT * FROM symbols WHERE symbol = ?",
+                (item.symbol,),
+            ).fetchone()
+
+            if row is not None:
+                existing = Symbol.model_validate(dict(row))
+
+                for field in metadata_fields:
+                    if getattr(existing, field) != getattr(item, field):
+                        raise ValueError(
+                            f"Symbol metadata conflicts with the existing "
+                            f"record for {item.symbol}: {field} differs."
+                        )
+
+                return existing
+
+            connection.execute(
+                """
+                INSERT INTO symbols (
+                    symbol, broker, base_currency, quote_currency,
+                    digits, price_scale, point_scaled, contract_size_scaled,
+                    volume_min_units, volume_step_units, volume_max_units,
+                    enabled, updated_at_ms
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    item.symbol,
+                    item.broker,
+                    item.base_currency,
+                    item.quote_currency,
+                    item.digits,
+                    item.price_scale,
+                    item.point_scaled,
+                    item.contract_size_scaled,
+                    item.volume_min_units,
+                    item.volume_step_units,
+                    item.volume_max_units,
+                    item.enabled,
+                    item.updated_at_ms,
+                ),
+            )
+
+            row = connection.execute(
+                "SELECT * FROM symbols WHERE symbol = ?",
+                (item.symbol,),
+            ).fetchone()
+
+            if row is None:
+                raise RuntimeError(
+                    "Registered symbol could not be retrieved."
+                )
+
+            return Symbol.model_validate(dict(row))
+
+
+class MarketTickRepository:
+    def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+    def create(self, item: MarketTick) -> MarketTick:
+        if item.tick_id is not None:
+            raise ValueError("tick_id is database-generated; leave it unset.")
+
+        return _insert_and_fetch(
+            self.manager,
+            DatabaseName.MARKET,
+            """
+            INSERT INTO market_ticks (
+                symbol, timestamp_ms, received_at_ms,
+                bid_scaled, ask_scaled, last_scaled,
+                volume_scaled, flags, source_event_id,
+                source_time_s, bid_raw, ask_raw, last_raw,
+                volume_units, volume_real_raw
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                item.symbol, item.timestamp_ms, item.received_at_ms,
+                item.bid_scaled, item.ask_scaled, item.last_scaled,
+                item.volume_scaled, item.flags, item.source_event_id,
+                item.source_time_s, item.bid_raw, item.ask_raw,
+                item.last_raw, item.volume_units, item.volume_real_raw,
+            ),
+            "SELECT * FROM market_ticks WHERE tick_id = last_insert_rowid()",
+            (),
+            MarketTick,
+        )
+
+    def create_many(self, items: list[MarketTick]) -> list[MarketTick]:
+        """Validate and persist a batch of ticks in one atomic transaction."""
+        if not items:
+            return []
+
+        validated_items: list[MarketTick] = []
+        seen_event_ids: set[str] = set()
+
+        # Validate the entire batch before opening a write transaction.
+        for index, item in enumerate(items):
+            if not isinstance(item, MarketTick):
+                raise TypeError(
+                    f"Batch item at index {index} must be a MarketTick."
+                )
+
+            validated = MarketTick.model_validate(item.model_dump())
+
+            if validated.tick_id is not None:
+                raise ValueError(
+                    f"Batch item at index {index} has a database-generated "
+                    "tick_id. Leave it unset."
+                )
+
+            event_id = validated.source_event_id
+            if event_id is not None:
+                if event_id in seen_event_ids:
+                    raise ValueError(
+                        f"Duplicate source_event_id in batch: {event_id!r}"
+                    )
+                seen_event_ids.add(event_id)
+
+            validated_items.append(validated)
+
+        insert_sql = """
+            INSERT INTO market_ticks (
+                symbol, timestamp_ms, received_at_ms,
+                bid_scaled, ask_scaled, last_scaled,
+                volume_scaled, flags, source_event_id,
+                source_time_s, bid_raw, ask_raw, last_raw,
+                volume_units, volume_real_raw
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """
+
+        inserted: list[MarketTick] = []
+
+        # One transaction covers every insert and retrieval.
+        with self.manager.transaction(DatabaseName.MARKET) as connection:
+            for item in validated_items:
+                cursor = connection.execute(
+                    insert_sql,
+                    (
+                        item.symbol, item.timestamp_ms, item.received_at_ms,
+                        item.bid_scaled, item.ask_scaled, item.last_scaled,
+                        item.volume_scaled, item.flags, item.source_event_id,
+                        item.source_time_s, item.bid_raw, item.ask_raw,
+                        item.last_raw, item.volume_units,
+                        item.volume_real_raw,
+                    ),
+                )
+
+                row = connection.execute(
+                    "SELECT * FROM market_ticks WHERE tick_id = ?",
+                    (cursor.lastrowid,),
+                ).fetchone()
+
+                if row is None:
+                    raise RuntimeError(
+                        "Inserted batch record could not be retrieved."
+                    )
+
+                inserted.append(MarketTick.model_validate(dict(row)))
+
+        return inserted
+
+    def get(self, tick_id: int) -> MarketTick | None:
+        return _fetch_one(
+            self.manager, DatabaseName.MARKET,
+            "SELECT * FROM market_ticks WHERE tick_id = ?",
+            (tick_id,), MarketTick,
+        )
+
+
+    def get_latest_for_symbol(self, symbol: str) -> MarketTick | None:
+        if type(symbol) is not str or not symbol:
+            raise ValueError("A non-empty symbol is required.")
+
+        return _fetch_one(
+            self.manager,
+            DatabaseName.MARKET,
+            """
+            SELECT * FROM market_ticks
+            WHERE symbol = ?
+            ORDER BY received_at_ms DESC, tick_id DESC
+            LIMIT 1
+            """,
+            (symbol,),
+            MarketTick,
+        )
+
+
+class MarketCandleRepository:
+    def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+    def create(self, item: MarketCandle) -> MarketCandle:
+        if item.candle_id is not None:
+            raise ValueError(
+                "candle_id is database-generated; leave it unset."
+            )
+
+        return _insert_and_fetch(
+            self.manager,
+            DatabaseName.MARKET,
+            """
+            INSERT INTO market_candles (
+                symbol, timeframe, open_time_ms, close_time_ms,
+                open_scaled, high_scaled, low_scaled, close_scaled,
+                tick_volume, spread_points, real_volume, source
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                item.symbol,
+                item.timeframe,
+                item.open_time_ms,
+                item.close_time_ms,
+                item.open_scaled,
+                item.high_scaled,
+                item.low_scaled,
+                item.close_scaled,
+                item.tick_volume,
+                item.spread_points,
+                item.real_volume,
+                item.source,
+            ),
+            """
+            SELECT * FROM market_candles
+            WHERE symbol = ? AND timeframe = ? AND open_time_ms = ?
+            """,
+            (item.symbol, item.timeframe, item.open_time_ms),
+            MarketCandle,
+        )
+
+    def get(self, candle_id: int) -> MarketCandle | None:
+        return _fetch_one(
+            self.manager,
+            DatabaseName.MARKET,
+            "SELECT * FROM market_candles WHERE candle_id = ?",
+            (candle_id,),
+            MarketCandle,
+        )
+
+    def get_by_key(
+        self,
+        symbol: str,
+        timeframe: str,
+        open_time_ms: int,
+    ) -> MarketCandle | None:
+        return _fetch_one(
+            self.manager,
+            DatabaseName.MARKET,
+            """
+            SELECT * FROM market_candles
+            WHERE symbol = ? AND timeframe = ? AND open_time_ms = ?
+            """,
+            (symbol, timeframe, open_time_ms),
+            MarketCandle,
+        )
+
+
+class MarketSnapshotRepository:
+    def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+    def create(self, item: MarketSnapshot) -> MarketSnapshot:
+        columns = (
+            "snapshot_id, captured_at_ms, process_boot_id, "
+            "source, quality_status, snapshot_data_json"
+        )
+
+        parameters = (
+            item.snapshot_id,
+            item.captured_at_ms,
+            item.process_boot_id,
+            item.source,
+            item.quality_status,
+            item.snapshot_data_json,
+        )
+
+        if item.created_at_utc is not None:
+            columns += ", created_at_utc"
+            parameters += (item.created_at_utc,)
+
+        placeholders = ", ".join("?" for _ in parameters)
+
+        return _insert_and_fetch(
+            self.manager,
+            DatabaseName.MARKET,
+            f"INSERT INTO market_snapshots ({columns}) "
+            f"VALUES ({placeholders})",
+            parameters,
+            "SELECT * FROM market_snapshots WHERE snapshot_id = ?",
+            (item.snapshot_id,),
+            MarketSnapshot,
+        )
+
+    def get(self, snapshot_id: str) -> MarketSnapshot | None:
+        return _fetch_one(
+            self.manager,
+            DatabaseName.MARKET,
+            "SELECT * FROM market_snapshots WHERE snapshot_id = ?",
+            (snapshot_id,),
+            MarketSnapshot,
+        )
+
+
+class DataQualityLogRepository:
+    """Transactional access to market data quality events."""
+
+    def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+    def create_if_unresolved(
+        self,
+        item: DataQualityLog,
+    ) -> DataQualityLog:
+        if not isinstance(item, DataQualityLog):
+            raise TypeError("item must be a DataQualityLog.")
+
+        item = DataQualityLog.model_validate(item.model_dump())
+
+        if item.quality_log_id is not None:
+            raise ValueError("quality_log_id is database-generated.")
+
+        if item.resolved_at_ms is not None:
+            raise ValueError("New unresolved events cannot be pre-resolved.")
+
+        with self.manager.transaction(DatabaseName.MARKET) as connection:
+            existing = connection.execute(
+                """
+                SELECT * FROM data_quality_logs
+                WHERE symbol IS ?
+                  AND issue_type = ?
+                  AND resolved_at_ms IS NULL
+                ORDER BY detected_at_ms DESC, quality_log_id DESC
+                LIMIT 1
+                """,
+                (item.symbol, item.issue_type),
+            ).fetchone()
+
+            if existing is not None:
+                return DataQualityLog.model_validate(dict(existing))
+
+            cursor = connection.execute(
+                """
+                INSERT INTO data_quality_logs (
+                    symbol, detected_at_ms, issue_type,
+                    severity, details_json, resolved_at_ms
+                ) VALUES (?, ?, ?, ?, ?, NULL)
+                """,
+                (
+                    item.symbol,
+                    item.detected_at_ms,
+                    item.issue_type,
+                    item.severity,
+                    item.details_json,
+                ),
+            )
+
+            row = connection.execute(
+                """
+                SELECT * FROM data_quality_logs
+                WHERE quality_log_id = ?
+                """,
+                (cursor.lastrowid,),
+            ).fetchone()
+
+            if row is None:
+                raise RuntimeError("Inserted quality event could not be retrieved.")
+
+            return DataQualityLog.model_validate(dict(row))
+
+    def get(self, quality_log_id: int) -> DataQualityLog | None:
+        if type(quality_log_id) is not int or quality_log_id <= 0:
+            raise ValueError("quality_log_id must be a positive integer.")
+
+        return _fetch_one(
+            self.manager,
+            DatabaseName.MARKET,
+            """
+            SELECT * FROM data_quality_logs
+            WHERE quality_log_id = ?
+            """,
+            (quality_log_id,),
+            DataQualityLog,
+        )
+
+    def get_unresolved(
+        self,
+        symbol: str | None,
+        issue_type: str,
+    ) -> DataQualityLog | None:
+        if type(issue_type) is not str or not issue_type:
+            raise ValueError("issue_type must be a non-empty string.")
+
+        return _fetch_one(
+            self.manager,
+            DatabaseName.MARKET,
+            """
+            SELECT * FROM data_quality_logs
+            WHERE symbol IS ?
+              AND issue_type = ?
+              AND resolved_at_ms IS NULL
+            ORDER BY detected_at_ms DESC, quality_log_id DESC
+            LIMIT 1
+            """,
+            (symbol, issue_type),
+            DataQualityLog,
+        )
+
+    def list_unresolved(
+        self,
+        symbol: str | None = None,
+    ) -> list[DataQualityLog]:
+        with self.manager.connection(DatabaseName.MARKET) as connection:
+            if symbol is None:
+                rows = connection.execute(
+                    """
+                    SELECT * FROM data_quality_logs
+                    WHERE resolved_at_ms IS NULL
+                    ORDER BY detected_at_ms, quality_log_id
+                    """
+                ).fetchall()
+            else:
+                rows = connection.execute(
+                    """
+                    SELECT * FROM data_quality_logs
+                    WHERE symbol = ?
+                      AND resolved_at_ms IS NULL
+                    ORDER BY detected_at_ms, quality_log_id
+                    """,
+                    (symbol,),
+                ).fetchall()
+
+        return [
+            DataQualityLog.model_validate(dict(row))
+            for row in rows
+        ]
+
+    def resolve_unresolved(
+        self,
+        symbol: str | None,
+        issue_type: str,
+        resolved_at_ms: int,
+    ) -> int:
+        if type(resolved_at_ms) is not int or resolved_at_ms < 0:
+            raise ValueError("resolved_at_ms must be a non-negative integer.")
+
+        if type(issue_type) is not str or not issue_type:
+            raise ValueError("issue_type must be a non-empty string.")
+
+        with self.manager.transaction(DatabaseName.MARKET) as connection:
+            invalid = connection.execute(
+                """
+                SELECT 1 FROM data_quality_logs
+                WHERE symbol IS ?
+                  AND issue_type = ?
+                  AND resolved_at_ms IS NULL
+                  AND detected_at_ms > ?
+                LIMIT 1
+                """,
+                (symbol, issue_type, resolved_at_ms),
+            ).fetchone()
+
+            if invalid is not None:
+                raise ValueError(
+                    "Resolution time cannot precede detection time."
+                )
+
+            cursor = connection.execute(
+                """
+                UPDATE data_quality_logs
+                SET resolved_at_ms = ?
+                WHERE symbol IS ?
+                  AND issue_type = ?
+                  AND resolved_at_ms IS NULL
+                """,
+                (resolved_at_ms, symbol, issue_type),
+            )
+            return cursor.rowcount
+
+
+class AnalysisCycleRepository:
+    def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+    def create(self, item: AnalysisCycle) -> AnalysisCycle:
+        return _insert_and_fetch(
+            self.manager,
+            DatabaseName.SYSTEM,
+            """
+            INSERT INTO analysis_cycles (
+                cycle_id, process_boot_id, started_at_ms,
+                finished_at_ms, cycle_status, market_snapshot_id,
+                account_state_version, risk_config_version
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                item.cycle_id, item.process_boot_id, item.started_at_ms,
+                item.finished_at_ms, item.cycle_status,
+                item.market_snapshot_id, item.account_state_version,
+                item.risk_config_version,
+            ),
+            "SELECT * FROM analysis_cycles WHERE cycle_id = ?",
+            (item.cycle_id,),
+            AnalysisCycle,
+        )
+
+    def transition_status(
+        self,
+        cycle_id: str,
+        expected_status: str,
+        new_status: str,
+        finished_at_ms: int,
+    ) -> AnalysisCycle:
+        if type(finished_at_ms) is not int or finished_at_ms < 0:
+            raise ValueError("finished_at_ms must be a non-negative integer.")
+
+        current = self.get(cycle_id)
+        if current is None:
+            raise LookupError(f"Analysis cycle not found: {cycle_id}")
+
+        if finished_at_ms < current.started_at_ms:
+            raise ValueError("Cycle finish time cannot precede its start time.")
+
+        return _transition_and_fetch(
+            self.manager,
+            DatabaseName.SYSTEM,
+            "analysis_cycles",
+            "cycle_id",
+            cycle_id,
+            "cycle_status",
+            expected_status,
+            new_status,
+            {"running": {"completed", "rejected", "failed", "timed_out"}},
+            AnalysisCycle,
+            {"finished_at_ms": finished_at_ms},
+        )
+
+    def get(self, cycle_id: str) -> AnalysisCycle | None:
+        return _fetch_one(
+            self.manager, DatabaseName.SYSTEM,
+            "SELECT * FROM analysis_cycles WHERE cycle_id = ?",
+            (cycle_id,), AnalysisCycle,
+        )
+
+
+class TradeProposalRepository:
+    def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+    def create(self, item: TradeProposal) -> TradeProposal:
+        return _insert_and_fetch(
+            self.manager,
+            DatabaseName.SYSTEM,
+            """
+            INSERT INTO trade_proposals (
+                proposal_id, cycle_id, proposal_version, symbol,
+                direction, entry_price_scaled, stop_loss_scaled,
+                take_profit_scaled, volume_units, market_snapshot_id,
+                account_state_version, risk_config_version,
+                expires_at_ms, rationale_json, created_at_ms
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                item.proposal_id, item.cycle_id, item.proposal_version,
+                item.symbol, item.direction, item.entry_price_scaled,
+                item.stop_loss_scaled, item.take_profit_scaled,
+                item.volume_units, item.market_snapshot_id,
+                item.account_state_version, item.risk_config_version,
+                item.expires_at_ms, item.rationale_json, item.created_at_ms,
+            ),
+            "SELECT * FROM trade_proposals WHERE proposal_id = ?",
+            (item.proposal_id,),
+            TradeProposal,
+        )
+
+    def get(self, proposal_id: str) -> TradeProposal | None:
+        return _fetch_one(
+            self.manager, DatabaseName.SYSTEM,
+            "SELECT * FROM trade_proposals WHERE proposal_id = ?",
+            (proposal_id,), TradeProposal,
+        )
+
+
+class RiskDecisionRepository:
+    def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+    def create(self, item: RiskDecision) -> RiskDecision:
+        return _insert_and_fetch(
+            self.manager,
+            DatabaseName.SYSTEM,
+            """
+            INSERT INTO risk_decisions (
+                risk_decision_id, proposal_id, proposal_version,
+                market_snapshot_id, account_state_version,
+                risk_config_version, decision, reason_json,
+                decided_at_ms, expires_at_ms, deterministic_engine_version
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                item.risk_decision_id, item.proposal_id,
+                item.proposal_version, item.market_snapshot_id,
+                item.account_state_version, item.risk_config_version,
+                item.decision, item.reason_json, item.decided_at_ms,
+                item.expires_at_ms, item.deterministic_engine_version,
+            ),
+            "SELECT * FROM risk_decisions WHERE risk_decision_id = ?",
+            (item.risk_decision_id,),
+            RiskDecision,
+        )
+
+    def get(self, risk_decision_id: str) -> RiskDecision | None:
+        return _fetch_one(
+            self.manager, DatabaseName.SYSTEM,
+            "SELECT * FROM risk_decisions WHERE risk_decision_id = ?",
+            (risk_decision_id,), RiskDecision,
+        )
+
+
+class VirtualAccountRepository:
+    def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+    def create(self, item: VirtualAccount) -> VirtualAccount:
+        columns = (
+            "account_id, account_name, currency, "
+            "starting_balance_minor, account_status"
+        )
+        parameters = (
+            item.account_id, item.account_name, item.currency,
+            item.starting_balance_minor, item.account_status,
+        )
+
+        if item.created_at_utc is not None:
+            columns += ", created_at_utc"
+            parameters += (item.created_at_utc,)
+
+        placeholders = ", ".join("?" for _ in parameters)
+
+        return _insert_and_fetch(
+            self.manager,
+            DatabaseName.PRACTICE,
+            f"INSERT INTO virtual_accounts ({columns}) VALUES ({placeholders})",
+            parameters,
+            "SELECT * FROM virtual_accounts WHERE account_id = ?",
+            (item.account_id,),
+            VirtualAccount,
+        )
+
+    def transition_status(
+        self,
+        account_id: str,
+        expected_status: str,
+        new_status: str,
+    ) -> VirtualAccount:
+        return _transition_and_fetch(
+            self.manager,
+            DatabaseName.PRACTICE,
+            "virtual_accounts",
+            "account_id",
+            account_id,
+            "account_status",
+            expected_status,
+            new_status,
+            {
+                "active": {"paused", "closed"},
+                "paused": {"active", "closed"},
+            },
+            VirtualAccount,
+        )
+
+    def get(self, account_id: str) -> VirtualAccount | None:
+        return _fetch_one(
+            self.manager, DatabaseName.PRACTICE,
+            "SELECT * FROM virtual_accounts WHERE account_id = ?",
+            (account_id,), VirtualAccount,
+        )
+
+
+class VirtualOrderRepository:
+    def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+    def create(self, item: VirtualOrder) -> VirtualOrder:
+        return _insert_and_fetch(
+            self.manager,
+            DatabaseName.PRACTICE,
+            """
+            INSERT INTO virtual_orders (
+                order_id, account_id, proposal_id, symbol,
+                side, order_type, volume_units, requested_price_scaled,
+                stop_loss_scaled, take_profit_scaled, order_status,
+                created_at_ms, updated_at_ms, idempotency_key
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                item.order_id, item.account_id, item.proposal_id,
+                item.symbol, item.side, item.order_type, item.volume_units,
+                item.requested_price_scaled, item.stop_loss_scaled,
+                item.take_profit_scaled, item.order_status,
+                item.created_at_ms, item.updated_at_ms,
+                item.idempotency_key,
+            ),
+            "SELECT * FROM virtual_orders WHERE order_id = ?",
+            (item.order_id,),
+            VirtualOrder,
+        )
+
+    def transition_status(
+        self,
+        order_id: str,
+        expected_status: str,
+        new_status: str,
+        updated_at_ms: int,
+    ) -> VirtualOrder:
+        if type(updated_at_ms) is not int or updated_at_ms < 0:
+            raise ValueError("updated_at_ms must be a non-negative integer.")
+
+        current = self.get(order_id)
+        if current is None:
+            raise LookupError(f"Virtual order not found: {order_id}")
+
+        if updated_at_ms < current.updated_at_ms:
+            raise ValueError("Order update time cannot move backwards.")
+
+        if updated_at_ms < current.created_at_ms:
+            raise ValueError("Order update time cannot precede creation.")
+
+        return _transition_and_fetch(
+            self.manager,
+            DatabaseName.PRACTICE,
+            "virtual_orders",
+            "order_id",
+            order_id,
+            "order_status",
+            expected_status,
+            new_status,
+            {
+                "pending": {"cancelled", "rejected", "expired"},
+            },
+            VirtualOrder,
+            {"updated_at_ms": updated_at_ms},
+        )
+
+    def get(self, order_id: str) -> VirtualOrder | None:
+        return _fetch_one(
+            self.manager, DatabaseName.PRACTICE,
+            "SELECT * FROM virtual_orders WHERE order_id = ?",
+            (order_id,), VirtualOrder,
+        )
+
+    def get_by_idempotency_key(self, key: str) -> VirtualOrder | None:
+        return _fetch_one(
+            self.manager, DatabaseName.PRACTICE,
+            "SELECT * FROM virtual_orders WHERE idempotency_key = ?",
+            (key,), VirtualOrder,
+        )
+
+
+===========================================================================
+SQL MIGRATION INVENTORY
+===========================================================================
+
+FILE: src\jphabsbot\database\migrations\market\001_initial.sql
+SHA256: 200410f3a5181f3a3e3cb72d422931b1db763c2f7690f6f50bfb545a63bb782a
+CREATE TABLE symbols (
+    symbol TEXT PRIMARY KEY,
+    broker TEXT NOT NULL,
+    base_currency TEXT,
+    quote_currency TEXT,
+    digits INTEGER NOT NULL CHECK (digits BETWEEN 0 AND 12),
+    price_scale INTEGER NOT NULL CHECK (price_scale > 0),
+    point_scaled INTEGER NOT NULL CHECK (point_scaled > 0),
+    contract_size_scaled INTEGER NOT NULL CHECK (contract_size_scaled > 0),
+    volume_min_units INTEGER NOT NULL CHECK (volume_min_units > 0),
+    volume_step_units INTEGER NOT NULL CHECK (volume_step_units > 0),
+    volume_max_units INTEGER NOT NULL CHECK (volume_max_units >= volume_min_units),
+    enabled INTEGER NOT NULL DEFAULT 1 CHECK (enabled IN (0, 1)),
+    updated_at_ms INTEGER NOT NULL CHECK (updated_at_ms >= 0)
+);
+
+CREATE TABLE market_ticks (
+    tick_id INTEGER PRIMARY KEY,
+    symbol TEXT NOT NULL REFERENCES symbols(symbol),
+    timestamp_ms INTEGER NOT NULL CHECK (timestamp_ms >= 0),
+    received_at_ms INTEGER NOT NULL CHECK (received_at_ms >= 0),
+    bid_scaled INTEGER NOT NULL CHECK (bid_scaled > 0),
+    ask_scaled INTEGER NOT NULL CHECK (ask_scaled > 0),
+    last_scaled INTEGER,
+    volume_scaled INTEGER CHECK (volume_scaled IS NULL OR volume_scaled >= 0),
+    flags INTEGER NOT NULL DEFAULT 0,
+    source_event_id TEXT UNIQUE,
+    CHECK (ask_scaled >= bid_scaled)
+);
+
+CREATE INDEX idx_market_ticks_symbol_time
+ON market_ticks(symbol, timestamp_ms DESC);
+
+CREATE TABLE market_candles (
+    candle_id INTEGER PRIMARY KEY,
+    symbol TEXT NOT NULL REFERENCES symbols(symbol),
+    timeframe TEXT NOT NULL,
+    open_time_ms INTEGER NOT NULL CHECK (open_time_ms >= 0),
+    close_time_ms INTEGER NOT NULL CHECK (close_time_ms > open_time_ms),
+    open_scaled INTEGER NOT NULL CHECK (open_scaled > 0),
+    high_scaled INTEGER NOT NULL CHECK (high_scaled > 0),
+    low_scaled INTEGER NOT NULL CHECK (low_scaled > 0),
+    close_scaled INTEGER NOT NULL CHECK (close_scaled > 0),
+    tick_volume INTEGER NOT NULL DEFAULT 0 CHECK (tick_volume >= 0),
+    spread_points INTEGER CHECK (spread_points IS NULL OR spread_points >= 0),
+    real_volume INTEGER CHECK (real_volume IS NULL OR real_volume >= 0),
+    source TEXT NOT NULL,
+    UNIQUE(symbol, timeframe, open_time_ms),
+    CHECK (high_scaled >= open_scaled AND high_scaled >= close_scaled),
+    CHECK (low_scaled <= open_scaled AND low_scaled <= close_scaled),
+    CHECK (high_scaled >= low_scaled)
+);
+
+CREATE INDEX idx_market_candles_lookup
+ON market_candles(symbol, timeframe, open_time_ms DESC);
+
+CREATE TABLE market_snapshots (
+    snapshot_id TEXT PRIMARY KEY,
+    captured_at_ms INTEGER NOT NULL CHECK (captured_at_ms >= 0),
+    process_boot_id TEXT NOT NULL,
+    source TEXT NOT NULL,
+    quality_status TEXT NOT NULL
+        CHECK (quality_status IN ('valid', 'degraded', 'rejected')),
+    snapshot_data_json TEXT NOT NULL CHECK (json_valid(snapshot_data_json)),
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+
+CREATE INDEX idx_market_snapshots_time
+ON market_snapshots(captured_at_ms DESC);
+
+CREATE TABLE data_quality_logs (
+    quality_log_id INTEGER PRIMARY KEY,
+    symbol TEXT,
+    detected_at_ms INTEGER NOT NULL CHECK (detected_at_ms >= 0),
+    issue_type TEXT NOT NULL,
+    severity TEXT NOT NULL
+        CHECK (severity IN ('info', 'warning', 'critical')),
+    details_json TEXT NOT NULL CHECK (json_valid(details_json)),
+    resolved_at_ms INTEGER
+);
+
+CREATE INDEX idx_data_quality_symbol_time
+ON data_quality_logs(symbol, detected_at_ms DESC);
+
+CREATE TABLE market_sessions (
+    session_id INTEGER PRIMARY KEY,
+    broker TEXT NOT NULL,
+    symbol TEXT NOT NULL REFERENCES symbols(symbol),
+    session_start_utc TEXT NOT NULL,
+    session_end_utc TEXT NOT NULL,
+    broker_timezone TEXT NOT NULL,
+    source TEXT NOT NULL,
+    effective_from_ms INTEGER NOT NULL CHECK (effective_from_ms >= 0),
+    effective_until_ms INTEGER,
+    CHECK (
+        effective_until_ms IS NULL
+        OR effective_until_ms > effective_from_ms
+    )
+);
+
+CREATE INDEX idx_market_sessions_symbol
+ON market_sessions(symbol, effective_from_ms);
+
+FILE: src\jphabsbot\database\migrations\market\002_market_tick_native_fields.sql
+SHA256: 699c730c1d1ee839847552dc5fe332867b55e5feed9a2181c97f3e8d0c9c7a8d
+ALTER TABLE market_ticks
+ADD COLUMN source_time_s INTEGER
+CHECK (source_time_s IS NULL OR source_time_s > 0);
+
+ALTER TABLE market_ticks
+ADD COLUMN bid_raw TEXT;
+
+ALTER TABLE market_ticks
+ADD COLUMN ask_raw TEXT;
+
+ALTER TABLE market_ticks
+ADD COLUMN last_raw TEXT;
+
+ALTER TABLE market_ticks
+ADD COLUMN volume_units INTEGER
+CHECK (volume_units IS NULL OR volume_units >= 0);
+
+ALTER TABLE market_ticks
+ADD COLUMN volume_real_raw TEXT;
+
+
+FILE: src\jphabsbot\database\migrations\practice\001_initial.sql
+SHA256: 0c17ae4cf67184281dd8e4cfb57dbfdbbf75bd5ebf9dc4235db06753f5e3d8ad
+CREATE TABLE virtual_accounts (
+    account_id TEXT PRIMARY KEY,
+    account_name TEXT NOT NULL,
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    starting_balance_minor INTEGER NOT NULL CHECK (starting_balance_minor >= 0),
+    account_status TEXT NOT NULL DEFAULT 'active'
+        CHECK (account_status IN ('active', 'paused', 'closed')),
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+
+CREATE TABLE virtual_orders (
+    order_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    proposal_id TEXT,
+    symbol TEXT NOT NULL,
+    side TEXT NOT NULL CHECK (side IN ('buy', 'sell')),
+    order_type TEXT NOT NULL
+        CHECK (order_type IN ('market', 'limit', 'stop')),
+    volume_units INTEGER NOT NULL CHECK (volume_units > 0),
+    requested_price_scaled INTEGER,
+    stop_loss_scaled INTEGER,
+    take_profit_scaled INTEGER,
+    order_status TEXT NOT NULL
+        CHECK (order_status IN (
+            'pending', 'partially_filled', 'filled',
+            'cancelled', 'rejected', 'expired'
+        )),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+    updated_at_ms INTEGER NOT NULL CHECK (updated_at_ms >= created_at_ms),
+    idempotency_key TEXT NOT NULL UNIQUE
+);
+
+CREATE INDEX idx_virtual_orders_account_time
+ON virtual_orders(account_id, created_at_ms DESC);
+
+CREATE TABLE execution_fills (
+    fill_id TEXT PRIMARY KEY,
+    order_id TEXT NOT NULL REFERENCES virtual_orders(order_id),
+    fill_sequence INTEGER NOT NULL CHECK (fill_sequence > 0),
+    volume_units INTEGER NOT NULL CHECK (volume_units > 0),
+    fill_price_scaled INTEGER NOT NULL CHECK (fill_price_scaled > 0),
+    market_snapshot_id TEXT NOT NULL,
+    filled_at_ms INTEGER NOT NULL CHECK (filled_at_ms >= 0),
+    execution_status TEXT NOT NULL
+        CHECK (execution_status IN ('filled', 'reversed')),
+    UNIQUE(order_id, fill_sequence)
+);
+
+CREATE INDEX idx_execution_fills_order
+ON execution_fills(order_id, fill_sequence);
+
+CREATE TABLE virtual_positions (
+    position_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    symbol TEXT NOT NULL,
+    side TEXT NOT NULL CHECK (side IN ('buy', 'sell')),
+    volume_units INTEGER NOT NULL CHECK (volume_units > 0),
+    average_entry_price_scaled INTEGER NOT NULL
+        CHECK (average_entry_price_scaled > 0),
+    stop_loss_scaled INTEGER,
+    take_profit_scaled INTEGER,
+    opened_at_ms INTEGER NOT NULL CHECK (opened_at_ms >= 0),
+    position_status TEXT NOT NULL
+        CHECK (position_status IN ('open', 'partially_closed', 'closed')),
+    version INTEGER NOT NULL DEFAULT 1 CHECK (version > 0)
+);
+
+CREATE INDEX idx_virtual_positions_account_status
+ON virtual_positions(account_id, position_status);
+
+CREATE TABLE position_events (
+    event_id TEXT PRIMARY KEY,
+    position_id TEXT NOT NULL REFERENCES virtual_positions(position_id),
+    event_type TEXT NOT NULL,
+    volume_units INTEGER CHECK (volume_units IS NULL OR volume_units >= 0),
+    price_scaled INTEGER,
+    event_time_ms INTEGER NOT NULL CHECK (event_time_ms >= 0),
+    event_data_json TEXT NOT NULL CHECK (json_valid(event_data_json))
+);
+
+CREATE INDEX idx_position_events_position_time
+ON position_events(position_id, event_time_ms);
+
+CREATE TABLE ledger_accounts (
+    ledger_account_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    account_code TEXT NOT NULL,
+    account_type TEXT NOT NULL
+        CHECK (account_type IN (
+            'asset', 'liability', 'equity', 'income', 'expense'
+        )),
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    is_active INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1)),
+    UNIQUE(account_id, account_code, currency)
+);
+
+CREATE TABLE journal_entries (
+    journal_entry_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    reference_type TEXT NOT NULL,
+    reference_id TEXT NOT NULL,
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    entry_status TEXT NOT NULL DEFAULT 'draft'
+        CHECK (entry_status IN ('draft', 'posted')),
+    description TEXT NOT NULL,
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+    posted_at_utc TEXT,
+    UNIQUE(reference_type, reference_id),
+    CHECK (
+        (
+            entry_status = 'draft'
+            AND posted_at_utc IS NULL
+        )
+        OR
+        (
+            entry_status = 'posted'
+            AND posted_at_utc IS NOT NULL
+            AND length(trim(posted_at_utc)) > 0
+            AND posted_at_utc GLOB '????-??-??T??:??:??*Z'
+            AND julianday(posted_at_utc) IS NOT NULL
+        )
+    )
+);
+
+CREATE TABLE journal_lines (
+    journal_line_id TEXT PRIMARY KEY,
+    journal_entry_id TEXT NOT NULL
+        REFERENCES journal_entries(journal_entry_id),
+    ledger_account_id TEXT NOT NULL
+        REFERENCES ledger_accounts(ledger_account_id),
+    side TEXT NOT NULL CHECK (side IN ('debit', 'credit')),
+    amount_minor INTEGER NOT NULL CHECK (amount_minor > 0),
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    memo TEXT
+);
+
+CREATE INDEX idx_journal_lines_entry
+ON journal_lines(journal_entry_id);
+
+CREATE INDEX idx_journal_lines_account
+ON journal_lines(ledger_account_id);
+
+CREATE TRIGGER journal_post_requires_balanced_lines
+BEFORE UPDATE OF entry_status ON journal_entries
+WHEN OLD.entry_status = 'draft' AND NEW.entry_status = 'posted'
+BEGIN
+    SELECT CASE
+        WHEN (
+            SELECT COUNT(*)
+            FROM journal_lines
+            WHERE journal_entry_id = NEW.journal_entry_id
+        ) < 2
+        THEN RAISE(ABORT, 'Posted journal requires at least two lines.')
+    END;
+
+    SELECT CASE
+        WHEN (
+            SELECT COALESCE(SUM(
+                CASE WHEN side = 'debit' THEN amount_minor ELSE 0 END
+            ), 0)
+            FROM journal_lines
+            WHERE journal_entry_id = NEW.journal_entry_id
+        ) != (
+            SELECT COALESCE(SUM(
+                CASE WHEN side = 'credit' THEN amount_minor ELSE 0 END
+            ), 0)
+            FROM journal_lines
+            WHERE journal_entry_id = NEW.journal_entry_id
+        )
+        THEN RAISE(ABORT, 'Journal debits and credits do not balance.')
+    END;
+
+    SELECT CASE
+        WHEN EXISTS (
+            SELECT 1
+            FROM journal_lines AS jl
+            JOIN ledger_accounts AS la
+                ON la.ledger_account_id = jl.ledger_account_id
+            WHERE jl.journal_entry_id = NEW.journal_entry_id
+              AND (
+                  jl.currency != NEW.currency
+                  OR la.currency != NEW.currency
+                  OR la.account_id != NEW.account_id
+                  OR la.is_active != 1
+              )
+        )
+        THEN RAISE(ABORT, 'Journal line account or currency mismatch.')
+    END;
+END;
+
+CREATE TRIGGER posted_journal_cannot_update
+BEFORE UPDATE ON journal_entries
+WHEN OLD.entry_status = 'posted'
+BEGIN
+    SELECT RAISE(ABORT, 'Posted journal entries are immutable.');
+END;
+
+CREATE TRIGGER posted_journal_cannot_delete
+BEFORE DELETE ON journal_entries
+WHEN OLD.entry_status = 'posted'
+BEGIN
+    SELECT RAISE(ABORT, 'Posted journal entries cannot be deleted.');
+END;
+
+CREATE TRIGGER posted_journal_lines_cannot_insert
+BEFORE INSERT ON journal_lines
+WHEN (
+    SELECT entry_status FROM journal_entries
+    WHERE journal_entry_id = NEW.journal_entry_id
+) = 'posted'
+BEGIN
+    SELECT RAISE(ABORT, 'Cannot add lines to a posted journal.');
+END;
+
+CREATE TRIGGER posted_journal_lines_cannot_update
+BEFORE UPDATE ON journal_lines
+WHEN (
+    SELECT entry_status FROM journal_entries
+    WHERE journal_entry_id = OLD.journal_entry_id
+) = 'posted'
+BEGIN
+    SELECT RAISE(ABORT, 'Cannot modify posted journal lines.');
+END;
+
+CREATE TRIGGER posted_journal_lines_cannot_delete
+BEFORE DELETE ON journal_lines
+WHEN (
+    SELECT entry_status FROM journal_entries
+    WHERE journal_entry_id = OLD.journal_entry_id
+) = 'posted'
+BEGIN
+    SELECT RAISE(ABORT, 'Cannot delete posted journal lines.');
+END;
+
+CREATE TABLE virtual_transactions (
+    transaction_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    journal_entry_id TEXT NOT NULL UNIQUE
+        REFERENCES journal_entries(journal_entry_id),
+    transaction_type TEXT NOT NULL,
+    amount_minor INTEGER NOT NULL CHECK (amount_minor >= 0),
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0)
+);
+
+CREATE TABLE virtual_execution_events (
+    execution_event_id TEXT PRIMARY KEY,
+    order_id TEXT REFERENCES virtual_orders(order_id),
+    fill_id TEXT REFERENCES execution_fills(fill_id),
+    event_type TEXT NOT NULL,
+    event_time_ms INTEGER NOT NULL CHECK (event_time_ms >= 0),
+    event_data_json TEXT NOT NULL CHECK (json_valid(event_data_json)),
+    idempotency_key TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE virtual_cost_records (
+    cost_record_id TEXT PRIMARY KEY,
+    order_id TEXT REFERENCES virtual_orders(order_id),
+    fill_id TEXT REFERENCES execution_fills(fill_id),
+    position_id TEXT REFERENCES virtual_positions(position_id),
+    cost_type TEXT NOT NULL
+        CHECK (cost_type IN ('spread', 'commission', 'swap', 'slippage', 'other')),
+    amount_minor INTEGER NOT NULL CHECK (amount_minor >= 0),
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    calculated_at_ms INTEGER NOT NULL CHECK (calculated_at_ms >= 0),
+    calculation_details_json TEXT NOT NULL
+        CHECK (json_valid(calculation_details_json))
+);
+
+CREATE TABLE virtual_trade_history (
+    trade_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    position_id TEXT NOT NULL REFERENCES virtual_positions(position_id),
+    symbol TEXT NOT NULL,
+    side TEXT NOT NULL CHECK (side IN ('buy', 'sell')),
+    opened_at_ms INTEGER NOT NULL CHECK (opened_at_ms >= 0),
+    closed_at_ms INTEGER NOT NULL CHECK (closed_at_ms >= opened_at_ms),
+    volume_units INTEGER NOT NULL CHECK (volume_units > 0),
+    gross_pnl_minor INTEGER NOT NULL,
+    total_cost_minor INTEGER NOT NULL CHECK (total_cost_minor >= 0),
+    net_pnl_minor INTEGER NOT NULL,
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    CHECK (net_pnl_minor = gross_pnl_minor - total_cost_minor)
+);
+
+CREATE INDEX idx_trade_history_account_closed
+ON virtual_trade_history(account_id, closed_at_ms DESC);
+
+CREATE TABLE equity_snapshots (
+    snapshot_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    captured_at_ms INTEGER NOT NULL CHECK (captured_at_ms >= 0),
+    balance_minor INTEGER NOT NULL,
+    equity_minor INTEGER NOT NULL,
+    unrealized_pnl_minor INTEGER NOT NULL,
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    UNIQUE(account_id, captured_at_ms)
+);
+
+CREATE INDEX idx_equity_snapshots_account_time
+ON equity_snapshots(account_id, captured_at_ms DESC);
+
+CREATE TABLE practice_settings (
+    account_id TEXT PRIMARY KEY REFERENCES virtual_accounts(account_id),
+    settings_json TEXT NOT NULL CHECK (json_valid(settings_json)),
+    version INTEGER NOT NULL DEFAULT 1 CHECK (version > 0),
+    updated_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+
+CREATE TRIGGER journal_cannot_insert_as_posted
+BEFORE INSERT ON journal_entries
+WHEN NEW.entry_status = 'posted'
+BEGIN
+    SELECT RAISE(
+        ABORT,
+        'Journal entries must be inserted as drafts.'
+    );
+END;
+
+CREATE TRIGGER journal_lines_cannot_move_into_posted
+BEFORE UPDATE OF journal_entry_id ON journal_lines
+WHEN EXISTS (
+    SELECT 1
+    FROM journal_entries
+    WHERE journal_entry_id = NEW.journal_entry_id
+      AND entry_status = 'posted'
+)
+BEGIN
+    SELECT RAISE(
+        ABORT,
+        'Cannot move journal lines into a posted journal.'
+    );
+END;
+
+
+FILE: src\jphabsbot\database\migrations\system\001_initial.sql
+SHA256: cf126ff3c0bc3786bd6bf15be4cac8cbad4f5bcc7380d9be58aa70b0d57948a0
+CREATE TABLE agents (
+    agent_id TEXT PRIMARY KEY,
+    agent_name TEXT NOT NULL UNIQUE,
+    role TEXT NOT NULL,
+    is_enabled INTEGER NOT NULL DEFAULT 1 CHECK (is_enabled IN (0, 1)),
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+
+CREATE TABLE agent_versions (
+    agent_version_id TEXT PRIMARY KEY,
+    agent_id TEXT NOT NULL REFERENCES agents(agent_id),
+    version TEXT NOT NULL,
+    prompt_version TEXT NOT NULL,
+    model_name TEXT,
+    configuration_hash TEXT NOT NULL,
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+    UNIQUE(agent_id, version, prompt_version)
+);
+
+CREATE TABLE analysis_cycles (
+    cycle_id TEXT PRIMARY KEY,
+    process_boot_id TEXT NOT NULL,
+    started_at_ms INTEGER NOT NULL CHECK (started_at_ms >= 0),
+    finished_at_ms INTEGER,
+    cycle_status TEXT NOT NULL
+        CHECK (cycle_status IN (
+            'running', 'completed', 'rejected', 'failed', 'timed_out'
+        )),
+    market_snapshot_id TEXT NOT NULL,
+    account_state_version INTEGER NOT NULL CHECK (account_state_version >= 0),
+    risk_config_version INTEGER NOT NULL CHECK (risk_config_version >= 0)
+);
+
+CREATE INDEX idx_analysis_cycles_started
+ON analysis_cycles(started_at_ms DESC);
+
+CREATE TABLE agent_messages (
+    message_id TEXT PRIMARY KEY,
+    cycle_id TEXT NOT NULL REFERENCES analysis_cycles(cycle_id),
+    sender_agent_id TEXT NOT NULL REFERENCES agents(agent_id),
+    recipient_agent_id TEXT REFERENCES agents(agent_id),
+    message_type TEXT NOT NULL,
+    schema_version TEXT NOT NULL,
+    payload_json TEXT NOT NULL CHECK (json_valid(payload_json)),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+    idempotency_key TEXT NOT NULL UNIQUE,
+    delivery_status TEXT NOT NULL DEFAULT 'pending'
+        CHECK (delivery_status IN (
+            'pending', 'delivered', 'acknowledged',
+            'failed', 'dead_letter'
+        ))
+);
+
+CREATE INDEX idx_agent_messages_cycle
+ON agent_messages(cycle_id, created_at_ms);
+
+CREATE TABLE agent_decisions (
+    decision_id TEXT PRIMARY KEY,
+    cycle_id TEXT NOT NULL REFERENCES analysis_cycles(cycle_id),
+    agent_id TEXT NOT NULL REFERENCES agents(agent_id),
+    agent_version_id TEXT NOT NULL REFERENCES agent_versions(agent_version_id),
+    decision_type TEXT NOT NULL,
+    decision_json TEXT NOT NULL CHECK (json_valid(decision_json)),
+    confidence_value TEXT,
+    confidence_status TEXT NOT NULL DEFAULT 'uncalibrated'
+        CHECK (confidence_status IN ('uncalibrated', 'calibrated')),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0)
+);
+
+CREATE TABLE trade_proposals (
+    proposal_id TEXT PRIMARY KEY,
+    cycle_id TEXT NOT NULL REFERENCES analysis_cycles(cycle_id),
+    proposal_version INTEGER NOT NULL CHECK (proposal_version > 0),
+    symbol TEXT NOT NULL,
+    direction TEXT NOT NULL CHECK (direction IN ('buy', 'sell', 'no_trade')),
+    entry_price_scaled INTEGER,
+    stop_loss_scaled INTEGER,
+    take_profit_scaled INTEGER,
+    volume_units INTEGER,
+    market_snapshot_id TEXT NOT NULL,
+    account_state_version INTEGER NOT NULL CHECK (account_state_version >= 0),
+    risk_config_version INTEGER NOT NULL CHECK (risk_config_version >= 0),
+    expires_at_ms INTEGER NOT NULL CHECK (expires_at_ms >= 0),
+    rationale_json TEXT NOT NULL CHECK (json_valid(rationale_json)),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+    UNIQUE(cycle_id, proposal_version)
+);
+
+CREATE TABLE risk_decisions (
+    risk_decision_id TEXT PRIMARY KEY,
+    proposal_id TEXT NOT NULL REFERENCES trade_proposals(proposal_id),
+    proposal_version INTEGER NOT NULL CHECK (proposal_version > 0),
+    market_snapshot_id TEXT NOT NULL,
+    account_state_version INTEGER NOT NULL CHECK (account_state_version >= 0),
+    risk_config_version INTEGER NOT NULL CHECK (risk_config_version >= 0),
+    decision TEXT NOT NULL
+        CHECK (decision IN ('approved', 'rejected', 'expired')),
+    reason_json TEXT NOT NULL CHECK (json_valid(reason_json)),
+    decided_at_ms INTEGER NOT NULL CHECK (decided_at_ms >= 0),
+    expires_at_ms INTEGER NOT NULL CHECK (expires_at_ms >= decided_at_ms),
+    deterministic_engine_version TEXT NOT NULL
+);
+
+CREATE INDEX idx_risk_decisions_proposal
+ON risk_decisions(proposal_id, decided_at_ms DESC);
+
+CREATE TABLE risk_events (
+    risk_event_id TEXT PRIMARY KEY,
+    cycle_id TEXT REFERENCES analysis_cycles(cycle_id),
+    event_type TEXT NOT NULL,
+    severity TEXT NOT NULL
+        CHECK (severity IN ('info', 'warning', 'critical')),
+    details_json TEXT NOT NULL CHECK (json_valid(details_json)),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0)
+);
+
+CREATE TABLE system_events (
+    system_event_id TEXT PRIMARY KEY,
+    event_type TEXT NOT NULL,
+    source TEXT NOT NULL,
+    payload_json TEXT NOT NULL CHECK (json_valid(payload_json)),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+    idempotency_key TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE audit_logs (
+    audit_id INTEGER PRIMARY KEY,
+    actor_type TEXT NOT NULL,
+    actor_id TEXT,
+    action TEXT NOT NULL,
+    entity_type TEXT NOT NULL,
+    entity_id TEXT,
+    details_json TEXT NOT NULL CHECK (json_valid(details_json)),
+    previous_hash TEXT,
+    record_hash TEXT NOT NULL,
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+
+CREATE INDEX idx_audit_logs_entity
+ON audit_logs(entity_type, entity_id, audit_id);
+
+CREATE TABLE emergency_events (
+    emergency_event_id TEXT PRIMARY KEY,
+    event_type TEXT NOT NULL,
+    reason TEXT NOT NULL,
+    activated_at_ms INTEGER NOT NULL CHECK (activated_at_ms >= 0),
+    released_at_ms INTEGER,
+    release_authority TEXT,
+    details_json TEXT NOT NULL CHECK (json_valid(details_json)),
+    CHECK (
+        released_at_ms IS NULL OR released_at_ms >= activated_at_ms
+    )
+);
+
+CREATE TABLE system_settings (
+    setting_key TEXT PRIMARY KEY,
+    setting_value_json TEXT NOT NULL CHECK (json_valid(setting_value_json)),
+    version INTEGER NOT NULL DEFAULT 1 CHECK (version > 0),
+    updated_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+
+CREATE TABLE outbox_events (
+    event_id TEXT PRIMARY KEY,
+    destination TEXT NOT NULL,
+    event_type TEXT NOT NULL,
+    payload_json TEXT NOT NULL CHECK (json_valid(payload_json)),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+    delivery_status TEXT NOT NULL DEFAULT 'pending'
+        CHECK (delivery_status IN ('pending', 'delivered', 'dead_letter')),
+    attempt_count INTEGER NOT NULL DEFAULT 0 CHECK (attempt_count >= 0),
+    delivered_at_ms INTEGER
+);
+
+CREATE INDEX idx_outbox_pending
+ON outbox_events(delivery_status, created_at_ms);
+
+CREATE TABLE inbox_events (
+    event_id TEXT PRIMARY KEY,
+    source TEXT NOT NULL,
+    event_type TEXT NOT NULL,
+    payload_json TEXT NOT NULL CHECK (json_valid(payload_json)),
+    received_at_ms INTEGER NOT NULL CHECK (received_at_ms >= 0),
+    processing_status TEXT NOT NULL DEFAULT 'received'
+        CHECK (processing_status IN (
+            'received', 'processed', 'failed'
+        )),
+    processed_at_ms INTEGER
+);
+
+CREATE INDEX idx_inbox_status
+ON inbox_events(processing_status, received_at_ms);
+
+===========================================================================
+SQLITE DATABASE INVENTORY AND SCHEMAS
+===========================================================================
+
+===========================================================================
+DATABASE: backups\backup-20261222T191020558476Z-35e4c9ad46f9\jphabsbot_market.db
+SIZE: 81920
+SHA256: 1774852c9420f888a7cb29ba32f55fc4b8f6102107a06973cb040191fc9ccf76
+===========================================================================
+INTEGRITY: ok
+FOREIGN KEY VIOLATIONS: []
+
+TABLE: data_quality_logs
+CREATE TABLE data_quality_logs (
+    quality_log_id INTEGER PRIMARY KEY,
+    symbol TEXT,
+    detected_at_ms INTEGER NOT NULL CHECK (detected_at_ms >= 0),
+    issue_type TEXT NOT NULL,
+    severity TEXT NOT NULL
+        CHECK (severity IN ('info', 'warning', 'critical')),
+    details_json TEXT NOT NULL CHECK (json_valid(details_json)),
+    resolved_at_ms INTEGER
+)
+
+TABLE: market_candles
+CREATE TABLE market_candles (
+    candle_id INTEGER PRIMARY KEY,
+    symbol TEXT NOT NULL REFERENCES symbols(symbol),
+    timeframe TEXT NOT NULL,
+    open_time_ms INTEGER NOT NULL CHECK (open_time_ms >= 0),
+    close_time_ms INTEGER NOT NULL CHECK (close_time_ms > open_time_ms),
+    open_scaled INTEGER NOT NULL CHECK (open_scaled > 0),
+    high_scaled INTEGER NOT NULL CHECK (high_scaled > 0),
+    low_scaled INTEGER NOT NULL CHECK (low_scaled > 0),
+    close_scaled INTEGER NOT NULL CHECK (close_scaled > 0),
+    tick_volume INTEGER NOT NULL DEFAULT 0 CHECK (tick_volume >= 0),
+    spread_points INTEGER CHECK (spread_points IS NULL OR spread_points >= 0),
+    real_volume INTEGER CHECK (real_volume IS NULL OR real_volume >= 0),
+    source TEXT NOT NULL,
+    UNIQUE(symbol, timeframe, open_time_ms),
+    CHECK (high_scaled >= open_scaled AND high_scaled >= close_scaled),
+    CHECK (low_scaled <= open_scaled AND low_scaled <= close_scaled),
+    CHECK (high_scaled >= low_scaled)
+)
+
+TABLE: market_sessions
+CREATE TABLE market_sessions (
+    session_id INTEGER PRIMARY KEY,
+    broker TEXT NOT NULL,
+    symbol TEXT NOT NULL REFERENCES symbols(symbol),
+    session_start_utc TEXT NOT NULL,
+    session_end_utc TEXT NOT NULL,
+    broker_timezone TEXT NOT NULL,
+    source TEXT NOT NULL,
+    effective_from_ms INTEGER NOT NULL CHECK (effective_from_ms >= 0),
+    effective_until_ms INTEGER,
+    CHECK (
+        effective_until_ms IS NULL
+        OR effective_until_ms > effective_from_ms
+    )
+)
+
+TABLE: market_snapshots
+CREATE TABLE market_snapshots (
+    snapshot_id TEXT PRIMARY KEY,
+    captured_at_ms INTEGER NOT NULL CHECK (captured_at_ms >= 0),
+    process_boot_id TEXT NOT NULL,
+    source TEXT NOT NULL,
+    quality_status TEXT NOT NULL
+        CHECK (quality_status IN ('valid', 'degraded', 'rejected')),
+    snapshot_data_json TEXT NOT NULL CHECK (json_valid(snapshot_data_json)),
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+)
+
+TABLE: market_ticks
+CREATE TABLE market_ticks (
+    tick_id INTEGER PRIMARY KEY,
+    symbol TEXT NOT NULL REFERENCES symbols(symbol),
+    timestamp_ms INTEGER NOT NULL CHECK (timestamp_ms >= 0),
+    received_at_ms INTEGER NOT NULL CHECK (received_at_ms >= 0),
+    bid_scaled INTEGER NOT NULL CHECK (bid_scaled > 0),
+    ask_scaled INTEGER NOT NULL CHECK (ask_scaled > 0),
+    last_scaled INTEGER,
+    volume_scaled INTEGER CHECK (volume_scaled IS NULL OR volume_scaled >= 0),
+    flags INTEGER NOT NULL DEFAULT 0,
+    source_event_id TEXT UNIQUE,
+    CHECK (ask_scaled >= bid_scaled)
+)
+
+TABLE: schema_migrations
+CREATE TABLE schema_migrations (
+                version TEXT PRIMARY KEY,
+                filename TEXT NOT NULL,
+                checksum TEXT NOT NULL,
+                applied_at_utc TEXT NOT NULL
+                    DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+            )
+
+TABLE: symbols
+CREATE TABLE symbols (
+    symbol TEXT PRIMARY KEY,
+    broker TEXT NOT NULL,
+    base_currency TEXT,
+    quote_currency TEXT,
+    digits INTEGER NOT NULL CHECK (digits BETWEEN 0 AND 12),
+    price_scale INTEGER NOT NULL CHECK (price_scale > 0),
+    point_scaled INTEGER NOT NULL CHECK (point_scaled > 0),
+    contract_size_scaled INTEGER NOT NULL CHECK (contract_size_scaled > 0),
+    volume_min_units INTEGER NOT NULL CHECK (volume_min_units > 0),
+    volume_step_units INTEGER NOT NULL CHECK (volume_step_units > 0),
+    volume_max_units INTEGER NOT NULL CHECK (volume_max_units >= volume_min_units),
+    enabled INTEGER NOT NULL DEFAULT 1 CHECK (enabled IN (0, 1)),
+    updated_at_ms INTEGER NOT NULL CHECK (updated_at_ms >= 0)
+)
+
+MIGRATION-RELATED TABLES:
+TABLE: schema_migrations
+COLUMNS: ['version', 'filename', 'checksum', 'applied_at_utc']
+('001', '001_initial.sql', '200410f3a5181f3a3e3cb72d422931b1db763c2f7690f6f50bfb545a63bb782a', '2026-12-22T18:49:11.576Z')
+
+===========================================================================
+DATABASE: backups\backup-20261222T191020558476Z-35e4c9ad46f9\jphabsbot_practice.db
+SIZE: 208896
+SHA256: cfef8333696ae7499dc4fa62054b4ee2b5d2f3d60eda3198d925ed16e10282f6
+===========================================================================
+INTEGRITY: ok
+FOREIGN KEY VIOLATIONS: []
+
+TABLE: equity_snapshots
+CREATE TABLE equity_snapshots (
+    snapshot_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    captured_at_ms INTEGER NOT NULL CHECK (captured_at_ms >= 0),
+    balance_minor INTEGER NOT NULL,
+    equity_minor INTEGER NOT NULL,
+    unrealized_pnl_minor INTEGER NOT NULL,
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    UNIQUE(account_id, captured_at_ms)
+)
+
+TABLE: execution_fills
+CREATE TABLE execution_fills (
+    fill_id TEXT PRIMARY KEY,
+    order_id TEXT NOT NULL REFERENCES virtual_orders(order_id),
+    fill_sequence INTEGER NOT NULL CHECK (fill_sequence > 0),
+    volume_units INTEGER NOT NULL CHECK (volume_units > 0),
+    fill_price_scaled INTEGER NOT NULL CHECK (fill_price_scaled > 0),
+    market_snapshot_id TEXT NOT NULL,
+    filled_at_ms INTEGER NOT NULL CHECK (filled_at_ms >= 0),
+    execution_status TEXT NOT NULL
+        CHECK (execution_status IN ('filled', 'reversed')),
+    UNIQUE(order_id, fill_sequence)
+)
+
+TABLE: journal_entries
+CREATE TABLE journal_entries (
+    journal_entry_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    reference_type TEXT NOT NULL,
+    reference_id TEXT NOT NULL,
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    entry_status TEXT NOT NULL DEFAULT 'draft'
+        CHECK (entry_status IN ('draft', 'posted')),
+    description TEXT NOT NULL,
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+    posted_at_utc TEXT,
+    UNIQUE(reference_type, reference_id),
+    CHECK (
+        (
+            entry_status = 'draft'
+            AND posted_at_utc IS NULL
+        )
+        OR
+        (
+            entry_status = 'posted'
+            AND posted_at_utc IS NOT NULL
+            AND length(trim(posted_at_utc)) > 0
+            AND posted_at_utc GLOB '????-??-??T??:??:??*Z'
+            AND julianday(posted_at_utc) IS NOT NULL
+        )
+    )
+)
+
+TABLE: journal_lines
+CREATE TABLE journal_lines (
+    journal_line_id TEXT PRIMARY KEY,
+    journal_entry_id TEXT NOT NULL
+        REFERENCES journal_entries(journal_entry_id),
+    ledger_account_id TEXT NOT NULL
+        REFERENCES ledger_accounts(ledger_account_id),
+    side TEXT NOT NULL CHECK (side IN ('debit', 'credit')),
+    amount_minor INTEGER NOT NULL CHECK (amount_minor > 0),
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    memo TEXT
+)
+
+TABLE: ledger_accounts
+CREATE TABLE ledger_accounts (
+    ledger_account_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    account_code TEXT NOT NULL,
+    account_type TEXT NOT NULL
+        CHECK (account_type IN (
+            'asset', 'liability', 'equity', 'income', 'expense'
+        )),
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    is_active INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1)),
+    UNIQUE(account_id, account_code, currency)
+)
+
+TABLE: position_events
+CREATE TABLE position_events (
+    event_id TEXT PRIMARY KEY,
+    position_id TEXT NOT NULL REFERENCES virtual_positions(position_id),
+    event_type TEXT NOT NULL,
+    volume_units INTEGER CHECK (volume_units IS NULL OR volume_units >= 0),
+    price_scaled INTEGER,
+    event_time_ms INTEGER NOT NULL CHECK (event_time_ms >= 0),
+    event_data_json TEXT NOT NULL CHECK (json_valid(event_data_json))
+)
+
+TABLE: practice_settings
+CREATE TABLE practice_settings (
+    account_id TEXT PRIMARY KEY REFERENCES virtual_accounts(account_id),
+    settings_json TEXT NOT NULL CHECK (json_valid(settings_json)),
+    version INTEGER NOT NULL DEFAULT 1 CHECK (version > 0),
+    updated_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+)
+
+TABLE: schema_migrations
+CREATE TABLE schema_migrations (
+                version TEXT PRIMARY KEY,
+                filename TEXT NOT NULL,
+                checksum TEXT NOT NULL,
+                applied_at_utc TEXT NOT NULL
+                    DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+            )
+
+TABLE: virtual_accounts
+CREATE TABLE virtual_accounts (
+    account_id TEXT PRIMARY KEY,
+    account_name TEXT NOT NULL,
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    starting_balance_minor INTEGER NOT NULL CHECK (starting_balance_minor >= 0),
+    account_status TEXT NOT NULL DEFAULT 'active'
+        CHECK (account_status IN ('active', 'paused', 'closed')),
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+)
+
+TABLE: virtual_cost_records
+CREATE TABLE virtual_cost_records (
+    cost_record_id TEXT PRIMARY KEY,
+    order_id TEXT REFERENCES virtual_orders(order_id),
+    fill_id TEXT REFERENCES execution_fills(fill_id),
+    position_id TEXT REFERENCES virtual_positions(position_id),
+    cost_type TEXT NOT NULL
+        CHECK (cost_type IN ('spread', 'commission', 'swap', 'slippage', 'other')),
+    amount_minor INTEGER NOT NULL CHECK (amount_minor >= 0),
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    calculated_at_ms INTEGER NOT NULL CHECK (calculated_at_ms >= 0),
+    calculation_details_json TEXT NOT NULL
+        CHECK (json_valid(calculation_details_json))
+)
+
+TABLE: virtual_execution_events
+CREATE TABLE virtual_execution_events (
+    execution_event_id TEXT PRIMARY KEY,
+    order_id TEXT REFERENCES virtual_orders(order_id),
+    fill_id TEXT REFERENCES execution_fills(fill_id),
+    event_type TEXT NOT NULL,
+    event_time_ms INTEGER NOT NULL CHECK (event_time_ms >= 0),
+    event_data_json TEXT NOT NULL CHECK (json_valid(event_data_json)),
+    idempotency_key TEXT NOT NULL UNIQUE
+)
+
+TABLE: virtual_orders
+CREATE TABLE virtual_orders (
+    order_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    proposal_id TEXT,
+    symbol TEXT NOT NULL,
+    side TEXT NOT NULL CHECK (side IN ('buy', 'sell')),
+    order_type TEXT NOT NULL
+        CHECK (order_type IN ('market', 'limit', 'stop')),
+    volume_units INTEGER NOT NULL CHECK (volume_units > 0),
+    requested_price_scaled INTEGER,
+    stop_loss_scaled INTEGER,
+    take_profit_scaled INTEGER,
+    order_status TEXT NOT NULL
+        CHECK (order_status IN (
+            'pending', 'partially_filled', 'filled',
+            'cancelled', 'rejected', 'expired'
+        )),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+    updated_at_ms INTEGER NOT NULL CHECK (updated_at_ms >= created_at_ms),
+    idempotency_key TEXT NOT NULL UNIQUE
+)
+
+TABLE: virtual_positions
+CREATE TABLE virtual_positions (
+    position_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    symbol TEXT NOT NULL,
+    side TEXT NOT NULL CHECK (side IN ('buy', 'sell')),
+    volume_units INTEGER NOT NULL CHECK (volume_units > 0),
+    average_entry_price_scaled INTEGER NOT NULL
+        CHECK (average_entry_price_scaled > 0),
+    stop_loss_scaled INTEGER,
+    take_profit_scaled INTEGER,
+    opened_at_ms INTEGER NOT NULL CHECK (opened_at_ms >= 0),
+    position_status TEXT NOT NULL
+        CHECK (position_status IN ('open', 'partially_closed', 'closed')),
+    version INTEGER NOT NULL DEFAULT 1 CHECK (version > 0)
+)
+
+TABLE: virtual_trade_history
+CREATE TABLE virtual_trade_history (
+    trade_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    position_id TEXT NOT NULL REFERENCES virtual_positions(position_id),
+    symbol TEXT NOT NULL,
+    side TEXT NOT NULL CHECK (side IN ('buy', 'sell')),
+    opened_at_ms INTEGER NOT NULL CHECK (opened_at_ms >= 0),
+    closed_at_ms INTEGER NOT NULL CHECK (closed_at_ms >= opened_at_ms),
+    volume_units INTEGER NOT NULL CHECK (volume_units > 0),
+    gross_pnl_minor INTEGER NOT NULL,
+    total_cost_minor INTEGER NOT NULL CHECK (total_cost_minor >= 0),
+    net_pnl_minor INTEGER NOT NULL,
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    CHECK (net_pnl_minor = gross_pnl_minor - total_cost_minor)
+)
+
+TABLE: virtual_transactions
+CREATE TABLE virtual_transactions (
+    transaction_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    journal_entry_id TEXT NOT NULL UNIQUE
+        REFERENCES journal_entries(journal_entry_id),
+    transaction_type TEXT NOT NULL,
+    amount_minor INTEGER NOT NULL CHECK (amount_minor >= 0),
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0)
+)
+
+MIGRATION-RELATED TABLES:
+TABLE: schema_migrations
+COLUMNS: ['version', 'filename', 'checksum', 'applied_at_utc']
+('001', '001_initial.sql', '0c17ae4cf67184281dd8e4cfb57dbfdbbf75bd5ebf9dc4235db06753f5e3d8ad', '2026-12-22T18:49:11.589Z')
+
+===========================================================================
+DATABASE: backups\backup-20261222T191020558476Z-35e4c9ad46f9\jphabsbot_system.db
+SIZE: 180224
+SHA256: 8164a7268e48c9d6e228849999765955704b3de7cc2c396dd4912694d15d0d05
+===========================================================================
+INTEGRITY: ok
+FOREIGN KEY VIOLATIONS: []
+
+TABLE: agent_decisions
+CREATE TABLE agent_decisions (
+    decision_id TEXT PRIMARY KEY,
+    cycle_id TEXT NOT NULL REFERENCES analysis_cycles(cycle_id),
+    agent_id TEXT NOT NULL REFERENCES agents(agent_id),
+    agent_version_id TEXT NOT NULL REFERENCES agent_versions(agent_version_id),
+    decision_type TEXT NOT NULL,
+    decision_json TEXT NOT NULL CHECK (json_valid(decision_json)),
+    confidence_value TEXT,
+    confidence_status TEXT NOT NULL DEFAULT 'uncalibrated'
+        CHECK (confidence_status IN ('uncalibrated', 'calibrated')),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0)
+)
+
+TABLE: agent_messages
+CREATE TABLE agent_messages (
+    message_id TEXT PRIMARY KEY,
+    cycle_id TEXT NOT NULL REFERENCES analysis_cycles(cycle_id),
+    sender_agent_id TEXT NOT NULL REFERENCES agents(agent_id),
+    recipient_agent_id TEXT REFERENCES agents(agent_id),
+    message_type TEXT NOT NULL,
+    schema_version TEXT NOT NULL,
+    payload_json TEXT NOT NULL CHECK (json_valid(payload_json)),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+    idempotency_key TEXT NOT NULL UNIQUE,
+    delivery_status TEXT NOT NULL DEFAULT 'pending'
+        CHECK (delivery_status IN (
+            'pending', 'delivered', 'acknowledged',
+            'failed', 'dead_letter'
+        ))
+)
+
+TABLE: agent_versions
+CREATE TABLE agent_versions (
+    agent_version_id TEXT PRIMARY KEY,
+    agent_id TEXT NOT NULL REFERENCES agents(agent_id),
+    version TEXT NOT NULL,
+    prompt_version TEXT NOT NULL,
+    model_name TEXT,
+    configuration_hash TEXT NOT NULL,
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+    UNIQUE(agent_id, version, prompt_version)
+)
+
+TABLE: agents
+CREATE TABLE agents (
+    agent_id TEXT PRIMARY KEY,
+    agent_name TEXT NOT NULL UNIQUE,
+    role TEXT NOT NULL,
+    is_enabled INTEGER NOT NULL DEFAULT 1 CHECK (is_enabled IN (0, 1)),
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+)
+
+TABLE: analysis_cycles
+CREATE TABLE analysis_cycles (
+    cycle_id TEXT PRIMARY KEY,
+    process_boot_id TEXT NOT NULL,
+    started_at_ms INTEGER NOT NULL CHECK (started_at_ms >= 0),
+    finished_at_ms INTEGER,
+    cycle_status TEXT NOT NULL
+        CHECK (cycle_status IN (
+            'running', 'completed', 'rejected', 'failed', 'timed_out'
+        )),
+    market_snapshot_id TEXT NOT NULL,
+    account_state_version INTEGER NOT NULL CHECK (account_state_version >= 0),
+    risk_config_version INTEGER NOT NULL CHECK (risk_config_version >= 0)
+)
+
+TABLE: audit_logs
+CREATE TABLE audit_logs (
+    audit_id INTEGER PRIMARY KEY,
+    actor_type TEXT NOT NULL,
+    actor_id TEXT,
+    action TEXT NOT NULL,
+    entity_type TEXT NOT NULL,
+    entity_id TEXT,
+    details_json TEXT NOT NULL CHECK (json_valid(details_json)),
+    previous_hash TEXT,
+    record_hash TEXT NOT NULL,
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+)
+
+TABLE: emergency_events
+CREATE TABLE emergency_events (
+    emergency_event_id TEXT PRIMARY KEY,
+    event_type TEXT NOT NULL,
+    reason TEXT NOT NULL,
+    activated_at_ms INTEGER NOT NULL CHECK (activated_at_ms >= 0),
+    released_at_ms INTEGER,
+    release_authority TEXT,
+    details_json TEXT NOT NULL CHECK (json_valid(details_json)),
+    CHECK (
+        released_at_ms IS NULL OR released_at_ms >= activated_at_ms
+    )
+)
+
+TABLE: inbox_events
+CREATE TABLE inbox_events (
+    event_id TEXT PRIMARY KEY,
+    source TEXT NOT NULL,
+    event_type TEXT NOT NULL,
+    payload_json TEXT NOT NULL CHECK (json_valid(payload_json)),
+    received_at_ms INTEGER NOT NULL CHECK (received_at_ms >= 0),
+    processing_status TEXT NOT NULL DEFAULT 'received'
+        CHECK (processing_status IN (
+            'received', 'processed', 'failed'
+        )),
+    processed_at_ms INTEGER
+)
+
+TABLE: outbox_events
+CREATE TABLE outbox_events (
+    event_id TEXT PRIMARY KEY,
+    destination TEXT NOT NULL,
+    event_type TEXT NOT NULL,
+    payload_json TEXT NOT NULL CHECK (json_valid(payload_json)),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+    delivery_status TEXT NOT NULL DEFAULT 'pending'
+        CHECK (delivery_status IN ('pending', 'delivered', 'dead_letter')),
+    attempt_count INTEGER NOT NULL DEFAULT 0 CHECK (attempt_count >= 0),
+    delivered_at_ms INTEGER
+)
+
+TABLE: risk_decisions
+CREATE TABLE risk_decisions (
+    risk_decision_id TEXT PRIMARY KEY,
+    proposal_id TEXT NOT NULL REFERENCES trade_proposals(proposal_id),
+    proposal_version INTEGER NOT NULL CHECK (proposal_version > 0),
+    market_snapshot_id TEXT NOT NULL,
+    account_state_version INTEGER NOT NULL CHECK (account_state_version >= 0),
+    risk_config_version INTEGER NOT NULL CHECK (risk_config_version >= 0),
+    decision TEXT NOT NULL
+        CHECK (decision IN ('approved', 'rejected', 'expired')),
+    reason_json TEXT NOT NULL CHECK (json_valid(reason_json)),
+    decided_at_ms INTEGER NOT NULL CHECK (decided_at_ms >= 0),
+    expires_at_ms INTEGER NOT NULL CHECK (expires_at_ms >= decided_at_ms),
+    deterministic_engine_version TEXT NOT NULL
+)
+
+TABLE: risk_events
+CREATE TABLE risk_events (
+    risk_event_id TEXT PRIMARY KEY,
+    cycle_id TEXT REFERENCES analysis_cycles(cycle_id),
+    event_type TEXT NOT NULL,
+    severity TEXT NOT NULL
+        CHECK (severity IN ('info', 'warning', 'critical')),
+    details_json TEXT NOT NULL CHECK (json_valid(details_json)),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0)
+)
+
+TABLE: schema_migrations
+CREATE TABLE schema_migrations (
+                version TEXT PRIMARY KEY,
+                filename TEXT NOT NULL,
+                checksum TEXT NOT NULL,
+                applied_at_utc TEXT NOT NULL
+                    DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+            )
+
+TABLE: system_events
+CREATE TABLE system_events (
+    system_event_id TEXT PRIMARY KEY,
+    event_type TEXT NOT NULL,
+    source TEXT NOT NULL,
+    payload_json TEXT NOT NULL CHECK (json_valid(payload_json)),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+    idempotency_key TEXT NOT NULL UNIQUE
+)
+
+TABLE: system_settings
+CREATE TABLE system_settings (
+    setting_key TEXT PRIMARY KEY,
+    setting_value_json TEXT NOT NULL CHECK (json_valid(setting_value_json)),
+    version INTEGER NOT NULL DEFAULT 1 CHECK (version > 0),
+    updated_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+)
+
+TABLE: trade_proposals
+CREATE TABLE trade_proposals (
+    proposal_id TEXT PRIMARY KEY,
+    cycle_id TEXT NOT NULL REFERENCES analysis_cycles(cycle_id),
+    proposal_version INTEGER NOT NULL CHECK (proposal_version > 0),
+    symbol TEXT NOT NULL,
+    direction TEXT NOT NULL CHECK (direction IN ('buy', 'sell', 'no_trade')),
+    entry_price_scaled INTEGER,
+    stop_loss_scaled INTEGER,
+    take_profit_scaled INTEGER,
+    volume_units INTEGER,
+    market_snapshot_id TEXT NOT NULL,
+    account_state_version INTEGER NOT NULL CHECK (account_state_version >= 0),
+    risk_config_version INTEGER NOT NULL CHECK (risk_config_version >= 0),
+    expires_at_ms INTEGER NOT NULL CHECK (expires_at_ms >= 0),
+    rationale_json TEXT NOT NULL CHECK (json_valid(rationale_json)),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+    UNIQUE(cycle_id, proposal_version)
+)
+
+MIGRATION-RELATED TABLES:
+TABLE: schema_migrations
+COLUMNS: ['version', 'filename', 'checksum', 'applied_at_utc']
+('001', '001_initial.sql', 'cf126ff3c0bc3786bd6bf15be4cac8cbad4f5bcc7380d9be58aa70b0d57948a0', '2026-12-22T18:49:11.602Z')
+
+===========================================================================
+DATABASE: backups\backup-20261223T025022127346Z-705266f98940\jphabsbot_market.db
+SIZE: 81920
+SHA256: 1774852c9420f888a7cb29ba32f55fc4b8f6102107a06973cb040191fc9ccf76
+===========================================================================
+INTEGRITY: ok
+FOREIGN KEY VIOLATIONS: []
+
+TABLE: data_quality_logs
+CREATE TABLE data_quality_logs (
+    quality_log_id INTEGER PRIMARY KEY,
+    symbol TEXT,
+    detected_at_ms INTEGER NOT NULL CHECK (detected_at_ms >= 0),
+    issue_type TEXT NOT NULL,
+    severity TEXT NOT NULL
+        CHECK (severity IN ('info', 'warning', 'critical')),
+    details_json TEXT NOT NULL CHECK (json_valid(details_json)),
+    resolved_at_ms INTEGER
+)
+
+TABLE: market_candles
+CREATE TABLE market_candles (
+    candle_id INTEGER PRIMARY KEY,
+    symbol TEXT NOT NULL REFERENCES symbols(symbol),
+    timeframe TEXT NOT NULL,
+    open_time_ms INTEGER NOT NULL CHECK (open_time_ms >= 0),
+    close_time_ms INTEGER NOT NULL CHECK (close_time_ms > open_time_ms),
+    open_scaled INTEGER NOT NULL CHECK (open_scaled > 0),
+    high_scaled INTEGER NOT NULL CHECK (high_scaled > 0),
+    low_scaled INTEGER NOT NULL CHECK (low_scaled > 0),
+    close_scaled INTEGER NOT NULL CHECK (close_scaled > 0),
+    tick_volume INTEGER NOT NULL DEFAULT 0 CHECK (tick_volume >= 0),
+    spread_points INTEGER CHECK (spread_points IS NULL OR spread_points >= 0),
+    real_volume INTEGER CHECK (real_volume IS NULL OR real_volume >= 0),
+    source TEXT NOT NULL,
+    UNIQUE(symbol, timeframe, open_time_ms),
+    CHECK (high_scaled >= open_scaled AND high_scaled >= close_scaled),
+    CHECK (low_scaled <= open_scaled AND low_scaled <= close_scaled),
+    CHECK (high_scaled >= low_scaled)
+)
+
+TABLE: market_sessions
+CREATE TABLE market_sessions (
+    session_id INTEGER PRIMARY KEY,
+    broker TEXT NOT NULL,
+    symbol TEXT NOT NULL REFERENCES symbols(symbol),
+    session_start_utc TEXT NOT NULL,
+    session_end_utc TEXT NOT NULL,
+    broker_timezone TEXT NOT NULL,
+    source TEXT NOT NULL,
+    effective_from_ms INTEGER NOT NULL CHECK (effective_from_ms >= 0),
+    effective_until_ms INTEGER,
+    CHECK (
+        effective_until_ms IS NULL
+        OR effective_until_ms > effective_from_ms
+    )
+)
+
+TABLE: market_snapshots
+CREATE TABLE market_snapshots (
+    snapshot_id TEXT PRIMARY KEY,
+    captured_at_ms INTEGER NOT NULL CHECK (captured_at_ms >= 0),
+    process_boot_id TEXT NOT NULL,
+    source TEXT NOT NULL,
+    quality_status TEXT NOT NULL
+        CHECK (quality_status IN ('valid', 'degraded', 'rejected')),
+    snapshot_data_json TEXT NOT NULL CHECK (json_valid(snapshot_data_json)),
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+)
+
+TABLE: market_ticks
+CREATE TABLE market_ticks (
+    tick_id INTEGER PRIMARY KEY,
+    symbol TEXT NOT NULL REFERENCES symbols(symbol),
+    timestamp_ms INTEGER NOT NULL CHECK (timestamp_ms >= 0),
+    received_at_ms INTEGER NOT NULL CHECK (received_at_ms >= 0),
+    bid_scaled INTEGER NOT NULL CHECK (bid_scaled > 0),
+    ask_scaled INTEGER NOT NULL CHECK (ask_scaled > 0),
+    last_scaled INTEGER,
+    volume_scaled INTEGER CHECK (volume_scaled IS NULL OR volume_scaled >= 0),
+    flags INTEGER NOT NULL DEFAULT 0,
+    source_event_id TEXT UNIQUE,
+    CHECK (ask_scaled >= bid_scaled)
+)
+
+TABLE: schema_migrations
+CREATE TABLE schema_migrations (
+                version TEXT PRIMARY KEY,
+                filename TEXT NOT NULL,
+                checksum TEXT NOT NULL,
+                applied_at_utc TEXT NOT NULL
+                    DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+            )
+
+TABLE: symbols
+CREATE TABLE symbols (
+    symbol TEXT PRIMARY KEY,
+    broker TEXT NOT NULL,
+    base_currency TEXT,
+    quote_currency TEXT,
+    digits INTEGER NOT NULL CHECK (digits BETWEEN 0 AND 12),
+    price_scale INTEGER NOT NULL CHECK (price_scale > 0),
+    point_scaled INTEGER NOT NULL CHECK (point_scaled > 0),
+    contract_size_scaled INTEGER NOT NULL CHECK (contract_size_scaled > 0),
+    volume_min_units INTEGER NOT NULL CHECK (volume_min_units > 0),
+    volume_step_units INTEGER NOT NULL CHECK (volume_step_units > 0),
+    volume_max_units INTEGER NOT NULL CHECK (volume_max_units >= volume_min_units),
+    enabled INTEGER NOT NULL DEFAULT 1 CHECK (enabled IN (0, 1)),
+    updated_at_ms INTEGER NOT NULL CHECK (updated_at_ms >= 0)
+)
+
+MIGRATION-RELATED TABLES:
+TABLE: schema_migrations
+COLUMNS: ['version', 'filename', 'checksum', 'applied_at_utc']
+('001', '001_initial.sql', '200410f3a5181f3a3e3cb72d422931b1db763c2f7690f6f50bfb545a63bb782a', '2026-12-22T18:49:11.576Z')
+
+===========================================================================
+DATABASE: backups\backup-20261223T025022127346Z-705266f98940\jphabsbot_practice.db
+SIZE: 208896
+SHA256: cfef8333696ae7499dc4fa62054b4ee2b5d2f3d60eda3198d925ed16e10282f6
+===========================================================================
+INTEGRITY: ok
+FOREIGN KEY VIOLATIONS: []
+
+TABLE: equity_snapshots
+CREATE TABLE equity_snapshots (
+    snapshot_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    captured_at_ms INTEGER NOT NULL CHECK (captured_at_ms >= 0),
+    balance_minor INTEGER NOT NULL,
+    equity_minor INTEGER NOT NULL,
+    unrealized_pnl_minor INTEGER NOT NULL,
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    UNIQUE(account_id, captured_at_ms)
+)
+
+TABLE: execution_fills
+CREATE TABLE execution_fills (
+    fill_id TEXT PRIMARY KEY,
+    order_id TEXT NOT NULL REFERENCES virtual_orders(order_id),
+    fill_sequence INTEGER NOT NULL CHECK (fill_sequence > 0),
+    volume_units INTEGER NOT NULL CHECK (volume_units > 0),
+    fill_price_scaled INTEGER NOT NULL CHECK (fill_price_scaled > 0),
+    market_snapshot_id TEXT NOT NULL,
+    filled_at_ms INTEGER NOT NULL CHECK (filled_at_ms >= 0),
+    execution_status TEXT NOT NULL
+        CHECK (execution_status IN ('filled', 'reversed')),
+    UNIQUE(order_id, fill_sequence)
+)
+
+TABLE: journal_entries
+CREATE TABLE journal_entries (
+    journal_entry_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    reference_type TEXT NOT NULL,
+    reference_id TEXT NOT NULL,
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    entry_status TEXT NOT NULL DEFAULT 'draft'
+        CHECK (entry_status IN ('draft', 'posted')),
+    description TEXT NOT NULL,
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+    posted_at_utc TEXT,
+    UNIQUE(reference_type, reference_id),
+    CHECK (
+        (
+            entry_status = 'draft'
+            AND posted_at_utc IS NULL
+        )
+        OR
+        (
+            entry_status = 'posted'
+            AND posted_at_utc IS NOT NULL
+            AND length(trim(posted_at_utc)) > 0
+            AND posted_at_utc GLOB '????-??-??T??:??:??*Z'
+            AND julianday(posted_at_utc) IS NOT NULL
+        )
+    )
+)
+
+TABLE: journal_lines
+CREATE TABLE journal_lines (
+    journal_line_id TEXT PRIMARY KEY,
+    journal_entry_id TEXT NOT NULL
+        REFERENCES journal_entries(journal_entry_id),
+    ledger_account_id TEXT NOT NULL
+        REFERENCES ledger_accounts(ledger_account_id),
+    side TEXT NOT NULL CHECK (side IN ('debit', 'credit')),
+    amount_minor INTEGER NOT NULL CHECK (amount_minor > 0),
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    memo TEXT
+)
+
+TABLE: ledger_accounts
+CREATE TABLE ledger_accounts (
+    ledger_account_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    account_code TEXT NOT NULL,
+    account_type TEXT NOT NULL
+        CHECK (account_type IN (
+            'asset', 'liability', 'equity', 'income', 'expense'
+        )),
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    is_active INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1)),
+    UNIQUE(account_id, account_code, currency)
+)
+
+TABLE: position_events
+CREATE TABLE position_events (
+    event_id TEXT PRIMARY KEY,
+    position_id TEXT NOT NULL REFERENCES virtual_positions(position_id),
+    event_type TEXT NOT NULL,
+    volume_units INTEGER CHECK (volume_units IS NULL OR volume_units >= 0),
+    price_scaled INTEGER,
+    event_time_ms INTEGER NOT NULL CHECK (event_time_ms >= 0),
+    event_data_json TEXT NOT NULL CHECK (json_valid(event_data_json))
+)
+
+TABLE: practice_settings
+CREATE TABLE practice_settings (
+    account_id TEXT PRIMARY KEY REFERENCES virtual_accounts(account_id),
+    settings_json TEXT NOT NULL CHECK (json_valid(settings_json)),
+    version INTEGER NOT NULL DEFAULT 1 CHECK (version > 0),
+    updated_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+)
+
+TABLE: schema_migrations
+CREATE TABLE schema_migrations (
+                version TEXT PRIMARY KEY,
+                filename TEXT NOT NULL,
+                checksum TEXT NOT NULL,
+                applied_at_utc TEXT NOT NULL
+                    DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+            )
+
+TABLE: virtual_accounts
+CREATE TABLE virtual_accounts (
+    account_id TEXT PRIMARY KEY,
+    account_name TEXT NOT NULL,
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    starting_balance_minor INTEGER NOT NULL CHECK (starting_balance_minor >= 0),
+    account_status TEXT NOT NULL DEFAULT 'active'
+        CHECK (account_status IN ('active', 'paused', 'closed')),
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+)
+
+TABLE: virtual_cost_records
+CREATE TABLE virtual_cost_records (
+    cost_record_id TEXT PRIMARY KEY,
+    order_id TEXT REFERENCES virtual_orders(order_id),
+    fill_id TEXT REFERENCES execution_fills(fill_id),
+    position_id TEXT REFERENCES virtual_positions(position_id),
+    cost_type TEXT NOT NULL
+        CHECK (cost_type IN ('spread', 'commission', 'swap', 'slippage', 'other')),
+    amount_minor INTEGER NOT NULL CHECK (amount_minor >= 0),
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    calculated_at_ms INTEGER NOT NULL CHECK (calculated_at_ms >= 0),
+    calculation_details_json TEXT NOT NULL
+        CHECK (json_valid(calculation_details_json))
+)
+
+TABLE: virtual_execution_events
+CREATE TABLE virtual_execution_events (
+    execution_event_id TEXT PRIMARY KEY,
+    order_id TEXT REFERENCES virtual_orders(order_id),
+    fill_id TEXT REFERENCES execution_fills(fill_id),
+    event_type TEXT NOT NULL,
+    event_time_ms INTEGER NOT NULL CHECK (event_time_ms >= 0),
+    event_data_json TEXT NOT NULL CHECK (json_valid(event_data_json)),
+    idempotency_key TEXT NOT NULL UNIQUE
+)
+
+TABLE: virtual_orders
+CREATE TABLE virtual_orders (
+    order_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    proposal_id TEXT,
+    symbol TEXT NOT NULL,
+    side TEXT NOT NULL CHECK (side IN ('buy', 'sell')),
+    order_type TEXT NOT NULL
+        CHECK (order_type IN ('market', 'limit', 'stop')),
+    volume_units INTEGER NOT NULL CHECK (volume_units > 0),
+    requested_price_scaled INTEGER,
+    stop_loss_scaled INTEGER,
+    take_profit_scaled INTEGER,
+    order_status TEXT NOT NULL
+        CHECK (order_status IN (
+            'pending', 'partially_filled', 'filled',
+            'cancelled', 'rejected', 'expired'
+        )),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+    updated_at_ms INTEGER NOT NULL CHECK (updated_at_ms >= created_at_ms),
+    idempotency_key TEXT NOT NULL UNIQUE
+)
+
+TABLE: virtual_positions
+CREATE TABLE virtual_positions (
+    position_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    symbol TEXT NOT NULL,
+    side TEXT NOT NULL CHECK (side IN ('buy', 'sell')),
+    volume_units INTEGER NOT NULL CHECK (volume_units > 0),
+    average_entry_price_scaled INTEGER NOT NULL
+        CHECK (average_entry_price_scaled > 0),
+    stop_loss_scaled INTEGER,
+    take_profit_scaled INTEGER,
+    opened_at_ms INTEGER NOT NULL CHECK (opened_at_ms >= 0),
+    position_status TEXT NOT NULL
+        CHECK (position_status IN ('open', 'partially_closed', 'closed')),
+    version INTEGER NOT NULL DEFAULT 1 CHECK (version > 0)
+)
+
+TABLE: virtual_trade_history
+CREATE TABLE virtual_trade_history (
+    trade_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    position_id TEXT NOT NULL REFERENCES virtual_positions(position_id),
+    symbol TEXT NOT NULL,
+    side TEXT NOT NULL CHECK (side IN ('buy', 'sell')),
+    opened_at_ms INTEGER NOT NULL CHECK (opened_at_ms >= 0),
+    closed_at_ms INTEGER NOT NULL CHECK (closed_at_ms >= opened_at_ms),
+    volume_units INTEGER NOT NULL CHECK (volume_units > 0),
+    gross_pnl_minor INTEGER NOT NULL,
+    total_cost_minor INTEGER NOT NULL CHECK (total_cost_minor >= 0),
+    net_pnl_minor INTEGER NOT NULL,
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    CHECK (net_pnl_minor = gross_pnl_minor - total_cost_minor)
+)
+
+TABLE: virtual_transactions
+CREATE TABLE virtual_transactions (
+    transaction_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    journal_entry_id TEXT NOT NULL UNIQUE
+        REFERENCES journal_entries(journal_entry_id),
+    transaction_type TEXT NOT NULL,
+    amount_minor INTEGER NOT NULL CHECK (amount_minor >= 0),
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0)
+)
+
+MIGRATION-RELATED TABLES:
+TABLE: schema_migrations
+COLUMNS: ['version', 'filename', 'checksum', 'applied_at_utc']
+('001', '001_initial.sql', '0c17ae4cf67184281dd8e4cfb57dbfdbbf75bd5ebf9dc4235db06753f5e3d8ad', '2026-12-22T18:49:11.589Z')
+
+===========================================================================
+DATABASE: backups\backup-20261223T025022127346Z-705266f98940\jphabsbot_system.db
+SIZE: 180224
+SHA256: 8164a7268e48c9d6e228849999765955704b3de7cc2c396dd4912694d15d0d05
+===========================================================================
+INTEGRITY: ok
+FOREIGN KEY VIOLATIONS: []
+
+TABLE: agent_decisions
+CREATE TABLE agent_decisions (
+    decision_id TEXT PRIMARY KEY,
+    cycle_id TEXT NOT NULL REFERENCES analysis_cycles(cycle_id),
+    agent_id TEXT NOT NULL REFERENCES agents(agent_id),
+    agent_version_id TEXT NOT NULL REFERENCES agent_versions(agent_version_id),
+    decision_type TEXT NOT NULL,
+    decision_json TEXT NOT NULL CHECK (json_valid(decision_json)),
+    confidence_value TEXT,
+    confidence_status TEXT NOT NULL DEFAULT 'uncalibrated'
+        CHECK (confidence_status IN ('uncalibrated', 'calibrated')),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0)
+)
+
+TABLE: agent_messages
+CREATE TABLE agent_messages (
+    message_id TEXT PRIMARY KEY,
+    cycle_id TEXT NOT NULL REFERENCES analysis_cycles(cycle_id),
+    sender_agent_id TEXT NOT NULL REFERENCES agents(agent_id),
+    recipient_agent_id TEXT REFERENCES agents(agent_id),
+    message_type TEXT NOT NULL,
+    schema_version TEXT NOT NULL,
+    payload_json TEXT NOT NULL CHECK (json_valid(payload_json)),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+    idempotency_key TEXT NOT NULL UNIQUE,
+    delivery_status TEXT NOT NULL DEFAULT 'pending'
+        CHECK (delivery_status IN (
+            'pending', 'delivered', 'acknowledged',
+            'failed', 'dead_letter'
+        ))
+)
+
+TABLE: agent_versions
+CREATE TABLE agent_versions (
+    agent_version_id TEXT PRIMARY KEY,
+    agent_id TEXT NOT NULL REFERENCES agents(agent_id),
+    version TEXT NOT NULL,
+    prompt_version TEXT NOT NULL,
+    model_name TEXT,
+    configuration_hash TEXT NOT NULL,
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+    UNIQUE(agent_id, version, prompt_version)
+)
+
+TABLE: agents
+CREATE TABLE agents (
+    agent_id TEXT PRIMARY KEY,
+    agent_name TEXT NOT NULL UNIQUE,
+    role TEXT NOT NULL,
+    is_enabled INTEGER NOT NULL DEFAULT 1 CHECK (is_enabled IN (0, 1)),
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+)
+
+TABLE: analysis_cycles
+CREATE TABLE analysis_cycles (
+    cycle_id TEXT PRIMARY KEY,
+    process_boot_id TEXT NOT NULL,
+    started_at_ms INTEGER NOT NULL CHECK (started_at_ms >= 0),
+    finished_at_ms INTEGER,
+    cycle_status TEXT NOT NULL
+        CHECK (cycle_status IN (
+            'running', 'completed', 'rejected', 'failed', 'timed_out'
+        )),
+    market_snapshot_id TEXT NOT NULL,
+    account_state_version INTEGER NOT NULL CHECK (account_state_version >= 0),
+    risk_config_version INTEGER NOT NULL CHECK (risk_config_version >= 0)
+)
+
+TABLE: audit_logs
+CREATE TABLE audit_logs (
+    audit_id INTEGER PRIMARY KEY,
+    actor_type TEXT NOT NULL,
+    actor_id TEXT,
+    action TEXT NOT NULL,
+    entity_type TEXT NOT NULL,
+    entity_id TEXT,
+    details_json TEXT NOT NULL CHECK (json_valid(details_json)),
+    previous_hash TEXT,
+    record_hash TEXT NOT NULL,
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+)
+
+TABLE: emergency_events
+CREATE TABLE emergency_events (
+    emergency_event_id TEXT PRIMARY KEY,
+    event_type TEXT NOT NULL,
+    reason TEXT NOT NULL,
+    activated_at_ms INTEGER NOT NULL CHECK (activated_at_ms >= 0),
+    released_at_ms INTEGER,
+    release_authority TEXT,
+    details_json TEXT NOT NULL CHECK (json_valid(details_json)),
+    CHECK (
+        released_at_ms IS NULL OR released_at_ms >= activated_at_ms
+    )
+)
+
+TABLE: inbox_events
+CREATE TABLE inbox_events (
+    event_id TEXT PRIMARY KEY,
+    source TEXT NOT NULL,
+    event_type TEXT NOT NULL,
+    payload_json TEXT NOT NULL CHECK (json_valid(payload_json)),
+    received_at_ms INTEGER NOT NULL CHECK (received_at_ms >= 0),
+    processing_status TEXT NOT NULL DEFAULT 'received'
+        CHECK (processing_status IN (
+            'received', 'processed', 'failed'
+        )),
+    processed_at_ms INTEGER
+)
+
+TABLE: outbox_events
+CREATE TABLE outbox_events (
+    event_id TEXT PRIMARY KEY,
+    destination TEXT NOT NULL,
+    event_type TEXT NOT NULL,
+    payload_json TEXT NOT NULL CHECK (json_valid(payload_json)),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+    delivery_status TEXT NOT NULL DEFAULT 'pending'
+        CHECK (delivery_status IN ('pending', 'delivered', 'dead_letter')),
+    attempt_count INTEGER NOT NULL DEFAULT 0 CHECK (attempt_count >= 0),
+    delivered_at_ms INTEGER
+)
+
+TABLE: risk_decisions
+CREATE TABLE risk_decisions (
+    risk_decision_id TEXT PRIMARY KEY,
+    proposal_id TEXT NOT NULL REFERENCES trade_proposals(proposal_id),
+    proposal_version INTEGER NOT NULL CHECK (proposal_version > 0),
+    market_snapshot_id TEXT NOT NULL,
+    account_state_version INTEGER NOT NULL CHECK (account_state_version >= 0),
+    risk_config_version INTEGER NOT NULL CHECK (risk_config_version >= 0),
+    decision TEXT NOT NULL
+        CHECK (decision IN ('approved', 'rejected', 'expired')),
+    reason_json TEXT NOT NULL CHECK (json_valid(reason_json)),
+    decided_at_ms INTEGER NOT NULL CHECK (decided_at_ms >= 0),
+    expires_at_ms INTEGER NOT NULL CHECK (expires_at_ms >= decided_at_ms),
+    deterministic_engine_version TEXT NOT NULL
+)
+
+TABLE: risk_events
+CREATE TABLE risk_events (
+    risk_event_id TEXT PRIMARY KEY,
+    cycle_id TEXT REFERENCES analysis_cycles(cycle_id),
+    event_type TEXT NOT NULL,
+    severity TEXT NOT NULL
+        CHECK (severity IN ('info', 'warning', 'critical')),
+    details_json TEXT NOT NULL CHECK (json_valid(details_json)),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0)
+)
+
+TABLE: schema_migrations
+CREATE TABLE schema_migrations (
+                version TEXT PRIMARY KEY,
+                filename TEXT NOT NULL,
+                checksum TEXT NOT NULL,
+                applied_at_utc TEXT NOT NULL
+                    DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+            )
+
+TABLE: system_events
+CREATE TABLE system_events (
+    system_event_id TEXT PRIMARY KEY,
+    event_type TEXT NOT NULL,
+    source TEXT NOT NULL,
+    payload_json TEXT NOT NULL CHECK (json_valid(payload_json)),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+    idempotency_key TEXT NOT NULL UNIQUE
+)
+
+TABLE: system_settings
+CREATE TABLE system_settings (
+    setting_key TEXT PRIMARY KEY,
+    setting_value_json TEXT NOT NULL CHECK (json_valid(setting_value_json)),
+    version INTEGER NOT NULL DEFAULT 1 CHECK (version > 0),
+    updated_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+)
+
+TABLE: trade_proposals
+CREATE TABLE trade_proposals (
+    proposal_id TEXT PRIMARY KEY,
+    cycle_id TEXT NOT NULL REFERENCES analysis_cycles(cycle_id),
+    proposal_version INTEGER NOT NULL CHECK (proposal_version > 0),
+    symbol TEXT NOT NULL,
+    direction TEXT NOT NULL CHECK (direction IN ('buy', 'sell', 'no_trade')),
+    entry_price_scaled INTEGER,
+    stop_loss_scaled INTEGER,
+    take_profit_scaled INTEGER,
+    volume_units INTEGER,
+    market_snapshot_id TEXT NOT NULL,
+    account_state_version INTEGER NOT NULL CHECK (account_state_version >= 0),
+    risk_config_version INTEGER NOT NULL CHECK (risk_config_version >= 0),
+    expires_at_ms INTEGER NOT NULL CHECK (expires_at_ms >= 0),
+    rationale_json TEXT NOT NULL CHECK (json_valid(rationale_json)),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+    UNIQUE(cycle_id, proposal_version)
+)
+
+MIGRATION-RELATED TABLES:
+TABLE: schema_migrations
+COLUMNS: ['version', 'filename', 'checksum', 'applied_at_utc']
+('001', '001_initial.sql', 'cf126ff3c0bc3786bd6bf15be4cac8cbad4f5bcc7380d9be58aa70b0d57948a0', '2026-12-22T18:49:11.602Z')
+
+===========================================================================
+DATABASE: data\jphabsbot_market.db
+SIZE: 81920
+SHA256: c758471d956ede40b3442bf942b947bdb35721e62375c85c3e8e686fc048d9ae
+===========================================================================
+INTEGRITY: ok
+FOREIGN KEY VIOLATIONS: []
+
+TABLE: data_quality_logs
+CREATE TABLE data_quality_logs (
+    quality_log_id INTEGER PRIMARY KEY,
+    symbol TEXT,
+    detected_at_ms INTEGER NOT NULL CHECK (detected_at_ms >= 0),
+    issue_type TEXT NOT NULL,
+    severity TEXT NOT NULL
+        CHECK (severity IN ('info', 'warning', 'critical')),
+    details_json TEXT NOT NULL CHECK (json_valid(details_json)),
+    resolved_at_ms INTEGER
+)
+
+TABLE: market_candles
+CREATE TABLE market_candles (
+    candle_id INTEGER PRIMARY KEY,
+    symbol TEXT NOT NULL REFERENCES symbols(symbol),
+    timeframe TEXT NOT NULL,
+    open_time_ms INTEGER NOT NULL CHECK (open_time_ms >= 0),
+    close_time_ms INTEGER NOT NULL CHECK (close_time_ms > open_time_ms),
+    open_scaled INTEGER NOT NULL CHECK (open_scaled > 0),
+    high_scaled INTEGER NOT NULL CHECK (high_scaled > 0),
+    low_scaled INTEGER NOT NULL CHECK (low_scaled > 0),
+    close_scaled INTEGER NOT NULL CHECK (close_scaled > 0),
+    tick_volume INTEGER NOT NULL DEFAULT 0 CHECK (tick_volume >= 0),
+    spread_points INTEGER CHECK (spread_points IS NULL OR spread_points >= 0),
+    real_volume INTEGER CHECK (real_volume IS NULL OR real_volume >= 0),
+    source TEXT NOT NULL,
+    UNIQUE(symbol, timeframe, open_time_ms),
+    CHECK (high_scaled >= open_scaled AND high_scaled >= close_scaled),
+    CHECK (low_scaled <= open_scaled AND low_scaled <= close_scaled),
+    CHECK (high_scaled >= low_scaled)
+)
+
+TABLE: market_sessions
+CREATE TABLE market_sessions (
+    session_id INTEGER PRIMARY KEY,
+    broker TEXT NOT NULL,
+    symbol TEXT NOT NULL REFERENCES symbols(symbol),
+    session_start_utc TEXT NOT NULL,
+    session_end_utc TEXT NOT NULL,
+    broker_timezone TEXT NOT NULL,
+    source TEXT NOT NULL,
+    effective_from_ms INTEGER NOT NULL CHECK (effective_from_ms >= 0),
+    effective_until_ms INTEGER,
+    CHECK (
+        effective_until_ms IS NULL
+        OR effective_until_ms > effective_from_ms
+    )
+)
+
+TABLE: market_snapshots
+CREATE TABLE market_snapshots (
+    snapshot_id TEXT PRIMARY KEY,
+    captured_at_ms INTEGER NOT NULL CHECK (captured_at_ms >= 0),
+    process_boot_id TEXT NOT NULL,
+    source TEXT NOT NULL,
+    quality_status TEXT NOT NULL
+        CHECK (quality_status IN ('valid', 'degraded', 'rejected')),
+    snapshot_data_json TEXT NOT NULL CHECK (json_valid(snapshot_data_json)),
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+)
+
+TABLE: market_ticks
+CREATE TABLE market_ticks (
+    tick_id INTEGER PRIMARY KEY,
+    symbol TEXT NOT NULL REFERENCES symbols(symbol),
+    timestamp_ms INTEGER NOT NULL CHECK (timestamp_ms >= 0),
+    received_at_ms INTEGER NOT NULL CHECK (received_at_ms >= 0),
+    bid_scaled INTEGER NOT NULL CHECK (bid_scaled > 0),
+    ask_scaled INTEGER NOT NULL CHECK (ask_scaled > 0),
+    last_scaled INTEGER,
+    volume_scaled INTEGER CHECK (volume_scaled IS NULL OR volume_scaled >= 0),
+    flags INTEGER NOT NULL DEFAULT 0,
+    source_event_id TEXT UNIQUE, source_time_s INTEGER
+CHECK (source_time_s IS NULL OR source_time_s > 0), bid_raw TEXT, ask_raw TEXT, last_raw TEXT, volume_units INTEGER
+CHECK (volume_units IS NULL OR volume_units >= 0), volume_real_raw TEXT,
+    CHECK (ask_scaled >= bid_scaled)
+)
+
+TABLE: schema_migrations
+CREATE TABLE schema_migrations (
+                version TEXT PRIMARY KEY,
+                filename TEXT NOT NULL,
+                checksum TEXT NOT NULL,
+                applied_at_utc TEXT NOT NULL
+                    DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+            )
+
+TABLE: symbols
+CREATE TABLE symbols (
+    symbol TEXT PRIMARY KEY,
+    broker TEXT NOT NULL,
+    base_currency TEXT,
+    quote_currency TEXT,
+    digits INTEGER NOT NULL CHECK (digits BETWEEN 0 AND 12),
+    price_scale INTEGER NOT NULL CHECK (price_scale > 0),
+    point_scaled INTEGER NOT NULL CHECK (point_scaled > 0),
+    contract_size_scaled INTEGER NOT NULL CHECK (contract_size_scaled > 0),
+    volume_min_units INTEGER NOT NULL CHECK (volume_min_units > 0),
+    volume_step_units INTEGER NOT NULL CHECK (volume_step_units > 0),
+    volume_max_units INTEGER NOT NULL CHECK (volume_max_units >= volume_min_units),
+    enabled INTEGER NOT NULL DEFAULT 1 CHECK (enabled IN (0, 1)),
+    updated_at_ms INTEGER NOT NULL CHECK (updated_at_ms >= 0)
+)
+
+MIGRATION-RELATED TABLES:
+TABLE: schema_migrations
+COLUMNS: ['version', 'filename', 'checksum', 'applied_at_utc']
+('001', '001_initial.sql', '200410f3a5181f3a3e3cb72d422931b1db763c2f7690f6f50bfb545a63bb782a', '2026-12-22T18:49:11.576Z')
+('002', '002_market_tick_native_fields.sql', '699c730c1d1ee839847552dc5fe332867b55e5feed9a2181c97f3e8d0c9c7a8d', '2026-12-23T02:51:14.881Z')
+
+===========================================================================
+DATABASE: data\jphabsbot_practice.db
+SIZE: 208896
+SHA256: d3d851e13ef6692d94629a85d00091fefdc3d0b0dbe56710cdcb448f1b3a1890
+===========================================================================
+INTEGRITY: ok
+FOREIGN KEY VIOLATIONS: []
+
+TABLE: equity_snapshots
+CREATE TABLE equity_snapshots (
+    snapshot_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    captured_at_ms INTEGER NOT NULL CHECK (captured_at_ms >= 0),
+    balance_minor INTEGER NOT NULL,
+    equity_minor INTEGER NOT NULL,
+    unrealized_pnl_minor INTEGER NOT NULL,
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    UNIQUE(account_id, captured_at_ms)
+)
+
+TABLE: execution_fills
+CREATE TABLE execution_fills (
+    fill_id TEXT PRIMARY KEY,
+    order_id TEXT NOT NULL REFERENCES virtual_orders(order_id),
+    fill_sequence INTEGER NOT NULL CHECK (fill_sequence > 0),
+    volume_units INTEGER NOT NULL CHECK (volume_units > 0),
+    fill_price_scaled INTEGER NOT NULL CHECK (fill_price_scaled > 0),
+    market_snapshot_id TEXT NOT NULL,
+    filled_at_ms INTEGER NOT NULL CHECK (filled_at_ms >= 0),
+    execution_status TEXT NOT NULL
+        CHECK (execution_status IN ('filled', 'reversed')),
+    UNIQUE(order_id, fill_sequence)
+)
+
+TABLE: journal_entries
+CREATE TABLE journal_entries (
+    journal_entry_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    reference_type TEXT NOT NULL,
+    reference_id TEXT NOT NULL,
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    entry_status TEXT NOT NULL DEFAULT 'draft'
+        CHECK (entry_status IN ('draft', 'posted')),
+    description TEXT NOT NULL,
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+    posted_at_utc TEXT,
+    UNIQUE(reference_type, reference_id),
+    CHECK (
+        (
+            entry_status = 'draft'
+            AND posted_at_utc IS NULL
+        )
+        OR
+        (
+            entry_status = 'posted'
+            AND posted_at_utc IS NOT NULL
+            AND length(trim(posted_at_utc)) > 0
+            AND posted_at_utc GLOB '????-??-??T??:??:??*Z'
+            AND julianday(posted_at_utc) IS NOT NULL
+        )
+    )
+)
+
+TABLE: journal_lines
+CREATE TABLE journal_lines (
+    journal_line_id TEXT PRIMARY KEY,
+    journal_entry_id TEXT NOT NULL
+        REFERENCES journal_entries(journal_entry_id),
+    ledger_account_id TEXT NOT NULL
+        REFERENCES ledger_accounts(ledger_account_id),
+    side TEXT NOT NULL CHECK (side IN ('debit', 'credit')),
+    amount_minor INTEGER NOT NULL CHECK (amount_minor > 0),
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    memo TEXT
+)
+
+TABLE: ledger_accounts
+CREATE TABLE ledger_accounts (
+    ledger_account_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    account_code TEXT NOT NULL,
+    account_type TEXT NOT NULL
+        CHECK (account_type IN (
+            'asset', 'liability', 'equity', 'income', 'expense'
+        )),
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    is_active INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1)),
+    UNIQUE(account_id, account_code, currency)
+)
+
+TABLE: position_events
+CREATE TABLE position_events (
+    event_id TEXT PRIMARY KEY,
+    position_id TEXT NOT NULL REFERENCES virtual_positions(position_id),
+    event_type TEXT NOT NULL,
+    volume_units INTEGER CHECK (volume_units IS NULL OR volume_units >= 0),
+    price_scaled INTEGER,
+    event_time_ms INTEGER NOT NULL CHECK (event_time_ms >= 0),
+    event_data_json TEXT NOT NULL CHECK (json_valid(event_data_json))
+)
+
+TABLE: practice_settings
+CREATE TABLE practice_settings (
+    account_id TEXT PRIMARY KEY REFERENCES virtual_accounts(account_id),
+    settings_json TEXT NOT NULL CHECK (json_valid(settings_json)),
+    version INTEGER NOT NULL DEFAULT 1 CHECK (version > 0),
+    updated_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+)
+
+TABLE: schema_migrations
+CREATE TABLE schema_migrations (
+                version TEXT PRIMARY KEY,
+                filename TEXT NOT NULL,
+                checksum TEXT NOT NULL,
+                applied_at_utc TEXT NOT NULL
+                    DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+            )
+
+TABLE: virtual_accounts
+CREATE TABLE virtual_accounts (
+    account_id TEXT PRIMARY KEY,
+    account_name TEXT NOT NULL,
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    starting_balance_minor INTEGER NOT NULL CHECK (starting_balance_minor >= 0),
+    account_status TEXT NOT NULL DEFAULT 'active'
+        CHECK (account_status IN ('active', 'paused', 'closed')),
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+)
+
+TABLE: virtual_cost_records
+CREATE TABLE virtual_cost_records (
+    cost_record_id TEXT PRIMARY KEY,
+    order_id TEXT REFERENCES virtual_orders(order_id),
+    fill_id TEXT REFERENCES execution_fills(fill_id),
+    position_id TEXT REFERENCES virtual_positions(position_id),
+    cost_type TEXT NOT NULL
+        CHECK (cost_type IN ('spread', 'commission', 'swap', 'slippage', 'other')),
+    amount_minor INTEGER NOT NULL CHECK (amount_minor >= 0),
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    calculated_at_ms INTEGER NOT NULL CHECK (calculated_at_ms >= 0),
+    calculation_details_json TEXT NOT NULL
+        CHECK (json_valid(calculation_details_json))
+)
+
+TABLE: virtual_execution_events
+CREATE TABLE virtual_execution_events (
+    execution_event_id TEXT PRIMARY KEY,
+    order_id TEXT REFERENCES virtual_orders(order_id),
+    fill_id TEXT REFERENCES execution_fills(fill_id),
+    event_type TEXT NOT NULL,
+    event_time_ms INTEGER NOT NULL CHECK (event_time_ms >= 0),
+    event_data_json TEXT NOT NULL CHECK (json_valid(event_data_json)),
+    idempotency_key TEXT NOT NULL UNIQUE
+)
+
+TABLE: virtual_orders
+CREATE TABLE virtual_orders (
+    order_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    proposal_id TEXT,
+    symbol TEXT NOT NULL,
+    side TEXT NOT NULL CHECK (side IN ('buy', 'sell')),
+    order_type TEXT NOT NULL
+        CHECK (order_type IN ('market', 'limit', 'stop')),
+    volume_units INTEGER NOT NULL CHECK (volume_units > 0),
+    requested_price_scaled INTEGER,
+    stop_loss_scaled INTEGER,
+    take_profit_scaled INTEGER,
+    order_status TEXT NOT NULL
+        CHECK (order_status IN (
+            'pending', 'partially_filled', 'filled',
+            'cancelled', 'rejected', 'expired'
+        )),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+    updated_at_ms INTEGER NOT NULL CHECK (updated_at_ms >= created_at_ms),
+    idempotency_key TEXT NOT NULL UNIQUE
+)
+
+TABLE: virtual_positions
+CREATE TABLE virtual_positions (
+    position_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    symbol TEXT NOT NULL,
+    side TEXT NOT NULL CHECK (side IN ('buy', 'sell')),
+    volume_units INTEGER NOT NULL CHECK (volume_units > 0),
+    average_entry_price_scaled INTEGER NOT NULL
+        CHECK (average_entry_price_scaled > 0),
+    stop_loss_scaled INTEGER,
+    take_profit_scaled INTEGER,
+    opened_at_ms INTEGER NOT NULL CHECK (opened_at_ms >= 0),
+    position_status TEXT NOT NULL
+        CHECK (position_status IN ('open', 'partially_closed', 'closed')),
+    version INTEGER NOT NULL DEFAULT 1 CHECK (version > 0)
+)
+
+TABLE: virtual_trade_history
+CREATE TABLE virtual_trade_history (
+    trade_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    position_id TEXT NOT NULL REFERENCES virtual_positions(position_id),
+    symbol TEXT NOT NULL,
+    side TEXT NOT NULL CHECK (side IN ('buy', 'sell')),
+    opened_at_ms INTEGER NOT NULL CHECK (opened_at_ms >= 0),
+    closed_at_ms INTEGER NOT NULL CHECK (closed_at_ms >= opened_at_ms),
+    volume_units INTEGER NOT NULL CHECK (volume_units > 0),
+    gross_pnl_minor INTEGER NOT NULL,
+    total_cost_minor INTEGER NOT NULL CHECK (total_cost_minor >= 0),
+    net_pnl_minor INTEGER NOT NULL,
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    CHECK (net_pnl_minor = gross_pnl_minor - total_cost_minor)
+)
+
+TABLE: virtual_transactions
+CREATE TABLE virtual_transactions (
+    transaction_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    journal_entry_id TEXT NOT NULL UNIQUE
+        REFERENCES journal_entries(journal_entry_id),
+    transaction_type TEXT NOT NULL,
+    amount_minor INTEGER NOT NULL CHECK (amount_minor >= 0),
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0)
+)
+
+MIGRATION-RELATED TABLES:
+TABLE: schema_migrations
+COLUMNS: ['version', 'filename', 'checksum', 'applied_at_utc']
+('001', '001_initial.sql', '0c17ae4cf67184281dd8e4cfb57dbfdbbf75bd5ebf9dc4235db06753f5e3d8ad', '2026-12-22T18:49:11.589Z')
+
+===========================================================================
+DATABASE: data\jphabsbot_system.db
+SIZE: 180224
+SHA256: 8e03faa2f13cb51c3a7dd20cf8dc0136d91b86c337ecfaadcb6f078d17c8765d
+===========================================================================
+INTEGRITY: ok
+FOREIGN KEY VIOLATIONS: []
+
+TABLE: agent_decisions
+CREATE TABLE agent_decisions (
+    decision_id TEXT PRIMARY KEY,
+    cycle_id TEXT NOT NULL REFERENCES analysis_cycles(cycle_id),
+    agent_id TEXT NOT NULL REFERENCES agents(agent_id),
+    agent_version_id TEXT NOT NULL REFERENCES agent_versions(agent_version_id),
+    decision_type TEXT NOT NULL,
+    decision_json TEXT NOT NULL CHECK (json_valid(decision_json)),
+    confidence_value TEXT,
+    confidence_status TEXT NOT NULL DEFAULT 'uncalibrated'
+        CHECK (confidence_status IN ('uncalibrated', 'calibrated')),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0)
+)
+
+TABLE: agent_messages
+CREATE TABLE agent_messages (
+    message_id TEXT PRIMARY KEY,
+    cycle_id TEXT NOT NULL REFERENCES analysis_cycles(cycle_id),
+    sender_agent_id TEXT NOT NULL REFERENCES agents(agent_id),
+    recipient_agent_id TEXT REFERENCES agents(agent_id),
+    message_type TEXT NOT NULL,
+    schema_version TEXT NOT NULL,
+    payload_json TEXT NOT NULL CHECK (json_valid(payload_json)),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+    idempotency_key TEXT NOT NULL UNIQUE,
+    delivery_status TEXT NOT NULL DEFAULT 'pending'
+        CHECK (delivery_status IN (
+            'pending', 'delivered', 'acknowledged',
+            'failed', 'dead_letter'
+        ))
+)
+
+TABLE: agent_versions
+CREATE TABLE agent_versions (
+    agent_version_id TEXT PRIMARY KEY,
+    agent_id TEXT NOT NULL REFERENCES agents(agent_id),
+    version TEXT NOT NULL,
+    prompt_version TEXT NOT NULL,
+    model_name TEXT,
+    configuration_hash TEXT NOT NULL,
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+    UNIQUE(agent_id, version, prompt_version)
+)
+
+TABLE: agents
+CREATE TABLE agents (
+    agent_id TEXT PRIMARY KEY,
+    agent_name TEXT NOT NULL UNIQUE,
+    role TEXT NOT NULL,
+    is_enabled INTEGER NOT NULL DEFAULT 1 CHECK (is_enabled IN (0, 1)),
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+)
+
+TABLE: analysis_cycles
+CREATE TABLE analysis_cycles (
+    cycle_id TEXT PRIMARY KEY,
+    process_boot_id TEXT NOT NULL,
+    started_at_ms INTEGER NOT NULL CHECK (started_at_ms >= 0),
+    finished_at_ms INTEGER,
+    cycle_status TEXT NOT NULL
+        CHECK (cycle_status IN (
+            'running', 'completed', 'rejected', 'failed', 'timed_out'
+        )),
+    market_snapshot_id TEXT NOT NULL,
+    account_state_version INTEGER NOT NULL CHECK (account_state_version >= 0),
+    risk_config_version INTEGER NOT NULL CHECK (risk_config_version >= 0)
+)
+
+TABLE: audit_logs
+CREATE TABLE audit_logs (
+    audit_id INTEGER PRIMARY KEY,
+    actor_type TEXT NOT NULL,
+    actor_id TEXT,
+    action TEXT NOT NULL,
+    entity_type TEXT NOT NULL,
+    entity_id TEXT,
+    details_json TEXT NOT NULL CHECK (json_valid(details_json)),
+    previous_hash TEXT,
+    record_hash TEXT NOT NULL,
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+)
+
+TABLE: emergency_events
+CREATE TABLE emergency_events (
+    emergency_event_id TEXT PRIMARY KEY,
+    event_type TEXT NOT NULL,
+    reason TEXT NOT NULL,
+    activated_at_ms INTEGER NOT NULL CHECK (activated_at_ms >= 0),
+    released_at_ms INTEGER,
+    release_authority TEXT,
+    details_json TEXT NOT NULL CHECK (json_valid(details_json)),
+    CHECK (
+        released_at_ms IS NULL OR released_at_ms >= activated_at_ms
+    )
+)
+
+TABLE: inbox_events
+CREATE TABLE inbox_events (
+    event_id TEXT PRIMARY KEY,
+    source TEXT NOT NULL,
+    event_type TEXT NOT NULL,
+    payload_json TEXT NOT NULL CHECK (json_valid(payload_json)),
+    received_at_ms INTEGER NOT NULL CHECK (received_at_ms >= 0),
+    processing_status TEXT NOT NULL DEFAULT 'received'
+        CHECK (processing_status IN (
+            'received', 'processed', 'failed'
+        )),
+    processed_at_ms INTEGER
+)
+
+TABLE: outbox_events
+CREATE TABLE outbox_events (
+    event_id TEXT PRIMARY KEY,
+    destination TEXT NOT NULL,
+    event_type TEXT NOT NULL,
+    payload_json TEXT NOT NULL CHECK (json_valid(payload_json)),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+    delivery_status TEXT NOT NULL DEFAULT 'pending'
+        CHECK (delivery_status IN ('pending', 'delivered', 'dead_letter')),
+    attempt_count INTEGER NOT NULL DEFAULT 0 CHECK (attempt_count >= 0),
+    delivered_at_ms INTEGER
+)
+
+TABLE: risk_decisions
+CREATE TABLE risk_decisions (
+    risk_decision_id TEXT PRIMARY KEY,
+    proposal_id TEXT NOT NULL REFERENCES trade_proposals(proposal_id),
+    proposal_version INTEGER NOT NULL CHECK (proposal_version > 0),
+    market_snapshot_id TEXT NOT NULL,
+    account_state_version INTEGER NOT NULL CHECK (account_state_version >= 0),
+    risk_config_version INTEGER NOT NULL CHECK (risk_config_version >= 0),
+    decision TEXT NOT NULL
+        CHECK (decision IN ('approved', 'rejected', 'expired')),
+    reason_json TEXT NOT NULL CHECK (json_valid(reason_json)),
+    decided_at_ms INTEGER NOT NULL CHECK (decided_at_ms >= 0),
+    expires_at_ms INTEGER NOT NULL CHECK (expires_at_ms >= decided_at_ms),
+    deterministic_engine_version TEXT NOT NULL
+)
+
+TABLE: risk_events
+CREATE TABLE risk_events (
+    risk_event_id TEXT PRIMARY KEY,
+    cycle_id TEXT REFERENCES analysis_cycles(cycle_id),
+    event_type TEXT NOT NULL,
+    severity TEXT NOT NULL
+        CHECK (severity IN ('info', 'warning', 'critical')),
+    details_json TEXT NOT NULL CHECK (json_valid(details_json)),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0)
+)
+
+TABLE: schema_migrations
+CREATE TABLE schema_migrations (
+                version TEXT PRIMARY KEY,
+                filename TEXT NOT NULL,
+                checksum TEXT NOT NULL,
+                applied_at_utc TEXT NOT NULL
+                    DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+            )
+
+TABLE: system_events
+CREATE TABLE system_events (
+    system_event_id TEXT PRIMARY KEY,
+    event_type TEXT NOT NULL,
+    source TEXT NOT NULL,
+    payload_json TEXT NOT NULL CHECK (json_valid(payload_json)),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+    idempotency_key TEXT NOT NULL UNIQUE
+)
+
+TABLE: system_settings
+CREATE TABLE system_settings (
+    setting_key TEXT PRIMARY KEY,
+    setting_value_json TEXT NOT NULL CHECK (json_valid(setting_value_json)),
+    version INTEGER NOT NULL DEFAULT 1 CHECK (version > 0),
+    updated_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+)
+
+TABLE: trade_proposals
+CREATE TABLE trade_proposals (
+    proposal_id TEXT PRIMARY KEY,
+    cycle_id TEXT NOT NULL REFERENCES analysis_cycles(cycle_id),
+    proposal_version INTEGER NOT NULL CHECK (proposal_version > 0),
+    symbol TEXT NOT NULL,
+    direction TEXT NOT NULL CHECK (direction IN ('buy', 'sell', 'no_trade')),
+    entry_price_scaled INTEGER,
+    stop_loss_scaled INTEGER,
+    take_profit_scaled INTEGER,
+    volume_units INTEGER,
+    market_snapshot_id TEXT NOT NULL,
+    account_state_version INTEGER NOT NULL CHECK (account_state_version >= 0),
+    risk_config_version INTEGER NOT NULL CHECK (risk_config_version >= 0),
+    expires_at_ms INTEGER NOT NULL CHECK (expires_at_ms >= 0),
+    rationale_json TEXT NOT NULL CHECK (json_valid(rationale_json)),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+    UNIQUE(cycle_id, proposal_version)
+)
+
+MIGRATION-RELATED TABLES:
+TABLE: schema_migrations
+COLUMNS: ['version', 'filename', 'checksum', 'applied_at_utc']
+('001', '001_initial.sql', 'cf126ff3c0bc3786bd6bf15be4cac8cbad4f5bcc7380d9be58aa70b0d57948a0', '2026-12-22T18:49:11.602Z')
+
+===========================================================================
+DATABASE: temp_restore_verification\jphabsbot_market.db
+SIZE: 81920
+SHA256: 1774852c9420f888a7cb29ba32f55fc4b8f6102107a06973cb040191fc9ccf76
+===========================================================================
+INTEGRITY: ok
+FOREIGN KEY VIOLATIONS: []
+
+TABLE: data_quality_logs
+CREATE TABLE data_quality_logs (
+    quality_log_id INTEGER PRIMARY KEY,
+    symbol TEXT,
+    detected_at_ms INTEGER NOT NULL CHECK (detected_at_ms >= 0),
+    issue_type TEXT NOT NULL,
+    severity TEXT NOT NULL
+        CHECK (severity IN ('info', 'warning', 'critical')),
+    details_json TEXT NOT NULL CHECK (json_valid(details_json)),
+    resolved_at_ms INTEGER
+)
+
+TABLE: market_candles
+CREATE TABLE market_candles (
+    candle_id INTEGER PRIMARY KEY,
+    symbol TEXT NOT NULL REFERENCES symbols(symbol),
+    timeframe TEXT NOT NULL,
+    open_time_ms INTEGER NOT NULL CHECK (open_time_ms >= 0),
+    close_time_ms INTEGER NOT NULL CHECK (close_time_ms > open_time_ms),
+    open_scaled INTEGER NOT NULL CHECK (open_scaled > 0),
+    high_scaled INTEGER NOT NULL CHECK (high_scaled > 0),
+    low_scaled INTEGER NOT NULL CHECK (low_scaled > 0),
+    close_scaled INTEGER NOT NULL CHECK (close_scaled > 0),
+    tick_volume INTEGER NOT NULL DEFAULT 0 CHECK (tick_volume >= 0),
+    spread_points INTEGER CHECK (spread_points IS NULL OR spread_points >= 0),
+    real_volume INTEGER CHECK (real_volume IS NULL OR real_volume >= 0),
+    source TEXT NOT NULL,
+    UNIQUE(symbol, timeframe, open_time_ms),
+    CHECK (high_scaled >= open_scaled AND high_scaled >= close_scaled),
+    CHECK (low_scaled <= open_scaled AND low_scaled <= close_scaled),
+    CHECK (high_scaled >= low_scaled)
+)
+
+TABLE: market_sessions
+CREATE TABLE market_sessions (
+    session_id INTEGER PRIMARY KEY,
+    broker TEXT NOT NULL,
+    symbol TEXT NOT NULL REFERENCES symbols(symbol),
+    session_start_utc TEXT NOT NULL,
+    session_end_utc TEXT NOT NULL,
+    broker_timezone TEXT NOT NULL,
+    source TEXT NOT NULL,
+    effective_from_ms INTEGER NOT NULL CHECK (effective_from_ms >= 0),
+    effective_until_ms INTEGER,
+    CHECK (
+        effective_until_ms IS NULL
+        OR effective_until_ms > effective_from_ms
+    )
+)
+
+TABLE: market_snapshots
+CREATE TABLE market_snapshots (
+    snapshot_id TEXT PRIMARY KEY,
+    captured_at_ms INTEGER NOT NULL CHECK (captured_at_ms >= 0),
+    process_boot_id TEXT NOT NULL,
+    source TEXT NOT NULL,
+    quality_status TEXT NOT NULL
+        CHECK (quality_status IN ('valid', 'degraded', 'rejected')),
+    snapshot_data_json TEXT NOT NULL CHECK (json_valid(snapshot_data_json)),
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+)
+
+TABLE: market_ticks
+CREATE TABLE market_ticks (
+    tick_id INTEGER PRIMARY KEY,
+    symbol TEXT NOT NULL REFERENCES symbols(symbol),
+    timestamp_ms INTEGER NOT NULL CHECK (timestamp_ms >= 0),
+    received_at_ms INTEGER NOT NULL CHECK (received_at_ms >= 0),
+    bid_scaled INTEGER NOT NULL CHECK (bid_scaled > 0),
+    ask_scaled INTEGER NOT NULL CHECK (ask_scaled > 0),
+    last_scaled INTEGER,
+    volume_scaled INTEGER CHECK (volume_scaled IS NULL OR volume_scaled >= 0),
+    flags INTEGER NOT NULL DEFAULT 0,
+    source_event_id TEXT UNIQUE,
+    CHECK (ask_scaled >= bid_scaled)
+)
+
+TABLE: schema_migrations
+CREATE TABLE schema_migrations (
+                version TEXT PRIMARY KEY,
+                filename TEXT NOT NULL,
+                checksum TEXT NOT NULL,
+                applied_at_utc TEXT NOT NULL
+                    DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+            )
+
+TABLE: symbols
+CREATE TABLE symbols (
+    symbol TEXT PRIMARY KEY,
+    broker TEXT NOT NULL,
+    base_currency TEXT,
+    quote_currency TEXT,
+    digits INTEGER NOT NULL CHECK (digits BETWEEN 0 AND 12),
+    price_scale INTEGER NOT NULL CHECK (price_scale > 0),
+    point_scaled INTEGER NOT NULL CHECK (point_scaled > 0),
+    contract_size_scaled INTEGER NOT NULL CHECK (contract_size_scaled > 0),
+    volume_min_units INTEGER NOT NULL CHECK (volume_min_units > 0),
+    volume_step_units INTEGER NOT NULL CHECK (volume_step_units > 0),
+    volume_max_units INTEGER NOT NULL CHECK (volume_max_units >= volume_min_units),
+    enabled INTEGER NOT NULL DEFAULT 1 CHECK (enabled IN (0, 1)),
+    updated_at_ms INTEGER NOT NULL CHECK (updated_at_ms >= 0)
+)
+
+MIGRATION-RELATED TABLES:
+TABLE: schema_migrations
+COLUMNS: ['version', 'filename', 'checksum', 'applied_at_utc']
+('001', '001_initial.sql', '200410f3a5181f3a3e3cb72d422931b1db763c2f7690f6f50bfb545a63bb782a', '2026-12-22T18:49:11.576Z')
+
+===========================================================================
+DATABASE: temp_restore_verification\jphabsbot_practice.db
+SIZE: 208896
+SHA256: cfef8333696ae7499dc4fa62054b4ee2b5d2f3d60eda3198d925ed16e10282f6
+===========================================================================
+INTEGRITY: ok
+FOREIGN KEY VIOLATIONS: []
+
+TABLE: equity_snapshots
+CREATE TABLE equity_snapshots (
+    snapshot_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    captured_at_ms INTEGER NOT NULL CHECK (captured_at_ms >= 0),
+    balance_minor INTEGER NOT NULL,
+    equity_minor INTEGER NOT NULL,
+    unrealized_pnl_minor INTEGER NOT NULL,
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    UNIQUE(account_id, captured_at_ms)
+)
+
+TABLE: execution_fills
+CREATE TABLE execution_fills (
+    fill_id TEXT PRIMARY KEY,
+    order_id TEXT NOT NULL REFERENCES virtual_orders(order_id),
+    fill_sequence INTEGER NOT NULL CHECK (fill_sequence > 0),
+    volume_units INTEGER NOT NULL CHECK (volume_units > 0),
+    fill_price_scaled INTEGER NOT NULL CHECK (fill_price_scaled > 0),
+    market_snapshot_id TEXT NOT NULL,
+    filled_at_ms INTEGER NOT NULL CHECK (filled_at_ms >= 0),
+    execution_status TEXT NOT NULL
+        CHECK (execution_status IN ('filled', 'reversed')),
+    UNIQUE(order_id, fill_sequence)
+)
+
+TABLE: journal_entries
+CREATE TABLE journal_entries (
+    journal_entry_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    reference_type TEXT NOT NULL,
+    reference_id TEXT NOT NULL,
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    entry_status TEXT NOT NULL DEFAULT 'draft'
+        CHECK (entry_status IN ('draft', 'posted')),
+    description TEXT NOT NULL,
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+    posted_at_utc TEXT,
+    UNIQUE(reference_type, reference_id),
+    CHECK (
+        (
+            entry_status = 'draft'
+            AND posted_at_utc IS NULL
+        )
+        OR
+        (
+            entry_status = 'posted'
+            AND posted_at_utc IS NOT NULL
+            AND length(trim(posted_at_utc)) > 0
+            AND posted_at_utc GLOB '????-??-??T??:??:??*Z'
+            AND julianday(posted_at_utc) IS NOT NULL
+        )
+    )
+)
+
+TABLE: journal_lines
+CREATE TABLE journal_lines (
+    journal_line_id TEXT PRIMARY KEY,
+    journal_entry_id TEXT NOT NULL
+        REFERENCES journal_entries(journal_entry_id),
+    ledger_account_id TEXT NOT NULL
+        REFERENCES ledger_accounts(ledger_account_id),
+    side TEXT NOT NULL CHECK (side IN ('debit', 'credit')),
+    amount_minor INTEGER NOT NULL CHECK (amount_minor > 0),
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    memo TEXT
+)
+
+TABLE: ledger_accounts
+CREATE TABLE ledger_accounts (
+    ledger_account_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    account_code TEXT NOT NULL,
+    account_type TEXT NOT NULL
+        CHECK (account_type IN (
+            'asset', 'liability', 'equity', 'income', 'expense'
+        )),
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    is_active INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1)),
+    UNIQUE(account_id, account_code, currency)
+)
+
+TABLE: position_events
+CREATE TABLE position_events (
+    event_id TEXT PRIMARY KEY,
+    position_id TEXT NOT NULL REFERENCES virtual_positions(position_id),
+    event_type TEXT NOT NULL,
+    volume_units INTEGER CHECK (volume_units IS NULL OR volume_units >= 0),
+    price_scaled INTEGER,
+    event_time_ms INTEGER NOT NULL CHECK (event_time_ms >= 0),
+    event_data_json TEXT NOT NULL CHECK (json_valid(event_data_json))
+)
+
+TABLE: practice_settings
+CREATE TABLE practice_settings (
+    account_id TEXT PRIMARY KEY REFERENCES virtual_accounts(account_id),
+    settings_json TEXT NOT NULL CHECK (json_valid(settings_json)),
+    version INTEGER NOT NULL DEFAULT 1 CHECK (version > 0),
+    updated_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+)
+
+TABLE: schema_migrations
+CREATE TABLE schema_migrations (
+                version TEXT PRIMARY KEY,
+                filename TEXT NOT NULL,
+                checksum TEXT NOT NULL,
+                applied_at_utc TEXT NOT NULL
+                    DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+            )
+
+TABLE: virtual_accounts
+CREATE TABLE virtual_accounts (
+    account_id TEXT PRIMARY KEY,
+    account_name TEXT NOT NULL,
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    starting_balance_minor INTEGER NOT NULL CHECK (starting_balance_minor >= 0),
+    account_status TEXT NOT NULL DEFAULT 'active'
+        CHECK (account_status IN ('active', 'paused', 'closed')),
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+)
+
+TABLE: virtual_cost_records
+CREATE TABLE virtual_cost_records (
+    cost_record_id TEXT PRIMARY KEY,
+    order_id TEXT REFERENCES virtual_orders(order_id),
+    fill_id TEXT REFERENCES execution_fills(fill_id),
+    position_id TEXT REFERENCES virtual_positions(position_id),
+    cost_type TEXT NOT NULL
+        CHECK (cost_type IN ('spread', 'commission', 'swap', 'slippage', 'other')),
+    amount_minor INTEGER NOT NULL CHECK (amount_minor >= 0),
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    calculated_at_ms INTEGER NOT NULL CHECK (calculated_at_ms >= 0),
+    calculation_details_json TEXT NOT NULL
+        CHECK (json_valid(calculation_details_json))
+)
+
+TABLE: virtual_execution_events
+CREATE TABLE virtual_execution_events (
+    execution_event_id TEXT PRIMARY KEY,
+    order_id TEXT REFERENCES virtual_orders(order_id),
+    fill_id TEXT REFERENCES execution_fills(fill_id),
+    event_type TEXT NOT NULL,
+    event_time_ms INTEGER NOT NULL CHECK (event_time_ms >= 0),
+    event_data_json TEXT NOT NULL CHECK (json_valid(event_data_json)),
+    idempotency_key TEXT NOT NULL UNIQUE
+)
+
+TABLE: virtual_orders
+CREATE TABLE virtual_orders (
+    order_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    proposal_id TEXT,
+    symbol TEXT NOT NULL,
+    side TEXT NOT NULL CHECK (side IN ('buy', 'sell')),
+    order_type TEXT NOT NULL
+        CHECK (order_type IN ('market', 'limit', 'stop')),
+    volume_units INTEGER NOT NULL CHECK (volume_units > 0),
+    requested_price_scaled INTEGER,
+    stop_loss_scaled INTEGER,
+    take_profit_scaled INTEGER,
+    order_status TEXT NOT NULL
+        CHECK (order_status IN (
+            'pending', 'partially_filled', 'filled',
+            'cancelled', 'rejected', 'expired'
+        )),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+    updated_at_ms INTEGER NOT NULL CHECK (updated_at_ms >= created_at_ms),
+    idempotency_key TEXT NOT NULL UNIQUE
+)
+
+TABLE: virtual_positions
+CREATE TABLE virtual_positions (
+    position_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    symbol TEXT NOT NULL,
+    side TEXT NOT NULL CHECK (side IN ('buy', 'sell')),
+    volume_units INTEGER NOT NULL CHECK (volume_units > 0),
+    average_entry_price_scaled INTEGER NOT NULL
+        CHECK (average_entry_price_scaled > 0),
+    stop_loss_scaled INTEGER,
+    take_profit_scaled INTEGER,
+    opened_at_ms INTEGER NOT NULL CHECK (opened_at_ms >= 0),
+    position_status TEXT NOT NULL
+        CHECK (position_status IN ('open', 'partially_closed', 'closed')),
+    version INTEGER NOT NULL DEFAULT 1 CHECK (version > 0)
+)
+
+TABLE: virtual_trade_history
+CREATE TABLE virtual_trade_history (
+    trade_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    position_id TEXT NOT NULL REFERENCES virtual_positions(position_id),
+    symbol TEXT NOT NULL,
+    side TEXT NOT NULL CHECK (side IN ('buy', 'sell')),
+    opened_at_ms INTEGER NOT NULL CHECK (opened_at_ms >= 0),
+    closed_at_ms INTEGER NOT NULL CHECK (closed_at_ms >= opened_at_ms),
+    volume_units INTEGER NOT NULL CHECK (volume_units > 0),
+    gross_pnl_minor INTEGER NOT NULL,
+    total_cost_minor INTEGER NOT NULL CHECK (total_cost_minor >= 0),
+    net_pnl_minor INTEGER NOT NULL,
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    CHECK (net_pnl_minor = gross_pnl_minor - total_cost_minor)
+)
+
+TABLE: virtual_transactions
+CREATE TABLE virtual_transactions (
+    transaction_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+    journal_entry_id TEXT NOT NULL UNIQUE
+        REFERENCES journal_entries(journal_entry_id),
+    transaction_type TEXT NOT NULL,
+    amount_minor INTEGER NOT NULL CHECK (amount_minor >= 0),
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0)
+)
+
+MIGRATION-RELATED TABLES:
+TABLE: schema_migrations
+COLUMNS: ['version', 'filename', 'checksum', 'applied_at_utc']
+('001', '001_initial.sql', '0c17ae4cf67184281dd8e4cfb57dbfdbbf75bd5ebf9dc4235db06753f5e3d8ad', '2026-12-22T18:49:11.589Z')
+
+===========================================================================
+DATABASE: temp_restore_verification\jphabsbot_system.db
+SIZE: 180224
+SHA256: 8164a7268e48c9d6e228849999765955704b3de7cc2c396dd4912694d15d0d05
+===========================================================================
+INTEGRITY: ok
+FOREIGN KEY VIOLATIONS: []
+
+TABLE: agent_decisions
+CREATE TABLE agent_decisions (
+    decision_id TEXT PRIMARY KEY,
+    cycle_id TEXT NOT NULL REFERENCES analysis_cycles(cycle_id),
+    agent_id TEXT NOT NULL REFERENCES agents(agent_id),
+    agent_version_id TEXT NOT NULL REFERENCES agent_versions(agent_version_id),
+    decision_type TEXT NOT NULL,
+    decision_json TEXT NOT NULL CHECK (json_valid(decision_json)),
+    confidence_value TEXT,
+    confidence_status TEXT NOT NULL DEFAULT 'uncalibrated'
+        CHECK (confidence_status IN ('uncalibrated', 'calibrated')),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0)
+)
+
+TABLE: agent_messages
+CREATE TABLE agent_messages (
+    message_id TEXT PRIMARY KEY,
+    cycle_id TEXT NOT NULL REFERENCES analysis_cycles(cycle_id),
+    sender_agent_id TEXT NOT NULL REFERENCES agents(agent_id),
+    recipient_agent_id TEXT REFERENCES agents(agent_id),
+    message_type TEXT NOT NULL,
+    schema_version TEXT NOT NULL,
+    payload_json TEXT NOT NULL CHECK (json_valid(payload_json)),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+    idempotency_key TEXT NOT NULL UNIQUE,
+    delivery_status TEXT NOT NULL DEFAULT 'pending'
+        CHECK (delivery_status IN (
+            'pending', 'delivered', 'acknowledged',
+            'failed', 'dead_letter'
+        ))
+)
+
+TABLE: agent_versions
+CREATE TABLE agent_versions (
+    agent_version_id TEXT PRIMARY KEY,
+    agent_id TEXT NOT NULL REFERENCES agents(agent_id),
+    version TEXT NOT NULL,
+    prompt_version TEXT NOT NULL,
+    model_name TEXT,
+    configuration_hash TEXT NOT NULL,
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+    UNIQUE(agent_id, version, prompt_version)
+)
+
+TABLE: agents
+CREATE TABLE agents (
+    agent_id TEXT PRIMARY KEY,
+    agent_name TEXT NOT NULL UNIQUE,
+    role TEXT NOT NULL,
+    is_enabled INTEGER NOT NULL DEFAULT 1 CHECK (is_enabled IN (0, 1)),
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+)
+
+TABLE: analysis_cycles
+CREATE TABLE analysis_cycles (
+    cycle_id TEXT PRIMARY KEY,
+    process_boot_id TEXT NOT NULL,
+    started_at_ms INTEGER NOT NULL CHECK (started_at_ms >= 0),
+    finished_at_ms INTEGER,
+    cycle_status TEXT NOT NULL
+        CHECK (cycle_status IN (
+            'running', 'completed', 'rejected', 'failed', 'timed_out'
+        )),
+    market_snapshot_id TEXT NOT NULL,
+    account_state_version INTEGER NOT NULL CHECK (account_state_version >= 0),
+    risk_config_version INTEGER NOT NULL CHECK (risk_config_version >= 0)
+)
+
+TABLE: audit_logs
+CREATE TABLE audit_logs (
+    audit_id INTEGER PRIMARY KEY,
+    actor_type TEXT NOT NULL,
+    actor_id TEXT,
+    action TEXT NOT NULL,
+    entity_type TEXT NOT NULL,
+    entity_id TEXT,
+    details_json TEXT NOT NULL CHECK (json_valid(details_json)),
+    previous_hash TEXT,
+    record_hash TEXT NOT NULL,
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+)
+
+TABLE: emergency_events
+CREATE TABLE emergency_events (
+    emergency_event_id TEXT PRIMARY KEY,
+    event_type TEXT NOT NULL,
+    reason TEXT NOT NULL,
+    activated_at_ms INTEGER NOT NULL CHECK (activated_at_ms >= 0),
+    released_at_ms INTEGER,
+    release_authority TEXT,
+    details_json TEXT NOT NULL CHECK (json_valid(details_json)),
+    CHECK (
+        released_at_ms IS NULL OR released_at_ms >= activated_at_ms
+    )
+)
+
+TABLE: inbox_events
+CREATE TABLE inbox_events (
+    event_id TEXT PRIMARY KEY,
+    source TEXT NOT NULL,
+    event_type TEXT NOT NULL,
+    payload_json TEXT NOT NULL CHECK (json_valid(payload_json)),
+    received_at_ms INTEGER NOT NULL CHECK (received_at_ms >= 0),
+    processing_status TEXT NOT NULL DEFAULT 'received'
+        CHECK (processing_status IN (
+            'received', 'processed', 'failed'
+        )),
+    processed_at_ms INTEGER
+)
+
+TABLE: outbox_events
+CREATE TABLE outbox_events (
+    event_id TEXT PRIMARY KEY,
+    destination TEXT NOT NULL,
+    event_type TEXT NOT NULL,
+    payload_json TEXT NOT NULL CHECK (json_valid(payload_json)),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+    delivery_status TEXT NOT NULL DEFAULT 'pending'
+        CHECK (delivery_status IN ('pending', 'delivered', 'dead_letter')),
+    attempt_count INTEGER NOT NULL DEFAULT 0 CHECK (attempt_count >= 0),
+    delivered_at_ms INTEGER
+)
+
+TABLE: risk_decisions
+CREATE TABLE risk_decisions (
+    risk_decision_id TEXT PRIMARY KEY,
+    proposal_id TEXT NOT NULL REFERENCES trade_proposals(proposal_id),
+    proposal_version INTEGER NOT NULL CHECK (proposal_version > 0),
+    market_snapshot_id TEXT NOT NULL,
+    account_state_version INTEGER NOT NULL CHECK (account_state_version >= 0),
+    risk_config_version INTEGER NOT NULL CHECK (risk_config_version >= 0),
+    decision TEXT NOT NULL
+        CHECK (decision IN ('approved', 'rejected', 'expired')),
+    reason_json TEXT NOT NULL CHECK (json_valid(reason_json)),
+    decided_at_ms INTEGER NOT NULL CHECK (decided_at_ms >= 0),
+    expires_at_ms INTEGER NOT NULL CHECK (expires_at_ms >= decided_at_ms),
+    deterministic_engine_version TEXT NOT NULL
+)
+
+TABLE: risk_events
+CREATE TABLE risk_events (
+    risk_event_id TEXT PRIMARY KEY,
+    cycle_id TEXT REFERENCES analysis_cycles(cycle_id),
+    event_type TEXT NOT NULL,
+    severity TEXT NOT NULL
+        CHECK (severity IN ('info', 'warning', 'critical')),
+    details_json TEXT NOT NULL CHECK (json_valid(details_json)),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0)
+)
+
+TABLE: schema_migrations
+CREATE TABLE schema_migrations (
+                version TEXT PRIMARY KEY,
+                filename TEXT NOT NULL,
+                checksum TEXT NOT NULL,
+                applied_at_utc TEXT NOT NULL
+                    DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+            )
+
+TABLE: system_events
+CREATE TABLE system_events (
+    system_event_id TEXT PRIMARY KEY,
+    event_type TEXT NOT NULL,
+    source TEXT NOT NULL,
+    payload_json TEXT NOT NULL CHECK (json_valid(payload_json)),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+    idempotency_key TEXT NOT NULL UNIQUE
+)
+
+TABLE: system_settings
+CREATE TABLE system_settings (
+    setting_key TEXT PRIMARY KEY,
+    setting_value_json TEXT NOT NULL CHECK (json_valid(setting_value_json)),
+    version INTEGER NOT NULL DEFAULT 1 CHECK (version > 0),
+    updated_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+)
+
+TABLE: trade_proposals
+CREATE TABLE trade_proposals (
+    proposal_id TEXT PRIMARY KEY,
+    cycle_id TEXT NOT NULL REFERENCES analysis_cycles(cycle_id),
+    proposal_version INTEGER NOT NULL CHECK (proposal_version > 0),
+    symbol TEXT NOT NULL,
+    direction TEXT NOT NULL CHECK (direction IN ('buy', 'sell', 'no_trade')),
+    entry_price_scaled INTEGER,
+    stop_loss_scaled INTEGER,
+    take_profit_scaled INTEGER,
+    volume_units INTEGER,
+    market_snapshot_id TEXT NOT NULL,
+    account_state_version INTEGER NOT NULL CHECK (account_state_version >= 0),
+    risk_config_version INTEGER NOT NULL CHECK (risk_config_version >= 0),
+    expires_at_ms INTEGER NOT NULL CHECK (expires_at_ms >= 0),
+    rationale_json TEXT NOT NULL CHECK (json_valid(rationale_json)),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+    UNIQUE(cycle_id, proposal_version)
+)
+
+MIGRATION-RELATED TABLES:
+TABLE: schema_migrations
+COLUMNS: ['version', 'filename', 'checksum', 'applied_at_utc']
+('001', '001_initial.sql', 'cf126ff3c0bc3786bd6bf15be4cac8cbad4f5bcc7380d9be58aa70b0d57948a0', '2026-12-22T18:49:11.602Z')
+
+===========================================================================
+STAGE 1 INSPECTION FINISHED - NO PROJECT FILES INTENTIONALLY MODIFIED
+===========================================================================
+PS C:\JphabsBot-ai>
