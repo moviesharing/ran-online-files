@@ -5,10 +5,6 @@ PS C:\JphabsBot-ai>
 PS C:\JphabsBot-ai> Write-Output "`n========== STAGE 3 READ-ONLY DATABASE AUDIT =========="
 
 ========== STAGE 3 READ-ONLY DATABASE AUDIT ==========
-PS C:\JphabsBot-ai> Write-Output "Project: $((Get-Location).Path)"
-Project: C:\JphabsBot-ai
-PS C:\JphabsBot-ai> Write-Output "No files or databases will be modified."
-No files or databases will be modified.
 PS C:\JphabsBot-ai>
 PS C:\JphabsBot-ai> @'
 >> from pathlib import Path
@@ -22,7 +18,7 @@ PS C:\JphabsBot-ai> @'
 >> TESTS = ROOT / "tests"
 >>
 >> def heading(text):
->>     print("\n" + "=" * 22 + " " + text + " " + "=" * 22)
+>>     print("\n" + "=" * 18 + " " + text + " " + "=" * 18)
 >>
 >> def sha256(path):
 >>     h = hashlib.sha256()
@@ -31,134 +27,106 @@ PS C:\JphabsBot-ai> @'
 >>             h.update(chunk)
 >>     return h.hexdigest()
 >>
->> def snapshot_files(paths):
+>> def snapshot(paths):
 >>     result = {}
 >>     for p in paths:
 >>         if p.is_file():
->>             try:
->>                 result[str(p)] = (p.stat().st_size, sha256(p))
->>             except Exception as exc:
->>                 result[str(p)] = ("ERROR", str(exc))
+>>             result[str(p)] = (p.stat().st_size, sha256(p))
 >>     return result
 >>
->> def show_file(path, max_lines=260):
+>> def show_file(path, limit=220):
 >>     print(f"\n--- {path.relative_to(ROOT)} ---")
 >>     try:
 >>         lines = path.read_text(encoding="utf-8-sig", errors="replace").splitlines()
->>         for number, line in enumerate(lines[:max_lines], 1):
->>             print(f"{number:4}: {line}")
->>         if len(lines) > max_lines:
+>>         for n, line in enumerate(lines[:limit], 1):
+>>             print(f"{n:4}: {line}")
+>>         if len(lines) > limit:
 >>             print(f"... truncated; total lines: {len(lines)}")
 >>     except Exception as exc:
->>         print("READ ERROR:", exc)
+>>         print("READ ERROR:", repr(exc))
 >>
 >> if not ROOT.is_dir():
 >>     print("ERROR: Project directory not found.")
 >>     sys.exit(2)
 >>
->> heading("1. DATABASE FILE DISCOVERY")
+>> heading("1. DATABASE FILES")
 >> db_files = sorted(DATA.glob("*.db")) if DATA.is_dir() else []
 >> for p in db_files:
 >>     print(f"{p.relative_to(ROOT)} | {p.stat().st_size} bytes")
 >> if not db_files:
->>     print("No .db files found directly inside data.")
+>>     print("No .db files found.")
 >>
->> protected_files = []
+>> protected = []
 >> for p in db_files:
->>     protected_files.append(p)
+>>     protected.append(p)
 >>     for suffix in ("-wal", "-shm", "-journal"):
 >>         sidecar = Path(str(p) + suffix)
 >>         if sidecar.exists():
->>             protected_files.append(sidecar)
+>>             protected.append(sidecar)
 >>
->> before = snapshot_files(protected_files)
->> print("\nDatabase and existing sidecar count:", len(protected_files))
+>> before = snapshot(protected)
+>> print("Protected database/sidecar files:", len(protected))
 >>
->> heading("2. READ-ONLY DATABASE INTEGRITY AND SCHEMA")
+>> heading("2. SQLITE INTEGRITY AND TABLES")
 >> for db in db_files:
->>     print(f"\n### DATABASE: {db.name}")
+>>     print(f"\n### {db.name}")
 >>     try:
 >>         uri = db.resolve().as_uri() + "?mode=ro"
 >>         con = sqlite3.connect(uri, uri=True, timeout=5)
 >>         con.execute("PRAGMA query_only=ON")
->>
->>         print("SQLite version:", sqlite3.sqlite_version)
 >>         print("Integrity:", con.execute("PRAGMA integrity_check").fetchall())
->>         print("Foreign key violations:",
->>               con.execute("PRAGMA foreign_key_check").fetchall())
+>>         print("Foreign key violations:", con.execute("PRAGMA foreign_key_check").fetchall())
 >>         print("Journal mode:", con.execute("PRAGMA journal_mode").fetchone())
->>         print("Foreign keys enabled:", con.execute("PRAGMA foreign_keys").fetchone())
 >>
 >>         tables = con.execute("""
->>             SELECT name, sql
->>             FROM sqlite_master
+>>             SELECT name, sql FROM sqlite_master
 >>             WHERE type='table' AND name NOT LIKE 'sqlite_%'
 >>             ORDER BY name
 >>         """).fetchall()
 >>
->>         print("\nTables:", len(tables))
->>         for table_name, create_sql in tables:
->>             print(f"\nTABLE: {table_name}")
->>             print(create_sql or "(No CREATE SQL)")
->>             columns = con.execute(
->>                 f'PRAGMA table_info("{table_name.replace(chr(34), chr(34)*2)}")'
->>             ).fetchall()
->>             for col in columns:
->>                 print("  COLUMN:", col)
+>>         print("Table count:", len(tables))
+>>         for name, sql in tables:
+>>             print(f"\nTABLE: {name}\n{sql}")
+>>             safe = name.replace('"', '""')
+>>             for col in con.execute(f'PRAGMA table_info("{safe}")').fetchall():
+>>                 print("COLUMN:", col)
+>>             for fk in con.execute(f'PRAGMA foreign_key_list("{safe}")').fetchall():
+>>                 print("FOREIGN KEY:", fk)
 >>
->>             foreign_keys = con.execute(
->>                 f'PRAGMA foreign_key_list("{table_name.replace(chr(34), chr(34)*2)}")'
->>             ).fetchall()
->>             for fk in foreign_keys:
->>                 print("  FOREIGN KEY:", fk)
->>
->>         migration_tables = [
->>             name for name, _ in tables
->>             if "migration" in name.lower() or "schema_version" in name.lower()
->>         ]
->>         for name in migration_tables:
->>             print(f"\nMIGRATION RECORDS: {name}")
->>             try:
->>                 rows = con.execute(
->>                     f'SELECT * FROM "{name.replace(chr(34), chr(34)*2)}"'
->>                 ).fetchall()
->>                 print("Rows:", rows[:100])
->>                 if len(rows) > 100:
->>                     print("Additional rows omitted:", len(rows) - 100)
->>             except Exception as exc:
->>                 print("Could not read migration records:", exc)
+>>             if "migration" in name.lower() or "schema_version" in name.lower():
+>>                 print("MIGRATION RECORDS:")
+>>                 print(con.execute(f'SELECT * FROM "{safe}"').fetchall())
 >>
 >>         con.close()
 >>     except Exception as exc:
->>         print("DATABASE INSPECTION ERROR:", repr(exc))
+>>         print("DATABASE ERROR:", repr(exc))
 >>
->> heading("3. DATABASE ARCHITECTURE SOURCE FILES")
->> important_files = [
+>> heading("3. DATABASE ARCHITECTURE FILES")
+>> files = [
 >>     SRC / "config.py",
 >>     SRC / "database" / "connection.py",
 >>     SRC / "database" / "models.py",
 >>     SRC / "database" / "repositories" / "core.py",
 >>     SRC / "database" / "migrations" / "runner.py",
->>     SRC / "database" / "backup.py",
 >> ]
->> for p in important_files:
+>> for p in files:
 >>     if p.is_file():
 >>         show_file(p)
 >>     else:
->>         print("\nMISSING:", p.relative_to(ROOT))
+>>         print("MISSING:", p.relative_to(ROOT))
 >>
->> heading("4. MIGRATION DIRECTORY INVENTORY")
+>> heading("4. MIGRATION FILE INVENTORY")
 >> migration_root = SRC / "database" / "migrations"
 >> if migration_root.is_dir():
 >>     for p in sorted(migration_root.rglob("*")):
 >>         if p.is_file():
->>             print(f"{p.relative_to(ROOT)} | {p.stat().st_size} bytes")
+>>             print(f"\nFILE: {p.relative_to(ROOT)} | {p.stat().st_size} bytes")
 >>             if p.suffix.lower() in (".sql", ".py"):
->>                 show_file(p, 180)
+>>                 show_file(p, 160)
 >> else:
->>     print("Migration directory not found:", migration_root)
+>>     print("Migration directory missing.")
 >>
->> heading("5. DATABASE AND MODE REFERENCES IN SOURCE")
+>> heading("5. DATABASE/MODE REFERENCES")
 >> terms = (
 >>     "DatabaseName", "DatabaseManager", "database_name",
 >>     "practice", "DEMO", "LIVE", "mode", "account_id",
@@ -166,9 +134,8 @@ PS C:\JphabsBot-ai> @'
 >>     "VirtualAccount", "VirtualOrder", "TradeProposal",
 >>     "RiskDecision", "AnalysisCycle",
 >> )
->> scan_roots = [SRC, TESTS]
 >> matches = []
->> for base in scan_roots:
+>> for base in (SRC, TESTS):
 >>     if not base.is_dir():
 >>         continue
 >>     for p in sorted(base.rglob("*.py")):
@@ -180,60 +147,51 @@ PS C:\JphabsBot-ai> @'
 >>             if any(term.lower() in line.lower() for term in terms):
 >>                 matches.append((p, n, line.strip()))
 >>
->> print("Matching source lines:", len(matches))
+>> print("Matching lines:", len(matches))
 >> for p, n, line in matches[:450]:
 >>     print(f"{p.relative_to(ROOT)}:{n}: {line}")
 >> if len(matches) > 450:
->>     print("Additional matches omitted:", len(matches) - 450)
+>>     print("Additional matching lines omitted:", len(matches) - 450)
 >>
->> heading("6. DATABASE-RELATED TEST INVENTORY")
+>> heading("6. DATABASE TEST FILES")
 >> if TESTS.is_dir():
 >>     for p in sorted(TESTS.rglob("test_*.py")):
 >>         if any(word in str(p).lower() for word in
 >>                ("database", "migration", "repository", "account", "execution")):
 >>             print(p.relative_to(ROOT))
 >>
->> heading("7. CONFIGURATION AND PROJECT FILES")
->> for relative in (
->>     "pyproject.toml",
->>     ".env.example",
->>     "README.md",
->> ):
+>> heading("7. PROJECT CONFIGURATION")
+>> for relative in ("pyproject.toml", ".env.example", "README.md"):
 >>     p = ROOT / relative
 >>     if p.is_file():
->>         show_file(p, 180)
+>>         show_file(p, 160)
 >>
->> heading("8. READ-ONLY PROTECTION CHECK")
->> after = snapshot_files(protected_files)
+>> heading("8. DATABASE PROTECTION CHECK")
+>> after = snapshot(protected)
 >> if before == after:
->>     print("PASS: All discovered database files and existing sidecars have identical size and SHA256.")
+>>     print("PASS: Database and sidecar sizes and SHA256 hashes are unchanged.")
 >> else:
->>     print("WARNING: Database file or sidecar state changed during the audit.")
+>>     print("WARNING: Database or sidecar state changed.")
 >>     print("BEFORE:", before)
 >>     print("AFTER:", after)
 >>
 >> heading("AUDIT COMPLETE")
->> print("This script did not intentionally write, create, delete, or modify any files or databases.")
->> print("Review the protection check above before accepting the audit results.")
+>> print("No intentional file or database writes were performed.")
 >> '@ | python -
 
-====================== 1. DATABASE FILE DISCOVERY ======================
+================== 1. DATABASE FILES ==================
 data\jphabsbot_market.db | 81920 bytes
 data\jphabsbot_practice.db | 208896 bytes
 data\jphabsbot_system.db | 180224 bytes
+Protected database/sidecar files: 9
 
-Database and existing sidecar count: 9
+================== 2. SQLITE INTEGRITY AND TABLES ==================
 
-====================== 2. READ-ONLY DATABASE INTEGRITY AND SCHEMA ======================
-
-### DATABASE: jphabsbot_market.db
-SQLite version: 3.49.1
+### jphabsbot_market.db
 Integrity: [('ok',)]
 Foreign key violations: []
 Journal mode: ('wal',)
-Foreign keys enabled: (0,)
-
-Tables: 7
+Table count: 7
 
 TABLE: data_quality_logs
 CREATE TABLE data_quality_logs (
@@ -246,13 +204,13 @@ CREATE TABLE data_quality_logs (
     details_json TEXT NOT NULL CHECK (json_valid(details_json)),
     resolved_at_ms INTEGER
 )
-  COLUMN: (0, 'quality_log_id', 'INTEGER', 0, None, 1)
-  COLUMN: (1, 'symbol', 'TEXT', 0, None, 0)
-  COLUMN: (2, 'detected_at_ms', 'INTEGER', 1, None, 0)
-  COLUMN: (3, 'issue_type', 'TEXT', 1, None, 0)
-  COLUMN: (4, 'severity', 'TEXT', 1, None, 0)
-  COLUMN: (5, 'details_json', 'TEXT', 1, None, 0)
-  COLUMN: (6, 'resolved_at_ms', 'INTEGER', 0, None, 0)
+COLUMN: (0, 'quality_log_id', 'INTEGER', 0, None, 1)
+COLUMN: (1, 'symbol', 'TEXT', 0, None, 0)
+COLUMN: (2, 'detected_at_ms', 'INTEGER', 1, None, 0)
+COLUMN: (3, 'issue_type', 'TEXT', 1, None, 0)
+COLUMN: (4, 'severity', 'TEXT', 1, None, 0)
+COLUMN: (5, 'details_json', 'TEXT', 1, None, 0)
+COLUMN: (6, 'resolved_at_ms', 'INTEGER', 0, None, 0)
 
 TABLE: market_candles
 CREATE TABLE market_candles (
@@ -274,20 +232,20 @@ CREATE TABLE market_candles (
     CHECK (low_scaled <= open_scaled AND low_scaled <= close_scaled),
     CHECK (high_scaled >= low_scaled)
 )
-  COLUMN: (0, 'candle_id', 'INTEGER', 0, None, 1)
-  COLUMN: (1, 'symbol', 'TEXT', 1, None, 0)
-  COLUMN: (2, 'timeframe', 'TEXT', 1, None, 0)
-  COLUMN: (3, 'open_time_ms', 'INTEGER', 1, None, 0)
-  COLUMN: (4, 'close_time_ms', 'INTEGER', 1, None, 0)
-  COLUMN: (5, 'open_scaled', 'INTEGER', 1, None, 0)
-  COLUMN: (6, 'high_scaled', 'INTEGER', 1, None, 0)
-  COLUMN: (7, 'low_scaled', 'INTEGER', 1, None, 0)
-  COLUMN: (8, 'close_scaled', 'INTEGER', 1, None, 0)
-  COLUMN: (9, 'tick_volume', 'INTEGER', 1, '0', 0)
-  COLUMN: (10, 'spread_points', 'INTEGER', 0, None, 0)
-  COLUMN: (11, 'real_volume', 'INTEGER', 0, None, 0)
-  COLUMN: (12, 'source', 'TEXT', 1, None, 0)
-  FOREIGN KEY: (0, 0, 'symbols', 'symbol', 'symbol', 'NO ACTION', 'NO ACTION', 'NONE')
+COLUMN: (0, 'candle_id', 'INTEGER', 0, None, 1)
+COLUMN: (1, 'symbol', 'TEXT', 1, None, 0)
+COLUMN: (2, 'timeframe', 'TEXT', 1, None, 0)
+COLUMN: (3, 'open_time_ms', 'INTEGER', 1, None, 0)
+COLUMN: (4, 'close_time_ms', 'INTEGER', 1, None, 0)
+COLUMN: (5, 'open_scaled', 'INTEGER', 1, None, 0)
+COLUMN: (6, 'high_scaled', 'INTEGER', 1, None, 0)
+COLUMN: (7, 'low_scaled', 'INTEGER', 1, None, 0)
+COLUMN: (8, 'close_scaled', 'INTEGER', 1, None, 0)
+COLUMN: (9, 'tick_volume', 'INTEGER', 1, '0', 0)
+COLUMN: (10, 'spread_points', 'INTEGER', 0, None, 0)
+COLUMN: (11, 'real_volume', 'INTEGER', 0, None, 0)
+COLUMN: (12, 'source', 'TEXT', 1, None, 0)
+FOREIGN KEY: (0, 0, 'symbols', 'symbol', 'symbol', 'NO ACTION', 'NO ACTION', 'NONE')
 
 TABLE: market_sessions
 CREATE TABLE market_sessions (
@@ -305,16 +263,16 @@ CREATE TABLE market_sessions (
         OR effective_until_ms > effective_from_ms
     )
 )
-  COLUMN: (0, 'session_id', 'INTEGER', 0, None, 1)
-  COLUMN: (1, 'broker', 'TEXT', 1, None, 0)
-  COLUMN: (2, 'symbol', 'TEXT', 1, None, 0)
-  COLUMN: (3, 'session_start_utc', 'TEXT', 1, None, 0)
-  COLUMN: (4, 'session_end_utc', 'TEXT', 1, None, 0)
-  COLUMN: (5, 'broker_timezone', 'TEXT', 1, None, 0)
-  COLUMN: (6, 'source', 'TEXT', 1, None, 0)
-  COLUMN: (7, 'effective_from_ms', 'INTEGER', 1, None, 0)
-  COLUMN: (8, 'effective_until_ms', 'INTEGER', 0, None, 0)
-  FOREIGN KEY: (0, 0, 'symbols', 'symbol', 'symbol', 'NO ACTION', 'NO ACTION', 'NONE')
+COLUMN: (0, 'session_id', 'INTEGER', 0, None, 1)
+COLUMN: (1, 'broker', 'TEXT', 1, None, 0)
+COLUMN: (2, 'symbol', 'TEXT', 1, None, 0)
+COLUMN: (3, 'session_start_utc', 'TEXT', 1, None, 0)
+COLUMN: (4, 'session_end_utc', 'TEXT', 1, None, 0)
+COLUMN: (5, 'broker_timezone', 'TEXT', 1, None, 0)
+COLUMN: (6, 'source', 'TEXT', 1, None, 0)
+COLUMN: (7, 'effective_from_ms', 'INTEGER', 1, None, 0)
+COLUMN: (8, 'effective_until_ms', 'INTEGER', 0, None, 0)
+FOREIGN KEY: (0, 0, 'symbols', 'symbol', 'symbol', 'NO ACTION', 'NO ACTION', 'NONE')
 
 TABLE: market_snapshots
 CREATE TABLE market_snapshots (
@@ -328,13 +286,13 @@ CREATE TABLE market_snapshots (
     created_at_utc TEXT NOT NULL DEFAULT
         (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
 )
-  COLUMN: (0, 'snapshot_id', 'TEXT', 0, None, 1)
-  COLUMN: (1, 'captured_at_ms', 'INTEGER', 1, None, 0)
-  COLUMN: (2, 'process_boot_id', 'TEXT', 1, None, 0)
-  COLUMN: (3, 'source', 'TEXT', 1, None, 0)
-  COLUMN: (4, 'quality_status', 'TEXT', 1, None, 0)
-  COLUMN: (5, 'snapshot_data_json', 'TEXT', 1, None, 0)
-  COLUMN: (6, 'created_at_utc', 'TEXT', 1, "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')", 0)
+COLUMN: (0, 'snapshot_id', 'TEXT', 0, None, 1)
+COLUMN: (1, 'captured_at_ms', 'INTEGER', 1, None, 0)
+COLUMN: (2, 'process_boot_id', 'TEXT', 1, None, 0)
+COLUMN: (3, 'source', 'TEXT', 1, None, 0)
+COLUMN: (4, 'quality_status', 'TEXT', 1, None, 0)
+COLUMN: (5, 'snapshot_data_json', 'TEXT', 1, None, 0)
+COLUMN: (6, 'created_at_utc', 'TEXT', 1, "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')", 0)
 
 TABLE: market_ticks
 CREATE TABLE market_ticks (
@@ -352,23 +310,23 @@ CHECK (source_time_s IS NULL OR source_time_s > 0), bid_raw TEXT, ask_raw TEXT, 
 CHECK (volume_units IS NULL OR volume_units >= 0), volume_real_raw TEXT,
     CHECK (ask_scaled >= bid_scaled)
 )
-  COLUMN: (0, 'tick_id', 'INTEGER', 0, None, 1)
-  COLUMN: (1, 'symbol', 'TEXT', 1, None, 0)
-  COLUMN: (2, 'timestamp_ms', 'INTEGER', 1, None, 0)
-  COLUMN: (3, 'received_at_ms', 'INTEGER', 1, None, 0)
-  COLUMN: (4, 'bid_scaled', 'INTEGER', 1, None, 0)
-  COLUMN: (5, 'ask_scaled', 'INTEGER', 1, None, 0)
-  COLUMN: (6, 'last_scaled', 'INTEGER', 0, None, 0)
-  COLUMN: (7, 'volume_scaled', 'INTEGER', 0, None, 0)
-  COLUMN: (8, 'flags', 'INTEGER', 1, '0', 0)
-  COLUMN: (9, 'source_event_id', 'TEXT', 0, None, 0)
-  COLUMN: (10, 'source_time_s', 'INTEGER', 0, None, 0)
-  COLUMN: (11, 'bid_raw', 'TEXT', 0, None, 0)
-  COLUMN: (12, 'ask_raw', 'TEXT', 0, None, 0)
-  COLUMN: (13, 'last_raw', 'TEXT', 0, None, 0)
-  COLUMN: (14, 'volume_units', 'INTEGER', 0, None, 0)
-  COLUMN: (15, 'volume_real_raw', 'TEXT', 0, None, 0)
-  FOREIGN KEY: (0, 0, 'symbols', 'symbol', 'symbol', 'NO ACTION', 'NO ACTION', 'NONE')
+COLUMN: (0, 'tick_id', 'INTEGER', 0, None, 1)
+COLUMN: (1, 'symbol', 'TEXT', 1, None, 0)
+COLUMN: (2, 'timestamp_ms', 'INTEGER', 1, None, 0)
+COLUMN: (3, 'received_at_ms', 'INTEGER', 1, None, 0)
+COLUMN: (4, 'bid_scaled', 'INTEGER', 1, None, 0)
+COLUMN: (5, 'ask_scaled', 'INTEGER', 1, None, 0)
+COLUMN: (6, 'last_scaled', 'INTEGER', 0, None, 0)
+COLUMN: (7, 'volume_scaled', 'INTEGER', 0, None, 0)
+COLUMN: (8, 'flags', 'INTEGER', 1, '0', 0)
+COLUMN: (9, 'source_event_id', 'TEXT', 0, None, 0)
+COLUMN: (10, 'source_time_s', 'INTEGER', 0, None, 0)
+COLUMN: (11, 'bid_raw', 'TEXT', 0, None, 0)
+COLUMN: (12, 'ask_raw', 'TEXT', 0, None, 0)
+COLUMN: (13, 'last_raw', 'TEXT', 0, None, 0)
+COLUMN: (14, 'volume_units', 'INTEGER', 0, None, 0)
+COLUMN: (15, 'volume_real_raw', 'TEXT', 0, None, 0)
+FOREIGN KEY: (0, 0, 'symbols', 'symbol', 'symbol', 'NO ACTION', 'NO ACTION', 'NONE')
 
 TABLE: schema_migrations
 CREATE TABLE schema_migrations (
@@ -378,10 +336,12 @@ CREATE TABLE schema_migrations (
                 applied_at_utc TEXT NOT NULL
                     DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
             )
-  COLUMN: (0, 'version', 'TEXT', 0, None, 1)
-  COLUMN: (1, 'filename', 'TEXT', 1, None, 0)
-  COLUMN: (2, 'checksum', 'TEXT', 1, None, 0)
-  COLUMN: (3, 'applied_at_utc', 'TEXT', 1, "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')", 0)
+COLUMN: (0, 'version', 'TEXT', 0, None, 1)
+COLUMN: (1, 'filename', 'TEXT', 1, None, 0)
+COLUMN: (2, 'checksum', 'TEXT', 1, None, 0)
+COLUMN: (3, 'applied_at_utc', 'TEXT', 1, "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')", 0)
+MIGRATION RECORDS:
+[('001', '001_initial.sql', '200410f3a5181f3a3e3cb72d422931b1db763c2f7690f6f50bfb545a63bb782a', '2026-12-22T18:49:11.576Z'), ('002', '002_market_tick_native_fields.sql', '699c730c1d1ee839847552dc5fe332867b55e5feed9a2181c97f3e8d0c9c7a8d', '2026-12-23T02:51:14.881Z')]
 
 TABLE: symbols
 CREATE TABLE symbols (
@@ -399,31 +359,25 @@ CREATE TABLE symbols (
     enabled INTEGER NOT NULL DEFAULT 1 CHECK (enabled IN (0, 1)),
     updated_at_ms INTEGER NOT NULL CHECK (updated_at_ms >= 0)
 )
-  COLUMN: (0, 'symbol', 'TEXT', 0, None, 1)
-  COLUMN: (1, 'broker', 'TEXT', 1, None, 0)
-  COLUMN: (2, 'base_currency', 'TEXT', 0, None, 0)
-  COLUMN: (3, 'quote_currency', 'TEXT', 0, None, 0)
-  COLUMN: (4, 'digits', 'INTEGER', 1, None, 0)
-  COLUMN: (5, 'price_scale', 'INTEGER', 1, None, 0)
-  COLUMN: (6, 'point_scaled', 'INTEGER', 1, None, 0)
-  COLUMN: (7, 'contract_size_scaled', 'INTEGER', 1, None, 0)
-  COLUMN: (8, 'volume_min_units', 'INTEGER', 1, None, 0)
-  COLUMN: (9, 'volume_step_units', 'INTEGER', 1, None, 0)
-  COLUMN: (10, 'volume_max_units', 'INTEGER', 1, None, 0)
-  COLUMN: (11, 'enabled', 'INTEGER', 1, '1', 0)
-  COLUMN: (12, 'updated_at_ms', 'INTEGER', 1, None, 0)
+COLUMN: (0, 'symbol', 'TEXT', 0, None, 1)
+COLUMN: (1, 'broker', 'TEXT', 1, None, 0)
+COLUMN: (2, 'base_currency', 'TEXT', 0, None, 0)
+COLUMN: (3, 'quote_currency', 'TEXT', 0, None, 0)
+COLUMN: (4, 'digits', 'INTEGER', 1, None, 0)
+COLUMN: (5, 'price_scale', 'INTEGER', 1, None, 0)
+COLUMN: (6, 'point_scaled', 'INTEGER', 1, None, 0)
+COLUMN: (7, 'contract_size_scaled', 'INTEGER', 1, None, 0)
+COLUMN: (8, 'volume_min_units', 'INTEGER', 1, None, 0)
+COLUMN: (9, 'volume_step_units', 'INTEGER', 1, None, 0)
+COLUMN: (10, 'volume_max_units', 'INTEGER', 1, None, 0)
+COLUMN: (11, 'enabled', 'INTEGER', 1, '1', 0)
+COLUMN: (12, 'updated_at_ms', 'INTEGER', 1, None, 0)
 
-MIGRATION RECORDS: schema_migrations
-Rows: [('001', '001_initial.sql', '200410f3a5181f3a3e3cb72d422931b1db763c2f7690f6f50bfb545a63bb782a', '2026-12-22T18:49:11.576Z'), ('002', '002_market_tick_native_fields.sql', '699c730c1d1ee839847552dc5fe332867b55e5feed9a2181c97f3e8d0c9c7a8d', '2026-12-23T02:51:14.881Z')]
-
-### DATABASE: jphabsbot_practice.db
-SQLite version: 3.49.1
+### jphabsbot_practice.db
 Integrity: [('ok',)]
 Foreign key violations: []
 Journal mode: ('wal',)
-Foreign keys enabled: (0,)
-
-Tables: 15
+Table count: 15
 
 TABLE: equity_snapshots
 CREATE TABLE equity_snapshots (
@@ -436,14 +390,14 @@ CREATE TABLE equity_snapshots (
     currency TEXT NOT NULL CHECK (length(currency) = 3),
     UNIQUE(account_id, captured_at_ms)
 )
-  COLUMN: (0, 'snapshot_id', 'TEXT', 0, None, 1)
-  COLUMN: (1, 'account_id', 'TEXT', 1, None, 0)
-  COLUMN: (2, 'captured_at_ms', 'INTEGER', 1, None, 0)
-  COLUMN: (3, 'balance_minor', 'INTEGER', 1, None, 0)
-  COLUMN: (4, 'equity_minor', 'INTEGER', 1, None, 0)
-  COLUMN: (5, 'unrealized_pnl_minor', 'INTEGER', 1, None, 0)
-  COLUMN: (6, 'currency', 'TEXT', 1, None, 0)
-  FOREIGN KEY: (0, 0, 'virtual_accounts', 'account_id', 'account_id', 'NO ACTION', 'NO ACTION', 'NONE')
+COLUMN: (0, 'snapshot_id', 'TEXT', 0, None, 1)
+COLUMN: (1, 'account_id', 'TEXT', 1, None, 0)
+COLUMN: (2, 'captured_at_ms', 'INTEGER', 1, None, 0)
+COLUMN: (3, 'balance_minor', 'INTEGER', 1, None, 0)
+COLUMN: (4, 'equity_minor', 'INTEGER', 1, None, 0)
+COLUMN: (5, 'unrealized_pnl_minor', 'INTEGER', 1, None, 0)
+COLUMN: (6, 'currency', 'TEXT', 1, None, 0)
+FOREIGN KEY: (0, 0, 'virtual_accounts', 'account_id', 'account_id', 'NO ACTION', 'NO ACTION', 'NONE')
 
 TABLE: execution_fills
 CREATE TABLE execution_fills (
@@ -458,15 +412,15 @@ CREATE TABLE execution_fills (
         CHECK (execution_status IN ('filled', 'reversed')),
     UNIQUE(order_id, fill_sequence)
 )
-  COLUMN: (0, 'fill_id', 'TEXT', 0, None, 1)
-  COLUMN: (1, 'order_id', 'TEXT', 1, None, 0)
-  COLUMN: (2, 'fill_sequence', 'INTEGER', 1, None, 0)
-  COLUMN: (3, 'volume_units', 'INTEGER', 1, None, 0)
-  COLUMN: (4, 'fill_price_scaled', 'INTEGER', 1, None, 0)
-  COLUMN: (5, 'market_snapshot_id', 'TEXT', 1, None, 0)
-  COLUMN: (6, 'filled_at_ms', 'INTEGER', 1, None, 0)
-  COLUMN: (7, 'execution_status', 'TEXT', 1, None, 0)
-  FOREIGN KEY: (0, 0, 'virtual_orders', 'order_id', 'order_id', 'NO ACTION', 'NO ACTION', 'NONE')
+COLUMN: (0, 'fill_id', 'TEXT', 0, None, 1)
+COLUMN: (1, 'order_id', 'TEXT', 1, None, 0)
+COLUMN: (2, 'fill_sequence', 'INTEGER', 1, None, 0)
+COLUMN: (3, 'volume_units', 'INTEGER', 1, None, 0)
+COLUMN: (4, 'fill_price_scaled', 'INTEGER', 1, None, 0)
+COLUMN: (5, 'market_snapshot_id', 'TEXT', 1, None, 0)
+COLUMN: (6, 'filled_at_ms', 'INTEGER', 1, None, 0)
+COLUMN: (7, 'execution_status', 'TEXT', 1, None, 0)
+FOREIGN KEY: (0, 0, 'virtual_orders', 'order_id', 'order_id', 'NO ACTION', 'NO ACTION', 'NONE')
 
 TABLE: journal_entries
 CREATE TABLE journal_entries (
@@ -497,16 +451,16 @@ CREATE TABLE journal_entries (
         )
     )
 )
-  COLUMN: (0, 'journal_entry_id', 'TEXT', 0, None, 1)
-  COLUMN: (1, 'account_id', 'TEXT', 1, None, 0)
-  COLUMN: (2, 'reference_type', 'TEXT', 1, None, 0)
-  COLUMN: (3, 'reference_id', 'TEXT', 1, None, 0)
-  COLUMN: (4, 'currency', 'TEXT', 1, None, 0)
-  COLUMN: (5, 'entry_status', 'TEXT', 1, "'draft'", 0)
-  COLUMN: (6, 'description', 'TEXT', 1, None, 0)
-  COLUMN: (7, 'created_at_utc', 'TEXT', 1, "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')", 0)
-  COLUMN: (8, 'posted_at_utc', 'TEXT', 0, None, 0)
-  FOREIGN KEY: (0, 0, 'virtual_accounts', 'account_id', 'account_id', 'NO ACTION', 'NO ACTION', 'NONE')
+COLUMN: (0, 'journal_entry_id', 'TEXT', 0, None, 1)
+COLUMN: (1, 'account_id', 'TEXT', 1, None, 0)
+COLUMN: (2, 'reference_type', 'TEXT', 1, None, 0)
+COLUMN: (3, 'reference_id', 'TEXT', 1, None, 0)
+COLUMN: (4, 'currency', 'TEXT', 1, None, 0)
+COLUMN: (5, 'entry_status', 'TEXT', 1, "'draft'", 0)
+COLUMN: (6, 'description', 'TEXT', 1, None, 0)
+COLUMN: (7, 'created_at_utc', 'TEXT', 1, "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')", 0)
+COLUMN: (8, 'posted_at_utc', 'TEXT', 0, None, 0)
+FOREIGN KEY: (0, 0, 'virtual_accounts', 'account_id', 'account_id', 'NO ACTION', 'NO ACTION', 'NONE')
 
 TABLE: journal_lines
 CREATE TABLE journal_lines (
@@ -520,15 +474,15 @@ CREATE TABLE journal_lines (
     currency TEXT NOT NULL CHECK (length(currency) = 3),
     memo TEXT
 )
-  COLUMN: (0, 'journal_line_id', 'TEXT', 0, None, 1)
-  COLUMN: (1, 'journal_entry_id', 'TEXT', 1, None, 0)
-  COLUMN: (2, 'ledger_account_id', 'TEXT', 1, None, 0)
-  COLUMN: (3, 'side', 'TEXT', 1, None, 0)
-  COLUMN: (4, 'amount_minor', 'INTEGER', 1, None, 0)
-  COLUMN: (5, 'currency', 'TEXT', 1, None, 0)
-  COLUMN: (6, 'memo', 'TEXT', 0, None, 0)
-  FOREIGN KEY: (0, 0, 'ledger_accounts', 'ledger_account_id', 'ledger_account_id', 'NO ACTION', 'NO ACTION', 'NONE')
-  FOREIGN KEY: (1, 0, 'journal_entries', 'journal_entry_id', 'journal_entry_id', 'NO ACTION', 'NO ACTION', 'NONE')
+COLUMN: (0, 'journal_line_id', 'TEXT', 0, None, 1)
+COLUMN: (1, 'journal_entry_id', 'TEXT', 1, None, 0)
+COLUMN: (2, 'ledger_account_id', 'TEXT', 1, None, 0)
+COLUMN: (3, 'side', 'TEXT', 1, None, 0)
+COLUMN: (4, 'amount_minor', 'INTEGER', 1, None, 0)
+COLUMN: (5, 'currency', 'TEXT', 1, None, 0)
+COLUMN: (6, 'memo', 'TEXT', 0, None, 0)
+FOREIGN KEY: (0, 0, 'ledger_accounts', 'ledger_account_id', 'ledger_account_id', 'NO ACTION', 'NO ACTION', 'NONE')
+FOREIGN KEY: (1, 0, 'journal_entries', 'journal_entry_id', 'journal_entry_id', 'NO ACTION', 'NO ACTION', 'NONE')
 
 TABLE: ledger_accounts
 CREATE TABLE ledger_accounts (
@@ -543,13 +497,13 @@ CREATE TABLE ledger_accounts (
     is_active INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1)),
     UNIQUE(account_id, account_code, currency)
 )
-  COLUMN: (0, 'ledger_account_id', 'TEXT', 0, None, 1)
-  COLUMN: (1, 'account_id', 'TEXT', 1, None, 0)
-  COLUMN: (2, 'account_code', 'TEXT', 1, None, 0)
-  COLUMN: (3, 'account_type', 'TEXT', 1, None, 0)
-  COLUMN: (4, 'currency', 'TEXT', 1, None, 0)
-  COLUMN: (5, 'is_active', 'INTEGER', 1, '1', 0)
-  FOREIGN KEY: (0, 0, 'virtual_accounts', 'account_id', 'account_id', 'NO ACTION', 'NO ACTION', 'NONE')
+COLUMN: (0, 'ledger_account_id', 'TEXT', 0, None, 1)
+COLUMN: (1, 'account_id', 'TEXT', 1, None, 0)
+COLUMN: (2, 'account_code', 'TEXT', 1, None, 0)
+COLUMN: (3, 'account_type', 'TEXT', 1, None, 0)
+COLUMN: (4, 'currency', 'TEXT', 1, None, 0)
+COLUMN: (5, 'is_active', 'INTEGER', 1, '1', 0)
+FOREIGN KEY: (0, 0, 'virtual_accounts', 'account_id', 'account_id', 'NO ACTION', 'NO ACTION', 'NONE')
 
 TABLE: position_events
 CREATE TABLE position_events (
@@ -561,14 +515,14 @@ CREATE TABLE position_events (
     event_time_ms INTEGER NOT NULL CHECK (event_time_ms >= 0),
     event_data_json TEXT NOT NULL CHECK (json_valid(event_data_json))
 )
-  COLUMN: (0, 'event_id', 'TEXT', 0, None, 1)
-  COLUMN: (1, 'position_id', 'TEXT', 1, None, 0)
-  COLUMN: (2, 'event_type', 'TEXT', 1, None, 0)
-  COLUMN: (3, 'volume_units', 'INTEGER', 0, None, 0)
-  COLUMN: (4, 'price_scaled', 'INTEGER', 0, None, 0)
-  COLUMN: (5, 'event_time_ms', 'INTEGER', 1, None, 0)
-  COLUMN: (6, 'event_data_json', 'TEXT', 1, None, 0)
-  FOREIGN KEY: (0, 0, 'virtual_positions', 'position_id', 'position_id', 'NO ACTION', 'NO ACTION', 'NONE')
+COLUMN: (0, 'event_id', 'TEXT', 0, None, 1)
+COLUMN: (1, 'position_id', 'TEXT', 1, None, 0)
+COLUMN: (2, 'event_type', 'TEXT', 1, None, 0)
+COLUMN: (3, 'volume_units', 'INTEGER', 0, None, 0)
+COLUMN: (4, 'price_scaled', 'INTEGER', 0, None, 0)
+COLUMN: (5, 'event_time_ms', 'INTEGER', 1, None, 0)
+COLUMN: (6, 'event_data_json', 'TEXT', 1, None, 0)
+FOREIGN KEY: (0, 0, 'virtual_positions', 'position_id', 'position_id', 'NO ACTION', 'NO ACTION', 'NONE')
 
 TABLE: practice_settings
 CREATE TABLE practice_settings (
@@ -578,11 +532,11 @@ CREATE TABLE practice_settings (
     updated_at_utc TEXT NOT NULL DEFAULT
         (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
 )
-  COLUMN: (0, 'account_id', 'TEXT', 0, None, 1)
-  COLUMN: (1, 'settings_json', 'TEXT', 1, None, 0)
-  COLUMN: (2, 'version', 'INTEGER', 1, '1', 0)
-  COLUMN: (3, 'updated_at_utc', 'TEXT', 1, "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')", 0)
-  FOREIGN KEY: (0, 0, 'virtual_accounts', 'account_id', 'account_id', 'NO ACTION', 'NO ACTION', 'NONE')
+COLUMN: (0, 'account_id', 'TEXT', 0, None, 1)
+COLUMN: (1, 'settings_json', 'TEXT', 1, None, 0)
+COLUMN: (2, 'version', 'INTEGER', 1, '1', 0)
+COLUMN: (3, 'updated_at_utc', 'TEXT', 1, "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')", 0)
+FOREIGN KEY: (0, 0, 'virtual_accounts', 'account_id', 'account_id', 'NO ACTION', 'NO ACTION', 'NONE')
 
 TABLE: schema_migrations
 CREATE TABLE schema_migrations (
@@ -592,10 +546,12 @@ CREATE TABLE schema_migrations (
                 applied_at_utc TEXT NOT NULL
                     DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
             )
-  COLUMN: (0, 'version', 'TEXT', 0, None, 1)
-  COLUMN: (1, 'filename', 'TEXT', 1, None, 0)
-  COLUMN: (2, 'checksum', 'TEXT', 1, None, 0)
-  COLUMN: (3, 'applied_at_utc', 'TEXT', 1, "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')", 0)
+COLUMN: (0, 'version', 'TEXT', 0, None, 1)
+COLUMN: (1, 'filename', 'TEXT', 1, None, 0)
+COLUMN: (2, 'checksum', 'TEXT', 1, None, 0)
+COLUMN: (3, 'applied_at_utc', 'TEXT', 1, "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')", 0)
+MIGRATION RECORDS:
+[('001', '001_initial.sql', '0c17ae4cf67184281dd8e4cfb57dbfdbbf75bd5ebf9dc4235db06753f5e3d8ad', '2026-12-22T18:49:11.589Z')]
 
 TABLE: virtual_accounts
 CREATE TABLE virtual_accounts (
@@ -608,12 +564,12 @@ CREATE TABLE virtual_accounts (
     created_at_utc TEXT NOT NULL DEFAULT
         (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
 )
-  COLUMN: (0, 'account_id', 'TEXT', 0, None, 1)
-  COLUMN: (1, 'account_name', 'TEXT', 1, None, 0)
-  COLUMN: (2, 'currency', 'TEXT', 1, None, 0)
-  COLUMN: (3, 'starting_balance_minor', 'INTEGER', 1, None, 0)
-  COLUMN: (4, 'account_status', 'TEXT', 1, "'active'", 0)
-  COLUMN: (5, 'created_at_utc', 'TEXT', 1, "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')", 0)
+COLUMN: (0, 'account_id', 'TEXT', 0, None, 1)
+COLUMN: (1, 'account_name', 'TEXT', 1, None, 0)
+COLUMN: (2, 'currency', 'TEXT', 1, None, 0)
+COLUMN: (3, 'starting_balance_minor', 'INTEGER', 1, None, 0)
+COLUMN: (4, 'account_status', 'TEXT', 1, "'active'", 0)
+COLUMN: (5, 'created_at_utc', 'TEXT', 1, "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')", 0)
 
 TABLE: virtual_cost_records
 CREATE TABLE virtual_cost_records (
@@ -629,18 +585,18 @@ CREATE TABLE virtual_cost_records (
     calculation_details_json TEXT NOT NULL
         CHECK (json_valid(calculation_details_json))
 )
-  COLUMN: (0, 'cost_record_id', 'TEXT', 0, None, 1)
-  COLUMN: (1, 'order_id', 'TEXT', 0, None, 0)
-  COLUMN: (2, 'fill_id', 'TEXT', 0, None, 0)
-  COLUMN: (3, 'position_id', 'TEXT', 0, None, 0)
-  COLUMN: (4, 'cost_type', 'TEXT', 1, None, 0)
-  COLUMN: (5, 'amount_minor', 'INTEGER', 1, None, 0)
-  COLUMN: (6, 'currency', 'TEXT', 1, None, 0)
-  COLUMN: (7, 'calculated_at_ms', 'INTEGER', 1, None, 0)
-  COLUMN: (8, 'calculation_details_json', 'TEXT', 1, None, 0)
-  FOREIGN KEY: (0, 0, 'virtual_positions', 'position_id', 'position_id', 'NO ACTION', 'NO ACTION', 'NONE')
-  FOREIGN KEY: (1, 0, 'execution_fills', 'fill_id', 'fill_id', 'NO ACTION', 'NO ACTION', 'NONE')
-  FOREIGN KEY: (2, 0, 'virtual_orders', 'order_id', 'order_id', 'NO ACTION', 'NO ACTION', 'NONE')
+COLUMN: (0, 'cost_record_id', 'TEXT', 0, None, 1)
+COLUMN: (1, 'order_id', 'TEXT', 0, None, 0)
+COLUMN: (2, 'fill_id', 'TEXT', 0, None, 0)
+COLUMN: (3, 'position_id', 'TEXT', 0, None, 0)
+COLUMN: (4, 'cost_type', 'TEXT', 1, None, 0)
+COLUMN: (5, 'amount_minor', 'INTEGER', 1, None, 0)
+COLUMN: (6, 'currency', 'TEXT', 1, None, 0)
+COLUMN: (7, 'calculated_at_ms', 'INTEGER', 1, None, 0)
+COLUMN: (8, 'calculation_details_json', 'TEXT', 1, None, 0)
+FOREIGN KEY: (0, 0, 'virtual_positions', 'position_id', 'position_id', 'NO ACTION', 'NO ACTION', 'NONE')
+FOREIGN KEY: (1, 0, 'execution_fills', 'fill_id', 'fill_id', 'NO ACTION', 'NO ACTION', 'NONE')
+FOREIGN KEY: (2, 0, 'virtual_orders', 'order_id', 'order_id', 'NO ACTION', 'NO ACTION', 'NONE')
 
 TABLE: virtual_execution_events
 CREATE TABLE virtual_execution_events (
@@ -652,15 +608,15 @@ CREATE TABLE virtual_execution_events (
     event_data_json TEXT NOT NULL CHECK (json_valid(event_data_json)),
     idempotency_key TEXT NOT NULL UNIQUE
 )
-  COLUMN: (0, 'execution_event_id', 'TEXT', 0, None, 1)
-  COLUMN: (1, 'order_id', 'TEXT', 0, None, 0)
-  COLUMN: (2, 'fill_id', 'TEXT', 0, None, 0)
-  COLUMN: (3, 'event_type', 'TEXT', 1, None, 0)
-  COLUMN: (4, 'event_time_ms', 'INTEGER', 1, None, 0)
-  COLUMN: (5, 'event_data_json', 'TEXT', 1, None, 0)
-  COLUMN: (6, 'idempotency_key', 'TEXT', 1, None, 0)
-  FOREIGN KEY: (0, 0, 'execution_fills', 'fill_id', 'fill_id', 'NO ACTION', 'NO ACTION', 'NONE')
-  FOREIGN KEY: (1, 0, 'virtual_orders', 'order_id', 'order_id', 'NO ACTION', 'NO ACTION', 'NONE')
+COLUMN: (0, 'execution_event_id', 'TEXT', 0, None, 1)
+COLUMN: (1, 'order_id', 'TEXT', 0, None, 0)
+COLUMN: (2, 'fill_id', 'TEXT', 0, None, 0)
+COLUMN: (3, 'event_type', 'TEXT', 1, None, 0)
+COLUMN: (4, 'event_time_ms', 'INTEGER', 1, None, 0)
+COLUMN: (5, 'event_data_json', 'TEXT', 1, None, 0)
+COLUMN: (6, 'idempotency_key', 'TEXT', 1, None, 0)
+FOREIGN KEY: (0, 0, 'execution_fills', 'fill_id', 'fill_id', 'NO ACTION', 'NO ACTION', 'NONE')
+FOREIGN KEY: (1, 0, 'virtual_orders', 'order_id', 'order_id', 'NO ACTION', 'NO ACTION', 'NONE')
 
 TABLE: virtual_orders
 CREATE TABLE virtual_orders (
@@ -684,21 +640,21 @@ CREATE TABLE virtual_orders (
     updated_at_ms INTEGER NOT NULL CHECK (updated_at_ms >= created_at_ms),
     idempotency_key TEXT NOT NULL UNIQUE
 )
-  COLUMN: (0, 'order_id', 'TEXT', 0, None, 1)
-  COLUMN: (1, 'account_id', 'TEXT', 1, None, 0)
-  COLUMN: (2, 'proposal_id', 'TEXT', 0, None, 0)
-  COLUMN: (3, 'symbol', 'TEXT', 1, None, 0)
-  COLUMN: (4, 'side', 'TEXT', 1, None, 0)
-  COLUMN: (5, 'order_type', 'TEXT', 1, None, 0)
-  COLUMN: (6, 'volume_units', 'INTEGER', 1, None, 0)
-  COLUMN: (7, 'requested_price_scaled', 'INTEGER', 0, None, 0)
-  COLUMN: (8, 'stop_loss_scaled', 'INTEGER', 0, None, 0)
-  COLUMN: (9, 'take_profit_scaled', 'INTEGER', 0, None, 0)
-  COLUMN: (10, 'order_status', 'TEXT', 1, None, 0)
-  COLUMN: (11, 'created_at_ms', 'INTEGER', 1, None, 0)
-  COLUMN: (12, 'updated_at_ms', 'INTEGER', 1, None, 0)
-  COLUMN: (13, 'idempotency_key', 'TEXT', 1, None, 0)
-  FOREIGN KEY: (0, 0, 'virtual_accounts', 'account_id', 'account_id', 'NO ACTION', 'NO ACTION', 'NONE')
+COLUMN: (0, 'order_id', 'TEXT', 0, None, 1)
+COLUMN: (1, 'account_id', 'TEXT', 1, None, 0)
+COLUMN: (2, 'proposal_id', 'TEXT', 0, None, 0)
+COLUMN: (3, 'symbol', 'TEXT', 1, None, 0)
+COLUMN: (4, 'side', 'TEXT', 1, None, 0)
+COLUMN: (5, 'order_type', 'TEXT', 1, None, 0)
+COLUMN: (6, 'volume_units', 'INTEGER', 1, None, 0)
+COLUMN: (7, 'requested_price_scaled', 'INTEGER', 0, None, 0)
+COLUMN: (8, 'stop_loss_scaled', 'INTEGER', 0, None, 0)
+COLUMN: (9, 'take_profit_scaled', 'INTEGER', 0, None, 0)
+COLUMN: (10, 'order_status', 'TEXT', 1, None, 0)
+COLUMN: (11, 'created_at_ms', 'INTEGER', 1, None, 0)
+COLUMN: (12, 'updated_at_ms', 'INTEGER', 1, None, 0)
+COLUMN: (13, 'idempotency_key', 'TEXT', 1, None, 0)
+FOREIGN KEY: (0, 0, 'virtual_accounts', 'account_id', 'account_id', 'NO ACTION', 'NO ACTION', 'NONE')
 
 TABLE: virtual_positions
 CREATE TABLE virtual_positions (
@@ -716,18 +672,18 @@ CREATE TABLE virtual_positions (
         CHECK (position_status IN ('open', 'partially_closed', 'closed')),
     version INTEGER NOT NULL DEFAULT 1 CHECK (version > 0)
 )
-  COLUMN: (0, 'position_id', 'TEXT', 0, None, 1)
-  COLUMN: (1, 'account_id', 'TEXT', 1, None, 0)
-  COLUMN: (2, 'symbol', 'TEXT', 1, None, 0)
-  COLUMN: (3, 'side', 'TEXT', 1, None, 0)
-  COLUMN: (4, 'volume_units', 'INTEGER', 1, None, 0)
-  COLUMN: (5, 'average_entry_price_scaled', 'INTEGER', 1, None, 0)
-  COLUMN: (6, 'stop_loss_scaled', 'INTEGER', 0, None, 0)
-  COLUMN: (7, 'take_profit_scaled', 'INTEGER', 0, None, 0)
-  COLUMN: (8, 'opened_at_ms', 'INTEGER', 1, None, 0)
-  COLUMN: (9, 'position_status', 'TEXT', 1, None, 0)
-  COLUMN: (10, 'version', 'INTEGER', 1, '1', 0)
-  FOREIGN KEY: (0, 0, 'virtual_accounts', 'account_id', 'account_id', 'NO ACTION', 'NO ACTION', 'NONE')
+COLUMN: (0, 'position_id', 'TEXT', 0, None, 1)
+COLUMN: (1, 'account_id', 'TEXT', 1, None, 0)
+COLUMN: (2, 'symbol', 'TEXT', 1, None, 0)
+COLUMN: (3, 'side', 'TEXT', 1, None, 0)
+COLUMN: (4, 'volume_units', 'INTEGER', 1, None, 0)
+COLUMN: (5, 'average_entry_price_scaled', 'INTEGER', 1, None, 0)
+COLUMN: (6, 'stop_loss_scaled', 'INTEGER', 0, None, 0)
+COLUMN: (7, 'take_profit_scaled', 'INTEGER', 0, None, 0)
+COLUMN: (8, 'opened_at_ms', 'INTEGER', 1, None, 0)
+COLUMN: (9, 'position_status', 'TEXT', 1, None, 0)
+COLUMN: (10, 'version', 'INTEGER', 1, '1', 0)
+FOREIGN KEY: (0, 0, 'virtual_accounts', 'account_id', 'account_id', 'NO ACTION', 'NO ACTION', 'NONE')
 
 TABLE: virtual_trade_history
 CREATE TABLE virtual_trade_history (
@@ -745,20 +701,20 @@ CREATE TABLE virtual_trade_history (
     currency TEXT NOT NULL CHECK (length(currency) = 3),
     CHECK (net_pnl_minor = gross_pnl_minor - total_cost_minor)
 )
-  COLUMN: (0, 'trade_id', 'TEXT', 0, None, 1)
-  COLUMN: (1, 'account_id', 'TEXT', 1, None, 0)
-  COLUMN: (2, 'position_id', 'TEXT', 1, None, 0)
-  COLUMN: (3, 'symbol', 'TEXT', 1, None, 0)
-  COLUMN: (4, 'side', 'TEXT', 1, None, 0)
-  COLUMN: (5, 'opened_at_ms', 'INTEGER', 1, None, 0)
-  COLUMN: (6, 'closed_at_ms', 'INTEGER', 1, None, 0)
-  COLUMN: (7, 'volume_units', 'INTEGER', 1, None, 0)
-  COLUMN: (8, 'gross_pnl_minor', 'INTEGER', 1, None, 0)
-  COLUMN: (9, 'total_cost_minor', 'INTEGER', 1, None, 0)
-  COLUMN: (10, 'net_pnl_minor', 'INTEGER', 1, None, 0)
-  COLUMN: (11, 'currency', 'TEXT', 1, None, 0)
-  FOREIGN KEY: (0, 0, 'virtual_positions', 'position_id', 'position_id', 'NO ACTION', 'NO ACTION', 'NONE')
-  FOREIGN KEY: (1, 0, 'virtual_accounts', 'account_id', 'account_id', 'NO ACTION', 'NO ACTION', 'NONE')
+COLUMN: (0, 'trade_id', 'TEXT', 0, None, 1)
+COLUMN: (1, 'account_id', 'TEXT', 1, None, 0)
+COLUMN: (2, 'position_id', 'TEXT', 1, None, 0)
+COLUMN: (3, 'symbol', 'TEXT', 1, None, 0)
+COLUMN: (4, 'side', 'TEXT', 1, None, 0)
+COLUMN: (5, 'opened_at_ms', 'INTEGER', 1, None, 0)
+COLUMN: (6, 'closed_at_ms', 'INTEGER', 1, None, 0)
+COLUMN: (7, 'volume_units', 'INTEGER', 1, None, 0)
+COLUMN: (8, 'gross_pnl_minor', 'INTEGER', 1, None, 0)
+COLUMN: (9, 'total_cost_minor', 'INTEGER', 1, None, 0)
+COLUMN: (10, 'net_pnl_minor', 'INTEGER', 1, None, 0)
+COLUMN: (11, 'currency', 'TEXT', 1, None, 0)
+FOREIGN KEY: (0, 0, 'virtual_positions', 'position_id', 'position_id', 'NO ACTION', 'NO ACTION', 'NONE')
+FOREIGN KEY: (1, 0, 'virtual_accounts', 'account_id', 'account_id', 'NO ACTION', 'NO ACTION', 'NONE')
 
 TABLE: virtual_transactions
 CREATE TABLE virtual_transactions (
@@ -771,27 +727,21 @@ CREATE TABLE virtual_transactions (
     currency TEXT NOT NULL CHECK (length(currency) = 3),
     created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0)
 )
-  COLUMN: (0, 'transaction_id', 'TEXT', 0, None, 1)
-  COLUMN: (1, 'account_id', 'TEXT', 1, None, 0)
-  COLUMN: (2, 'journal_entry_id', 'TEXT', 1, None, 0)
-  COLUMN: (3, 'transaction_type', 'TEXT', 1, None, 0)
-  COLUMN: (4, 'amount_minor', 'INTEGER', 1, None, 0)
-  COLUMN: (5, 'currency', 'TEXT', 1, None, 0)
-  COLUMN: (6, 'created_at_ms', 'INTEGER', 1, None, 0)
-  FOREIGN KEY: (0, 0, 'journal_entries', 'journal_entry_id', 'journal_entry_id', 'NO ACTION', 'NO ACTION', 'NONE')
-  FOREIGN KEY: (1, 0, 'virtual_accounts', 'account_id', 'account_id', 'NO ACTION', 'NO ACTION', 'NONE')
+COLUMN: (0, 'transaction_id', 'TEXT', 0, None, 1)
+COLUMN: (1, 'account_id', 'TEXT', 1, None, 0)
+COLUMN: (2, 'journal_entry_id', 'TEXT', 1, None, 0)
+COLUMN: (3, 'transaction_type', 'TEXT', 1, None, 0)
+COLUMN: (4, 'amount_minor', 'INTEGER', 1, None, 0)
+COLUMN: (5, 'currency', 'TEXT', 1, None, 0)
+COLUMN: (6, 'created_at_ms', 'INTEGER', 1, None, 0)
+FOREIGN KEY: (0, 0, 'journal_entries', 'journal_entry_id', 'journal_entry_id', 'NO ACTION', 'NO ACTION', 'NONE')
+FOREIGN KEY: (1, 0, 'virtual_accounts', 'account_id', 'account_id', 'NO ACTION', 'NO ACTION', 'NONE')
 
-MIGRATION RECORDS: schema_migrations
-Rows: [('001', '001_initial.sql', '0c17ae4cf67184281dd8e4cfb57dbfdbbf75bd5ebf9dc4235db06753f5e3d8ad', '2026-12-22T18:49:11.589Z')]
-
-### DATABASE: jphabsbot_system.db
-SQLite version: 3.49.1
+### jphabsbot_system.db
 Integrity: [('ok',)]
 Foreign key violations: []
 Journal mode: ('wal',)
-Foreign keys enabled: (0,)
-
-Tables: 15
+Table count: 15
 
 TABLE: agent_decisions
 CREATE TABLE agent_decisions (
@@ -806,18 +756,18 @@ CREATE TABLE agent_decisions (
         CHECK (confidence_status IN ('uncalibrated', 'calibrated')),
     created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0)
 )
-  COLUMN: (0, 'decision_id', 'TEXT', 0, None, 1)
-  COLUMN: (1, 'cycle_id', 'TEXT', 1, None, 0)
-  COLUMN: (2, 'agent_id', 'TEXT', 1, None, 0)
-  COLUMN: (3, 'agent_version_id', 'TEXT', 1, None, 0)
-  COLUMN: (4, 'decision_type', 'TEXT', 1, None, 0)
-  COLUMN: (5, 'decision_json', 'TEXT', 1, None, 0)
-  COLUMN: (6, 'confidence_value', 'TEXT', 0, None, 0)
-  COLUMN: (7, 'confidence_status', 'TEXT', 1, "'uncalibrated'", 0)
-  COLUMN: (8, 'created_at_ms', 'INTEGER', 1, None, 0)
-  FOREIGN KEY: (0, 0, 'agent_versions', 'agent_version_id', 'agent_version_id', 'NO ACTION', 'NO ACTION', 'NONE')
-  FOREIGN KEY: (1, 0, 'agents', 'agent_id', 'agent_id', 'NO ACTION', 'NO ACTION', 'NONE')
-  FOREIGN KEY: (2, 0, 'analysis_cycles', 'cycle_id', 'cycle_id', 'NO ACTION', 'NO ACTION', 'NONE')
+COLUMN: (0, 'decision_id', 'TEXT', 0, None, 1)
+COLUMN: (1, 'cycle_id', 'TEXT', 1, None, 0)
+COLUMN: (2, 'agent_id', 'TEXT', 1, None, 0)
+COLUMN: (3, 'agent_version_id', 'TEXT', 1, None, 0)
+COLUMN: (4, 'decision_type', 'TEXT', 1, None, 0)
+COLUMN: (5, 'decision_json', 'TEXT', 1, None, 0)
+COLUMN: (6, 'confidence_value', 'TEXT', 0, None, 0)
+COLUMN: (7, 'confidence_status', 'TEXT', 1, "'uncalibrated'", 0)
+COLUMN: (8, 'created_at_ms', 'INTEGER', 1, None, 0)
+FOREIGN KEY: (0, 0, 'agent_versions', 'agent_version_id', 'agent_version_id', 'NO ACTION', 'NO ACTION', 'NONE')
+FOREIGN KEY: (1, 0, 'agents', 'agent_id', 'agent_id', 'NO ACTION', 'NO ACTION', 'NONE')
+FOREIGN KEY: (2, 0, 'analysis_cycles', 'cycle_id', 'cycle_id', 'NO ACTION', 'NO ACTION', 'NONE')
 
 TABLE: agent_messages
 CREATE TABLE agent_messages (
@@ -836,19 +786,19 @@ CREATE TABLE agent_messages (
             'failed', 'dead_letter'
         ))
 )
-  COLUMN: (0, 'message_id', 'TEXT', 0, None, 1)
-  COLUMN: (1, 'cycle_id', 'TEXT', 1, None, 0)
-  COLUMN: (2, 'sender_agent_id', 'TEXT', 1, None, 0)
-  COLUMN: (3, 'recipient_agent_id', 'TEXT', 0, None, 0)
-  COLUMN: (4, 'message_type', 'TEXT', 1, None, 0)
-  COLUMN: (5, 'schema_version', 'TEXT', 1, None, 0)
-  COLUMN: (6, 'payload_json', 'TEXT', 1, None, 0)
-  COLUMN: (7, 'created_at_ms', 'INTEGER', 1, None, 0)
-  COLUMN: (8, 'idempotency_key', 'TEXT', 1, None, 0)
-  COLUMN: (9, 'delivery_status', 'TEXT', 1, "'pending'", 0)
-  FOREIGN KEY: (0, 0, 'agents', 'recipient_agent_id', 'agent_id', 'NO ACTION', 'NO ACTION', 'NONE')
-  FOREIGN KEY: (1, 0, 'agents', 'sender_agent_id', 'agent_id', 'NO ACTION', 'NO ACTION', 'NONE')
-  FOREIGN KEY: (2, 0, 'analysis_cycles', 'cycle_id', 'cycle_id', 'NO ACTION', 'NO ACTION', 'NONE')
+COLUMN: (0, 'message_id', 'TEXT', 0, None, 1)
+COLUMN: (1, 'cycle_id', 'TEXT', 1, None, 0)
+COLUMN: (2, 'sender_agent_id', 'TEXT', 1, None, 0)
+COLUMN: (3, 'recipient_agent_id', 'TEXT', 0, None, 0)
+COLUMN: (4, 'message_type', 'TEXT', 1, None, 0)
+COLUMN: (5, 'schema_version', 'TEXT', 1, None, 0)
+COLUMN: (6, 'payload_json', 'TEXT', 1, None, 0)
+COLUMN: (7, 'created_at_ms', 'INTEGER', 1, None, 0)
+COLUMN: (8, 'idempotency_key', 'TEXT', 1, None, 0)
+COLUMN: (9, 'delivery_status', 'TEXT', 1, "'pending'", 0)
+FOREIGN KEY: (0, 0, 'agents', 'recipient_agent_id', 'agent_id', 'NO ACTION', 'NO ACTION', 'NONE')
+FOREIGN KEY: (1, 0, 'agents', 'sender_agent_id', 'agent_id', 'NO ACTION', 'NO ACTION', 'NONE')
+FOREIGN KEY: (2, 0, 'analysis_cycles', 'cycle_id', 'cycle_id', 'NO ACTION', 'NO ACTION', 'NONE')
 
 TABLE: agent_versions
 CREATE TABLE agent_versions (
@@ -862,14 +812,14 @@ CREATE TABLE agent_versions (
         (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
     UNIQUE(agent_id, version, prompt_version)
 )
-  COLUMN: (0, 'agent_version_id', 'TEXT', 0, None, 1)
-  COLUMN: (1, 'agent_id', 'TEXT', 1, None, 0)
-  COLUMN: (2, 'version', 'TEXT', 1, None, 0)
-  COLUMN: (3, 'prompt_version', 'TEXT', 1, None, 0)
-  COLUMN: (4, 'model_name', 'TEXT', 0, None, 0)
-  COLUMN: (5, 'configuration_hash', 'TEXT', 1, None, 0)
-  COLUMN: (6, 'created_at_utc', 'TEXT', 1, "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')", 0)
-  FOREIGN KEY: (0, 0, 'agents', 'agent_id', 'agent_id', 'NO ACTION', 'NO ACTION', 'NONE')
+COLUMN: (0, 'agent_version_id', 'TEXT', 0, None, 1)
+COLUMN: (1, 'agent_id', 'TEXT', 1, None, 0)
+COLUMN: (2, 'version', 'TEXT', 1, None, 0)
+COLUMN: (3, 'prompt_version', 'TEXT', 1, None, 0)
+COLUMN: (4, 'model_name', 'TEXT', 0, None, 0)
+COLUMN: (5, 'configuration_hash', 'TEXT', 1, None, 0)
+COLUMN: (6, 'created_at_utc', 'TEXT', 1, "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')", 0)
+FOREIGN KEY: (0, 0, 'agents', 'agent_id', 'agent_id', 'NO ACTION', 'NO ACTION', 'NONE')
 
 TABLE: agents
 CREATE TABLE agents (
@@ -880,11 +830,11 @@ CREATE TABLE agents (
     created_at_utc TEXT NOT NULL DEFAULT
         (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
 )
-  COLUMN: (0, 'agent_id', 'TEXT', 0, None, 1)
-  COLUMN: (1, 'agent_name', 'TEXT', 1, None, 0)
-  COLUMN: (2, 'role', 'TEXT', 1, None, 0)
-  COLUMN: (3, 'is_enabled', 'INTEGER', 1, '1', 0)
-  COLUMN: (4, 'created_at_utc', 'TEXT', 1, "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')", 0)
+COLUMN: (0, 'agent_id', 'TEXT', 0, None, 1)
+COLUMN: (1, 'agent_name', 'TEXT', 1, None, 0)
+COLUMN: (2, 'role', 'TEXT', 1, None, 0)
+COLUMN: (3, 'is_enabled', 'INTEGER', 1, '1', 0)
+COLUMN: (4, 'created_at_utc', 'TEXT', 1, "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')", 0)
 
 TABLE: analysis_cycles
 CREATE TABLE analysis_cycles (
@@ -900,14 +850,14 @@ CREATE TABLE analysis_cycles (
     account_state_version INTEGER NOT NULL CHECK (account_state_version >= 0),
     risk_config_version INTEGER NOT NULL CHECK (risk_config_version >= 0)
 )
-  COLUMN: (0, 'cycle_id', 'TEXT', 0, None, 1)
-  COLUMN: (1, 'process_boot_id', 'TEXT', 1, None, 0)
-  COLUMN: (2, 'started_at_ms', 'INTEGER', 1, None, 0)
-  COLUMN: (3, 'finished_at_ms', 'INTEGER', 0, None, 0)
-  COLUMN: (4, 'cycle_status', 'TEXT', 1, None, 0)
-  COLUMN: (5, 'market_snapshot_id', 'TEXT', 1, None, 0)
-  COLUMN: (6, 'account_state_version', 'INTEGER', 1, None, 0)
-  COLUMN: (7, 'risk_config_version', 'INTEGER', 1, None, 0)
+COLUMN: (0, 'cycle_id', 'TEXT', 0, None, 1)
+COLUMN: (1, 'process_boot_id', 'TEXT', 1, None, 0)
+COLUMN: (2, 'started_at_ms', 'INTEGER', 1, None, 0)
+COLUMN: (3, 'finished_at_ms', 'INTEGER', 0, None, 0)
+COLUMN: (4, 'cycle_status', 'TEXT', 1, None, 0)
+COLUMN: (5, 'market_snapshot_id', 'TEXT', 1, None, 0)
+COLUMN: (6, 'account_state_version', 'INTEGER', 1, None, 0)
+COLUMN: (7, 'risk_config_version', 'INTEGER', 1, None, 0)
 
 TABLE: audit_logs
 CREATE TABLE audit_logs (
@@ -923,16 +873,16 @@ CREATE TABLE audit_logs (
     created_at_utc TEXT NOT NULL DEFAULT
         (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
 )
-  COLUMN: (0, 'audit_id', 'INTEGER', 0, None, 1)
-  COLUMN: (1, 'actor_type', 'TEXT', 1, None, 0)
-  COLUMN: (2, 'actor_id', 'TEXT', 0, None, 0)
-  COLUMN: (3, 'action', 'TEXT', 1, None, 0)
-  COLUMN: (4, 'entity_type', 'TEXT', 1, None, 0)
-  COLUMN: (5, 'entity_id', 'TEXT', 0, None, 0)
-  COLUMN: (6, 'details_json', 'TEXT', 1, None, 0)
-  COLUMN: (7, 'previous_hash', 'TEXT', 0, None, 0)
-  COLUMN: (8, 'record_hash', 'TEXT', 1, None, 0)
-  COLUMN: (9, 'created_at_utc', 'TEXT', 1, "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')", 0)
+COLUMN: (0, 'audit_id', 'INTEGER', 0, None, 1)
+COLUMN: (1, 'actor_type', 'TEXT', 1, None, 0)
+COLUMN: (2, 'actor_id', 'TEXT', 0, None, 0)
+COLUMN: (3, 'action', 'TEXT', 1, None, 0)
+COLUMN: (4, 'entity_type', 'TEXT', 1, None, 0)
+COLUMN: (5, 'entity_id', 'TEXT', 0, None, 0)
+COLUMN: (6, 'details_json', 'TEXT', 1, None, 0)
+COLUMN: (7, 'previous_hash', 'TEXT', 0, None, 0)
+COLUMN: (8, 'record_hash', 'TEXT', 1, None, 0)
+COLUMN: (9, 'created_at_utc', 'TEXT', 1, "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')", 0)
 
 TABLE: emergency_events
 CREATE TABLE emergency_events (
@@ -947,13 +897,13 @@ CREATE TABLE emergency_events (
         released_at_ms IS NULL OR released_at_ms >= activated_at_ms
     )
 )
-  COLUMN: (0, 'emergency_event_id', 'TEXT', 0, None, 1)
-  COLUMN: (1, 'event_type', 'TEXT', 1, None, 0)
-  COLUMN: (2, 'reason', 'TEXT', 1, None, 0)
-  COLUMN: (3, 'activated_at_ms', 'INTEGER', 1, None, 0)
-  COLUMN: (4, 'released_at_ms', 'INTEGER', 0, None, 0)
-  COLUMN: (5, 'release_authority', 'TEXT', 0, None, 0)
-  COLUMN: (6, 'details_json', 'TEXT', 1, None, 0)
+COLUMN: (0, 'emergency_event_id', 'TEXT', 0, None, 1)
+COLUMN: (1, 'event_type', 'TEXT', 1, None, 0)
+COLUMN: (2, 'reason', 'TEXT', 1, None, 0)
+COLUMN: (3, 'activated_at_ms', 'INTEGER', 1, None, 0)
+COLUMN: (4, 'released_at_ms', 'INTEGER', 0, None, 0)
+COLUMN: (5, 'release_authority', 'TEXT', 0, None, 0)
+COLUMN: (6, 'details_json', 'TEXT', 1, None, 0)
 
 TABLE: inbox_events
 CREATE TABLE inbox_events (
@@ -968,13 +918,13 @@ CREATE TABLE inbox_events (
         )),
     processed_at_ms INTEGER
 )
-  COLUMN: (0, 'event_id', 'TEXT', 0, None, 1)
-  COLUMN: (1, 'source', 'TEXT', 1, None, 0)
-  COLUMN: (2, 'event_type', 'TEXT', 1, None, 0)
-  COLUMN: (3, 'payload_json', 'TEXT', 1, None, 0)
-  COLUMN: (4, 'received_at_ms', 'INTEGER', 1, None, 0)
-  COLUMN: (5, 'processing_status', 'TEXT', 1, "'received'", 0)
-  COLUMN: (6, 'processed_at_ms', 'INTEGER', 0, None, 0)
+COLUMN: (0, 'event_id', 'TEXT', 0, None, 1)
+COLUMN: (1, 'source', 'TEXT', 1, None, 0)
+COLUMN: (2, 'event_type', 'TEXT', 1, None, 0)
+COLUMN: (3, 'payload_json', 'TEXT', 1, None, 0)
+COLUMN: (4, 'received_at_ms', 'INTEGER', 1, None, 0)
+COLUMN: (5, 'processing_status', 'TEXT', 1, "'received'", 0)
+COLUMN: (6, 'processed_at_ms', 'INTEGER', 0, None, 0)
 
 TABLE: outbox_events
 CREATE TABLE outbox_events (
@@ -988,14 +938,14 @@ CREATE TABLE outbox_events (
     attempt_count INTEGER NOT NULL DEFAULT 0 CHECK (attempt_count >= 0),
     delivered_at_ms INTEGER
 )
-  COLUMN: (0, 'event_id', 'TEXT', 0, None, 1)
-  COLUMN: (1, 'destination', 'TEXT', 1, None, 0)
-  COLUMN: (2, 'event_type', 'TEXT', 1, None, 0)
-  COLUMN: (3, 'payload_json', 'TEXT', 1, None, 0)
-  COLUMN: (4, 'created_at_ms', 'INTEGER', 1, None, 0)
-  COLUMN: (5, 'delivery_status', 'TEXT', 1, "'pending'", 0)
-  COLUMN: (6, 'attempt_count', 'INTEGER', 1, '0', 0)
-  COLUMN: (7, 'delivered_at_ms', 'INTEGER', 0, None, 0)
+COLUMN: (0, 'event_id', 'TEXT', 0, None, 1)
+COLUMN: (1, 'destination', 'TEXT', 1, None, 0)
+COLUMN: (2, 'event_type', 'TEXT', 1, None, 0)
+COLUMN: (3, 'payload_json', 'TEXT', 1, None, 0)
+COLUMN: (4, 'created_at_ms', 'INTEGER', 1, None, 0)
+COLUMN: (5, 'delivery_status', 'TEXT', 1, "'pending'", 0)
+COLUMN: (6, 'attempt_count', 'INTEGER', 1, '0', 0)
+COLUMN: (7, 'delivered_at_ms', 'INTEGER', 0, None, 0)
 
 TABLE: risk_decisions
 CREATE TABLE risk_decisions (
@@ -1012,18 +962,18 @@ CREATE TABLE risk_decisions (
     expires_at_ms INTEGER NOT NULL CHECK (expires_at_ms >= decided_at_ms),
     deterministic_engine_version TEXT NOT NULL
 )
-  COLUMN: (0, 'risk_decision_id', 'TEXT', 0, None, 1)
-  COLUMN: (1, 'proposal_id', 'TEXT', 1, None, 0)
-  COLUMN: (2, 'proposal_version', 'INTEGER', 1, None, 0)
-  COLUMN: (3, 'market_snapshot_id', 'TEXT', 1, None, 0)
-  COLUMN: (4, 'account_state_version', 'INTEGER', 1, None, 0)
-  COLUMN: (5, 'risk_config_version', 'INTEGER', 1, None, 0)
-  COLUMN: (6, 'decision', 'TEXT', 1, None, 0)
-  COLUMN: (7, 'reason_json', 'TEXT', 1, None, 0)
-  COLUMN: (8, 'decided_at_ms', 'INTEGER', 1, None, 0)
-  COLUMN: (9, 'expires_at_ms', 'INTEGER', 1, None, 0)
-  COLUMN: (10, 'deterministic_engine_version', 'TEXT', 1, None, 0)
-  FOREIGN KEY: (0, 0, 'trade_proposals', 'proposal_id', 'proposal_id', 'NO ACTION', 'NO ACTION', 'NONE')
+COLUMN: (0, 'risk_decision_id', 'TEXT', 0, None, 1)
+COLUMN: (1, 'proposal_id', 'TEXT', 1, None, 0)
+COLUMN: (2, 'proposal_version', 'INTEGER', 1, None, 0)
+COLUMN: (3, 'market_snapshot_id', 'TEXT', 1, None, 0)
+COLUMN: (4, 'account_state_version', 'INTEGER', 1, None, 0)
+COLUMN: (5, 'risk_config_version', 'INTEGER', 1, None, 0)
+COLUMN: (6, 'decision', 'TEXT', 1, None, 0)
+COLUMN: (7, 'reason_json', 'TEXT', 1, None, 0)
+COLUMN: (8, 'decided_at_ms', 'INTEGER', 1, None, 0)
+COLUMN: (9, 'expires_at_ms', 'INTEGER', 1, None, 0)
+COLUMN: (10, 'deterministic_engine_version', 'TEXT', 1, None, 0)
+FOREIGN KEY: (0, 0, 'trade_proposals', 'proposal_id', 'proposal_id', 'NO ACTION', 'NO ACTION', 'NONE')
 
 TABLE: risk_events
 CREATE TABLE risk_events (
@@ -1035,13 +985,13 @@ CREATE TABLE risk_events (
     details_json TEXT NOT NULL CHECK (json_valid(details_json)),
     created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0)
 )
-  COLUMN: (0, 'risk_event_id', 'TEXT', 0, None, 1)
-  COLUMN: (1, 'cycle_id', 'TEXT', 0, None, 0)
-  COLUMN: (2, 'event_type', 'TEXT', 1, None, 0)
-  COLUMN: (3, 'severity', 'TEXT', 1, None, 0)
-  COLUMN: (4, 'details_json', 'TEXT', 1, None, 0)
-  COLUMN: (5, 'created_at_ms', 'INTEGER', 1, None, 0)
-  FOREIGN KEY: (0, 0, 'analysis_cycles', 'cycle_id', 'cycle_id', 'NO ACTION', 'NO ACTION', 'NONE')
+COLUMN: (0, 'risk_event_id', 'TEXT', 0, None, 1)
+COLUMN: (1, 'cycle_id', 'TEXT', 0, None, 0)
+COLUMN: (2, 'event_type', 'TEXT', 1, None, 0)
+COLUMN: (3, 'severity', 'TEXT', 1, None, 0)
+COLUMN: (4, 'details_json', 'TEXT', 1, None, 0)
+COLUMN: (5, 'created_at_ms', 'INTEGER', 1, None, 0)
+FOREIGN KEY: (0, 0, 'analysis_cycles', 'cycle_id', 'cycle_id', 'NO ACTION', 'NO ACTION', 'NONE')
 
 TABLE: schema_migrations
 CREATE TABLE schema_migrations (
@@ -1051,10 +1001,12 @@ CREATE TABLE schema_migrations (
                 applied_at_utc TEXT NOT NULL
                     DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
             )
-  COLUMN: (0, 'version', 'TEXT', 0, None, 1)
-  COLUMN: (1, 'filename', 'TEXT', 1, None, 0)
-  COLUMN: (2, 'checksum', 'TEXT', 1, None, 0)
-  COLUMN: (3, 'applied_at_utc', 'TEXT', 1, "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')", 0)
+COLUMN: (0, 'version', 'TEXT', 0, None, 1)
+COLUMN: (1, 'filename', 'TEXT', 1, None, 0)
+COLUMN: (2, 'checksum', 'TEXT', 1, None, 0)
+COLUMN: (3, 'applied_at_utc', 'TEXT', 1, "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')", 0)
+MIGRATION RECORDS:
+[('001', '001_initial.sql', 'cf126ff3c0bc3786bd6bf15be4cac8cbad4f5bcc7380d9be58aa70b0d57948a0', '2026-12-22T18:49:11.602Z')]
 
 TABLE: system_events
 CREATE TABLE system_events (
@@ -1065,12 +1017,12 @@ CREATE TABLE system_events (
     created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
     idempotency_key TEXT NOT NULL UNIQUE
 )
-  COLUMN: (0, 'system_event_id', 'TEXT', 0, None, 1)
-  COLUMN: (1, 'event_type', 'TEXT', 1, None, 0)
-  COLUMN: (2, 'source', 'TEXT', 1, None, 0)
-  COLUMN: (3, 'payload_json', 'TEXT', 1, None, 0)
-  COLUMN: (4, 'created_at_ms', 'INTEGER', 1, None, 0)
-  COLUMN: (5, 'idempotency_key', 'TEXT', 1, None, 0)
+COLUMN: (0, 'system_event_id', 'TEXT', 0, None, 1)
+COLUMN: (1, 'event_type', 'TEXT', 1, None, 0)
+COLUMN: (2, 'source', 'TEXT', 1, None, 0)
+COLUMN: (3, 'payload_json', 'TEXT', 1, None, 0)
+COLUMN: (4, 'created_at_ms', 'INTEGER', 1, None, 0)
+COLUMN: (5, 'idempotency_key', 'TEXT', 1, None, 0)
 
 TABLE: system_settings
 CREATE TABLE system_settings (
@@ -1080,10 +1032,10 @@ CREATE TABLE system_settings (
     updated_at_utc TEXT NOT NULL DEFAULT
         (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
 )
-  COLUMN: (0, 'setting_key', 'TEXT', 0, None, 1)
-  COLUMN: (1, 'setting_value_json', 'TEXT', 1, None, 0)
-  COLUMN: (2, 'version', 'INTEGER', 1, '1', 0)
-  COLUMN: (3, 'updated_at_utc', 'TEXT', 1, "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')", 0)
+COLUMN: (0, 'setting_key', 'TEXT', 0, None, 1)
+COLUMN: (1, 'setting_value_json', 'TEXT', 1, None, 0)
+COLUMN: (2, 'version', 'INTEGER', 1, '1', 0)
+COLUMN: (3, 'updated_at_utc', 'TEXT', 1, "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')", 0)
 
 TABLE: trade_proposals
 CREATE TABLE trade_proposals (
@@ -1104,27 +1056,24 @@ CREATE TABLE trade_proposals (
     created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
     UNIQUE(cycle_id, proposal_version)
 )
-  COLUMN: (0, 'proposal_id', 'TEXT', 0, None, 1)
-  COLUMN: (1, 'cycle_id', 'TEXT', 1, None, 0)
-  COLUMN: (2, 'proposal_version', 'INTEGER', 1, None, 0)
-  COLUMN: (3, 'symbol', 'TEXT', 1, None, 0)
-  COLUMN: (4, 'direction', 'TEXT', 1, None, 0)
-  COLUMN: (5, 'entry_price_scaled', 'INTEGER', 0, None, 0)
-  COLUMN: (6, 'stop_loss_scaled', 'INTEGER', 0, None, 0)
-  COLUMN: (7, 'take_profit_scaled', 'INTEGER', 0, None, 0)
-  COLUMN: (8, 'volume_units', 'INTEGER', 0, None, 0)
-  COLUMN: (9, 'market_snapshot_id', 'TEXT', 1, None, 0)
-  COLUMN: (10, 'account_state_version', 'INTEGER', 1, None, 0)
-  COLUMN: (11, 'risk_config_version', 'INTEGER', 1, None, 0)
-  COLUMN: (12, 'expires_at_ms', 'INTEGER', 1, None, 0)
-  COLUMN: (13, 'rationale_json', 'TEXT', 1, None, 0)
-  COLUMN: (14, 'created_at_ms', 'INTEGER', 1, None, 0)
-  FOREIGN KEY: (0, 0, 'analysis_cycles', 'cycle_id', 'cycle_id', 'NO ACTION', 'NO ACTION', 'NONE')
+COLUMN: (0, 'proposal_id', 'TEXT', 0, None, 1)
+COLUMN: (1, 'cycle_id', 'TEXT', 1, None, 0)
+COLUMN: (2, 'proposal_version', 'INTEGER', 1, None, 0)
+COLUMN: (3, 'symbol', 'TEXT', 1, None, 0)
+COLUMN: (4, 'direction', 'TEXT', 1, None, 0)
+COLUMN: (5, 'entry_price_scaled', 'INTEGER', 0, None, 0)
+COLUMN: (6, 'stop_loss_scaled', 'INTEGER', 0, None, 0)
+COLUMN: (7, 'take_profit_scaled', 'INTEGER', 0, None, 0)
+COLUMN: (8, 'volume_units', 'INTEGER', 0, None, 0)
+COLUMN: (9, 'market_snapshot_id', 'TEXT', 1, None, 0)
+COLUMN: (10, 'account_state_version', 'INTEGER', 1, None, 0)
+COLUMN: (11, 'risk_config_version', 'INTEGER', 1, None, 0)
+COLUMN: (12, 'expires_at_ms', 'INTEGER', 1, None, 0)
+COLUMN: (13, 'rationale_json', 'TEXT', 1, None, 0)
+COLUMN: (14, 'created_at_ms', 'INTEGER', 1, None, 0)
+FOREIGN KEY: (0, 0, 'analysis_cycles', 'cycle_id', 'cycle_id', 'NO ACTION', 'NO ACTION', 'NONE')
 
-MIGRATION RECORDS: schema_migrations
-Rows: [('001', '001_initial.sql', 'cf126ff3c0bc3786bd6bf15be4cac8cbad4f5bcc7380d9be58aa70b0d57948a0', '2026-12-22T18:49:11.602Z')]
-
-====================== 3. DATABASE ARCHITECTURE SOURCE FILES ======================
+================== 3. DATABASE ARCHITECTURE FILES ==================
 
 --- src\jphabsbot\config.py ---
    1: """Application configuration and mandatory safety defaults."""
@@ -1637,46 +1586,6 @@ Rows: [('001', '001_initial.sql', 'cf126ff3c0bc3786bd6bf15be4cac8cbad4f5bcc7380d
  218:     side: Literal["buy", "sell"]
  219:     order_type: Literal["market", "limit", "stop"]
  220:     volume_units: int = Field(gt=0)
- 221:     requested_price_scaled: int | None = None
- 222:     stop_loss_scaled: int | None = None
- 223:     take_profit_scaled: int | None = None
- 224:     order_status: Literal[
- 225:         "pending",
- 226:         "partially_filled",
- 227:         "filled",
- 228:         "cancelled",
- 229:         "rejected",
- 230:         "expired",
- 231:     ]
- 232:     created_at_ms: int = Field(ge=0)
- 233:     updated_at_ms: int = Field(ge=0)
- 234:     idempotency_key: str = Field(min_length=1)
- 235:
- 236:     @model_validator(mode="after")
- 237:     def validate_timestamps(self):
- 238:         if self.updated_at_ms < self.created_at_ms:
- 239:             raise ValueError("Order update time cannot precede creation time")
- 240:         return self
- 241:
- 242:
- 243: class TradeProposal(DatabaseModel):
- 244:     proposal_id: str = Field(min_length=1)
- 245:     cycle_id: str = Field(min_length=1)
- 246:     proposal_version: int = Field(gt=0)
- 247:     symbol: str = Field(min_length=1)
- 248:     direction: Literal["buy", "sell", "no_trade"]
- 249:     entry_price_scaled: int | None = None
- 250:     stop_loss_scaled: int | None = None
- 251:     take_profit_scaled: int | None = None
- 252:     volume_units: int | None = None
- 253:     market_snapshot_id: str = Field(min_length=1)
- 254:     account_state_version: int = Field(ge=0)
- 255:     risk_config_version: int = Field(ge=0)
- 256:     expires_at_ms: int = Field(ge=0)
- 257:     rationale_json: str
- 258:     created_at_ms: int = Field(ge=0)
- 259:
- 260:     _validate_rationale = field_validator("rationale_json")(
 ... truncated; total lines: 320
 
 --- src\jphabsbot\database\repositories\core.py ---
@@ -1900,46 +1809,6 @@ Rows: [('001', '001_initial.sql', 'cf126ff3c0bc3786bd6bf15be4cac8cbad4f5bcc7380d
  218:                     item.contract_size_scaled,
  219:                     item.volume_min_units,
  220:                     item.volume_step_units,
- 221:                     item.volume_max_units,
- 222:                     item.enabled,
- 223:                     item.updated_at_ms,
- 224:                 ),
- 225:             )
- 226:
- 227:             row = connection.execute(
- 228:                 "SELECT * FROM symbols WHERE symbol = ?",
- 229:                 (item.symbol,),
- 230:             ).fetchone()
- 231:
- 232:             if row is None:
- 233:                 raise RuntimeError(
- 234:                     "Registered symbol could not be retrieved."
- 235:                 )
- 236:
- 237:             return Symbol.model_validate(dict(row))
- 238:
- 239:
- 240: class MarketTickRepository:
- 241:     def __init__(self, manager: DatabaseManager):
- 242:         self.manager = manager
- 243:
- 244:     def create(self, item: MarketTick) -> MarketTick:
- 245:         if item.tick_id is not None:
- 246:             raise ValueError("tick_id is database-generated; leave it unset.")
- 247:
- 248:         return _insert_and_fetch(
- 249:             self.manager,
- 250:             DatabaseName.MARKET,
- 251:             """
- 252:             INSERT INTO market_ticks (
- 253:                 symbol, timestamp_ms, received_at_ms,
- 254:                 bid_scaled, ask_scaled, last_scaled,
- 255:                 volume_scaled, flags, source_event_id,
- 256:                 source_time_s, bid_raw, ask_raw, last_raw,
- 257:                 volume_units, volume_real_raw
- 258:             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
- 259:             """,
- 260:             (
 ... truncated; total lines: 939
 
 --- src\jphabsbot\database\migrations\runner.py ---
@@ -2123,276 +1992,17 @@ Rows: [('001', '001_initial.sql', 'cf126ff3c0bc3786bd6bf15be4cac8cbad4f5bcc7380d
  178:
  179:     return True
 
---- src\jphabsbot\database\backup.py ---
-   1: from __future__ import annotations
-   2:
-   3: import hashlib
-   4: import json
-   5: import os
-   6: import shutil
-   7: import sqlite3
-   8: import tempfile
-   9: import uuid
-  10:
-  11: from datetime import datetime, timezone
-  12: from pathlib import Path
-  13: from typing import Any
-  14:
-  15: from jphabsbot.database.connection import DatabaseManager, DatabaseName
-  16:
-  17:
-  18: MANIFEST_NAME = "manifest.json"
-  19:
-  20:
-  21: def _sha256_file(path: Path) -> str:
-  22:     digest = hashlib.sha256()
-  23:
-  24:     with path.open("rb") as file:
-  25:         for chunk in iter(lambda: file.read(1024 * 1024), b""):
-  26:             digest.update(chunk)
-  27:
-  28:     return digest.hexdigest()
-  29:
-  30:
-  31: def _validate_database(path: Path) -> None:
-  32:     if not path.is_file():
-  33:         raise FileNotFoundError(f"Backup database is missing: {path.name}")
-  34:
-  35:     connection = sqlite3.connect(str(path), timeout=10.0)
-  36:
-  37:     try:
-  38:         integrity = [
-  39:             str(row[0])
-  40:             for row in connection.execute("PRAGMA integrity_check")
-  41:         ]
-  42:
-  43:         if integrity != ["ok"]:
-  44:             raise RuntimeError(
-  45:                 f"Backup integrity check failed for {path.name}: {integrity}"
-  46:             )
-  47:
-  48:         foreign_key_errors = connection.execute(
-  49:             "PRAGMA foreign_key_check"
-  50:         ).fetchall()
-  51:
-  52:         if foreign_key_errors:
-  53:             raise RuntimeError(
-  54:                 f"Backup foreign-key check failed for {path.name}: "
-  55:                 f"{foreign_key_errors[:10]}"
-  56:             )
-  57:     finally:
-  58:         connection.close()
-  59:
-  60:
-  61: def create_backup(
-  62:     manager: DatabaseManager,
-  63:     backup_root: str | Path | None = None,
-  64: ) -> Path:
-  65:     """
-  66:     Create one coordinated backup set containing all three SQLite databases.
-  67:
-  68:     All DatabaseManager writes in this process are blocked during the
-  69:     snapshot. External processes writing directly to SQLite are not blocked.
-  70:     """
-  71:     if not isinstance(manager, DatabaseManager):
-  72:         raise TypeError("A valid DatabaseManager is required.")
-  73:
-  74:     if backup_root is None:
-  75:         backup_root = manager.data_dir.parent / "backups"
-  76:
-  77:     root = Path(backup_root).resolve()
-  78:
-  79:     if root == manager.data_dir or manager.data_dir in root.parents:
-  80:         raise ValueError(
-  81:             "Backup directory cannot be inside the active database directory."
-  82:         )
-  83:
-  84:     for name in DatabaseName:
-  85:         if not manager.database_path(name).is_file():
-  86:             raise FileNotFoundError(
-  87:                 f"Cannot back up missing database: {name.value}"
-  88:             )
-  89:
-  90:     root.mkdir(parents=True, exist_ok=True)
-  91:
-  92:     timestamp = datetime.now(timezone.utc)
-  93:     timestamp_text = timestamp.strftime("%Y%m%dT%H%M%S%fZ")
-  94:     backup_id = f"{timestamp_text}-{uuid.uuid4().hex[:12]}"
-  95:     final_dir = root / f"backup-{backup_id}"
-  96:
-  97:     if final_dir.exists():
-  98:         raise FileExistsError(f"Backup destination already exists: {final_dir}")
-  99:
- 100:     staging_dir = Path(
- 101:         tempfile.mkdtemp(prefix=".jphabsbot-backup-", dir=str(root))
- 102:     )
- 103:
- 104:     try:
- 105:         database_records: list[dict[str, Any]] = []
- 106:
- 107:         with manager.maintenance_lock():
- 108:             for name in DatabaseName:
- 109:                 source_path = manager.database_path(name)
- 110:                 destination_path = staging_dir / name.value
- 111:
- 112:                 with manager.connection(name) as source:
- 113:                     destination = sqlite3.connect(
- 114:                         str(destination_path),
- 115:                         timeout=manager.timeout_seconds,
- 116:                     )
- 117:
- 118:                     try:
- 119:                         source.backup(
- 120:                             destination,
- 121:                             pages=256,
- 122:                             sleep=0.01,
- 123:                         )
- 124:                     finally:
- 125:                         destination.close()
- 126:
- 127:                 _validate_database(destination_path)
- 128:
- 129:                 database_records.append({
- 130:                     "database": name.name,
- 131:                     "file": name.value,
- 132:                     "size_bytes": destination_path.stat().st_size,
- 133:                     "sha256": _sha256_file(destination_path),
- 134:                 })
- 135:
- 136:         manifest = {
- 137:             "format_version": 1,
- 138:             "backup_id": backup_id,
- 139:             "created_at_utc": timestamp.isoformat(),
- 140:             "snapshot_method": "sqlite_online_backup",
- 141:             "coordination": (
- 142:                 "DatabaseManager process-wide locks; "
- 143:                 "external writers are not coordinated"
- 144:             ),
- 145:             "databases": database_records,
- 146:         }
- 147:
- 148:         manifest_path = staging_dir / MANIFEST_NAME
- 149:
- 150:         with manifest_path.open("w", encoding="utf-8", newline="\n") as file:
- 151:             json.dump(manifest, file, indent=2, sort_keys=True)
- 152:             file.write("\n")
- 153:             file.flush()
- 154:             os.fsync(file.fileno())
- 155:
- 156:         # Publish only after all three database snapshots and checks pass.
- 157:         os.replace(staging_dir, final_dir)
- 158:
- 159:         return final_dir
- 160:
- 161:     except BaseException:
- 162:         if staging_dir.exists():
- 163:             shutil.rmtree(staging_dir, ignore_errors=True)
- 164:         raise
- 165:
- 166:
- 167:
- 168: def _validate_backup_manifest(backup: Path) -> dict[str, Path]:
- 169:     """Validate the complete version-1 backup manifest and its database files."""
- 170:     manifest_path = backup / MANIFEST_NAME
- 171:
- 172:     if manifest_path.is_symlink() or not manifest_path.is_file():
- 173:         raise FileNotFoundError("Backup manifest is missing or unsafe.")
- 174:
- 175:     try:
- 176:         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
- 177:     except (OSError, UnicodeError, json.JSONDecodeError) as exc:
- 178:         raise ValueError("Backup manifest is unreadable or invalid.") from exc
- 179:
- 180:     required_manifest_keys = {
- 181:         "format_version", "backup_id", "created_at_utc",
- 182:         "snapshot_method", "coordination", "databases",
- 183:     }
- 184:
- 185:     if not isinstance(manifest, dict) or set(manifest) != required_manifest_keys:
- 186:         raise ValueError("Backup manifest has missing or unexpected fields.")
- 187:
- 188:     if type(manifest["format_version"]) is not int or manifest["format_version"] != 1:
- 189:         raise ValueError("Unsupported backup manifest format.")
- 190:
- 191:     backup_id = manifest["backup_id"]
- 192:     if (
- 193:         not isinstance(backup_id, str)
- 194:         or not backup_id
- 195:         or len(backup_id) > 128
- 196:         or any(not (c.isalnum() or c in "-_") for c in backup_id)
- 197:     ):
- 198:         raise ValueError("Invalid backup ID.")
- 199:
- 200:     created_at = manifest["created_at_utc"]
- 201:     if not isinstance(created_at, str):
- 202:         raise ValueError("Invalid backup creation timestamp.")
- 203:
- 204:     try:
- 205:         parsed_timestamp = datetime.fromisoformat(created_at)
- 206:     except ValueError as exc:
- 207:         raise ValueError("Invalid backup creation timestamp.") from exc
- 208:
- 209:     if parsed_timestamp.tzinfo is None or parsed_timestamp.utcoffset() is None:
- 210:         raise ValueError("Backup creation timestamp must include a timezone.")
- 211:
- 212:     if manifest["snapshot_method"] != "sqlite_online_backup":
- 213:         raise ValueError("Unsupported backup snapshot method.")
- 214:
- 215:     if not isinstance(manifest["coordination"], str) or not manifest["coordination"].strip():
- 216:         raise ValueError("Invalid backup coordination description.")
- 217:
- 218:     records = manifest["databases"]
- 219:     if not isinstance(records, list) or len(records) != len(DatabaseName):
- 220:         raise ValueError("Backup manifest must contain exactly three databases.")
- 221:
- 222:     expected = {name.name: name.value for name in DatabaseName}
- 223:     seen: set[str] = set()
- 224:     validated: dict[str, Path] = {}
- 225:
- 226:     required_record_keys = {"database", "file", "size_bytes", "sha256"}
- 227:
- 228:     for record in records:
- 229:         if not isinstance(record, dict) or set(record) != required_record_keys:
- 230:             raise ValueError("Invalid database record fields.")
- 231:
- 232:         database_name = record["database"]
- 233:         filename = record["file"]
- 234:
- 235:         if (
- 236:             not isinstance(filename, str)
- 237:             or not filename
- 238:             or Path(filename).name != filename
- 239:             or "/" in filename
- 240:             or "\\" in filename
- 241:         ):
- 242:             raise ValueError("Unsafe backup filename.")
- 243:
- 244:         if not isinstance(database_name, str) or database_name not in expected:
- 245:             raise ValueError("Unexpected database identity.")
- 246:
- 247:         if database_name in seen or filename != expected[database_name]:
- 248:             raise ValueError("Unexpected or duplicate database record.")
- 249:
- 250:         seen.add(database_name)
- 251:
- 252:         path = backup / filename
- 253:
- 254:         if path.is_symlink() or not path.is_file():
- 255:             raise FileNotFoundError(f"Backup database is missing or unsafe: {filename}")
- 256:
- 257:         size = record["size_bytes"]
- 258:         if type(size) is not int or size < 0:
- 259:             raise ValueError(f"Invalid size in backup manifest: {filename}")
- 260:
-... truncated; total lines: 356
+================== 4. MIGRATION FILE INVENTORY ==================
 
-====================== 4. MIGRATION DIRECTORY INVENTORY ======================
-src\jphabsbot\database\migrations\__init__.py | 0 bytes
+FILE: src\jphabsbot\database\migrations\__init__.py | 0 bytes
 
 --- src\jphabsbot\database\migrations\__init__.py ---
-src\jphabsbot\database\migrations\__pycache__\__init__.cpython-313.pyc | 158 bytes
-src\jphabsbot\database\migrations\__pycache__\runner.cpython-313.pyc | 6542 bytes
-src\jphabsbot\database\migrations\market\001_initial.sql | 4061 bytes
+
+FILE: src\jphabsbot\database\migrations\__pycache__\__init__.cpython-313.pyc | 158 bytes
+
+FILE: src\jphabsbot\database\migrations\__pycache__\runner.cpython-313.pyc | 6542 bytes
+
+FILE: src\jphabsbot\database\migrations\market\001_initial.sql | 4061 bytes
 
 --- src\jphabsbot\database\migrations\market\001_initial.sql ---
    1: CREATE TABLE symbols (
@@ -2498,7 +2108,8 @@ src\jphabsbot\database\migrations\market\001_initial.sql | 4061 bytes
  101:
  102: CREATE INDEX idx_market_sessions_symbol
  103: ON market_sessions(symbol, effective_from_ms);
-src\jphabsbot\database\migrations\market\002_market_tick_native_fields.sql | 451 bytes
+
+FILE: src\jphabsbot\database\migrations\market\002_market_tick_native_fields.sql | 451 bytes
 
 --- src\jphabsbot\database\migrations\market\002_market_tick_native_fields.sql ---
    1: ALTER TABLE market_ticks
@@ -2520,7 +2131,8 @@ src\jphabsbot\database\migrations\market\002_market_tick_native_fields.sql | 451
   17:
   18: ALTER TABLE market_ticks
   19: ADD COLUMN volume_real_raw TEXT;
-src\jphabsbot\database\migrations\practice\001_initial.sql | 11833 bytes
+
+FILE: src\jphabsbot\database\migrations\practice\001_initial.sql | 11833 bytes
 
 --- src\jphabsbot\database\migrations\practice\001_initial.sql ---
    1: CREATE TABLE virtual_accounts (
@@ -2683,28 +2295,9 @@ src\jphabsbot\database\migrations\practice\001_initial.sql | 11833 bytes
  158:     SELECT CASE
  159:         WHEN (
  160:             SELECT COALESCE(SUM(
- 161:                 CASE WHEN side = 'debit' THEN amount_minor ELSE 0 END
- 162:             ), 0)
- 163:             FROM journal_lines
- 164:             WHERE journal_entry_id = NEW.journal_entry_id
- 165:         ) != (
- 166:             SELECT COALESCE(SUM(
- 167:                 CASE WHEN side = 'credit' THEN amount_minor ELSE 0 END
- 168:             ), 0)
- 169:             FROM journal_lines
- 170:             WHERE journal_entry_id = NEW.journal_entry_id
- 171:         )
- 172:         THEN RAISE(ABORT, 'Journal debits and credits do not balance.')
- 173:     END;
- 174:
- 175:     SELECT CASE
- 176:         WHEN EXISTS (
- 177:             SELECT 1
- 178:             FROM journal_lines AS jl
- 179:             JOIN ledger_accounts AS la
- 180:                 ON la.ledger_account_id = jl.ledger_account_id
 ... truncated; total lines: 336
-src\jphabsbot\database\migrations\runner.py | 4943 bytes
+
+FILE: src\jphabsbot\database\migrations\runner.py | 4943 bytes
 
 --- src\jphabsbot\database\migrations\runner.py ---
    1: from __future__ import annotations
@@ -2867,26 +2460,9 @@ src\jphabsbot\database\migrations\runner.py | 4943 bytes
  158:                 "SELECT version, filename, checksum FROM schema_migrations"
  159:             ).fetchall()
  160:         }
- 161:
- 162:     if len(records) != len(files):
- 163:         return False
- 164:
- 165:     for path in files:
- 166:         version = path.name[:3]
- 167:         record = records.get(version)
- 168:
- 169:         if record is None or record["filename"] != path.name:
- 170:             return False
- 171:
- 172:         checksum = hashlib.sha256(
- 173:             path.read_bytes()
- 174:         ).hexdigest()
- 175:
- 176:         if record["checksum"] != checksum:
- 177:             return False
- 178:
- 179:     return True
-src\jphabsbot\database\migrations\system\001_initial.sql | 7234 bytes
+... truncated; total lines: 179
+
+FILE: src\jphabsbot\database\migrations\system\001_initial.sql | 7234 bytes
 
 --- src\jphabsbot\database\migrations\system\001_initial.sql ---
    1: CREATE TABLE agents (
@@ -3049,30 +2625,10 @@ src\jphabsbot\database\migrations\system\001_initial.sql | 7234 bytes
  158: CREATE TABLE system_settings (
  159:     setting_key TEXT PRIMARY KEY,
  160:     setting_value_json TEXT NOT NULL CHECK (json_valid(setting_value_json)),
- 161:     version INTEGER NOT NULL DEFAULT 1 CHECK (version > 0),
- 162:     updated_at_utc TEXT NOT NULL DEFAULT
- 163:         (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
- 164: );
- 165:
- 166: CREATE TABLE outbox_events (
- 167:     event_id TEXT PRIMARY KEY,
- 168:     destination TEXT NOT NULL,
- 169:     event_type TEXT NOT NULL,
- 170:     payload_json TEXT NOT NULL CHECK (json_valid(payload_json)),
- 171:     created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
- 172:     delivery_status TEXT NOT NULL DEFAULT 'pending'
- 173:         CHECK (delivery_status IN ('pending', 'delivered', 'dead_letter')),
- 174:     attempt_count INTEGER NOT NULL DEFAULT 0 CHECK (attempt_count >= 0),
- 175:     delivered_at_ms INTEGER
- 176: );
- 177:
- 178: CREATE INDEX idx_outbox_pending
- 179: ON outbox_events(delivery_status, created_at_ms);
- 180:
 ... truncated; total lines: 195
 
-====================== 5. DATABASE AND MODE REFERENCES IN SOURCE ======================
-Matching source lines: 677
+================== 5. DATABASE/MODE REFERENCES ==================
+Matching lines: 677
 src\jphabsbot\api\routes.py:17: "mode": settings.mode,
 src\jphabsbot\config.py:32: mode: str = "DEMO"
 src\jphabsbot\config.py:41: "JPHABSBOT_PRACTICE_MODE",
@@ -3523,9 +3079,9 @@ tests\unit\test_database_repositories.py:33: apply_migrations(instance, name)
 tests\unit\test_database_repositories.py:54: return AnalysisCycle(
 tests\unit\test_database_repositories.py:66: return TradeProposal(
 tests\unit\test_database_repositories.py:125: repository = AnalysisCycleRepository(manager)
-Additional matches omitted: 227
+Additional matching lines omitted: 227
 
-====================== 6. DATABASE-RELATED TEST INVENTORY ======================
+================== 6. DATABASE TEST FILES ==================
 tests\unit\test_database_backup.py
 tests\unit\test_database_concurrency.py
 tests\unit\test_database_foundation.py
@@ -3539,7 +3095,7 @@ tests\unit\test_database_restore.py
 tests\unit\test_repository_safety.py
 tests\unit\test_repository_transitions.py
 
-====================== 7. CONFIGURATION AND PROJECT FILES ======================
+================== 7. PROJECT CONFIGURATION ==================
 
 --- pyproject.toml ---
    1: [build-system]
@@ -3581,18 +3137,17 @@ tests\unit\test_repository_transitions.py
   37: copyright_holder = "James Patrick Bermoy"
   38: copyright_notice = "Copyright ? 2026 James Patrick Bermoy. All rights reserved."
 
-====================== 8. READ-ONLY PROTECTION CHECK ======================
-PASS: All discovered database files and existing sidecars have identical size and SHA256.
+================== 8. DATABASE PROTECTION CHECK ==================
+PASS: Database and sidecar sizes and SHA256 hashes are unchanged.
 
-====================== AUDIT COMPLETE ======================
-This script did not intentionally write, create, delete, or modify any files or databases.
-Review the protection check above before accepting the audit results.
+================== AUDIT COMPLETE ==================
+No intentional file or database writes were performed.
 PS C:\JphabsBot-ai>
 PS C:\JphabsBot-ai> if ($LASTEXITCODE -ne 0) {
->>     throw "Read-only audit process returned exit code $LASTEXITCODE"
+>>     throw "Audit failed with exit code $LASTEXITCODE"
 >> }
 PS C:\JphabsBot-ai>
-PS C:\JphabsBot-ai> Write-Output "`n========== END STAGE 3 READ-ONLY AUDIT =========="
+PS C:\JphabsBot-ai> Write-Output "`n========== END STAGE 3 AUDIT =========="
 
-========== END STAGE 3 READ-ONLY AUDIT ==========
+========== END STAGE 3 AUDIT ==========
 PS C:\JphabsBot-ai>
