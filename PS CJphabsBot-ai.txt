@@ -23,14 +23,13 @@ PS C:\JphabsBot-ai>
 PS C:\JphabsBot-ai> Write-Output "`n========== STAGE 3 SOURCE INSPECTION =========="
 
 ========== STAGE 3 SOURCE INSPECTION ==========
-PS C:\JphabsBot-ai> Write-Output "READ-ONLY — DO NOT MODIFY FILES"
-READ-ONLY — DO NOT MODIFY FILES
+PS C:\JphabsBot-ai> Write-Output "READ-ONLY — NO FILE OR DATABASE CHANGES"
+READ-ONLY — NO FILE OR DATABASE CHANGES
 PS C:\JphabsBot-ai>
 PS C:\JphabsBot-ai> foreach ($relativePath in $files) {
 >>     $fullPath = Join-Path (Get-Location) $relativePath
 >>
->>     Write-Output "`n"
->>     Write-Output "============================================================"
+>>     Write-Output "`n============================================================"
 >>     Write-Output "FILE: $relativePath"
 >>     Write-Output "============================================================"
 >>
@@ -40,7 +39,6 @@ PS C:\JphabsBot-ai> foreach ($relativePath in $files) {
 >>         Write-Output "FILE NOT FOUND"
 >>     }
 >> }
-
 
 ============================================================
 FILE: src\jphabsbot\database\connection.py
@@ -233,7 +231,6 @@ class DatabaseManager:
 
             return bool(result[0])
 
-
 ============================================================
 FILE: src\jphabsbot\database\migrations\runner.py
 ============================================================
@@ -416,7 +413,6 @@ def verify_migrations(
             return False
 
     return True
-
 
 ============================================================
 FILE: src\jphabsbot\database\backup.py
@@ -778,7 +774,6 @@ def restore_backup(
             shutil.rmtree(staging_dir, ignore_errors=True)
         raise
 
-
 ============================================================
 FILE: src\jphabsbot\database\recovery.py
 ============================================================
@@ -889,7 +884,6 @@ def inspect_staging_directories(
                 })
 
     return sorted(results, key=lambda item: item["path"].casefold())
-
 
 ============================================================
 FILE: src\jphabsbot\database\models.py
@@ -1215,7 +1209,6 @@ class AnalysisCycle(DatabaseModel):
         return self
 
 
-
 ============================================================
 FILE: src\jphabsbot\database\__init__.py
 ============================================================
@@ -1224,7 +1217,6 @@ from .backup import create_backup, restore_backup
 
 __all__ = ["DatabaseManager", "DatabaseName", "create_backup", "restore_backup", "inspect_staging_directories"]
 from .recovery import inspect_staging_directories
-
 
 ============================================================
 FILE: src\jphabsbot\database\repositories\__init__.py
@@ -1254,7 +1246,6 @@ __all__ = [
     "VirtualAccountRepository",
     "VirtualOrderRepository",
 ]
-
 
 ============================================================
 FILE: src\jphabsbot\database\repositories\core.py
@@ -2199,7 +2190,6 @@ class VirtualOrderRepository:
             (key,), VirtualOrder,
         )
 
-
 ============================================================
 FILE: src\jphabsbot\database\migrations\system\001_initial.sql
 ============================================================
@@ -2399,7 +2389,6 @@ CREATE TABLE inbox_events (
 CREATE INDEX idx_inbox_status
 ON inbox_events(processing_status, received_at_ms);
 
-
 ============================================================
 FILE: tests\unit\test_database_foundation.py
 ============================================================
@@ -2515,7 +2504,6 @@ def test_database_integrity_check(tmp_path):
 
     for name in DatabaseName:
         assert manager.integrity_check(name) == ["ok"]
-
 
 ============================================================
 FILE: tests\unit\test_database_migrations.py
@@ -2777,7 +2765,6 @@ def test_migration_databases_are_confined_to_test_directory(tmp_path):
         assert database_path.is_relative_to(test_root)
         assert database_path.is_file()
 
-
 ============================================================
 FILE: tests\unit\test_database_backup.py
 ============================================================
@@ -2923,7 +2910,6 @@ def test_backup_does_not_change_live_database_records(tmp_path):
         ).fetchone()[0]
 
     assert value == "preserve-me"
-
 
 ============================================================
 FILE: tests\unit\test_database_restore.py
@@ -3246,7 +3232,6 @@ def test_restore_rejects_extra_record_fields(tmp_path):
     with pytest.raises(ValueError, match="record fields"):
         restore_backup(manager, backup, tmp_path / "restored")
 
-
 ============================================================
 FILE: tests\unit\test_database_recovery.py
 ============================================================
@@ -3406,7 +3391,6 @@ def test_inspection_reports_interrupted_restore_without_modifying_it(tmp_path):
     assert partial_database.read_bytes() == before
     assert interrupted.is_dir()
     assert not (interrupted / "manifest.json").exists()
-
 
 ============================================================
 FILE: tests\unit\test_database_repositories.py
