@@ -1,0 +1,2814 @@
+JPHABSBOT STAGE 3B COMPATIBILITY SOURCE
+DATE: 2026-12-23T19:53:26.8847261+03:00
+PROJECT: C:\JphabsBot-ai
+
+========== src\jphabsbot\database\models.py ==========
+import json
+from decimal import Decimal, InvalidOperation
+from datetime import datetime, timedelta
+from typing import Any, Literal
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+
+def _validate_json_text(value: str) -> str:
+    try:
+        json.loads(value)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("Must contain valid JSON text") from exc
+    return value
+
+
+class DatabaseModel(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        strict=True,
+        frozen=True,
+    )
+
+
+class Symbol(DatabaseModel):
+    symbol: str = Field(min_length=1)
+    broker: str = Field(min_length=1)
+    base_currency: str | None = None
+    quote_currency: str | None = None
+    digits: int = Field(ge=0, le=12)
+    price_scale: int = Field(gt=0)
+    point_scaled: int = Field(gt=0)
+    contract_size_scaled: int = Field(gt=0)
+    volume_min_units: int = Field(gt=0)
+    volume_step_units: int = Field(gt=0)
+    volume_max_units: int = Field(gt=0)
+    enabled: Literal[0, 1] = 1
+    updated_at_ms: int = Field(ge=0)
+
+    @model_validator(mode="after")
+    def validate_volume_range(self):
+        if self.volume_max_units < self.volume_min_units:
+            raise ValueError("Maximum volume cannot be below minimum volume")
+        return self
+
+
+class MarketTick(DatabaseModel):
+    tick_id: int | None = None
+    symbol: str = Field(min_length=1)
+    timestamp_ms: int = Field(ge=0)
+    received_at_ms: int = Field(ge=0)
+    bid_scaled: int = Field(gt=0)
+    ask_scaled: int = Field(gt=0)
+    last_scaled: int | None = None
+    volume_scaled: int | None = Field(default=None, ge=0)
+    flags: int = Field(default=0, ge=0)
+    source_event_id: str | None = None
+
+    # Original MT5 values are stored separately from calculation fields.
+    source_time_s: int | None = Field(default=None, gt=0)
+    bid_raw: str | None = None
+    ask_raw: str | None = None
+    last_raw: str | None = None
+    volume_units: int | None = Field(default=None, ge=0)
+    volume_real_raw: str | None = None
+
+    @field_validator("bid_raw", "ask_raw")
+    @classmethod
+    def validate_raw_prices(cls, value):
+        if value is None:
+            return value
+
+        if type(value) is not str or not value or value.strip() != value:
+            raise ValueError("Raw price must be a non-empty decimal string")
+
+        try:
+            parsed = Decimal(value)
+        except (InvalidOperation, ValueError):
+            raise ValueError("Raw price must be a valid decimal") from None
+
+        if not parsed.is_finite() or parsed <= 0:
+            raise ValueError("Raw price must be finite and positive")
+
+        return value
+
+    @field_validator("last_raw", "volume_real_raw")
+    @classmethod
+    def validate_raw_nonnegative_values(cls, value):
+        if value is None:
+            return value
+
+        if type(value) is not str or not value or value.strip() != value:
+            raise ValueError("Raw value must be a non-empty decimal string")
+
+        try:
+            parsed = Decimal(value)
+        except (InvalidOperation, ValueError):
+            raise ValueError("Raw value must be a valid decimal") from None
+
+        if not parsed.is_finite() or parsed < 0:
+            raise ValueError("Raw value must be finite and nonnegative")
+
+        return value
+
+    @model_validator(mode="after")
+    def validate_prices(self):
+        if self.ask_scaled < self.bid_scaled:
+            raise ValueError("Ask price cannot be below bid price")
+
+        if self.bid_raw is not None and self.ask_raw is not None:
+            if Decimal(self.ask_raw) < Decimal(self.bid_raw):
+                raise ValueError("Raw ask price cannot be below raw bid price")
+
+        return self
+
+
+class MarketCandle(DatabaseModel):
+    candle_id: int | None = None
+    symbol: str = Field(min_length=1)
+    timeframe: str = Field(min_length=1)
+    open_time_ms: int = Field(ge=0)
+    close_time_ms: int = Field(gt=0)
+    open_scaled: int = Field(gt=0)
+    high_scaled: int = Field(gt=0)
+    low_scaled: int = Field(gt=0)
+    close_scaled: int = Field(gt=0)
+    tick_volume: int = Field(default=0, ge=0)
+    spread_points: int | None = Field(default=None, ge=0)
+    real_volume: int | None = Field(default=None, ge=0)
+    source: str = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def validate_candle(self):
+        if self.close_time_ms <= self.open_time_ms:
+            raise ValueError("Candle close time must follow open time")
+
+        if self.high_scaled < max(self.open_scaled, self.close_scaled):
+            raise ValueError("Candle high is below open or close")
+
+        if self.low_scaled > min(self.open_scaled, self.close_scaled):
+            raise ValueError("Candle low is above open or close")
+
+        if self.high_scaled < self.low_scaled:
+            raise ValueError("Candle high cannot be below candle low")
+
+        return self
+
+
+class MarketSnapshot(DatabaseModel):
+    snapshot_id: str = Field(min_length=1)
+    captured_at_ms: int = Field(ge=0)
+    process_boot_id: str = Field(min_length=1)
+    source: str = Field(min_length=1)
+    quality_status: Literal["valid", "degraded", "rejected"]
+    snapshot_data_json: str
+    created_at_utc: str | None = None
+
+    _validate_snapshot_data = field_validator("snapshot_data_json")(
+        _validate_json_text
+    )
+
+    @field_validator("created_at_utc")
+    @classmethod
+    def validate_created_at_utc(cls, value: str | None) -> str | None:
+        if value is None:
+            return value
+
+        try:
+            parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        except (TypeError, ValueError) as exc:
+            raise ValueError("created_at_utc must be a valid ISO 8601 timestamp.") from exc
+
+        if parsed.tzinfo is None or parsed.utcoffset() != timedelta(0):
+            raise ValueError("created_at_utc must include a UTC timezone.")
+
+        return value
+
+
+class DataQualityLog(DatabaseModel):
+    quality_log_id: int | None = None
+    symbol: str | None = None
+    detected_at_ms: int = Field(ge=0)
+    issue_type: str = Field(min_length=1)
+    severity: Literal["info", "warning", "critical"]
+    details_json: str
+    resolved_at_ms: int | None = Field(default=None, ge=0)
+
+    _validate_details = field_validator("details_json")(
+        _validate_json_text
+    )
+
+    @model_validator(mode="after")
+    def validate_resolution_time(self):
+        if (
+            self.resolved_at_ms is not None
+            and self.resolved_at_ms < self.detected_at_ms
+        ):
+            raise ValueError(
+                "Resolution time cannot precede detection time."
+            )
+        return self
+
+
+class VirtualAccount(DatabaseModel):
+    account_id: str = Field(min_length=1)
+    account_name: str = Field(min_length=1)
+    currency: str = Field(min_length=3, max_length=3)
+    starting_balance_minor: int = Field(ge=0)
+    account_status: Literal["active", "paused", "closed"] = "active"
+    created_at_utc: str | None = None
+
+
+class VirtualOrder(DatabaseModel):
+    order_id: str = Field(min_length=1)
+    account_id: str = Field(min_length=1)
+    proposal_id: str | None = None
+    symbol: str = Field(min_length=1)
+    side: Literal["buy", "sell"]
+    order_type: Literal["market", "limit", "stop"]
+    volume_units: int = Field(gt=0)
+    requested_price_scaled: int | None = None
+    stop_loss_scaled: int | None = None
+    take_profit_scaled: int | None = None
+    order_status: Literal[
+        "pending",
+        "partially_filled",
+        "filled",
+        "cancelled",
+        "rejected",
+        "expired",
+    ]
+    created_at_ms: int = Field(ge=0)
+    updated_at_ms: int = Field(ge=0)
+    idempotency_key: str = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def validate_timestamps(self):
+        if self.updated_at_ms < self.created_at_ms:
+            raise ValueError("Order update time cannot precede creation time")
+        return self
+
+
+class TradeProposal(DatabaseModel):
+    proposal_id: str = Field(min_length=1)
+    cycle_id: str = Field(min_length=1)
+    proposal_version: int = Field(gt=0)
+    symbol: str = Field(min_length=1)
+    direction: Literal["buy", "sell", "no_trade"]
+    entry_price_scaled: int | None = None
+    stop_loss_scaled: int | None = None
+    take_profit_scaled: int | None = None
+    volume_units: int | None = None
+    market_snapshot_id: str = Field(min_length=1)
+    account_state_version: int = Field(ge=0)
+    risk_config_version: int = Field(ge=0)
+    expires_at_ms: int = Field(ge=0)
+    rationale_json: str
+    created_at_ms: int = Field(ge=0)
+
+    _validate_rationale = field_validator("rationale_json")(
+        _validate_json_text
+    )
+
+
+class RiskDecision(DatabaseModel):
+    risk_decision_id: str = Field(min_length=1)
+    proposal_id: str = Field(min_length=1)
+    proposal_version: int = Field(gt=0)
+    market_snapshot_id: str = Field(min_length=1)
+    account_state_version: int = Field(ge=0)
+    risk_config_version: int = Field(ge=0)
+    decision: Literal["approved", "rejected", "expired"]
+    reason_json: str
+    decided_at_ms: int = Field(ge=0)
+    expires_at_ms: int = Field(ge=0)
+    deterministic_engine_version: str = Field(min_length=1)
+
+    _validate_reason = field_validator("reason_json")(
+        _validate_json_text
+    )
+
+    @model_validator(mode="after")
+    def validate_expiry(self):
+        if self.expires_at_ms < self.decided_at_ms:
+            raise ValueError("Expiry cannot precede decision time")
+        return self
+
+
+class AnalysisCycle(DatabaseModel):
+    cycle_id: str = Field(min_length=1)
+    process_boot_id: str = Field(min_length=1)
+    started_at_ms: int = Field(ge=0)
+    finished_at_ms: int | None = Field(default=None, ge=0)
+    cycle_status: Literal[
+        "running", "completed", "rejected", "failed", "timed_out"
+    ]
+    market_snapshot_id: str = Field(min_length=1)
+    account_state_version: int = Field(ge=0)
+    risk_config_version: int = Field(ge=0)
+
+    @model_validator(mode="after")
+    def validate_cycle_timestamps(self):
+        if self.cycle_status == "running":
+            if self.finished_at_ms is not None:
+                raise ValueError(
+                    "Running cycles must not have a finish timestamp"
+                )
+        else:
+            if self.finished_at_ms is None:
+                raise ValueError(
+                    "Terminal cycles must have a finish timestamp"
+                )
+
+            if self.finished_at_ms < self.started_at_ms:
+                raise ValueError(
+                    "Cycle finish timestamp cannot precede start timestamp"
+                )
+
+        return self
+
+
+========== src\jphabsbot\database\repositories\core.py ==========
+from __future__ import annotations
+
+import sqlite3
+from typing import TypeVar
+
+from pydantic import BaseModel
+
+from ..connection import DatabaseManager, DatabaseName
+from ..models import (
+    AnalysisCycle,
+    DataQualityLog,
+    MarketCandle,
+    MarketSnapshot,
+    MarketTick,
+    RiskDecision,
+    Symbol,
+    TradeProposal,
+    VirtualAccount,
+    VirtualOrder,
+)
+
+ModelT = TypeVar("ModelT", bound=BaseModel)
+
+
+def _fetch_one(
+    manager: DatabaseManager,
+    database: DatabaseName,
+    sql: str,
+    parameters: tuple,
+    model_type: type[ModelT],
+) -> ModelT | None:
+    with manager.connection(database) as connection:
+        row = connection.execute(sql, parameters).fetchone()
+
+    if row is None:
+        return None
+
+    return model_type.model_validate(dict(row))
+
+
+def _insert_and_fetch(
+    manager: DatabaseManager,
+    database: DatabaseName,
+    insert_sql: str,
+    insert_parameters: tuple,
+    select_sql: str,
+    select_parameters: tuple,
+    model_type: type[ModelT],
+) -> ModelT:
+    with manager.transaction(database) as connection:
+        connection.execute(insert_sql, insert_parameters)
+        row = connection.execute(select_sql, select_parameters).fetchone()
+
+        if row is None:
+            raise RuntimeError("Inserted record could not be retrieved.")
+
+        return model_type.model_validate(dict(row))
+
+
+def _transition_and_fetch(
+    manager: DatabaseManager,
+    database: DatabaseName,
+    table: str,
+    key_column: str,
+    key_value: str,
+    status_column: str,
+    expected_status: str,
+    new_status: str,
+    allowed_transitions: dict[str, set[str]],
+    model_type: type[ModelT],
+    extra_updates: dict[str, object] | None = None,
+) -> ModelT:
+    allowed_targets = allowed_transitions.get(expected_status, set())
+
+    if new_status not in allowed_targets:
+        raise ValueError(
+            f"Invalid {table} transition: "
+            f"{expected_status!r} -> {new_status!r}"
+        )
+
+    updates = {status_column: new_status}
+    if extra_updates:
+        updates.update(extra_updates)
+
+    assignments = ", ".join(f"{column} = ?" for column in updates)
+    values = tuple(updates.values())
+
+    with manager.transaction(database) as connection:
+        row = connection.execute(
+            f"SELECT * FROM {table} WHERE {key_column} = ?",
+            (key_value,),
+        ).fetchone()
+
+        if row is None:
+            raise LookupError(f"{table} record not found: {key_value}")
+
+        if row[status_column] != expected_status:
+            raise ValueError(
+                f"Stale state for {table} record {key_value!r}: "
+                f"expected {expected_status!r}, "
+                f"found {row[status_column]!r}"
+            )
+
+        cursor = connection.execute(
+            f"UPDATE {table} SET {assignments} "
+            f"WHERE {key_column} = ? AND {status_column} = ?",
+            values + (key_value, expected_status),
+        )
+
+        if cursor.rowcount != 1:
+            raise RuntimeError(
+                f"State transition did not update exactly one {table} record."
+            )
+
+        updated = connection.execute(
+            f"SELECT * FROM {table} WHERE {key_column} = ?",
+            (key_value,),
+        ).fetchone()
+
+        if updated is None:
+            raise RuntimeError("Updated record could not be retrieved.")
+
+        return model_type.model_validate(dict(updated))
+
+
+class SymbolRepository:
+    def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+    def create(self, item: Symbol) -> Symbol:
+        return _insert_and_fetch(
+            self.manager,
+            DatabaseName.MARKET,
+            """
+            INSERT INTO symbols (
+                symbol, broker, base_currency, quote_currency,
+                digits, price_scale, point_scaled, contract_size_scaled,
+                volume_min_units, volume_step_units, volume_max_units,
+                enabled, updated_at_ms
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                item.symbol, item.broker, item.base_currency,
+                item.quote_currency, item.digits, item.price_scale,
+                item.point_scaled, item.contract_size_scaled,
+                item.volume_min_units, item.volume_step_units,
+                item.volume_max_units, item.enabled, item.updated_at_ms,
+            ),
+            "SELECT * FROM symbols WHERE symbol = ?",
+            (item.symbol,),
+            Symbol,
+        )
+
+    def get(self, symbol: str) -> Symbol | None:
+        return _fetch_one(
+            self.manager, DatabaseName.MARKET,
+            "SELECT * FROM symbols WHERE symbol = ?",
+            (symbol,), Symbol,
+        )
+
+    def register(self, item: Symbol) -> Symbol:
+        """
+        Insert a symbol if absent, or return the existing record when its
+        broker metadata matches exactly.
+
+        Existing metadata is never overwritten. The comparison and insert
+        happen inside one serialized write transaction.
+        """
+        metadata_fields = (
+            "symbol",
+            "broker",
+            "base_currency",
+            "quote_currency",
+            "digits",
+            "price_scale",
+            "point_scaled",
+            "contract_size_scaled",
+            "volume_min_units",
+            "volume_step_units",
+            "volume_max_units",
+        )
+
+        with self.manager.transaction(DatabaseName.MARKET) as connection:
+            row = connection.execute(
+                "SELECT * FROM symbols WHERE symbol = ?",
+                (item.symbol,),
+            ).fetchone()
+
+            if row is not None:
+                existing = Symbol.model_validate(dict(row))
+
+                for field in metadata_fields:
+                    if getattr(existing, field) != getattr(item, field):
+                        raise ValueError(
+                            f"Symbol metadata conflicts with the existing "
+                            f"record for {item.symbol}: {field} differs."
+                        )
+
+                return existing
+
+            connection.execute(
+                """
+                INSERT INTO symbols (
+                    symbol, broker, base_currency, quote_currency,
+                    digits, price_scale, point_scaled, contract_size_scaled,
+                    volume_min_units, volume_step_units, volume_max_units,
+                    enabled, updated_at_ms
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    item.symbol,
+                    item.broker,
+                    item.base_currency,
+                    item.quote_currency,
+                    item.digits,
+                    item.price_scale,
+                    item.point_scaled,
+                    item.contract_size_scaled,
+                    item.volume_min_units,
+                    item.volume_step_units,
+                    item.volume_max_units,
+                    item.enabled,
+                    item.updated_at_ms,
+                ),
+            )
+
+            row = connection.execute(
+                "SELECT * FROM symbols WHERE symbol = ?",
+                (item.symbol,),
+            ).fetchone()
+
+            if row is None:
+                raise RuntimeError(
+                    "Registered symbol could not be retrieved."
+                )
+
+            return Symbol.model_validate(dict(row))
+
+
+class MarketTickRepository:
+    def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+    def create(self, item: MarketTick) -> MarketTick:
+        if item.tick_id is not None:
+            raise ValueError("tick_id is database-generated; leave it unset.")
+
+        return _insert_and_fetch(
+            self.manager,
+            DatabaseName.MARKET,
+            """
+            INSERT INTO market_ticks (
+                symbol, timestamp_ms, received_at_ms,
+                bid_scaled, ask_scaled, last_scaled,
+                volume_scaled, flags, source_event_id,
+                source_time_s, bid_raw, ask_raw, last_raw,
+                volume_units, volume_real_raw
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                item.symbol, item.timestamp_ms, item.received_at_ms,
+                item.bid_scaled, item.ask_scaled, item.last_scaled,
+                item.volume_scaled, item.flags, item.source_event_id,
+                item.source_time_s, item.bid_raw, item.ask_raw,
+                item.last_raw, item.volume_units, item.volume_real_raw,
+            ),
+            "SELECT * FROM market_ticks WHERE tick_id = last_insert_rowid()",
+            (),
+            MarketTick,
+        )
+
+    def create_many(self, items: list[MarketTick]) -> list[MarketTick]:
+        """Validate and persist a batch of ticks in one atomic transaction."""
+        if not items:
+            return []
+
+        validated_items: list[MarketTick] = []
+        seen_event_ids: set[str] = set()
+
+        # Validate the entire batch before opening a write transaction.
+        for index, item in enumerate(items):
+            if not isinstance(item, MarketTick):
+                raise TypeError(
+                    f"Batch item at index {index} must be a MarketTick."
+                )
+
+            validated = MarketTick.model_validate(item.model_dump())
+
+            if validated.tick_id is not None:
+                raise ValueError(
+                    f"Batch item at index {index} has a database-generated "
+                    "tick_id. Leave it unset."
+                )
+
+            event_id = validated.source_event_id
+            if event_id is not None:
+                if event_id in seen_event_ids:
+                    raise ValueError(
+                        f"Duplicate source_event_id in batch: {event_id!r}"
+                    )
+                seen_event_ids.add(event_id)
+
+            validated_items.append(validated)
+
+        insert_sql = """
+            INSERT INTO market_ticks (
+                symbol, timestamp_ms, received_at_ms,
+                bid_scaled, ask_scaled, last_scaled,
+                volume_scaled, flags, source_event_id,
+                source_time_s, bid_raw, ask_raw, last_raw,
+                volume_units, volume_real_raw
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """
+
+        inserted: list[MarketTick] = []
+
+        # One transaction covers every insert and retrieval.
+        with self.manager.transaction(DatabaseName.MARKET) as connection:
+            for item in validated_items:
+                cursor = connection.execute(
+                    insert_sql,
+                    (
+                        item.symbol, item.timestamp_ms, item.received_at_ms,
+                        item.bid_scaled, item.ask_scaled, item.last_scaled,
+                        item.volume_scaled, item.flags, item.source_event_id,
+                        item.source_time_s, item.bid_raw, item.ask_raw,
+                        item.last_raw, item.volume_units,
+                        item.volume_real_raw,
+                    ),
+                )
+
+                row = connection.execute(
+                    "SELECT * FROM market_ticks WHERE tick_id = ?",
+                    (cursor.lastrowid,),
+                ).fetchone()
+
+                if row is None:
+                    raise RuntimeError(
+                        "Inserted batch record could not be retrieved."
+                    )
+
+                inserted.append(MarketTick.model_validate(dict(row)))
+
+        return inserted
+
+    def get(self, tick_id: int) -> MarketTick | None:
+        return _fetch_one(
+            self.manager, DatabaseName.MARKET,
+            "SELECT * FROM market_ticks WHERE tick_id = ?",
+            (tick_id,), MarketTick,
+        )
+
+
+    def get_latest_for_symbol(self, symbol: str) -> MarketTick | None:
+        if type(symbol) is not str or not symbol:
+            raise ValueError("A non-empty symbol is required.")
+
+        return _fetch_one(
+            self.manager,
+            DatabaseName.MARKET,
+            """
+            SELECT * FROM market_ticks
+            WHERE symbol = ?
+            ORDER BY received_at_ms DESC, tick_id DESC
+            LIMIT 1
+            """,
+            (symbol,),
+            MarketTick,
+        )
+
+
+class MarketCandleRepository:
+    def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+    def create(self, item: MarketCandle) -> MarketCandle:
+        if item.candle_id is not None:
+            raise ValueError(
+                "candle_id is database-generated; leave it unset."
+            )
+
+        return _insert_and_fetch(
+            self.manager,
+            DatabaseName.MARKET,
+            """
+            INSERT INTO market_candles (
+                symbol, timeframe, open_time_ms, close_time_ms,
+                open_scaled, high_scaled, low_scaled, close_scaled,
+                tick_volume, spread_points, real_volume, source
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                item.symbol,
+                item.timeframe,
+                item.open_time_ms,
+                item.close_time_ms,
+                item.open_scaled,
+                item.high_scaled,
+                item.low_scaled,
+                item.close_scaled,
+                item.tick_volume,
+                item.spread_points,
+                item.real_volume,
+                item.source,
+            ),
+            """
+            SELECT * FROM market_candles
+            WHERE symbol = ? AND timeframe = ? AND open_time_ms = ?
+            """,
+            (item.symbol, item.timeframe, item.open_time_ms),
+            MarketCandle,
+        )
+
+    def get(self, candle_id: int) -> MarketCandle | None:
+        return _fetch_one(
+            self.manager,
+            DatabaseName.MARKET,
+            "SELECT * FROM market_candles WHERE candle_id = ?",
+            (candle_id,),
+            MarketCandle,
+        )
+
+    def get_by_key(
+        self,
+        symbol: str,
+        timeframe: str,
+        open_time_ms: int,
+    ) -> MarketCandle | None:
+        return _fetch_one(
+            self.manager,
+            DatabaseName.MARKET,
+            """
+            SELECT * FROM market_candles
+            WHERE symbol = ? AND timeframe = ? AND open_time_ms = ?
+            """,
+            (symbol, timeframe, open_time_ms),
+            MarketCandle,
+        )
+
+
+class MarketSnapshotRepository:
+    def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+    def create(self, item: MarketSnapshot) -> MarketSnapshot:
+        columns = (
+            "snapshot_id, captured_at_ms, process_boot_id, "
+            "source, quality_status, snapshot_data_json"
+        )
+
+        parameters = (
+            item.snapshot_id,
+            item.captured_at_ms,
+            item.process_boot_id,
+            item.source,
+            item.quality_status,
+            item.snapshot_data_json,
+        )
+
+        if item.created_at_utc is not None:
+            columns += ", created_at_utc"
+            parameters += (item.created_at_utc,)
+
+        placeholders = ", ".join("?" for _ in parameters)
+
+        return _insert_and_fetch(
+            self.manager,
+            DatabaseName.MARKET,
+            f"INSERT INTO market_snapshots ({columns}) "
+            f"VALUES ({placeholders})",
+            parameters,
+            "SELECT * FROM market_snapshots WHERE snapshot_id = ?",
+            (item.snapshot_id,),
+            MarketSnapshot,
+        )
+
+    def get(self, snapshot_id: str) -> MarketSnapshot | None:
+        return _fetch_one(
+            self.manager,
+            DatabaseName.MARKET,
+            "SELECT * FROM market_snapshots WHERE snapshot_id = ?",
+            (snapshot_id,),
+            MarketSnapshot,
+        )
+
+
+class DataQualityLogRepository:
+    """Transactional access to market data quality events."""
+
+    def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+    def create_if_unresolved(
+        self,
+        item: DataQualityLog,
+    ) -> DataQualityLog:
+        if not isinstance(item, DataQualityLog):
+            raise TypeError("item must be a DataQualityLog.")
+
+        item = DataQualityLog.model_validate(item.model_dump())
+
+        if item.quality_log_id is not None:
+            raise ValueError("quality_log_id is database-generated.")
+
+        if item.resolved_at_ms is not None:
+            raise ValueError("New unresolved events cannot be pre-resolved.")
+
+        with self.manager.transaction(DatabaseName.MARKET) as connection:
+            existing = connection.execute(
+                """
+                SELECT * FROM data_quality_logs
+                WHERE symbol IS ?
+                  AND issue_type = ?
+                  AND resolved_at_ms IS NULL
+                ORDER BY detected_at_ms DESC, quality_log_id DESC
+                LIMIT 1
+                """,
+                (item.symbol, item.issue_type),
+            ).fetchone()
+
+            if existing is not None:
+                return DataQualityLog.model_validate(dict(existing))
+
+            cursor = connection.execute(
+                """
+                INSERT INTO data_quality_logs (
+                    symbol, detected_at_ms, issue_type,
+                    severity, details_json, resolved_at_ms
+                ) VALUES (?, ?, ?, ?, ?, NULL)
+                """,
+                (
+                    item.symbol,
+                    item.detected_at_ms,
+                    item.issue_type,
+                    item.severity,
+                    item.details_json,
+                ),
+            )
+
+            row = connection.execute(
+                """
+                SELECT * FROM data_quality_logs
+                WHERE quality_log_id = ?
+                """,
+                (cursor.lastrowid,),
+            ).fetchone()
+
+            if row is None:
+                raise RuntimeError("Inserted quality event could not be retrieved.")
+
+            return DataQualityLog.model_validate(dict(row))
+
+    def get(self, quality_log_id: int) -> DataQualityLog | None:
+        if type(quality_log_id) is not int or quality_log_id <= 0:
+            raise ValueError("quality_log_id must be a positive integer.")
+
+        return _fetch_one(
+            self.manager,
+            DatabaseName.MARKET,
+            """
+            SELECT * FROM data_quality_logs
+            WHERE quality_log_id = ?
+            """,
+            (quality_log_id,),
+            DataQualityLog,
+        )
+
+    def get_unresolved(
+        self,
+        symbol: str | None,
+        issue_type: str,
+    ) -> DataQualityLog | None:
+        if type(issue_type) is not str or not issue_type:
+            raise ValueError("issue_type must be a non-empty string.")
+
+        return _fetch_one(
+            self.manager,
+            DatabaseName.MARKET,
+            """
+            SELECT * FROM data_quality_logs
+            WHERE symbol IS ?
+              AND issue_type = ?
+              AND resolved_at_ms IS NULL
+            ORDER BY detected_at_ms DESC, quality_log_id DESC
+            LIMIT 1
+            """,
+            (symbol, issue_type),
+            DataQualityLog,
+        )
+
+    def list_unresolved(
+        self,
+        symbol: str | None = None,
+    ) -> list[DataQualityLog]:
+        with self.manager.connection(DatabaseName.MARKET) as connection:
+            if symbol is None:
+                rows = connection.execute(
+                    """
+                    SELECT * FROM data_quality_logs
+                    WHERE resolved_at_ms IS NULL
+                    ORDER BY detected_at_ms, quality_log_id
+                    """
+                ).fetchall()
+            else:
+                rows = connection.execute(
+                    """
+                    SELECT * FROM data_quality_logs
+                    WHERE symbol = ?
+                      AND resolved_at_ms IS NULL
+                    ORDER BY detected_at_ms, quality_log_id
+                    """,
+                    (symbol,),
+                ).fetchall()
+
+        return [
+            DataQualityLog.model_validate(dict(row))
+            for row in rows
+        ]
+
+    def resolve_unresolved(
+        self,
+        symbol: str | None,
+        issue_type: str,
+        resolved_at_ms: int,
+    ) -> int:
+        if type(resolved_at_ms) is not int or resolved_at_ms < 0:
+            raise ValueError("resolved_at_ms must be a non-negative integer.")
+
+        if type(issue_type) is not str or not issue_type:
+            raise ValueError("issue_type must be a non-empty string.")
+
+        with self.manager.transaction(DatabaseName.MARKET) as connection:
+            invalid = connection.execute(
+                """
+                SELECT 1 FROM data_quality_logs
+                WHERE symbol IS ?
+                  AND issue_type = ?
+                  AND resolved_at_ms IS NULL
+                  AND detected_at_ms > ?
+                LIMIT 1
+                """,
+                (symbol, issue_type, resolved_at_ms),
+            ).fetchone()
+
+            if invalid is not None:
+                raise ValueError(
+                    "Resolution time cannot precede detection time."
+                )
+
+            cursor = connection.execute(
+                """
+                UPDATE data_quality_logs
+                SET resolved_at_ms = ?
+                WHERE symbol IS ?
+                  AND issue_type = ?
+                  AND resolved_at_ms IS NULL
+                """,
+                (resolved_at_ms, symbol, issue_type),
+            )
+            return cursor.rowcount
+
+
+class AnalysisCycleRepository:
+    def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+    def create(self, item: AnalysisCycle) -> AnalysisCycle:
+        return _insert_and_fetch(
+            self.manager,
+            DatabaseName.SYSTEM,
+            """
+            INSERT INTO analysis_cycles (
+                cycle_id, process_boot_id, started_at_ms,
+                finished_at_ms, cycle_status, market_snapshot_id,
+                account_state_version, risk_config_version
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                item.cycle_id, item.process_boot_id, item.started_at_ms,
+                item.finished_at_ms, item.cycle_status,
+                item.market_snapshot_id, item.account_state_version,
+                item.risk_config_version,
+            ),
+            "SELECT * FROM analysis_cycles WHERE cycle_id = ?",
+            (item.cycle_id,),
+            AnalysisCycle,
+        )
+
+    def transition_status(
+        self,
+        cycle_id: str,
+        expected_status: str,
+        new_status: str,
+        finished_at_ms: int,
+    ) -> AnalysisCycle:
+        if type(finished_at_ms) is not int or finished_at_ms < 0:
+            raise ValueError("finished_at_ms must be a non-negative integer.")
+
+        current = self.get(cycle_id)
+        if current is None:
+            raise LookupError(f"Analysis cycle not found: {cycle_id}")
+
+        if finished_at_ms < current.started_at_ms:
+            raise ValueError("Cycle finish time cannot precede its start time.")
+
+        return _transition_and_fetch(
+            self.manager,
+            DatabaseName.SYSTEM,
+            "analysis_cycles",
+            "cycle_id",
+            cycle_id,
+            "cycle_status",
+            expected_status,
+            new_status,
+            {"running": {"completed", "rejected", "failed", "timed_out"}},
+            AnalysisCycle,
+            {"finished_at_ms": finished_at_ms},
+        )
+
+    def get(self, cycle_id: str) -> AnalysisCycle | None:
+        return _fetch_one(
+            self.manager, DatabaseName.SYSTEM,
+            "SELECT * FROM analysis_cycles WHERE cycle_id = ?",
+            (cycle_id,), AnalysisCycle,
+        )
+
+
+class TradeProposalRepository:
+    def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+    def create(self, item: TradeProposal) -> TradeProposal:
+        return _insert_and_fetch(
+            self.manager,
+            DatabaseName.SYSTEM,
+            """
+            INSERT INTO trade_proposals (
+                proposal_id, cycle_id, proposal_version, symbol,
+                direction, entry_price_scaled, stop_loss_scaled,
+                take_profit_scaled, volume_units, market_snapshot_id,
+                account_state_version, risk_config_version,
+                expires_at_ms, rationale_json, created_at_ms
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                item.proposal_id, item.cycle_id, item.proposal_version,
+                item.symbol, item.direction, item.entry_price_scaled,
+                item.stop_loss_scaled, item.take_profit_scaled,
+                item.volume_units, item.market_snapshot_id,
+                item.account_state_version, item.risk_config_version,
+                item.expires_at_ms, item.rationale_json, item.created_at_ms,
+            ),
+            "SELECT * FROM trade_proposals WHERE proposal_id = ?",
+            (item.proposal_id,),
+            TradeProposal,
+        )
+
+    def get(self, proposal_id: str) -> TradeProposal | None:
+        return _fetch_one(
+            self.manager, DatabaseName.SYSTEM,
+            "SELECT * FROM trade_proposals WHERE proposal_id = ?",
+            (proposal_id,), TradeProposal,
+        )
+
+
+class RiskDecisionRepository:
+    def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+    def create(self, item: RiskDecision) -> RiskDecision:
+        return _insert_and_fetch(
+            self.manager,
+            DatabaseName.SYSTEM,
+            """
+            INSERT INTO risk_decisions (
+                risk_decision_id, proposal_id, proposal_version,
+                market_snapshot_id, account_state_version,
+                risk_config_version, decision, reason_json,
+                decided_at_ms, expires_at_ms, deterministic_engine_version
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                item.risk_decision_id, item.proposal_id,
+                item.proposal_version, item.market_snapshot_id,
+                item.account_state_version, item.risk_config_version,
+                item.decision, item.reason_json, item.decided_at_ms,
+                item.expires_at_ms, item.deterministic_engine_version,
+            ),
+            "SELECT * FROM risk_decisions WHERE risk_decision_id = ?",
+            (item.risk_decision_id,),
+            RiskDecision,
+        )
+
+    def get(self, risk_decision_id: str) -> RiskDecision | None:
+        return _fetch_one(
+            self.manager, DatabaseName.SYSTEM,
+            "SELECT * FROM risk_decisions WHERE risk_decision_id = ?",
+            (risk_decision_id,), RiskDecision,
+        )
+
+
+class VirtualAccountRepository:
+    def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+    def create(self, item: VirtualAccount) -> VirtualAccount:
+        columns = (
+            "account_id, account_name, currency, "
+            "starting_balance_minor, account_status"
+        )
+        parameters = (
+            item.account_id, item.account_name, item.currency,
+            item.starting_balance_minor, item.account_status,
+        )
+
+        if item.created_at_utc is not None:
+            columns += ", created_at_utc"
+            parameters += (item.created_at_utc,)
+
+        placeholders = ", ".join("?" for _ in parameters)
+
+        return _insert_and_fetch(
+            self.manager,
+            DatabaseName.PRACTICE,
+            f"INSERT INTO virtual_accounts ({columns}) VALUES ({placeholders})",
+            parameters,
+            "SELECT * FROM virtual_accounts WHERE account_id = ?",
+            (item.account_id,),
+            VirtualAccount,
+        )
+
+    def transition_status(
+        self,
+        account_id: str,
+        expected_status: str,
+        new_status: str,
+    ) -> VirtualAccount:
+        return _transition_and_fetch(
+            self.manager,
+            DatabaseName.PRACTICE,
+            "virtual_accounts",
+            "account_id",
+            account_id,
+            "account_status",
+            expected_status,
+            new_status,
+            {
+                "active": {"paused", "closed"},
+                "paused": {"active", "closed"},
+            },
+            VirtualAccount,
+        )
+
+    def get(self, account_id: str) -> VirtualAccount | None:
+        return _fetch_one(
+            self.manager, DatabaseName.PRACTICE,
+            "SELECT * FROM virtual_accounts WHERE account_id = ?",
+            (account_id,), VirtualAccount,
+        )
+
+
+class VirtualOrderRepository:
+    def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+    def create(self, item: VirtualOrder) -> VirtualOrder:
+        return _insert_and_fetch(
+            self.manager,
+            DatabaseName.PRACTICE,
+            """
+            INSERT INTO virtual_orders (
+                order_id, account_id, proposal_id, symbol,
+                side, order_type, volume_units, requested_price_scaled,
+                stop_loss_scaled, take_profit_scaled, order_status,
+                created_at_ms, updated_at_ms, idempotency_key
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                item.order_id, item.account_id, item.proposal_id,
+                item.symbol, item.side, item.order_type, item.volume_units,
+                item.requested_price_scaled, item.stop_loss_scaled,
+                item.take_profit_scaled, item.order_status,
+                item.created_at_ms, item.updated_at_ms,
+                item.idempotency_key,
+            ),
+            "SELECT * FROM virtual_orders WHERE order_id = ?",
+            (item.order_id,),
+            VirtualOrder,
+        )
+
+    def transition_status(
+        self,
+        order_id: str,
+        expected_status: str,
+        new_status: str,
+        updated_at_ms: int,
+    ) -> VirtualOrder:
+        if type(updated_at_ms) is not int or updated_at_ms < 0:
+            raise ValueError("updated_at_ms must be a non-negative integer.")
+
+        current = self.get(order_id)
+        if current is None:
+            raise LookupError(f"Virtual order not found: {order_id}")
+
+        if updated_at_ms < current.updated_at_ms:
+            raise ValueError("Order update time cannot move backwards.")
+
+        if updated_at_ms < current.created_at_ms:
+            raise ValueError("Order update time cannot precede creation.")
+
+        return _transition_and_fetch(
+            self.manager,
+            DatabaseName.PRACTICE,
+            "virtual_orders",
+            "order_id",
+            order_id,
+            "order_status",
+            expected_status,
+            new_status,
+            {
+                "pending": {"cancelled", "rejected", "expired"},
+            },
+            VirtualOrder,
+            {"updated_at_ms": updated_at_ms},
+        )
+
+    def get(self, order_id: str) -> VirtualOrder | None:
+        return _fetch_one(
+            self.manager, DatabaseName.PRACTICE,
+            "SELECT * FROM virtual_orders WHERE order_id = ?",
+            (order_id,), VirtualOrder,
+        )
+
+    def get_by_idempotency_key(self, key: str) -> VirtualOrder | None:
+        return _fetch_one(
+            self.manager, DatabaseName.PRACTICE,
+            "SELECT * FROM virtual_orders WHERE idempotency_key = ?",
+            (key,), VirtualOrder,
+        )
+
+========== src\jphabsbot\database\migrations\runner.py ==========
+from __future__ import annotations
+
+import hashlib
+import sqlite3
+from pathlib import Path
+
+from jphabsbot.database import DatabaseIdentity, DatabaseName, DatabaseManager, ModeDatabaseName
+
+
+MIGRATION_DIRECTORIES = {
+    DatabaseName.MARKET: "market",
+    DatabaseName.PRACTICE: "practice",
+    DatabaseName.SYSTEM: "system",
+    ModeDatabaseName.DEMO: "demo",
+    ModeDatabaseName.LIVE: "live",
+}
+def _migration_statements(sql: str) -> list[str]:
+    """Split SQL safely, including multi-statement trigger definitions."""
+    statements = []
+    buffer = ""
+
+    for line in sql.splitlines():
+        buffer += line + "\n"
+
+        if sqlite3.complete_statement(buffer):
+            statement = buffer.strip()
+
+            if statement:
+                statements.append(statement)
+
+            buffer = ""
+
+    if buffer.strip():
+        raise ValueError("Incomplete SQL statement in migration.")
+
+    return statements
+
+
+def _migration_files(database_name: DatabaseIdentity) -> list[Path]:
+    directory_name = MIGRATION_DIRECTORIES.get(database_name)
+
+    if directory_name is None:
+        raise ValueError("Unknown database migration directory.")
+
+    directory = Path(__file__).parent / directory_name
+
+    if not directory.is_dir():
+        raise FileNotFoundError(
+            f"Migration directory does not exist: {directory}"
+        )
+
+    files = sorted(directory.glob("[0-9][0-9][0-9]_*.sql"))
+
+    versions = [path.name[:3] for path in files]
+
+    if len(versions) != len(set(versions)):
+        raise ValueError("Duplicate migration versions detected.")
+
+    return files
+
+
+def apply_migrations(
+    manager: DatabaseManager,
+    database_name: DatabaseIdentity,
+) -> list[str]:
+    """Apply verified migrations to an already initialized database."""
+    applied_now = []
+    files = _migration_files(database_name)
+
+    with manager.transaction(database_name) as connection:
+        connection.execute(
+            """
+            CREATE TABLE IF NOT EXISTS schema_migrations (
+                version TEXT PRIMARY KEY,
+                filename TEXT NOT NULL,
+                checksum TEXT NOT NULL,
+                applied_at_utc TEXT NOT NULL
+                    DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+            )
+            """
+        )
+
+        existing = {
+            row["version"]: row
+            for row in connection.execute(
+                "SELECT version, filename, checksum FROM schema_migrations"
+            ).fetchall()
+        }
+
+        known_versions = set()
+
+        for path in files:
+            version = path.name[:3]
+            known_versions.add(version)
+
+            raw_sql = path.read_bytes()
+            checksum = hashlib.sha256(raw_sql).hexdigest()
+            sql = raw_sql.decode("utf-8")
+
+            if version in existing:
+                record = existing[version]
+
+                if (
+                    record["filename"] != path.name
+                    or record["checksum"] != checksum
+                ):
+                    raise RuntimeError(
+                        f"Migration history mismatch for {path.name}. "
+                        "Applied migrations must never be modified."
+                    )
+
+                continue
+
+            for statement in _migration_statements(sql):
+                connection.execute(statement)
+
+            connection.execute(
+                """
+                INSERT INTO schema_migrations
+                    (version, filename, checksum)
+                VALUES (?, ?, ?)
+                """,
+                (version, path.name, checksum),
+            )
+
+            applied_now.append(path.name)
+
+        unknown_applied = set(existing) - known_versions
+
+        if unknown_applied:
+            raise RuntimeError(
+                "Database contains migration versions missing from source: "
+                + ", ".join(sorted(unknown_applied))
+            )
+
+    return applied_now
+
+
+def verify_migrations(
+    manager: DatabaseManager,
+    database_name: DatabaseIdentity,
+) -> bool:
+    """Verify recorded migration checksums without changing the database."""
+    files = _migration_files(database_name)
+
+    with manager.connection(database_name) as connection:
+        table = connection.execute(
+            """
+            SELECT name FROM sqlite_master
+            WHERE type = 'table' AND name = 'schema_migrations'
+            """
+        ).fetchone()
+
+        if table is None:
+            return False
+
+        records = {
+            row["version"]: row
+            for row in connection.execute(
+                "SELECT version, filename, checksum FROM schema_migrations"
+            ).fetchall()
+        }
+
+    if len(records) != len(files):
+        return False
+
+    for path in files:
+        version = path.name[:3]
+        record = records.get(version)
+
+        if record is None or record["filename"] != path.name:
+            return False
+
+        checksum = hashlib.sha256(
+            path.read_bytes()
+        ).hexdigest()
+
+        if record["checksum"] != checksum:
+            return False
+
+    return True
+
+========== src\jphabsbot\database\migrations\system\001_initial.sql ==========
+CREATE TABLE agents (
+    agent_id TEXT PRIMARY KEY,
+    agent_name TEXT NOT NULL UNIQUE,
+    role TEXT NOT NULL,
+    is_enabled INTEGER NOT NULL DEFAULT 1 CHECK (is_enabled IN (0, 1)),
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+
+CREATE TABLE agent_versions (
+    agent_version_id TEXT PRIMARY KEY,
+    agent_id TEXT NOT NULL REFERENCES agents(agent_id),
+    version TEXT NOT NULL,
+    prompt_version TEXT NOT NULL,
+    model_name TEXT,
+    configuration_hash TEXT NOT NULL,
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+    UNIQUE(agent_id, version, prompt_version)
+);
+
+CREATE TABLE analysis_cycles (
+    cycle_id TEXT PRIMARY KEY,
+    process_boot_id TEXT NOT NULL,
+    started_at_ms INTEGER NOT NULL CHECK (started_at_ms >= 0),
+    finished_at_ms INTEGER,
+    cycle_status TEXT NOT NULL
+        CHECK (cycle_status IN (
+            'running', 'completed', 'rejected', 'failed', 'timed_out'
+        )),
+    market_snapshot_id TEXT NOT NULL,
+    account_state_version INTEGER NOT NULL CHECK (account_state_version >= 0),
+    risk_config_version INTEGER NOT NULL CHECK (risk_config_version >= 0)
+);
+
+CREATE INDEX idx_analysis_cycles_started
+ON analysis_cycles(started_at_ms DESC);
+
+CREATE TABLE agent_messages (
+    message_id TEXT PRIMARY KEY,
+    cycle_id TEXT NOT NULL REFERENCES analysis_cycles(cycle_id),
+    sender_agent_id TEXT NOT NULL REFERENCES agents(agent_id),
+    recipient_agent_id TEXT REFERENCES agents(agent_id),
+    message_type TEXT NOT NULL,
+    schema_version TEXT NOT NULL,
+    payload_json TEXT NOT NULL CHECK (json_valid(payload_json)),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+    idempotency_key TEXT NOT NULL UNIQUE,
+    delivery_status TEXT NOT NULL DEFAULT 'pending'
+        CHECK (delivery_status IN (
+            'pending', 'delivered', 'acknowledged',
+            'failed', 'dead_letter'
+        ))
+);
+
+CREATE INDEX idx_agent_messages_cycle
+ON agent_messages(cycle_id, created_at_ms);
+
+CREATE TABLE agent_decisions (
+    decision_id TEXT PRIMARY KEY,
+    cycle_id TEXT NOT NULL REFERENCES analysis_cycles(cycle_id),
+    agent_id TEXT NOT NULL REFERENCES agents(agent_id),
+    agent_version_id TEXT NOT NULL REFERENCES agent_versions(agent_version_id),
+    decision_type TEXT NOT NULL,
+    decision_json TEXT NOT NULL CHECK (json_valid(decision_json)),
+    confidence_value TEXT,
+    confidence_status TEXT NOT NULL DEFAULT 'uncalibrated'
+        CHECK (confidence_status IN ('uncalibrated', 'calibrated')),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0)
+);
+
+CREATE TABLE trade_proposals (
+    proposal_id TEXT PRIMARY KEY,
+    cycle_id TEXT NOT NULL REFERENCES analysis_cycles(cycle_id),
+    proposal_version INTEGER NOT NULL CHECK (proposal_version > 0),
+    symbol TEXT NOT NULL,
+    direction TEXT NOT NULL CHECK (direction IN ('buy', 'sell', 'no_trade')),
+    entry_price_scaled INTEGER,
+    stop_loss_scaled INTEGER,
+    take_profit_scaled INTEGER,
+    volume_units INTEGER,
+    market_snapshot_id TEXT NOT NULL,
+    account_state_version INTEGER NOT NULL CHECK (account_state_version >= 0),
+    risk_config_version INTEGER NOT NULL CHECK (risk_config_version >= 0),
+    expires_at_ms INTEGER NOT NULL CHECK (expires_at_ms >= 0),
+    rationale_json TEXT NOT NULL CHECK (json_valid(rationale_json)),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+    UNIQUE(cycle_id, proposal_version)
+);
+
+CREATE TABLE risk_decisions (
+    risk_decision_id TEXT PRIMARY KEY,
+    proposal_id TEXT NOT NULL REFERENCES trade_proposals(proposal_id),
+    proposal_version INTEGER NOT NULL CHECK (proposal_version > 0),
+    market_snapshot_id TEXT NOT NULL,
+    account_state_version INTEGER NOT NULL CHECK (account_state_version >= 0),
+    risk_config_version INTEGER NOT NULL CHECK (risk_config_version >= 0),
+    decision TEXT NOT NULL
+        CHECK (decision IN ('approved', 'rejected', 'expired')),
+    reason_json TEXT NOT NULL CHECK (json_valid(reason_json)),
+    decided_at_ms INTEGER NOT NULL CHECK (decided_at_ms >= 0),
+    expires_at_ms INTEGER NOT NULL CHECK (expires_at_ms >= decided_at_ms),
+    deterministic_engine_version TEXT NOT NULL
+);
+
+CREATE INDEX idx_risk_decisions_proposal
+ON risk_decisions(proposal_id, decided_at_ms DESC);
+
+CREATE TABLE risk_events (
+    risk_event_id TEXT PRIMARY KEY,
+    cycle_id TEXT REFERENCES analysis_cycles(cycle_id),
+    event_type TEXT NOT NULL,
+    severity TEXT NOT NULL
+        CHECK (severity IN ('info', 'warning', 'critical')),
+    details_json TEXT NOT NULL CHECK (json_valid(details_json)),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0)
+);
+
+CREATE TABLE system_events (
+    system_event_id TEXT PRIMARY KEY,
+    event_type TEXT NOT NULL,
+    source TEXT NOT NULL,
+    payload_json TEXT NOT NULL CHECK (json_valid(payload_json)),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+    idempotency_key TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE audit_logs (
+    audit_id INTEGER PRIMARY KEY,
+    actor_type TEXT NOT NULL,
+    actor_id TEXT,
+    action TEXT NOT NULL,
+    entity_type TEXT NOT NULL,
+    entity_id TEXT,
+    details_json TEXT NOT NULL CHECK (json_valid(details_json)),
+    previous_hash TEXT,
+    record_hash TEXT NOT NULL,
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+
+CREATE INDEX idx_audit_logs_entity
+ON audit_logs(entity_type, entity_id, audit_id);
+
+CREATE TABLE emergency_events (
+    emergency_event_id TEXT PRIMARY KEY,
+    event_type TEXT NOT NULL,
+    reason TEXT NOT NULL,
+    activated_at_ms INTEGER NOT NULL CHECK (activated_at_ms >= 0),
+    released_at_ms INTEGER,
+    release_authority TEXT,
+    details_json TEXT NOT NULL CHECK (json_valid(details_json)),
+    CHECK (
+        released_at_ms IS NULL OR released_at_ms >= activated_at_ms
+    )
+);
+
+CREATE TABLE system_settings (
+    setting_key TEXT PRIMARY KEY,
+    setting_value_json TEXT NOT NULL CHECK (json_valid(setting_value_json)),
+    version INTEGER NOT NULL DEFAULT 1 CHECK (version > 0),
+    updated_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+
+CREATE TABLE outbox_events (
+    event_id TEXT PRIMARY KEY,
+    destination TEXT NOT NULL,
+    event_type TEXT NOT NULL,
+    payload_json TEXT NOT NULL CHECK (json_valid(payload_json)),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+    delivery_status TEXT NOT NULL DEFAULT 'pending'
+        CHECK (delivery_status IN ('pending', 'delivered', 'dead_letter')),
+    attempt_count INTEGER NOT NULL DEFAULT 0 CHECK (attempt_count >= 0),
+    delivered_at_ms INTEGER
+);
+
+CREATE INDEX idx_outbox_pending
+ON outbox_events(delivery_status, created_at_ms);
+
+CREATE TABLE inbox_events (
+    event_id TEXT PRIMARY KEY,
+    source TEXT NOT NULL,
+    event_type TEXT NOT NULL,
+    payload_json TEXT NOT NULL CHECK (json_valid(payload_json)),
+    received_at_ms INTEGER NOT NULL CHECK (received_at_ms >= 0),
+    processing_status TEXT NOT NULL DEFAULT 'received'
+        CHECK (processing_status IN (
+            'received', 'processed', 'failed'
+        )),
+    processed_at_ms INTEGER
+);
+
+CREATE INDEX idx_inbox_status
+ON inbox_events(processing_status, received_at_ms);
+
+========== src\jphabsbot\database\migrations\system\002_mode_account_identity.sql ==========
+-- Add isolated mode/account identity to mode-scoped System records.
+-- Existing rows stay LEGACY and are never assigned to DEMO or LIVE.
+
+ALTER TABLE analysis_cycles ADD COLUMN mode TEXT NOT NULL DEFAULT 'LEGACY' CHECK (mode IN ('DEMO', 'LIVE', 'LEGACY'));
+ALTER TABLE analysis_cycles ADD COLUMN account_id TEXT;
+CREATE INDEX idx_analysis_cycles_mode_account_time ON analysis_cycles(mode, account_id, started_at_ms DESC);
+
+CREATE TRIGGER analysis_cycles_identity_insert BEFORE INSERT ON analysis_cycles WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR length(trim(NEW.account_id)) = 0)) BEGIN SELECT RAISE(ABORT, 'Invalid analysis_cycles mode/account identity.'); END;
+
+CREATE TRIGGER analysis_cycles_identity_update BEFORE UPDATE OF mode, account_id ON analysis_cycles WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR length(trim(NEW.account_id)) = 0)) BEGIN SELECT RAISE(ABORT, 'Invalid analysis_cycles mode/account identity.'); END;
+
+ALTER TABLE agent_messages ADD COLUMN mode TEXT NOT NULL DEFAULT 'LEGACY' CHECK (mode IN ('DEMO', 'LIVE', 'LEGACY'));
+ALTER TABLE agent_messages ADD COLUMN account_id TEXT;
+CREATE INDEX idx_agent_messages_mode_account_time ON agent_messages(mode, account_id, created_at_ms DESC);
+
+CREATE TRIGGER agent_messages_identity_insert BEFORE INSERT ON agent_messages WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR length(trim(NEW.account_id)) = 0)) BEGIN SELECT RAISE(ABORT, 'Invalid agent_messages mode/account identity.'); END;
+
+CREATE TRIGGER agent_messages_identity_update BEFORE UPDATE OF mode, account_id ON agent_messages WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR length(trim(NEW.account_id)) = 0)) BEGIN SELECT RAISE(ABORT, 'Invalid agent_messages mode/account identity.'); END;
+
+ALTER TABLE agent_decisions ADD COLUMN mode TEXT NOT NULL DEFAULT 'LEGACY' CHECK (mode IN ('DEMO', 'LIVE', 'LEGACY'));
+ALTER TABLE agent_decisions ADD COLUMN account_id TEXT;
+CREATE INDEX idx_agent_decisions_mode_account_time ON agent_decisions(mode, account_id, created_at_ms DESC);
+
+CREATE TRIGGER agent_decisions_identity_insert BEFORE INSERT ON agent_decisions WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR length(trim(NEW.account_id)) = 0)) BEGIN SELECT RAISE(ABORT, 'Invalid agent_decisions mode/account identity.'); END;
+
+CREATE TRIGGER agent_decisions_identity_update BEFORE UPDATE OF mode, account_id ON agent_decisions WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR length(trim(NEW.account_id)) = 0)) BEGIN SELECT RAISE(ABORT, 'Invalid agent_decisions mode/account identity.'); END;
+
+ALTER TABLE trade_proposals ADD COLUMN mode TEXT NOT NULL DEFAULT 'LEGACY' CHECK (mode IN ('DEMO', 'LIVE', 'LEGACY'));
+ALTER TABLE trade_proposals ADD COLUMN account_id TEXT;
+CREATE INDEX idx_trade_proposals_mode_account_time ON trade_proposals(mode, account_id, created_at_ms DESC);
+
+CREATE TRIGGER trade_proposals_identity_insert BEFORE INSERT ON trade_proposals WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR length(trim(NEW.account_id)) = 0)) BEGIN SELECT RAISE(ABORT, 'Invalid trade_proposals mode/account identity.'); END;
+
+CREATE TRIGGER trade_proposals_identity_update BEFORE UPDATE OF mode, account_id ON trade_proposals WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR length(trim(NEW.account_id)) = 0)) BEGIN SELECT RAISE(ABORT, 'Invalid trade_proposals mode/account identity.'); END;
+
+ALTER TABLE risk_decisions ADD COLUMN mode TEXT NOT NULL DEFAULT 'LEGACY' CHECK (mode IN ('DEMO', 'LIVE', 'LEGACY'));
+ALTER TABLE risk_decisions ADD COLUMN account_id TEXT;
+CREATE INDEX idx_risk_decisions_mode_account_time ON risk_decisions(mode, account_id, decided_at_ms DESC);
+
+CREATE TRIGGER risk_decisions_identity_insert BEFORE INSERT ON risk_decisions WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR length(trim(NEW.account_id)) = 0)) BEGIN SELECT RAISE(ABORT, 'Invalid risk_decisions mode/account identity.'); END;
+
+CREATE TRIGGER risk_decisions_identity_update BEFORE UPDATE OF mode, account_id ON risk_decisions WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR length(trim(NEW.account_id)) = 0)) BEGIN SELECT RAISE(ABORT, 'Invalid risk_decisions mode/account identity.'); END;
+
+ALTER TABLE risk_events ADD COLUMN mode TEXT NOT NULL DEFAULT 'LEGACY' CHECK (mode IN ('DEMO', 'LIVE', 'LEGACY'));
+ALTER TABLE risk_events ADD COLUMN account_id TEXT;
+CREATE INDEX idx_risk_events_mode_account_time ON risk_events(mode, account_id, created_at_ms DESC);
+
+CREATE TRIGGER risk_events_identity_insert BEFORE INSERT ON risk_events WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR length(trim(NEW.account_id)) = 0)) BEGIN SELECT RAISE(ABORT, 'Invalid risk_events mode/account identity.'); END;
+
+CREATE TRIGGER risk_events_identity_update BEFORE UPDATE OF mode, account_id ON risk_events WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR length(trim(NEW.account_id)) = 0)) BEGIN SELECT RAISE(ABORT, 'Invalid risk_events mode/account identity.'); END;
+
+ALTER TABLE system_events ADD COLUMN mode TEXT NOT NULL DEFAULT 'LEGACY' CHECK (mode IN ('DEMO', 'LIVE', 'LEGACY'));
+ALTER TABLE system_events ADD COLUMN account_id TEXT;
+CREATE INDEX idx_system_events_mode_account_time ON system_events(mode, account_id, created_at_ms DESC);
+
+CREATE TRIGGER system_events_identity_insert BEFORE INSERT ON system_events WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR length(trim(NEW.account_id)) = 0)) BEGIN SELECT RAISE(ABORT, 'Invalid system_events mode/account identity.'); END;
+
+CREATE TRIGGER system_events_identity_update BEFORE UPDATE OF mode, account_id ON system_events WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR length(trim(NEW.account_id)) = 0)) BEGIN SELECT RAISE(ABORT, 'Invalid system_events mode/account identity.'); END;
+
+ALTER TABLE audit_logs ADD COLUMN mode TEXT NOT NULL DEFAULT 'LEGACY' CHECK (mode IN ('DEMO', 'LIVE', 'LEGACY'));
+ALTER TABLE audit_logs ADD COLUMN account_id TEXT;
+CREATE INDEX idx_audit_logs_mode_account_time ON audit_logs(mode, account_id, audit_id DESC);
+
+CREATE TRIGGER audit_logs_identity_insert BEFORE INSERT ON audit_logs WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR length(trim(NEW.account_id)) = 0)) BEGIN SELECT RAISE(ABORT, 'Invalid audit_logs mode/account identity.'); END;
+
+CREATE TRIGGER audit_logs_identity_update BEFORE UPDATE OF mode, account_id ON audit_logs WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR length(trim(NEW.account_id)) = 0)) BEGIN SELECT RAISE(ABORT, 'Invalid audit_logs mode/account identity.'); END;
+
+ALTER TABLE emergency_events ADD COLUMN mode TEXT NOT NULL DEFAULT 'LEGACY' CHECK (mode IN ('DEMO', 'LIVE', 'LEGACY'));
+ALTER TABLE emergency_events ADD COLUMN account_id TEXT;
+CREATE INDEX idx_emergency_events_mode_account_time ON emergency_events(mode, account_id, activated_at_ms DESC);
+
+CREATE TRIGGER emergency_events_identity_insert BEFORE INSERT ON emergency_events WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR length(trim(NEW.account_id)) = 0)) BEGIN SELECT RAISE(ABORT, 'Invalid emergency_events mode/account identity.'); END;
+
+CREATE TRIGGER emergency_events_identity_update BEFORE UPDATE OF mode, account_id ON emergency_events WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR length(trim(NEW.account_id)) = 0)) BEGIN SELECT RAISE(ABORT, 'Invalid emergency_events mode/account identity.'); END;
+
+CREATE TRIGGER agent_messages_parent_identity_insert BEFORE INSERT ON agent_messages WHEN NOT EXISTS (SELECT 1 FROM analysis_cycles p WHERE p.cycle_id = NEW.cycle_id AND p.mode = NEW.mode AND p.account_id IS NEW.account_id) BEGIN SELECT RAISE(ABORT, 'agent_messages parent mode/account mismatch.'); END;
+
+CREATE TRIGGER agent_messages_parent_identity_update BEFORE UPDATE OF mode, account_id, cycle_id ON agent_messages WHEN NOT EXISTS (SELECT 1 FROM analysis_cycles p WHERE p.cycle_id = NEW.cycle_id AND p.mode = NEW.mode AND p.account_id IS NEW.account_id) BEGIN SELECT RAISE(ABORT, 'agent_messages parent mode/account mismatch.'); END;
+
+CREATE TRIGGER agent_decisions_parent_identity_insert BEFORE INSERT ON agent_decisions WHEN NOT EXISTS (SELECT 1 FROM analysis_cycles p WHERE p.cycle_id = NEW.cycle_id AND p.mode = NEW.mode AND p.account_id IS NEW.account_id) BEGIN SELECT RAISE(ABORT, 'agent_decisions parent mode/account mismatch.'); END;
+
+CREATE TRIGGER agent_decisions_parent_identity_update BEFORE UPDATE OF mode, account_id, cycle_id ON agent_decisions WHEN NOT EXISTS (SELECT 1 FROM analysis_cycles p WHERE p.cycle_id = NEW.cycle_id AND p.mode = NEW.mode AND p.account_id IS NEW.account_id) BEGIN SELECT RAISE(ABORT, 'agent_decisions parent mode/account mismatch.'); END;
+
+CREATE TRIGGER trade_proposals_parent_identity_insert BEFORE INSERT ON trade_proposals WHEN NOT EXISTS (SELECT 1 FROM analysis_cycles p WHERE p.cycle_id = NEW.cycle_id AND p.mode = NEW.mode AND p.account_id IS NEW.account_id) BEGIN SELECT RAISE(ABORT, 'trade_proposals parent mode/account mismatch.'); END;
+
+CREATE TRIGGER trade_proposals_parent_identity_update BEFORE UPDATE OF mode, account_id, cycle_id ON trade_proposals WHEN NOT EXISTS (SELECT 1 FROM analysis_cycles p WHERE p.cycle_id = NEW.cycle_id AND p.mode = NEW.mode AND p.account_id IS NEW.account_id) BEGIN SELECT RAISE(ABORT, 'trade_proposals parent mode/account mismatch.'); END;
+
+CREATE TRIGGER risk_decisions_parent_identity_insert BEFORE INSERT ON risk_decisions WHEN NOT EXISTS (SELECT 1 FROM trade_proposals p WHERE p.proposal_id = NEW.proposal_id AND p.mode = NEW.mode AND p.account_id IS NEW.account_id) BEGIN SELECT RAISE(ABORT, 'risk_decisions parent mode/account mismatch.'); END;
+
+CREATE TRIGGER risk_decisions_parent_identity_update BEFORE UPDATE OF mode, account_id, proposal_id ON risk_decisions WHEN NOT EXISTS (SELECT 1 FROM trade_proposals p WHERE p.proposal_id = NEW.proposal_id AND p.mode = NEW.mode AND p.account_id IS NEW.account_id) BEGIN SELECT RAISE(ABORT, 'risk_decisions parent mode/account mismatch.'); END;
+
+CREATE TRIGGER risk_events_parent_identity_insert BEFORE INSERT ON risk_events WHEN NEW.cycle_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM analysis_cycles p WHERE p.cycle_id = NEW.cycle_id AND p.mode = NEW.mode AND p.account_id IS NEW.account_id) BEGIN SELECT RAISE(ABORT, 'risk_events parent mode/account mismatch.'); END;
+
+CREATE TRIGGER risk_events_parent_identity_update BEFORE UPDATE OF mode, account_id, cycle_id ON risk_events WHEN NEW.cycle_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM analysis_cycles p WHERE p.cycle_id = NEW.cycle_id AND p.mode = NEW.mode AND p.account_id IS NEW.account_id) BEGIN SELECT RAISE(ABORT, 'risk_events parent mode/account mismatch.'); END;
+
+
+CREATE TRIGGER analysis_cycles_identity_children_update
+BEFORE UPDATE OF mode, account_id ON analysis_cycles
+WHEN
+    EXISTS (SELECT 1 FROM agent_messages x WHERE x.cycle_id = OLD.cycle_id AND (x.mode != NEW.mode OR x.account_id IS NOT NEW.account_id))
+    OR EXISTS (SELECT 1 FROM agent_decisions x WHERE x.cycle_id = OLD.cycle_id AND (x.mode != NEW.mode OR x.account_id IS NOT NEW.account_id))
+    OR EXISTS (SELECT 1 FROM trade_proposals x WHERE x.cycle_id = OLD.cycle_id AND (x.mode != NEW.mode OR x.account_id IS NOT NEW.account_id))
+    OR EXISTS (SELECT 1 FROM risk_events x WHERE x.cycle_id = OLD.cycle_id AND (x.mode != NEW.mode OR x.account_id IS NOT NEW.account_id))
+BEGIN SELECT RAISE(ABORT, 'Analysis cycle identity conflicts with existing children.'); END;
+
+CREATE TRIGGER trade_proposals_identity_children_update
+BEFORE UPDATE OF mode, account_id ON trade_proposals
+WHEN EXISTS (
+    SELECT 1 FROM risk_decisions x WHERE x.proposal_id = OLD.proposal_id
+    AND (x.mode != NEW.mode OR x.account_id IS NOT NEW.account_id)
+)
+BEGIN SELECT RAISE(ABORT, 'Trade proposal identity conflicts with existing risk decisions.'); END;
+
+========== tests\unit\test_database_migrations.py ==========
+import sqlite3
+
+import pytest
+
+from jphabsbot.database import DatabaseManager, DatabaseName
+from jphabsbot.database.migrations.runner import (
+    apply_migrations,
+    verify_migrations,
+)
+
+
+def make_initialized_manager(tmp_path):
+    manager = DatabaseManager(tmp_path)
+    manager.initialize_all()
+    return manager
+
+
+@pytest.mark.parametrize("database_name", list(DatabaseName))
+def test_initial_migration_applies_and_verifies(tmp_path, database_name):
+    manager = make_initialized_manager(tmp_path)
+
+    applied = apply_migrations(manager, database_name)
+
+    expected = (
+        ["001_initial.sql", "002_market_tick_native_fields.sql"]
+        if database_name == DatabaseName.MARKET
+        else ["001_initial.sql"]
+    )
+    assert applied == expected
+    assert verify_migrations(manager, database_name)
+
+    assert apply_migrations(manager, database_name) == []
+    assert verify_migrations(manager, database_name)
+
+
+@pytest.mark.parametrize("database_name", list(DatabaseName))
+def test_migration_history_has_one_record(tmp_path, database_name):
+    manager = make_initialized_manager(tmp_path)
+    apply_migrations(manager, database_name)
+
+    with manager.connection(database_name) as connection:
+        rows = connection.execute(
+            "SELECT version, filename, checksum FROM schema_migrations"
+        ).fetchall()
+
+    expected_count = 2 if database_name == DatabaseName.MARKET else 1
+    assert len(rows) == expected_count
+    assert rows[0]["version"] == "001"
+    assert rows[0]["filename"] == "001_initial.sql"
+    assert len(rows[0]["checksum"]) == 64
+
+    if database_name == DatabaseName.MARKET:
+        assert rows[1]["version"] == "002"
+        assert rows[1]["filename"] == "002_market_tick_native_fields.sql"
+        assert len(rows[1]["checksum"]) == 64
+
+
+def test_market_schema_has_expected_tables(tmp_path):
+    manager = make_initialized_manager(tmp_path)
+    apply_migrations(manager, DatabaseName.MARKET)
+
+    with manager.connection(DatabaseName.MARKET) as connection:
+        tables = {
+            row["name"]
+            for row in connection.execute(
+                "SELECT name FROM sqlite_master WHERE type = 'table'"
+            )
+        }
+
+    assert {
+        "symbols",
+        "market_ticks",
+        "market_candles",
+        "market_snapshots",
+        "data_quality_logs",
+        "market_sessions",
+    }.issubset(tables)
+
+
+def test_practice_schema_has_accounting_and_execution_tables(tmp_path):
+    manager = make_initialized_manager(tmp_path)
+    apply_migrations(manager, DatabaseName.PRACTICE)
+
+    with manager.connection(DatabaseName.PRACTICE) as connection:
+        tables = {
+            row["name"]
+            for row in connection.execute(
+                "SELECT name FROM sqlite_master WHERE type = 'table'"
+            )
+        }
+
+    assert {
+        "virtual_accounts",
+        "virtual_orders",
+        "execution_fills",
+        "virtual_positions",
+        "ledger_accounts",
+        "journal_entries",
+        "journal_lines",
+        "virtual_trade_history",
+    }.issubset(tables)
+
+
+def test_system_schema_has_proposals_risk_and_message_delivery(tmp_path):
+    manager = make_initialized_manager(tmp_path)
+    apply_migrations(manager, DatabaseName.SYSTEM)
+
+    with manager.connection(DatabaseName.SYSTEM) as connection:
+        tables = {
+            row["name"]
+            for row in connection.execute(
+                "SELECT name FROM sqlite_master WHERE type = 'table'"
+            )
+        }
+
+    assert {
+        "agents",
+        "analysis_cycles",
+        "agent_messages",
+        "trade_proposals",
+        "risk_decisions",
+        "outbox_events",
+        "inbox_events",
+        "audit_logs",
+    }.issubset(tables)
+
+
+def test_unbalanced_journal_cannot_be_posted(tmp_path):
+    manager = make_initialized_manager(tmp_path)
+    apply_migrations(manager, DatabaseName.PRACTICE)
+
+    with manager.transaction(DatabaseName.PRACTICE) as connection:
+        connection.execute(
+            """
+            INSERT INTO virtual_accounts
+                (account_id, account_name, currency, starting_balance_minor)
+            VALUES ('A1', 'Test', 'USD', 100000)
+            """
+        )
+
+        connection.execute(
+            """
+            INSERT INTO ledger_accounts
+                (ledger_account_id, account_id, account_code, account_type, currency)
+            VALUES
+                ('L1', 'A1', 'CASH', 'asset', 'USD'),
+                ('L2', 'A1', 'EQUITY', 'equity', 'USD')
+            """
+        )
+
+        connection.execute(
+            """
+            INSERT INTO journal_entries
+                (journal_entry_id, account_id, reference_type, reference_id,
+                 currency, description)
+            VALUES ('J1', 'A1', 'test', 'REF1', 'USD', 'Unbalanced test')
+            """
+        )
+
+        connection.execute(
+            """
+            INSERT INTO journal_lines
+                (journal_line_id, journal_entry_id, ledger_account_id,
+                 side, amount_minor, currency)
+            VALUES
+                ('JL1', 'J1', 'L1', 'debit', 1000, 'USD'),
+                ('JL2', 'J1', 'L2', 'credit', 900, 'USD')
+            """
+        )
+
+    with pytest.raises(sqlite3.IntegrityError):
+        with manager.transaction(DatabaseName.PRACTICE) as connection:
+            connection.execute(
+                """
+                UPDATE journal_entries
+                SET entry_status = 'posted',
+                    posted_at_utc = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
+                WHERE journal_entry_id = 'J1'
+                """
+            )
+
+
+def test_balanced_journal_can_be_posted_and_then_is_immutable(tmp_path):
+    manager = make_initialized_manager(tmp_path)
+    apply_migrations(manager, DatabaseName.PRACTICE)
+
+    with manager.transaction(DatabaseName.PRACTICE) as connection:
+        connection.execute(
+            """
+            INSERT INTO virtual_accounts
+                (account_id, account_name, currency, starting_balance_minor)
+            VALUES ('A1', 'Test', 'USD', 100000)
+            """
+        )
+
+        connection.execute(
+            """
+            INSERT INTO ledger_accounts
+                (ledger_account_id, account_id, account_code, account_type, currency)
+            VALUES
+                ('L1', 'A1', 'CASH', 'asset', 'USD'),
+                ('L2', 'A1', 'EQUITY', 'equity', 'USD')
+            """
+        )
+
+        connection.execute(
+            """
+            INSERT INTO journal_entries
+                (journal_entry_id, account_id, reference_type, reference_id,
+                 currency, description)
+            VALUES ('J1', 'A1', 'test', 'REF1', 'USD', 'Balanced test')
+            """
+        )
+
+        connection.executemany(
+            """
+            INSERT INTO journal_lines
+                (journal_line_id, journal_entry_id, ledger_account_id,
+                 side, amount_minor, currency)
+            VALUES (?, 'J1', ?, ?, 1000, 'USD')
+            """,
+            [
+                ("JL1", "L1", "debit"),
+                ("JL2", "L2", "credit"),
+            ],
+        )
+
+        connection.execute(
+            """
+            UPDATE journal_entries
+            SET entry_status = 'posted',
+                posted_at_utc = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
+            WHERE journal_entry_id = 'J1'
+            """
+        )
+
+    with pytest.raises(sqlite3.IntegrityError):
+        with manager.transaction(DatabaseName.PRACTICE) as connection:
+            connection.execute(
+                "DELETE FROM journal_entries WHERE journal_entry_id = 'J1'"
+            )
+
+
+def test_migration_databases_are_confined_to_test_directory(tmp_path):
+    manager = make_initialized_manager(tmp_path)
+
+    for database_name in DatabaseName:
+        apply_migrations(manager, database_name)
+
+    test_root = tmp_path.resolve()
+
+    for database_name in DatabaseName:
+        database_path = manager.database_path(database_name).resolve()
+
+        assert database_path.is_relative_to(test_root)
+        assert database_path.is_file()
+
+========== tests\unit\test_database_repositories.py ==========
+import sqlite3
+
+import pytest
+
+from jphabsbot.database.connection import DatabaseManager, DatabaseName
+from jphabsbot.database.migrations.runner import apply_migrations
+from jphabsbot.database.models import (
+    AnalysisCycle,
+    MarketTick,
+    RiskDecision,
+    Symbol,
+    TradeProposal,
+    VirtualAccount,
+    VirtualOrder,
+)
+from jphabsbot.database.repositories import (
+    AnalysisCycleRepository,
+    MarketTickRepository,
+    RiskDecisionRepository,
+    SymbolRepository,
+    TradeProposalRepository,
+    VirtualAccountRepository,
+    VirtualOrderRepository,
+)
+
+
+@pytest.fixture
+def manager(tmp_path):
+    instance = DatabaseManager(tmp_path / "data")
+    instance.initialize_all()
+
+    for name in DatabaseName:
+        apply_migrations(instance, name)
+
+    return instance
+
+
+def make_symbol():
+    return Symbol(
+        symbol="GOLD#",
+        broker="XM",
+        digits=2,
+        price_scale=100,
+        point_scaled=1,
+        contract_size_scaled=100,
+        volume_min_units=1,
+        volume_step_units=1,
+        volume_max_units=100,
+        updated_at_ms=1000,
+    )
+
+
+def make_cycle():
+    return AnalysisCycle(
+        cycle_id="cycle-1",
+        process_boot_id="boot-1",
+        started_at_ms=100,
+        cycle_status="running",
+        market_snapshot_id="snapshot-1",
+        account_state_version=1,
+        risk_config_version=1,
+    )
+
+
+def make_proposal():
+    return TradeProposal(
+        proposal_id="proposal-1",
+        cycle_id="cycle-1",
+        proposal_version=1,
+        symbol="GOLD#",
+        direction="no_trade",
+        market_snapshot_id="snapshot-1",
+        account_state_version=1,
+        risk_config_version=1,
+        expires_at_ms=300,
+        rationale_json='{"reason":"No setup"}',
+        created_at_ms=200,
+    )
+
+
+def test_symbol_repository_round_trip(manager):
+    repository = SymbolRepository(manager)
+    created = repository.create(make_symbol())
+
+    assert created == make_symbol()
+    assert repository.get("GOLD#") == created
+
+
+def test_market_tick_repository_round_trip(manager):
+    SymbolRepository(manager).create(make_symbol())
+    repository = MarketTickRepository(manager)
+
+    created = repository.create(
+        MarketTick(
+            symbol="GOLD#",
+            timestamp_ms=100,
+            received_at_ms=101,
+            bid_scaled=200000,
+            ask_scaled=200010,
+            volume_scaled=0,
+            source_event_id="tick-event-1",
+        )
+    )
+
+    assert created.tick_id is not None
+    assert repository.get(created.tick_id) == created
+
+
+def test_market_tick_rejects_missing_symbol(manager):
+    repository = MarketTickRepository(manager)
+
+    with pytest.raises(sqlite3.IntegrityError):
+        repository.create(
+            MarketTick(
+                symbol="MISSING",
+                timestamp_ms=100,
+                received_at_ms=101,
+                bid_scaled=200000,
+                ask_scaled=200010,
+            )
+        )
+
+
+def test_analysis_cycle_repository_round_trip(manager):
+    repository = AnalysisCycleRepository(manager)
+    created = repository.create(make_cycle())
+
+    assert created == make_cycle()
+    assert repository.get("cycle-1") == created
+
+
+def test_trade_proposal_repository_round_trip(manager):
+    AnalysisCycleRepository(manager).create(make_cycle())
+    repository = TradeProposalRepository(manager)
+
+    created = repository.create(make_proposal())
+
+    assert created == make_proposal()
+    assert repository.get("proposal-1") == created
+
+
+def test_trade_proposal_rejects_missing_cycle(manager):
+    repository = TradeProposalRepository(manager)
+
+    with pytest.raises(sqlite3.IntegrityError):
+        repository.create(make_proposal())
+
+
+def test_risk_decision_repository_round_trip(manager):
+    AnalysisCycleRepository(manager).create(make_cycle())
+    TradeProposalRepository(manager).create(make_proposal())
+
+    repository = RiskDecisionRepository(manager)
+    item = RiskDecision(
+        risk_decision_id="risk-1",
+        proposal_id="proposal-1",
+        proposal_version=1,
+        market_snapshot_id="snapshot-1",
+        account_state_version=1,
+        risk_config_version=1,
+        decision="rejected",
+        reason_json='{"reason":"Safety test"}',
+        decided_at_ms=210,
+        expires_at_ms=300,
+        deterministic_engine_version="1.0",
+    )
+
+    created = repository.create(item)
+
+    assert created == item
+    assert repository.get("risk-1") == item
+
+
+def test_risk_decision_rejects_missing_proposal(manager):
+    repository = RiskDecisionRepository(manager)
+    item = RiskDecision(
+        risk_decision_id="risk-1",
+        proposal_id="missing",
+        proposal_version=1,
+        market_snapshot_id="snapshot-1",
+        account_state_version=1,
+        risk_config_version=1,
+        decision="rejected",
+        reason_json='{"reason":"test"}',
+        decided_at_ms=100,
+        expires_at_ms=200,
+        deterministic_engine_version="1.0",
+    )
+
+    with pytest.raises(sqlite3.IntegrityError):
+        repository.create(item)
+
+
+def test_virtual_account_uses_database_timestamp_default(manager):
+    repository = VirtualAccountRepository(manager)
+    item = VirtualAccount(
+        account_id="account-1",
+        account_name="Practice",
+        currency="USD",
+        starting_balance_minor=1_000_000,
+    )
+
+    created = repository.create(item)
+
+    assert created.account_id == "account-1"
+    assert created.created_at_utc is not None
+    assert created.created_at_utc.endswith("Z")
+    assert repository.get("account-1") == created
+
+
+def test_virtual_order_repository_round_trip(manager):
+    VirtualAccountRepository(manager).create(
+        VirtualAccount(
+            account_id="account-1",
+            account_name="Practice",
+            currency="USD",
+            starting_balance_minor=1_000_000,
+        )
+    )
+
+    repository = VirtualOrderRepository(manager)
+    item = VirtualOrder(
+        order_id="order-1",
+        account_id="account-1",
+        symbol="GOLD#",
+        side="buy",
+        order_type="market",
+        volume_units=1,
+        order_status="pending",
+        created_at_ms=100,
+        updated_at_ms=100,
+        idempotency_key="order-key-1",
+    )
+
+    created = repository.create(item)
+
+    assert created == item
+    assert repository.get("order-1") == item
+    assert repository.get_by_idempotency_key("order-key-1") == item
+
+
+def test_virtual_order_rejects_duplicate_idempotency_key(manager):
+    VirtualAccountRepository(manager).create(
+        VirtualAccount(
+            account_id="account-1",
+            account_name="Practice",
+            currency="USD",
+            starting_balance_minor=1_000_000,
+        )
+    )
+
+    repository = VirtualOrderRepository(manager)
+
+    first = VirtualOrder(
+        order_id="order-1",
+        account_id="account-1",
+        symbol="GOLD#",
+        side="buy",
+        order_type="market",
+        volume_units=1,
+        order_status="pending",
+        created_at_ms=100,
+        updated_at_ms=100,
+        idempotency_key="same-key",
+    )
+
+    second = first.model_copy(
+        update={"order_id": "order-2"}
+    )
+
+    repository.create(first)
+
+    with pytest.raises(sqlite3.IntegrityError):
+        repository.create(second)
+
+
+def test_repository_failure_rolls_back_insert(manager):
+    repository = SymbolRepository(manager)
+    original = make_symbol()
+
+    repository.create(original)
+
+    duplicate = original.model_copy(
+        update={"broker": "DIFFERENT"}
+    )
+
+    with pytest.raises(sqlite3.IntegrityError):
+        repository.create(duplicate)
+
+    stored = repository.get("GOLD#")
+
+    assert stored == original
+    assert stored.broker == "XM"
+
+========== tests\unit\test_repository_safety.py ==========
+import sqlite3
+
+import pytest
+
+from jphabsbot.database.connection import DatabaseManager, DatabaseName
+from jphabsbot.database.migrations.runner import apply_migrations
+from jphabsbot.database.models import (
+    AnalysisCycle,
+    MarketTick,
+    Symbol,
+    TradeProposal,
+    VirtualAccount,
+    VirtualOrder,
+)
+from jphabsbot.database.repositories import (
+    AnalysisCycleRepository,
+    MarketTickRepository,
+    SymbolRepository,
+    TradeProposalRepository,
+    VirtualAccountRepository,
+    VirtualOrderRepository,
+)
+
+
+@pytest.fixture
+def manager(tmp_path):
+    instance = DatabaseManager(tmp_path / "data")
+    instance.initialize_all()
+
+    for name in DatabaseName:
+        apply_migrations(instance, name)
+
+    return instance
+
+
+def make_symbol():
+    return Symbol(
+        symbol="GOLD#",
+        broker="XM",
+        digits=2,
+        price_scale=100,
+        point_scaled=1,
+        contract_size_scaled=100,
+        volume_min_units=1,
+        volume_step_units=1,
+        volume_max_units=100,
+        updated_at_ms=1000,
+    )
+
+
+def make_tick(source_event_id="event-1"):
+    return MarketTick(
+        symbol="GOLD#",
+        timestamp_ms=100,
+        received_at_ms=101,
+        bid_scaled=200000,
+        ask_scaled=200010,
+        volume_scaled=0,
+        source_event_id=source_event_id,
+    )
+
+
+def make_cycle(cycle_id="cycle-1"):
+    return AnalysisCycle(
+        cycle_id=cycle_id,
+        process_boot_id="boot-1",
+        started_at_ms=100,
+        cycle_status="running",
+        market_snapshot_id="snapshot-1",
+        account_state_version=1,
+        risk_config_version=1,
+    )
+
+
+def make_proposal(proposal_id="proposal-1", version=1):
+    return TradeProposal(
+        proposal_id=proposal_id,
+        cycle_id="cycle-1",
+        proposal_version=version,
+        symbol="GOLD#",
+        direction="no_trade",
+        market_snapshot_id="snapshot-1",
+        account_state_version=1,
+        risk_config_version=1,
+        expires_at_ms=300,
+        rationale_json='{"reason":"Safety test"}',
+        created_at_ms=200,
+    )
+
+
+def make_account(account_id="account-1"):
+    return VirtualAccount(
+        account_id=account_id,
+        account_name="Practice",
+        currency="USD",
+        starting_balance_minor=1_000_000,
+    )
+
+
+def make_order(
+    order_id="order-1",
+    account_id="account-1",
+    key="order-key-1",
+):
+    return VirtualOrder(
+        order_id=order_id,
+        account_id=account_id,
+        symbol="GOLD#",
+        side="buy",
+        order_type="market",
+        volume_units=1,
+        order_status="pending",
+        created_at_ms=100,
+        updated_at_ms=100,
+        idempotency_key=key,
+    )
+
+
+def test_market_tick_rejects_duplicate_source_event_id(manager):
+    SymbolRepository(manager).create(make_symbol())
+    repository = MarketTickRepository(manager)
+
+    repository.create(make_tick("duplicate-event"))
+
+    with pytest.raises(sqlite3.IntegrityError):
+        repository.create(make_tick("duplicate-event"))
+
+
+def test_market_tick_duplicate_event_does_not_add_record(manager):
+    SymbolRepository(manager).create(make_symbol())
+    repository = MarketTickRepository(manager)
+
+    repository.create(make_tick("same-event"))
+
+    with manager.connection(DatabaseName.MARKET) as connection:
+        before = connection.execute(
+            "SELECT COUNT(*) FROM market_ticks"
+        ).fetchone()[0]
+
+    with pytest.raises(sqlite3.IntegrityError):
+        repository.create(make_tick("same-event"))
+
+    with manager.connection(DatabaseName.MARKET) as connection:
+        after = connection.execute(
+            "SELECT COUNT(*) FROM market_ticks"
+        ).fetchone()[0]
+
+    assert after == before
+
+
+def test_market_tick_rejects_manually_assigned_database_id(manager):
+    SymbolRepository(manager).create(make_symbol())
+    repository = MarketTickRepository(manager)
+
+    item = make_tick().model_copy(update={"tick_id": 99})
+
+    with pytest.raises(ValueError, match="database-generated"):
+        repository.create(item)
+
+
+def test_analysis_cycle_rejects_duplicate_cycle_id(manager):
+    repository = AnalysisCycleRepository(manager)
+
+    repository.create(make_cycle())
+
+    with pytest.raises(sqlite3.IntegrityError):
+        repository.create(make_cycle())
+
+
+def test_trade_proposal_rejects_duplicate_version_in_same_cycle(manager):
+    AnalysisCycleRepository(manager).create(make_cycle())
+    repository = TradeProposalRepository(manager)
+
+    repository.create(make_proposal("proposal-1", 1))
+
+    duplicate_version = make_proposal("proposal-2", 1)
+
+    with pytest.raises(sqlite3.IntegrityError):
+        repository.create(duplicate_version)
+
+
+def test_trade_proposal_allows_next_version_in_same_cycle(manager):
+    AnalysisCycleRepository(manager).create(make_cycle())
+    repository = TradeProposalRepository(manager)
+
+    first = repository.create(make_proposal("proposal-1", 1))
+    second = repository.create(make_proposal("proposal-2", 2))
+
+    assert first.proposal_version == 1
+    assert second.proposal_version == 2
+
+
+def test_virtual_order_rejects_missing_account(manager):
+    repository = VirtualOrderRepository(manager)
+
+    with pytest.raises(sqlite3.IntegrityError):
+        repository.create(
+            make_order(account_id="account-does-not-exist")
+        )
+
+
+def test_virtual_order_foreign_key_failure_rolls_back(manager):
+    repository = VirtualOrderRepository(manager)
+
+    with pytest.raises(sqlite3.IntegrityError):
+        repository.create(
+            make_order(
+                order_id="invalid-order",
+                account_id="missing-account",
+                key="invalid-order-key",
+            )
+        )
+
+    assert repository.get("invalid-order") is None
+    assert repository.get_by_idempotency_key("invalid-order-key") is None
+
+
+def test_repositories_return_none_for_missing_records(manager):
+    assert SymbolRepository(manager).get("MISSING") is None
+    assert MarketTickRepository(manager).get(999999) is None
+    assert AnalysisCycleRepository(manager).get("MISSING") is None
+    assert TradeProposalRepository(manager).get("MISSING") is None
+    assert VirtualAccountRepository(manager).get("MISSING") is None
+    assert VirtualOrderRepository(manager).get("MISSING") is None
+    assert VirtualOrderRepository(manager).get_by_idempotency_key(
+        "MISSING"
+    ) is None
+
+
+def test_virtual_order_accepts_valid_account_reference(manager):
+    VirtualAccountRepository(manager).create(make_account())
+    repository = VirtualOrderRepository(manager)
+
+    created = repository.create(make_order())
+
+    assert created.account_id == "account-1"
+    assert repository.get(created.order_id) == created
+
+========== tests\unit\test_repository_transitions.py ==========
+import sqlite3
+
+import pytest
+
+from jphabsbot.database.connection import DatabaseManager, DatabaseName
+from jphabsbot.database.migrations.runner import apply_migrations
+from jphabsbot.database.models import (
+    AnalysisCycle,
+    VirtualAccount,
+    VirtualOrder,
+)
+from jphabsbot.database.repositories import (
+    AnalysisCycleRepository,
+    VirtualAccountRepository,
+    VirtualOrderRepository,
+)
+
+
+@pytest.fixture
+def manager(tmp_path):
+    instance = DatabaseManager(tmp_path / "data")
+    instance.initialize_all()
+
+    for name in DatabaseName:
+        apply_migrations(instance, name)
+
+    return instance
+
+
+def make_cycle():
+    return AnalysisCycle(
+        cycle_id="cycle-transition",
+        process_boot_id="boot-1",
+        started_at_ms=100,
+        cycle_status="running",
+        market_snapshot_id="snapshot-1",
+        account_state_version=1,
+        risk_config_version=1,
+    )
+
+
+def make_account():
+    return VirtualAccount(
+        account_id="account-transition",
+        account_name="Practice",
+        currency="USD",
+        starting_balance_minor=1_000_000,
+    )
+
+
+def make_order(status="pending"):
+    return VirtualOrder(
+        order_id="order-transition",
+        account_id="account-transition",
+        symbol="GOLD#",
+        side="buy",
+        order_type="market",
+        volume_units=1,
+        order_status=status,
+        created_at_ms=100,
+        updated_at_ms=100,
+        idempotency_key="transition-key",
+    )
+
+
+def test_cycle_can_complete_once(manager):
+    repository = AnalysisCycleRepository(manager)
+    repository.create(make_cycle())
+
+    updated = repository.transition_status(
+        "cycle-transition", "running", "completed", 200
+    )
+
+    assert updated.cycle_status == "completed"
+    assert updated.finished_at_ms == 200
+    assert repository.get("cycle-transition") == updated
+
+
+def test_cycle_rejects_finish_time_before_start(manager):
+    repository = AnalysisCycleRepository(manager)
+    repository.create(make_cycle())
+
+    with pytest.raises(ValueError, match="precede"):
+        repository.transition_status(
+            "cycle-transition", "running", "completed", 99
+        )
+
+    assert repository.get("cycle-transition").cycle_status == "running"
+
+
+def test_cycle_terminal_state_cannot_transition_again(manager):
+    repository = AnalysisCycleRepository(manager)
+    repository.create(make_cycle())
+    repository.transition_status(
+        "cycle-transition", "running", "failed", 200
+    )
+
+    with pytest.raises(ValueError, match="Invalid"):
+        repository.transition_status(
+            "cycle-transition", "failed", "completed", 300
+        )
+
+
+def test_cycle_rejects_stale_expected_status(manager):
+    repository = AnalysisCycleRepository(manager)
+    repository.create(make_cycle())
+    repository.transition_status(
+        "cycle-transition", "running", "rejected", 200
+    )
+
+    with pytest.raises(ValueError, match="Stale state"):
+        repository.transition_status(
+            "cycle-transition", "running", "failed", 300
+        )
+
+
+def test_account_can_pause_and_resume(manager):
+    repository = VirtualAccountRepository(manager)
+    repository.create(make_account())
+
+    paused = repository.transition_status(
+        "account-transition", "active", "paused"
+    )
+    assert paused.account_status == "paused"
+
+    resumed = repository.transition_status(
+        "account-transition", "paused", "active"
+    )
+    assert resumed.account_status == "active"
+
+
+def test_closed_account_is_terminal(manager):
+    repository = VirtualAccountRepository(manager)
+    repository.create(make_account())
+
+    closed = repository.transition_status(
+        "account-transition", "active", "closed"
+    )
+    assert closed.account_status == "closed"
+
+    with pytest.raises(ValueError, match="Invalid"):
+        repository.transition_status(
+            "account-transition", "closed", "active"
+        )
+
+
+def test_account_rejects_stale_expected_status(manager):
+    repository = VirtualAccountRepository(manager)
+    repository.create(make_account())
+    repository.transition_status(
+        "account-transition", "active", "paused"
+    )
+
+    with pytest.raises(ValueError, match="Stale state"):
+        repository.transition_status(
+            "account-transition", "active", "closed"
+        )
+
+
+def test_pending_order_can_be_cancelled(manager):
+    accounts = VirtualAccountRepository(manager)
+    accounts.create(make_account())
+
+    repository = VirtualOrderRepository(manager)
+    repository.create(make_order())
+
+    updated = repository.transition_status(
+        "order-transition", "pending", "cancelled", 150
+    )
+
+    assert updated.order_status == "cancelled"
+    assert updated.updated_at_ms == 150
+    assert repository.get("order-transition") == updated
+
+
+def test_partially_filled_order_requires_dedicated_workflow(manager):
+    VirtualAccountRepository(manager).create(make_account())
+    repository = VirtualOrderRepository(manager)
+    repository.create(make_order("partially_filled"))
+
+    with pytest.raises(ValueError, match="Invalid"):
+        repository.transition_status(
+            "order-transition", "partially_filled", "cancelled", 150
+        )
+
+    stored = repository.get("order-transition")
+    assert stored.order_status == "partially_filled"
+    assert stored.updated_at_ms == 100
+
+
+def test_pending_order_cannot_be_marked_filled(manager):
+    VirtualAccountRepository(manager).create(make_account())
+    repository = VirtualOrderRepository(manager)
+    repository.create(make_order())
+
+    with pytest.raises(ValueError, match="Invalid"):
+        repository.transition_status(
+            "order-transition", "pending", "filled", 150
+        )
+
+    assert repository.get("order-transition").order_status == "pending"
+
+
+def test_order_timestamp_cannot_move_backwards(manager):
+    VirtualAccountRepository(manager).create(make_account())
+    repository = VirtualOrderRepository(manager)
+    repository.create(make_order())
+
+    with pytest.raises(ValueError, match="move backwards"):
+        repository.transition_status(
+            "order-transition", "pending", "cancelled", 99
+        )
+
+    assert repository.get("order-transition").order_status == "pending"
+
+
+def test_order_rejects_stale_expected_status(manager):
+    VirtualAccountRepository(manager).create(make_account())
+    repository = VirtualOrderRepository(manager)
+    repository.create(make_order())
+    repository.transition_status(
+        "order-transition", "pending", "expired", 150
+    )
+
+    with pytest.raises(ValueError, match="Stale state"):
+        repository.transition_status(
+            "order-transition", "pending", "cancelled", 160
+        )
+
+
+def test_missing_records_raise_lookup_error(manager):
+    with pytest.raises(LookupError):
+        AnalysisCycleRepository(manager).transition_status(
+            "missing", "running", "failed", 100
+        )
+
+    with pytest.raises(LookupError):
+        VirtualAccountRepository(manager).transition_status(
+            "missing", "active", "paused"
+        )
+
+    with pytest.raises(LookupError):
+        VirtualOrderRepository(manager).transition_status(
+            "missing", "pending", "cancelled", 100
+        )
+
+
+def test_failed_order_transition_rolls_back(manager):
+    VirtualAccountRepository(manager).create(make_account())
+    repository = VirtualOrderRepository(manager)
+    repository.create(make_order())
+
+    with pytest.raises(ValueError):
+        repository.transition_status(
+            "order-transition", "pending", "filled", 150
+        )
+
+    stored = repository.get("order-transition")
+    assert stored.order_status == "pending"
+    assert stored.updated_at_ms == 100
