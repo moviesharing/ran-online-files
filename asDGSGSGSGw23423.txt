@@ -1,0 +1,2749 @@
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> $ErrorActionPreference = "Stop"
+PS C:\JphabsBot-ai> Set-Location "C:\JphabsBot-ai"
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> $files = @(
+>>     "src\jphabsbot\main.py",
+>>     "src\jphabsbot\config.py",
+>>     "tests\unit\test_database_foundation.py",
+>>     "tests\unit\test_database_migrations.py",
+>>     "tests\unit\test_database_backup.py",
+>>     "tests\unit\test_database_restore.py",
+>>     "tests\unit\test_database_repositories.py",
+>>     "tests\unit\test_market_data_persistence.py",
+>>     "tests\unit\test_market_data_quality.py",
+>>     "tests\unit\test_repository_safety.py",
+>>     "tests\unit\test_repository_transitions.py"
+>> )
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> Write-Output "`n========== STAGE 3 STARTUP AND TEST FIXTURE INSPECTION =========="
+
+========== STAGE 3 STARTUP AND TEST FIXTURE INSPECTION ==========
+PS C:\JphabsBot-ai> Write-Output "READ-ONLY ONLY"
+READ-ONLY ONLY
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> foreach ($relativePath in $files) {
+>>     $path = Join-Path (Get-Location) $relativePath
+>>
+>>     Write-Output "`n============================================================"
+>>     Write-Output "FILE: $relativePath"
+>>     Write-Output "============================================================"
+>>
+>>     if (Test-Path $path -PathType Leaf) {
+>>         Get-Content $path
+>>     } else {
+>>         Write-Output "FILE NOT FOUND"
+>>     }
+>> }
+
+============================================================
+FILE: src\jphabsbot\main.py
+============================================================
+"""JphabsBot application entry point."""
+
+import logging
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+
+from jphabsbot.api.routes import router
+from jphabsbot.config import settings
+from jphabsbot.logging_config import configure_logging
+
+configure_logging()
+logger = logging.getLogger("jphabsbot")
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    logger.info("JphabsBot application starting.")
+    logger.info("Mode: %s", settings.mode)
+    logger.info("MT5 connector policy: read-only")
+    logger.info("Order execution: disabled")
+
+    yield
+
+    logger.info("JphabsBot application stopped.")
+
+
+app = FastAPI(
+    title=settings.app_name,
+    version=settings.app_version,
+    description="Local AI Forex trading application.",
+    lifespan=lifespan,
+)
+
+app.include_router(router)
+
+
+@app.get("/")
+def root() -> dict:
+    return {
+        "application": settings.app_name,
+        "version": settings.app_version,
+        "message": "JphabsBot API is running.",
+        "mode": settings.mode,
+        "market_data_policy": "read_only",
+        "execution_enabled": False,
+    }
+
+============================================================
+FILE: src\jphabsbot\config.py
+============================================================
+"""Application configuration and mandatory safety defaults."""
+
+import os
+from dataclasses import dataclass
+
+
+def _read_bool(name: str, default: bool) -> bool:
+    raw = os.getenv(name)
+
+    if raw is None:
+        return default
+
+    value = raw.strip().lower()
+
+    if value in {"true", "1", "yes", "on"}:
+        return True
+
+    if value in {"false", "0", "no", "off"}:
+        return False
+
+    raise ValueError(f"Invalid boolean configuration: {name}")
+
+
+@dataclass(frozen=True)
+class Settings:
+    app_name: str = "JphabsBot"
+    app_version: str = "0.1.0"
+    app_env: str = "development"
+    host: str = "127.0.0.1"
+    port: int = 8765
+
+    mode: str = "DEMO"
+    mt5_read_only: bool = True
+    execution_enabled: bool = False
+
+    log_level: str = "INFO"
+
+    @classmethod
+    def from_env(cls) -> "Settings":
+        legacy_variables = (
+            "JPHABSBOT_PRACTICE_MODE",
+            "JPHABSBOT_REAL_TRADING_ENABLED",
+        )
+
+        for name in legacy_variables:
+            if os.getenv(name) is not None:
+                raise ValueError(
+                    f"Obsolete configuration variable is prohibited: {name}"
+                )
+
+        host = os.getenv("JPHABSBOT_HOST", "127.0.0.1").strip()
+
+        if host not in {"127.0.0.1", "localhost", "::1"}:
+            raise ValueError(
+                "Only localhost binding is permitted in this release."
+            )
+
+        port = int(os.getenv("JPHABSBOT_PORT", "8765"))
+
+        if not 1 <= port <= 65535:
+            raise ValueError("Application port is outside the valid range.")
+
+        mode = os.getenv("JPHABSBOT_MODE", "DEMO").strip().upper()
+
+        if mode not in {"DEMO", "LIVE"}:
+            raise ValueError("Mode must be exactly DEMO or LIVE.")
+
+        mt5_read_only = _read_bool("JPHABSBOT_MT5_READ_ONLY", True)
+
+        if not mt5_read_only:
+            raise ValueError("MT5 must remain read-only in Stage 2.")
+
+        execution_enabled = _read_bool(
+            "JPHABSBOT_EXECUTION_ENABLED", False
+        )
+
+        if execution_enabled:
+            raise ValueError(
+                "Order execution is prohibited in Stage 2."
+            )
+
+        log_level = os.getenv("JPHABSBOT_LOG_LEVEL", "INFO").upper()
+
+        if log_level not in {
+            "DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"
+        }:
+            raise ValueError("Invalid logging level.")
+
+        return cls(
+            host=host,
+            port=port,
+            mode=mode,
+            mt5_read_only=True,
+            execution_enabled=False,
+            log_level=log_level,
+        )
+
+
+settings = Settings.from_env()
+
+============================================================
+FILE: tests\unit\test_database_foundation.py
+============================================================
+import sqlite3
+
+import pytest
+
+from jphabsbot.database import DatabaseManager, DatabaseName
+
+
+def make_manager(tmp_path):
+    return DatabaseManager(tmp_path)
+
+
+def test_three_databases_are_created_separately(tmp_path):
+    manager = make_manager(tmp_path)
+
+    paths = manager.initialize_all()
+
+    assert len(paths) == 3
+    assert len(set(paths.values())) == 3
+
+    for name, path in paths.items():
+        assert path.is_file()
+        assert path.name == name.value
+
+
+def test_wal_mode_and_foreign_keys_are_enabled(tmp_path):
+    manager = make_manager(tmp_path)
+    manager.initialize_all()
+
+    for name in DatabaseName:
+        with manager.connection(name) as connection:
+            mode = connection.execute(
+                "PRAGMA journal_mode"
+            ).fetchone()[0]
+
+            assert str(mode).lower() == "wal"
+            assert manager.foreign_keys_enabled(name)
+
+
+def test_foreign_key_constraint_is_enforced(tmp_path):
+    manager = make_manager(tmp_path)
+    manager.initialize(DatabaseName.PRACTICE)
+
+    with manager.transaction(DatabaseName.PRACTICE) as connection:
+        connection.execute(
+            "CREATE TABLE parent_records (id INTEGER PRIMARY KEY)"
+        )
+        connection.execute(
+            """
+            CREATE TABLE child_records (
+                id INTEGER PRIMARY KEY,
+                parent_id INTEGER NOT NULL,
+                FOREIGN KEY(parent_id) REFERENCES parent_records(id)
+            )
+            """
+        )
+
+    with pytest.raises(sqlite3.IntegrityError):
+        with manager.transaction(DatabaseName.PRACTICE) as connection:
+            connection.execute(
+                "INSERT INTO child_records (parent_id) VALUES (999)"
+            )
+
+    with manager.connection(DatabaseName.PRACTICE) as connection:
+        count = connection.execute(
+            "SELECT COUNT(*) FROM child_records"
+        ).fetchone()[0]
+
+        assert count == 0
+
+
+def test_failed_transaction_rolls_back(tmp_path):
+    manager = make_manager(tmp_path)
+    manager.initialize(DatabaseName.SYSTEM)
+
+    with pytest.raises(RuntimeError):
+        with manager.transaction(DatabaseName.SYSTEM) as connection:
+            connection.execute(
+                "CREATE TABLE rollback_test (id INTEGER PRIMARY KEY)"
+            )
+            connection.execute(
+                "INSERT INTO rollback_test DEFAULT VALUES"
+            )
+            raise RuntimeError("Simulated transaction failure")
+
+    with manager.connection(DatabaseName.SYSTEM) as connection:
+        result = connection.execute(
+            """
+            SELECT name
+            FROM sqlite_master
+            WHERE type = 'table' AND name = 'rollback_test'
+            """
+        ).fetchone()
+
+        assert result is None
+
+
+def test_uninitialized_database_is_not_created_implicitly(tmp_path):
+    manager = make_manager(tmp_path)
+
+    with pytest.raises(FileNotFoundError):
+        with manager.connection(DatabaseName.MARKET):
+            pass
+
+    assert not manager.database_path(DatabaseName.MARKET).exists()
+
+
+def test_database_integrity_check(tmp_path):
+    manager = make_manager(tmp_path)
+    manager.initialize_all()
+
+    for name in DatabaseName:
+        assert manager.integrity_check(name) == ["ok"]
+
+============================================================
+FILE: tests\unit\test_database_migrations.py
+============================================================
+import sqlite3
+
+import pytest
+
+from jphabsbot.database import DatabaseManager, DatabaseName
+from jphabsbot.database.migrations.runner import (
+    apply_migrations,
+    verify_migrations,
+)
+
+
+def make_initialized_manager(tmp_path):
+    manager = DatabaseManager(tmp_path)
+    manager.initialize_all()
+    return manager
+
+
+@pytest.mark.parametrize("database_name", list(DatabaseName))
+def test_initial_migration_applies_and_verifies(tmp_path, database_name):
+    manager = make_initialized_manager(tmp_path)
+
+    applied = apply_migrations(manager, database_name)
+
+    expected = (
+        ["001_initial.sql", "002_market_tick_native_fields.sql"]
+        if database_name == DatabaseName.MARKET
+        else ["001_initial.sql"]
+    )
+    assert applied == expected
+    assert verify_migrations(manager, database_name)
+
+    assert apply_migrations(manager, database_name) == []
+    assert verify_migrations(manager, database_name)
+
+
+@pytest.mark.parametrize("database_name", list(DatabaseName))
+def test_migration_history_has_one_record(tmp_path, database_name):
+    manager = make_initialized_manager(tmp_path)
+    apply_migrations(manager, database_name)
+
+    with manager.connection(database_name) as connection:
+        rows = connection.execute(
+            "SELECT version, filename, checksum FROM schema_migrations"
+        ).fetchall()
+
+    expected_count = 2 if database_name == DatabaseName.MARKET else 1
+    assert len(rows) == expected_count
+    assert rows[0]["version"] == "001"
+    assert rows[0]["filename"] == "001_initial.sql"
+    assert len(rows[0]["checksum"]) == 64
+
+    if database_name == DatabaseName.MARKET:
+        assert rows[1]["version"] == "002"
+        assert rows[1]["filename"] == "002_market_tick_native_fields.sql"
+        assert len(rows[1]["checksum"]) == 64
+
+
+def test_market_schema_has_expected_tables(tmp_path):
+    manager = make_initialized_manager(tmp_path)
+    apply_migrations(manager, DatabaseName.MARKET)
+
+    with manager.connection(DatabaseName.MARKET) as connection:
+        tables = {
+            row["name"]
+            for row in connection.execute(
+                "SELECT name FROM sqlite_master WHERE type = 'table'"
+            )
+        }
+
+    assert {
+        "symbols",
+        "market_ticks",
+        "market_candles",
+        "market_snapshots",
+        "data_quality_logs",
+        "market_sessions",
+    }.issubset(tables)
+
+
+def test_practice_schema_has_accounting_and_execution_tables(tmp_path):
+    manager = make_initialized_manager(tmp_path)
+    apply_migrations(manager, DatabaseName.PRACTICE)
+
+    with manager.connection(DatabaseName.PRACTICE) as connection:
+        tables = {
+            row["name"]
+            for row in connection.execute(
+                "SELECT name FROM sqlite_master WHERE type = 'table'"
+            )
+        }
+
+    assert {
+        "virtual_accounts",
+        "virtual_orders",
+        "execution_fills",
+        "virtual_positions",
+        "ledger_accounts",
+        "journal_entries",
+        "journal_lines",
+        "virtual_trade_history",
+    }.issubset(tables)
+
+
+def test_system_schema_has_proposals_risk_and_message_delivery(tmp_path):
+    manager = make_initialized_manager(tmp_path)
+    apply_migrations(manager, DatabaseName.SYSTEM)
+
+    with manager.connection(DatabaseName.SYSTEM) as connection:
+        tables = {
+            row["name"]
+            for row in connection.execute(
+                "SELECT name FROM sqlite_master WHERE type = 'table'"
+            )
+        }
+
+    assert {
+        "agents",
+        "analysis_cycles",
+        "agent_messages",
+        "trade_proposals",
+        "risk_decisions",
+        "outbox_events",
+        "inbox_events",
+        "audit_logs",
+    }.issubset(tables)
+
+
+def test_unbalanced_journal_cannot_be_posted(tmp_path):
+    manager = make_initialized_manager(tmp_path)
+    apply_migrations(manager, DatabaseName.PRACTICE)
+
+    with manager.transaction(DatabaseName.PRACTICE) as connection:
+        connection.execute(
+            """
+            INSERT INTO virtual_accounts
+                (account_id, account_name, currency, starting_balance_minor)
+            VALUES ('A1', 'Test', 'USD', 100000)
+            """
+        )
+
+        connection.execute(
+            """
+            INSERT INTO ledger_accounts
+                (ledger_account_id, account_id, account_code, account_type, currency)
+            VALUES
+                ('L1', 'A1', 'CASH', 'asset', 'USD'),
+                ('L2', 'A1', 'EQUITY', 'equity', 'USD')
+            """
+        )
+
+        connection.execute(
+            """
+            INSERT INTO journal_entries
+                (journal_entry_id, account_id, reference_type, reference_id,
+                 currency, description)
+            VALUES ('J1', 'A1', 'test', 'REF1', 'USD', 'Unbalanced test')
+            """
+        )
+
+        connection.execute(
+            """
+            INSERT INTO journal_lines
+                (journal_line_id, journal_entry_id, ledger_account_id,
+                 side, amount_minor, currency)
+            VALUES
+                ('JL1', 'J1', 'L1', 'debit', 1000, 'USD'),
+                ('JL2', 'J1', 'L2', 'credit', 900, 'USD')
+            """
+        )
+
+    with pytest.raises(sqlite3.IntegrityError):
+        with manager.transaction(DatabaseName.PRACTICE) as connection:
+            connection.execute(
+                """
+                UPDATE journal_entries
+                SET entry_status = 'posted',
+                    posted_at_utc = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
+                WHERE journal_entry_id = 'J1'
+                """
+            )
+
+
+def test_balanced_journal_can_be_posted_and_then_is_immutable(tmp_path):
+    manager = make_initialized_manager(tmp_path)
+    apply_migrations(manager, DatabaseName.PRACTICE)
+
+    with manager.transaction(DatabaseName.PRACTICE) as connection:
+        connection.execute(
+            """
+            INSERT INTO virtual_accounts
+                (account_id, account_name, currency, starting_balance_minor)
+            VALUES ('A1', 'Test', 'USD', 100000)
+            """
+        )
+
+        connection.execute(
+            """
+            INSERT INTO ledger_accounts
+                (ledger_account_id, account_id, account_code, account_type, currency)
+            VALUES
+                ('L1', 'A1', 'CASH', 'asset', 'USD'),
+                ('L2', 'A1', 'EQUITY', 'equity', 'USD')
+            """
+        )
+
+        connection.execute(
+            """
+            INSERT INTO journal_entries
+                (journal_entry_id, account_id, reference_type, reference_id,
+                 currency, description)
+            VALUES ('J1', 'A1', 'test', 'REF1', 'USD', 'Balanced test')
+            """
+        )
+
+        connection.executemany(
+            """
+            INSERT INTO journal_lines
+                (journal_line_id, journal_entry_id, ledger_account_id,
+                 side, amount_minor, currency)
+            VALUES (?, 'J1', ?, ?, 1000, 'USD')
+            """,
+            [
+                ("JL1", "L1", "debit"),
+                ("JL2", "L2", "credit"),
+            ],
+        )
+
+        connection.execute(
+            """
+            UPDATE journal_entries
+            SET entry_status = 'posted',
+                posted_at_utc = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
+            WHERE journal_entry_id = 'J1'
+            """
+        )
+
+    with pytest.raises(sqlite3.IntegrityError):
+        with manager.transaction(DatabaseName.PRACTICE) as connection:
+            connection.execute(
+                "DELETE FROM journal_entries WHERE journal_entry_id = 'J1'"
+            )
+
+
+def test_migration_databases_are_confined_to_test_directory(tmp_path):
+    manager = make_initialized_manager(tmp_path)
+
+    for database_name in DatabaseName:
+        apply_migrations(manager, database_name)
+
+    test_root = tmp_path.resolve()
+
+    for database_name in DatabaseName:
+        database_path = manager.database_path(database_name).resolve()
+
+        assert database_path.is_relative_to(test_root)
+        assert database_path.is_file()
+
+============================================================
+FILE: tests\unit\test_database_backup.py
+============================================================
+import hashlib
+import json
+import sqlite3
+
+import pytest
+
+from jphabsbot.database import DatabaseManager, DatabaseName, create_backup
+
+
+def make_manager(tmp_path):
+    manager = DatabaseManager(tmp_path / "data")
+    manager.initialize_all()
+    return manager
+
+
+def test_create_backup_contains_all_three_databases(tmp_path):
+    manager = make_manager(tmp_path)
+
+    result = create_backup(manager, tmp_path / "backups")
+
+    assert result.is_dir()
+    assert (result / "manifest.json").is_file()
+
+    for name in DatabaseName:
+        backup_file = result / name.value
+        assert backup_file.is_file()
+
+        with sqlite3.connect(backup_file) as connection:
+            assert connection.execute(
+                "PRAGMA integrity_check"
+            ).fetchone()[0] == "ok"
+
+
+def test_backup_manifest_contains_correct_hashes_and_sizes(tmp_path):
+    manager = make_manager(tmp_path)
+
+    result = create_backup(manager, tmp_path / "backups")
+    manifest = json.loads(
+        (result / "manifest.json").read_text(encoding="utf-8")
+    )
+
+    assert manifest["format_version"] == 1
+    assert manifest["snapshot_method"] == "sqlite_online_backup"
+    assert len(manifest["databases"]) == 3
+
+    for record in manifest["databases"]:
+        path = result / record["file"]
+        assert path.stat().st_size == record["size_bytes"]
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == record["sha256"]
+
+
+def test_backup_contains_committed_source_records(tmp_path):
+    manager = make_manager(tmp_path)
+
+    with manager.transaction(DatabaseName.MARKET) as connection:
+        connection.execute(
+            "CREATE TABLE backup_test (value TEXT NOT NULL)"
+        )
+        connection.execute(
+            "INSERT INTO backup_test(value) VALUES (?)",
+            ("snapshot-value",),
+        )
+
+    result = create_backup(manager, tmp_path / "backups")
+
+    with sqlite3.connect(result / DatabaseName.MARKET.value) as connection:
+        value = connection.execute(
+            "SELECT value FROM backup_test"
+        ).fetchone()[0]
+
+    assert value == "snapshot-value"
+
+
+def test_backup_refuses_missing_database(tmp_path):
+    manager = DatabaseManager(tmp_path / "data")
+    manager.initialize(DatabaseName.MARKET)
+
+    with pytest.raises(FileNotFoundError):
+        create_backup(manager, tmp_path / "backups")
+
+
+def test_backup_refuses_directory_inside_live_data_directory(tmp_path):
+    manager = make_manager(tmp_path)
+
+    with pytest.raises(ValueError):
+        create_backup(manager, manager.data_dir / "backups")
+
+
+def test_failed_backup_does_not_publish_partial_directory(tmp_path, monkeypatch):
+    manager = make_manager(tmp_path)
+    backup_root = tmp_path / "backups"
+
+    import jphabsbot.database.backup as backup_module
+
+    original = backup_module._validate_database
+    calls = {"count": 0}
+
+    def fail_on_second_database(path):
+        calls["count"] += 1
+        if calls["count"] == 2:
+            raise RuntimeError("simulated validation failure")
+        original(path)
+
+    monkeypatch.setattr(
+        backup_module,
+        "_validate_database",
+        fail_on_second_database,
+    )
+
+    with pytest.raises(RuntimeError):
+        create_backup(manager, backup_root)
+
+    if backup_root.exists():
+        assert list(backup_root.iterdir()) == []
+
+
+def test_backup_does_not_change_live_database_records(tmp_path):
+    manager = make_manager(tmp_path)
+
+    with manager.transaction(DatabaseName.SYSTEM) as connection:
+        connection.execute(
+            "CREATE TABLE preservation_test (value TEXT NOT NULL)"
+        )
+        connection.execute(
+            "INSERT INTO preservation_test(value) VALUES ('preserve-me')"
+        )
+
+    before = manager.integrity_check(DatabaseName.SYSTEM)
+
+    create_backup(manager, tmp_path / "backups")
+
+    after = manager.integrity_check(DatabaseName.SYSTEM)
+
+    assert before == ["ok"]
+    assert after == ["ok"]
+
+    with manager.connection(DatabaseName.SYSTEM) as connection:
+        value = connection.execute(
+            "SELECT value FROM preservation_test"
+        ).fetchone()[0]
+
+    assert value == "preserve-me"
+
+============================================================
+FILE: tests\unit\test_database_restore.py
+============================================================
+import hashlib
+import json
+import sqlite3
+from pathlib import Path
+
+import pytest
+
+from jphabsbot.database import DatabaseManager, DatabaseName, restore_backup
+
+
+def make_backup(root: Path) -> Path:
+    backup = root / "backup"
+    backup.mkdir()
+
+    records = []
+
+    for name in DatabaseName:
+        path = backup / name.value
+        connection = sqlite3.connect(path)
+
+        try:
+            connection.execute(
+                "CREATE TABLE sample (id INTEGER PRIMARY KEY, value TEXT NOT NULL)"
+            )
+            connection.execute(
+                "INSERT INTO sample(value) VALUES (?)",
+                (name.name,),
+            )
+            connection.commit()
+        finally:
+            connection.close()
+
+        records.append({
+            "database": name.name,
+            "file": name.value,
+            "size_bytes": path.stat().st_size,
+            "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        })
+
+    manifest = {
+        "format_version": 1,
+        "backup_id": "test-backup",
+        "created_at_utc": "2026-12-22T12:00:00+00:00",
+        "snapshot_method": "sqlite_online_backup",
+        "coordination": "test fixture",
+        "databases": records,
+    }
+
+    (backup / "manifest.json").write_text(
+        json.dumps(manifest, indent=2),
+        encoding="utf-8",
+    )
+
+    return backup
+
+
+def test_restore_creates_all_three_databases(tmp_path):
+    backup = make_backup(tmp_path)
+    manager = DatabaseManager(tmp_path / "active")
+    destination = tmp_path / "restored"
+
+    result = restore_backup(manager, backup, destination)
+
+    assert result == destination.resolve()
+    assert {p.name for p in destination.iterdir()} == {
+        *(name.value for name in DatabaseName),
+        "manifest.json",
+    }
+
+
+def test_restored_hashes_match_backup(tmp_path):
+    backup = make_backup(tmp_path)
+    manager = DatabaseManager(tmp_path / "active")
+    destination = tmp_path / "restored"
+
+    restore_backup(manager, backup, destination)
+
+    for name in DatabaseName:
+        original = hashlib.sha256((backup / name.value).read_bytes()).hexdigest()
+        restored = hashlib.sha256((destination / name.value).read_bytes()).hexdigest()
+        assert original == restored
+
+
+def test_restored_databases_pass_integrity_and_foreign_key_checks(tmp_path):
+    backup = make_backup(tmp_path)
+    manager = DatabaseManager(tmp_path / "active")
+    destination = tmp_path / "restored"
+
+    restore_backup(manager, backup, destination)
+
+    for name in DatabaseName:
+        connection = sqlite3.connect(destination / name.value)
+        try:
+            assert connection.execute("PRAGMA integrity_check").fetchall() == [("ok",)]
+            assert connection.execute("PRAGMA foreign_key_check").fetchall() == []
+        finally:
+            connection.close()
+
+
+def test_restore_refuses_existing_destination(tmp_path):
+    backup = make_backup(tmp_path)
+    manager = DatabaseManager(tmp_path / "active")
+    destination = tmp_path / "restored"
+    destination.mkdir()
+    marker = destination / "keep.txt"
+    marker.write_text("preserve", encoding="utf-8")
+
+    with pytest.raises(FileExistsError):
+        restore_backup(manager, backup, destination)
+
+    assert marker.read_text(encoding="utf-8") == "preserve"
+
+
+def test_restore_refuses_active_database_directory(tmp_path):
+    backup = make_backup(tmp_path)
+    active = tmp_path / "active"
+    manager = DatabaseManager(active)
+
+    with pytest.raises(ValueError, match="active database"):
+        restore_backup(manager, backup, active)
+
+
+def test_restore_refuses_destination_inside_active_directory(tmp_path):
+    backup = make_backup(tmp_path)
+    active = tmp_path / "active"
+    manager = DatabaseManager(active)
+
+    with pytest.raises(ValueError, match="active database"):
+        restore_backup(manager, backup, active / "nested")
+
+
+def test_restore_rejects_tampered_backup_hash(tmp_path):
+    backup = make_backup(tmp_path)
+    manager = DatabaseManager(tmp_path / "active")
+
+    path = backup / DatabaseName.MARKET.value
+    with path.open("ab") as file:
+        file.write(b"tampered")
+
+    destination = tmp_path / "restored"
+
+    with pytest.raises(ValueError, match="size mismatch|SHA-256 mismatch"):
+        restore_backup(manager, backup, destination)
+
+    assert not destination.exists()
+
+
+def test_restore_rejects_missing_manifest(tmp_path):
+    backup = make_backup(tmp_path)
+    (backup / "manifest.json").unlink()
+    manager = DatabaseManager(tmp_path / "active")
+
+    with pytest.raises(FileNotFoundError, match="manifest"):
+        restore_backup(manager, backup, tmp_path / "restored")
+
+
+def test_restore_rejects_extra_backup_file(tmp_path):
+    backup = make_backup(tmp_path)
+    (backup / "unexpected.txt").write_text("extra", encoding="utf-8")
+    manager = DatabaseManager(tmp_path / "active")
+
+    with pytest.raises(ValueError, match="unexpected files"):
+        restore_backup(manager, backup, tmp_path / "restored")
+
+
+def test_restore_does_not_change_active_database_files(tmp_path):
+    active = tmp_path / "active"
+    active.mkdir()
+
+    for name in DatabaseName:
+        path = active / name.value
+        connection = sqlite3.connect(path)
+        try:
+            connection.execute("CREATE TABLE live (value TEXT)")
+            connection.execute("INSERT INTO live VALUES ('unchanged')")
+            connection.commit()
+        finally:
+            connection.close()
+
+    before = {
+        name.value: hashlib.sha256((active / name.value).read_bytes()).hexdigest()
+        for name in DatabaseName
+    }
+
+    backup = make_backup(tmp_path)
+    manager = DatabaseManager(active)
+
+    restore_backup(manager, backup, tmp_path / "restored")
+
+    after = {
+        name.value: hashlib.sha256((active / name.value).read_bytes()).hexdigest()
+        for name in DatabaseName
+    }
+
+    assert before == after
+
+
+def test_restore_does_not_publish_partial_destination(tmp_path, monkeypatch):
+    import jphabsbot.database.backup as backup_module
+
+    backup = make_backup(tmp_path)
+    manager = DatabaseManager(tmp_path / "active")
+    destination = tmp_path / "restored"
+
+    original = backup_module._validate_database
+    calls = {"count": 0}
+
+    def fail_on_restored_database(path):
+        calls["count"] += 1
+        if calls["count"] == 4:
+            raise RuntimeError("simulated restored database validation failure")
+        return original(path)
+
+    monkeypatch.setattr(
+        backup_module,
+        "_validate_database",
+        fail_on_restored_database,
+    )
+
+    with pytest.raises(RuntimeError, match="simulated"):
+        restore_backup(manager, backup, destination)
+
+    assert not destination.exists()
+    assert not list(tmp_path.glob(".jphabsbot-restore-*"))
+
+
+def _rewrite_manifest(backup, change):
+    path = backup / "manifest.json"
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    change(manifest)
+    path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+
+
+@pytest.mark.parametrize("bad_size", [True, -1, "100"])
+def test_restore_rejects_invalid_manifest_size(tmp_path, bad_size):
+    backup = make_backup(tmp_path)
+    _rewrite_manifest(
+        backup,
+        lambda data: data["databases"][0].update(size_bytes=bad_size),
+    )
+    manager = DatabaseManager(tmp_path / "active")
+
+    with pytest.raises(ValueError, match="size"):
+        restore_backup(manager, backup, tmp_path / "restored")
+
+
+@pytest.mark.parametrize("bad_hash", ["g" * 64, "a" * 63, 123])
+def test_restore_rejects_malformed_manifest_hash(tmp_path, bad_hash):
+    backup = make_backup(tmp_path)
+    _rewrite_manifest(
+        backup,
+        lambda data: data["databases"][0].update(sha256=bad_hash),
+    )
+    manager = DatabaseManager(tmp_path / "active")
+
+    with pytest.raises(ValueError, match="SHA-256"):
+        restore_backup(manager, backup, tmp_path / "restored")
+
+
+def test_restore_rejects_duplicate_database_record(tmp_path):
+    backup = make_backup(tmp_path)
+    _rewrite_manifest(
+        backup,
+        lambda data: data["databases"].__setitem__(2, dict(data["databases"][0])),
+    )
+    manager = DatabaseManager(tmp_path / "active")
+
+    with pytest.raises(ValueError, match="duplicate"):
+        restore_backup(manager, backup, tmp_path / "restored")
+
+
+def test_restore_rejects_unsafe_manifest_filename(tmp_path):
+    backup = make_backup(tmp_path)
+    _rewrite_manifest(
+        backup,
+        lambda data: data["databases"][0].update(file="../outside.db"),
+    )
+    manager = DatabaseManager(tmp_path / "active")
+
+    with pytest.raises(ValueError, match="identity|filename"):
+        restore_backup(manager, backup, tmp_path / "restored")
+
+
+def test_restore_rejects_missing_manifest_metadata(tmp_path):
+    backup = make_backup(tmp_path)
+    _rewrite_manifest(
+        backup,
+        lambda data: data.pop("coordination"),
+    )
+    manager = DatabaseManager(tmp_path / "active")
+
+    with pytest.raises(ValueError, match="fields"):
+        restore_backup(manager, backup, tmp_path / "restored")
+
+
+def test_restore_rejects_timezone_naive_timestamp(tmp_path):
+    backup = make_backup(tmp_path)
+    _rewrite_manifest(
+        backup,
+        lambda data: data.update(created_at_utc="2026-12-22T12:00:00"),
+    )
+    manager = DatabaseManager(tmp_path / "active")
+
+    with pytest.raises(ValueError, match="timezone"):
+        restore_backup(manager, backup, tmp_path / "restored")
+
+
+def test_restore_rejects_extra_record_fields(tmp_path):
+    backup = make_backup(tmp_path)
+    _rewrite_manifest(
+        backup,
+        lambda data: data["databases"][0].update(extra="unexpected"),
+    )
+    manager = DatabaseManager(tmp_path / "active")
+
+    with pytest.raises(ValueError, match="record fields"):
+        restore_backup(manager, backup, tmp_path / "restored")
+
+============================================================
+FILE: tests\unit\test_database_repositories.py
+============================================================
+import sqlite3
+
+import pytest
+
+from jphabsbot.database.connection import DatabaseManager, DatabaseName
+from jphabsbot.database.migrations.runner import apply_migrations
+from jphabsbot.database.models import (
+    AnalysisCycle,
+    MarketTick,
+    RiskDecision,
+    Symbol,
+    TradeProposal,
+    VirtualAccount,
+    VirtualOrder,
+)
+from jphabsbot.database.repositories import (
+    AnalysisCycleRepository,
+    MarketTickRepository,
+    RiskDecisionRepository,
+    SymbolRepository,
+    TradeProposalRepository,
+    VirtualAccountRepository,
+    VirtualOrderRepository,
+)
+
+
+@pytest.fixture
+def manager(tmp_path):
+    instance = DatabaseManager(tmp_path / "data")
+    instance.initialize_all()
+
+    for name in DatabaseName:
+        apply_migrations(instance, name)
+
+    return instance
+
+
+def make_symbol():
+    return Symbol(
+        symbol="GOLD#",
+        broker="XM",
+        digits=2,
+        price_scale=100,
+        point_scaled=1,
+        contract_size_scaled=100,
+        volume_min_units=1,
+        volume_step_units=1,
+        volume_max_units=100,
+        updated_at_ms=1000,
+    )
+
+
+def make_cycle():
+    return AnalysisCycle(
+        cycle_id="cycle-1",
+        process_boot_id="boot-1",
+        started_at_ms=100,
+        cycle_status="running",
+        market_snapshot_id="snapshot-1",
+        account_state_version=1,
+        risk_config_version=1,
+    )
+
+
+def make_proposal():
+    return TradeProposal(
+        proposal_id="proposal-1",
+        cycle_id="cycle-1",
+        proposal_version=1,
+        symbol="GOLD#",
+        direction="no_trade",
+        market_snapshot_id="snapshot-1",
+        account_state_version=1,
+        risk_config_version=1,
+        expires_at_ms=300,
+        rationale_json='{"reason":"No setup"}',
+        created_at_ms=200,
+    )
+
+
+def test_symbol_repository_round_trip(manager):
+    repository = SymbolRepository(manager)
+    created = repository.create(make_symbol())
+
+    assert created == make_symbol()
+    assert repository.get("GOLD#") == created
+
+
+def test_market_tick_repository_round_trip(manager):
+    SymbolRepository(manager).create(make_symbol())
+    repository = MarketTickRepository(manager)
+
+    created = repository.create(
+        MarketTick(
+            symbol="GOLD#",
+            timestamp_ms=100,
+            received_at_ms=101,
+            bid_scaled=200000,
+            ask_scaled=200010,
+            volume_scaled=0,
+            source_event_id="tick-event-1",
+        )
+    )
+
+    assert created.tick_id is not None
+    assert repository.get(created.tick_id) == created
+
+
+def test_market_tick_rejects_missing_symbol(manager):
+    repository = MarketTickRepository(manager)
+
+    with pytest.raises(sqlite3.IntegrityError):
+        repository.create(
+            MarketTick(
+                symbol="MISSING",
+                timestamp_ms=100,
+                received_at_ms=101,
+                bid_scaled=200000,
+                ask_scaled=200010,
+            )
+        )
+
+
+def test_analysis_cycle_repository_round_trip(manager):
+    repository = AnalysisCycleRepository(manager)
+    created = repository.create(make_cycle())
+
+    assert created == make_cycle()
+    assert repository.get("cycle-1") == created
+
+
+def test_trade_proposal_repository_round_trip(manager):
+    AnalysisCycleRepository(manager).create(make_cycle())
+    repository = TradeProposalRepository(manager)
+
+    created = repository.create(make_proposal())
+
+    assert created == make_proposal()
+    assert repository.get("proposal-1") == created
+
+
+def test_trade_proposal_rejects_missing_cycle(manager):
+    repository = TradeProposalRepository(manager)
+
+    with pytest.raises(sqlite3.IntegrityError):
+        repository.create(make_proposal())
+
+
+def test_risk_decision_repository_round_trip(manager):
+    AnalysisCycleRepository(manager).create(make_cycle())
+    TradeProposalRepository(manager).create(make_proposal())
+
+    repository = RiskDecisionRepository(manager)
+    item = RiskDecision(
+        risk_decision_id="risk-1",
+        proposal_id="proposal-1",
+        proposal_version=1,
+        market_snapshot_id="snapshot-1",
+        account_state_version=1,
+        risk_config_version=1,
+        decision="rejected",
+        reason_json='{"reason":"Safety test"}',
+        decided_at_ms=210,
+        expires_at_ms=300,
+        deterministic_engine_version="1.0",
+    )
+
+    created = repository.create(item)
+
+    assert created == item
+    assert repository.get("risk-1") == item
+
+
+def test_risk_decision_rejects_missing_proposal(manager):
+    repository = RiskDecisionRepository(manager)
+    item = RiskDecision(
+        risk_decision_id="risk-1",
+        proposal_id="missing",
+        proposal_version=1,
+        market_snapshot_id="snapshot-1",
+        account_state_version=1,
+        risk_config_version=1,
+        decision="rejected",
+        reason_json='{"reason":"test"}',
+        decided_at_ms=100,
+        expires_at_ms=200,
+        deterministic_engine_version="1.0",
+    )
+
+    with pytest.raises(sqlite3.IntegrityError):
+        repository.create(item)
+
+
+def test_virtual_account_uses_database_timestamp_default(manager):
+    repository = VirtualAccountRepository(manager)
+    item = VirtualAccount(
+        account_id="account-1",
+        account_name="Practice",
+        currency="USD",
+        starting_balance_minor=1_000_000,
+    )
+
+    created = repository.create(item)
+
+    assert created.account_id == "account-1"
+    assert created.created_at_utc is not None
+    assert created.created_at_utc.endswith("Z")
+    assert repository.get("account-1") == created
+
+
+def test_virtual_order_repository_round_trip(manager):
+    VirtualAccountRepository(manager).create(
+        VirtualAccount(
+            account_id="account-1",
+            account_name="Practice",
+            currency="USD",
+            starting_balance_minor=1_000_000,
+        )
+    )
+
+    repository = VirtualOrderRepository(manager)
+    item = VirtualOrder(
+        order_id="order-1",
+        account_id="account-1",
+        symbol="GOLD#",
+        side="buy",
+        order_type="market",
+        volume_units=1,
+        order_status="pending",
+        created_at_ms=100,
+        updated_at_ms=100,
+        idempotency_key="order-key-1",
+    )
+
+    created = repository.create(item)
+
+    assert created == item
+    assert repository.get("order-1") == item
+    assert repository.get_by_idempotency_key("order-key-1") == item
+
+
+def test_virtual_order_rejects_duplicate_idempotency_key(manager):
+    VirtualAccountRepository(manager).create(
+        VirtualAccount(
+            account_id="account-1",
+            account_name="Practice",
+            currency="USD",
+            starting_balance_minor=1_000_000,
+        )
+    )
+
+    repository = VirtualOrderRepository(manager)
+
+    first = VirtualOrder(
+        order_id="order-1",
+        account_id="account-1",
+        symbol="GOLD#",
+        side="buy",
+        order_type="market",
+        volume_units=1,
+        order_status="pending",
+        created_at_ms=100,
+        updated_at_ms=100,
+        idempotency_key="same-key",
+    )
+
+    second = first.model_copy(
+        update={"order_id": "order-2"}
+    )
+
+    repository.create(first)
+
+    with pytest.raises(sqlite3.IntegrityError):
+        repository.create(second)
+
+
+def test_repository_failure_rolls_back_insert(manager):
+    repository = SymbolRepository(manager)
+    original = make_symbol()
+
+    repository.create(original)
+
+    duplicate = original.model_copy(
+        update={"broker": "DIFFERENT"}
+    )
+
+    with pytest.raises(sqlite3.IntegrityError):
+        repository.create(duplicate)
+
+    stored = repository.get("GOLD#")
+
+    assert stored == original
+    assert stored.broker == "XM"
+
+============================================================
+FILE: tests\unit\test_market_data_persistence.py
+============================================================
+import sqlite3
+
+import pytest
+from pydantic import ValidationError
+
+from jphabsbot.database.connection import DatabaseManager, DatabaseName
+from jphabsbot.database.migrations.runner import apply_migrations
+from jphabsbot.database.models import MarketCandle, MarketSnapshot, MarketTick, Symbol
+from jphabsbot.database.repositories import (
+    MarketCandleRepository,
+    MarketSnapshotRepository,
+    MarketTickRepository,
+    SymbolRepository,
+)
+
+
+@pytest.fixture
+def manager(tmp_path):
+    instance = DatabaseManager(tmp_path / "data")
+    instance.initialize_all()
+
+    for name in DatabaseName:
+        apply_migrations(instance, name)
+
+    return instance
+
+
+def make_symbol():
+    return Symbol(
+        symbol="GOLD#",
+        broker="XM",
+        digits=2,
+        price_scale=100,
+        point_scaled=1,
+        contract_size_scaled=100,
+        volume_min_units=1,
+        volume_step_units=1,
+        volume_max_units=100,
+        updated_at_ms=1000,
+    )
+
+
+def make_candle():
+    return MarketCandle(
+        symbol="GOLD#",
+        timeframe="M1",
+        open_time_ms=1000,
+        close_time_ms=2000,
+        open_scaled=20000,
+        high_scaled=20200,
+        low_scaled=19900,
+        close_scaled=20100,
+        tick_volume=25,
+        spread_points=2,
+        real_volume=0,
+        source="test",
+    )
+
+
+def make_snapshot():
+    return MarketSnapshot(
+        snapshot_id="snapshot-test-1",
+        captured_at_ms=2000,
+        process_boot_id="boot-test-1",
+        source="test",
+        quality_status="valid",
+        snapshot_data_json='{"symbol":"GOLD#","bid":200.00}',
+    )
+
+
+def test_market_snapshot_accepts_valid_json():
+    item = make_snapshot()
+    assert item.snapshot_id == "snapshot-test-1"
+    assert item.quality_status == "valid"
+
+
+def test_market_snapshot_rejects_invalid_json():
+    with pytest.raises(ValidationError):
+        MarketSnapshot(
+            snapshot_id="snapshot-invalid",
+            captured_at_ms=2000,
+            process_boot_id="boot-test-1",
+            source="test",
+            quality_status="valid",
+            snapshot_data_json="{invalid",
+        )
+
+
+def test_market_snapshot_rejects_unknown_quality_status():
+    with pytest.raises(ValidationError):
+        MarketSnapshot(
+            snapshot_id="snapshot-invalid",
+            captured_at_ms=100,
+            process_boot_id="boot-1",
+            source="test",
+            quality_status="unknown",
+            snapshot_data_json="{}",
+        )
+
+
+def test_market_candle_repository_round_trip(manager):
+    SymbolRepository(manager).create(make_symbol())
+    repository = MarketCandleRepository(manager)
+
+    created = repository.create(make_candle())
+
+    assert created.candle_id is not None
+    assert repository.get(created.candle_id) == created
+    assert repository.get_by_key("GOLD#", "M1", 1000) == created
+
+
+def test_market_candle_rejects_duplicate_natural_key(manager):
+    SymbolRepository(manager).create(make_symbol())
+    repository = MarketCandleRepository(manager)
+
+    repository.create(make_candle())
+
+    with pytest.raises(sqlite3.IntegrityError):
+        repository.create(make_candle())
+
+
+def test_market_candle_rejects_missing_symbol(manager):
+    repository = MarketCandleRepository(manager)
+
+    with pytest.raises(sqlite3.IntegrityError):
+        repository.create(make_candle())
+
+
+def test_market_candle_rejects_manual_database_id(manager):
+    SymbolRepository(manager).create(make_symbol())
+    repository = MarketCandleRepository(manager)
+
+    item = MarketCandle(
+        **{
+            **make_candle().model_dump(),
+            "candle_id": 99,
+        }
+    )
+
+    with pytest.raises(ValueError, match="database-generated"):
+        repository.create(item)
+
+
+def test_market_snapshot_repository_round_trip(manager):
+    repository = MarketSnapshotRepository(manager)
+
+    created = repository.create(make_snapshot())
+
+    assert created.created_at_utc
+    assert repository.get(created.snapshot_id) == created
+
+
+def test_market_snapshot_preserves_explicit_creation_time(manager):
+    repository = MarketSnapshotRepository(manager)
+
+    item = MarketSnapshot(
+        **{
+            **make_snapshot().model_dump(),
+            "created_at_utc": "2026-12-22T12:00:00Z",
+        }
+    )
+
+    created = repository.create(item)
+
+    assert created.created_at_utc == "2026-12-22T12:00:00Z"
+
+
+def test_market_snapshot_rejects_duplicate_id(manager):
+    repository = MarketSnapshotRepository(manager)
+    repository.create(make_snapshot())
+
+    with pytest.raises(sqlite3.IntegrityError):
+        repository.create(make_snapshot())
+
+
+def test_market_snapshot_duplicate_does_not_add_record(manager):
+    repository = MarketSnapshotRepository(manager)
+    repository.create(make_snapshot())
+
+    with manager.connection(DatabaseName.MARKET) as connection:
+        before = connection.execute(
+            "SELECT COUNT(*) FROM market_snapshots"
+        ).fetchone()[0]
+
+    with pytest.raises(sqlite3.IntegrityError):
+        repository.create(make_snapshot())
+
+    with manager.connection(DatabaseName.MARKET) as connection:
+        after = connection.execute(
+            "SELECT COUNT(*) FROM market_snapshots"
+        ).fetchone()[0]
+
+    assert after == before
+
+
+def test_market_repositories_return_none_for_missing_records(manager):
+    assert MarketCandleRepository(manager).get(999999) is None
+    assert MarketCandleRepository(manager).get_by_key(
+        "GOLD#", "M1", 1000
+    ) is None
+    assert MarketSnapshotRepository(manager).get("missing") is None
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "2026-12-22T12:00:00",
+        "2026-12-22T12:00:00+03:00",
+        "not-a-timestamp",
+    ],
+)
+def test_market_snapshot_rejects_invalid_utc_creation_time(value):
+    with pytest.raises(ValidationError):
+        MarketSnapshot(
+            **{
+                **make_snapshot().model_dump(),
+                "created_at_utc": value,
+            }
+        )
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "2026-12-22T12:00:00Z",
+        "2026-12-22T12:00:00+00:00",
+    ],
+)
+def test_market_snapshot_accepts_utc_creation_time(value):
+    item = MarketSnapshot(
+        **{
+            **make_snapshot().model_dump(),
+            "created_at_utc": value,
+        }
+    )
+    assert item.created_at_utc == value
+
+def make_market_tick():
+    return MarketTick(
+        symbol="GOLD#",
+        timestamp_ms=1000123,
+        received_at_ms=1000200,
+        bid_scaled=200000,
+        ask_scaled=200050,
+        last_scaled=None,
+        volume_scaled=None,
+        flags=6,
+        source_event_id="mt5-GOLD-1000123",
+        source_time_s=1000,
+        bid_raw="2000.0",
+        ask_raw="2000.5",
+        last_raw="2000.25",
+        volume_units=7,
+        volume_real_raw="7.5",
+    )
+
+
+def test_market_tick_repository_preserves_native_mt5_fields(manager):
+    SymbolRepository(manager).create(make_symbol())
+    repository = MarketTickRepository(manager)
+
+    created = repository.create(make_market_tick())
+
+    assert created.tick_id is not None
+    fetched = repository.get(created.tick_id)
+
+    assert fetched == created
+    assert fetched.timestamp_ms == 1000123
+    assert fetched.source_time_s == 1000
+    assert fetched.bid_raw == "2000.0"
+    assert fetched.ask_raw == "2000.5"
+    assert fetched.last_raw == "2000.25"
+    assert fetched.volume_units == 7
+    assert fetched.volume_real_raw == "7.5"
+    assert fetched.flags == 6
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("bid_raw", "0"),
+        ("bid_raw", "NaN"),
+        ("ask_raw", "Infinity"),
+        ("last_raw", "-1"),
+        ("last_raw", "not-a-number"),
+        ("volume_real_raw", "-0.01"),
+        ("volume_real_raw", "NaN"),
+        ("volume_real_raw", "Infinity"),
+    ],
+)
+def test_market_tick_rejects_invalid_raw_decimal_values(field, value):
+    data = make_market_tick().model_dump()
+    data[field] = value
+
+    with pytest.raises(ValidationError):
+        MarketTick(**data)
+
+
+def test_market_tick_rejects_raw_ask_below_raw_bid():
+    data = make_market_tick().model_dump()
+    data["ask_raw"] = "1999.99"
+
+    with pytest.raises(ValidationError):
+        MarketTick(**data)
+
+def test_market_tick_repository_create_many_empty_batch(manager):
+    repository = MarketTickRepository(manager)
+
+    assert repository.create_many([]) == []
+
+
+def test_market_tick_repository_create_many_preserves_order_and_native_fields(manager):
+    SymbolRepository(manager).create(make_symbol())
+    repository = MarketTickRepository(manager)
+
+    items = [
+        make_market_tick().model_copy(update={
+            "timestamp_ms": 1000123 + index,
+            "received_at_ms": 1000200 + index,
+            "source_event_id": f"batch-event-{index}",
+            "source_time_s": 1000 + index,
+            "bid_raw": str(2000 + index),
+            "ask_raw": str(2000.5 + index),
+            "last_raw": str(2000.25 + index),
+            "volume_units": 7 + index,
+            "volume_real_raw": str(7.5 + index),
+        })
+        for index in range(3)
+    ]
+
+    created = repository.create_many(items)
+
+    assert len(created) == 3
+    assert [item.source_event_id for item in created] == [
+        item.source_event_id for item in items
+    ]
+    assert [item.timestamp_ms for item in created] == [
+        item.timestamp_ms for item in items
+    ]
+
+    for original, inserted in zip(items, created):
+        assert inserted.tick_id is not None
+        assert repository.get(inserted.tick_id) == inserted
+        assert inserted.source_time_s == original.source_time_s
+        assert inserted.bid_raw == original.bid_raw
+        assert inserted.ask_raw == original.ask_raw
+        assert inserted.last_raw == original.last_raw
+        assert inserted.volume_units == original.volume_units
+        assert inserted.volume_real_raw == original.volume_real_raw
+        assert inserted.flags == original.flags
+
+
+def test_market_tick_repository_create_many_rejects_duplicate_event_ids(manager):
+    SymbolRepository(manager).create(make_symbol())
+    repository = MarketTickRepository(manager)
+
+    first = make_market_tick()
+    second = make_market_tick().model_copy(update={
+        "timestamp_ms": 1000124,
+        "received_at_ms": 1000201,
+    })
+
+    with pytest.raises(ValueError, match="Duplicate source_event_id"):
+        repository.create_many([first, second])
+
+    with manager.connection(DatabaseName.MARKET) as connection:
+        count = connection.execute(
+            "SELECT COUNT(*) FROM market_ticks"
+        ).fetchone()[0]
+
+    assert count == 0
+
+
+def test_market_tick_repository_create_many_revalidates_entire_batch(manager):
+    SymbolRepository(manager).create(make_symbol())
+    repository = MarketTickRepository(manager)
+
+    valid = make_market_tick().model_copy(update={
+        "source_event_id": "valid-before-invalid"
+    })
+
+    invalid_data = make_market_tick().model_dump()
+    invalid_data["source_event_id"] = "invalid-second-record"
+    invalid_data["bid_scaled"] = 0
+    invalid = MarketTick.model_construct(**invalid_data)
+
+    with pytest.raises(ValidationError):
+        repository.create_many([valid, invalid])
+
+    with manager.connection(DatabaseName.MARKET) as connection:
+        count = connection.execute(
+            "SELECT COUNT(*) FROM market_ticks"
+        ).fetchone()[0]
+
+    assert count == 0
+
+
+def test_market_tick_repository_create_many_rejects_existing_tick_id(manager):
+    SymbolRepository(manager).create(make_symbol())
+    repository = MarketTickRepository(manager)
+
+    existing = repository.create(make_market_tick())
+
+    candidate = make_market_tick().model_copy(update={
+        "tick_id": existing.tick_id,
+        "source_event_id": "candidate-with-existing-tick-id",
+    })
+
+    with pytest.raises(ValueError, match="database-generated"):
+        repository.create_many([candidate])
+
+    with manager.connection(DatabaseName.MARKET) as connection:
+        count = connection.execute(
+            "SELECT COUNT(*) FROM market_ticks"
+        ).fetchone()[0]
+
+    assert count == 1
+
+
+def test_market_tick_repository_create_many_rolls_back_on_insert_failure(manager):
+    SymbolRepository(manager).create(make_symbol())
+    repository = MarketTickRepository(manager)
+
+    existing = repository.create(make_market_tick())
+
+    first = make_market_tick().model_copy(update={
+        "timestamp_ms": 1000124,
+        "received_at_ms": 1000201,
+        "source_event_id": "must-be-rolled-back",
+    })
+
+    second = make_market_tick().model_copy(update={
+        "timestamp_ms": 1000125,
+        "received_at_ms": 1000202,
+        "source_event_id": existing.source_event_id,
+    })
+
+    with pytest.raises(sqlite3.IntegrityError):
+        repository.create_many([first, second])
+
+    with manager.connection(DatabaseName.MARKET) as connection:
+        rows = connection.execute(
+            "SELECT source_event_id FROM market_ticks ORDER BY tick_id"
+        ).fetchall()
+
+    assert [row["source_event_id"] for row in rows] == [
+        existing.source_event_id
+    ]
+    assert repository.get(existing.tick_id) == existing
+
+
+def test_market_tick_repository_create_many_handles_larger_batch(manager):
+    SymbolRepository(manager).create(make_symbol())
+    repository = MarketTickRepository(manager)
+
+    items = [
+        make_market_tick().model_copy(update={
+            "timestamp_ms": 2000000 + index,
+            "received_at_ms": 2001000 + index,
+            "source_event_id": f"large-batch-event-{index}",
+            "source_time_s": 2000 + index,
+        })
+        for index in range(250)
+    ]
+
+    created = repository.create_many(items)
+
+    assert len(created) == 250
+    assert len({item.tick_id for item in created}) == 250
+    assert [item.source_event_id for item in created] == [
+        item.source_event_id for item in items
+    ]
+
+    with manager.connection(DatabaseName.MARKET) as connection:
+        count = connection.execute(
+            "SELECT COUNT(*) FROM market_ticks"
+        ).fetchone()[0]
+
+    assert count == 250
+
+
+============================================================
+FILE: tests\unit\test_market_data_quality.py
+============================================================
+import json
+
+import pytest
+from pydantic import ValidationError
+
+from jphabsbot.database.connection import DatabaseManager, DatabaseName
+from jphabsbot.database.migrations.runner import apply_migrations
+from jphabsbot.database.models import DataQualityLog, MarketTick, Symbol
+from jphabsbot.database.repositories import (
+    DataQualityLogRepository,
+    MarketTickRepository,
+    SymbolRepository,
+)
+from jphabsbot.market_data import MarketDataQualityMonitor
+
+
+@pytest.fixture
+def manager(tmp_path):
+    instance = DatabaseManager(tmp_path / "data")
+    instance.initialize_all()
+
+    for name in DatabaseName:
+        apply_migrations(instance, name)
+
+    return instance
+
+
+def make_symbol(enabled=1):
+    return Symbol(
+        symbol="GOLD#",
+        broker="XM",
+        digits=2,
+        price_scale=100,
+        point_scaled=1,
+        contract_size_scaled=100,
+        volume_min_units=1,
+        volume_step_units=1,
+        volume_max_units=100,
+        enabled=enabled,
+        updated_at_ms=1000,
+    )
+
+
+def make_tick(
+    timestamp_ms=1_000,
+    received_at_ms=1_000_200,
+    source_event_id="quality-test-1",
+):
+    return MarketTick(
+        symbol="GOLD#",
+        timestamp_ms=timestamp_ms,
+        received_at_ms=received_at_ms,
+        bid_scaled=200000,
+        ask_scaled=200050,
+        flags=6,
+        source_event_id=source_event_id,
+        source_time_s=max(1, timestamp_ms // 1000),
+        bid_raw="2000.0",
+        ask_raw="2000.5",
+    )
+
+
+def make_log(
+    symbol="GOLD#",
+    detected_at_ms=1000,
+    issue_type="stale_tick",
+    severity="warning",
+    details_json='{"reason":"test"}',
+):
+    return DataQualityLog(
+        symbol=symbol,
+        detected_at_ms=detected_at_ms,
+        issue_type=issue_type,
+        severity=severity,
+        details_json=details_json,
+    )
+
+
+def make_monitor(manager, max_age_ms=100):
+    return MarketDataQualityMonitor(
+        SymbolRepository(manager),
+        MarketTickRepository(manager),
+        DataQualityLogRepository(manager),
+        max_age_ms=max_age_ms,
+    )
+
+
+def test_quality_log_model_accepts_valid_record():
+    item = make_log()
+    assert item.issue_type == "stale_tick"
+    assert item.resolved_at_ms is None
+
+
+def test_quality_log_model_rejects_invalid_json():
+    with pytest.raises(ValidationError):
+        make_log(details_json="{invalid")
+
+
+def test_quality_log_model_rejects_unknown_severity():
+    with pytest.raises(ValidationError):
+        make_log(severity="emergency")
+
+
+def test_quality_log_model_rejects_resolution_before_detection():
+    with pytest.raises(ValidationError):
+        DataQualityLog(
+            **{
+                **make_log().model_dump(),
+                "resolved_at_ms": 999,
+            }
+        )
+
+
+def test_quality_log_repository_round_trip(manager):
+    repository = DataQualityLogRepository(manager)
+
+    created = repository.create_if_unresolved(make_log())
+
+    assert created.quality_log_id is not None
+    assert repository.get(created.quality_log_id) == created
+    assert repository.get_unresolved("GOLD#", "stale_tick") == created
+
+
+def test_quality_log_repository_deduplicates_unresolved_issue(manager):
+    repository = DataQualityLogRepository(manager)
+
+    first = repository.create_if_unresolved(
+        make_log(detected_at_ms=1000)
+    )
+    second = repository.create_if_unresolved(
+        make_log(detected_at_ms=2000)
+    )
+
+    assert second.quality_log_id == first.quality_log_id
+    assert second.detected_at_ms == 1000
+    assert len(repository.list_unresolved("GOLD#")) == 1
+
+
+def test_quality_log_repository_deduplicates_null_symbol(manager):
+    repository = DataQualityLogRepository(manager)
+
+    first = repository.create_if_unresolved(
+        make_log(symbol=None, issue_type="collector_unavailable")
+    )
+    second = repository.create_if_unresolved(
+        make_log(
+            symbol=None,
+            issue_type="collector_unavailable",
+            detected_at_ms=2000,
+        )
+    )
+
+    assert second.quality_log_id == first.quality_log_id
+    assert len(repository.list_unresolved()) == 1
+
+
+def test_quality_log_repository_allows_new_issue_after_resolution(manager):
+    repository = DataQualityLogRepository(manager)
+
+    first = repository.create_if_unresolved(make_log(detected_at_ms=1000))
+    assert repository.resolve_unresolved(
+        "GOLD#", "stale_tick", 1500
+    ) == 1
+
+    second = repository.create_if_unresolved(
+        make_log(detected_at_ms=1600)
+    )
+
+    assert second.quality_log_id != first.quality_log_id
+    assert second.resolved_at_ms is None
+
+
+def test_quality_log_repository_lists_only_unresolved(manager):
+    repository = DataQualityLogRepository(manager)
+
+    repository.create_if_unresolved(
+        make_log(issue_type="stale_tick", detected_at_ms=1000)
+    )
+    repository.create_if_unresolved(
+        make_log(issue_type="missing_tick", detected_at_ms=1100)
+    )
+
+    assert len(repository.list_unresolved()) == 2
+    assert len(repository.list_unresolved("GOLD#")) == 2
+    assert repository.list_unresolved("EURUSD") == []
+
+
+def test_quality_log_repository_rejects_invalid_resolution_time(manager):
+    repository = DataQualityLogRepository(manager)
+    repository.create_if_unresolved(make_log(detected_at_ms=1000))
+
+    with pytest.raises(ValueError, match="precede detection"):
+        repository.resolve_unresolved("GOLD#", "stale_tick", 999)
+
+    assert len(repository.list_unresolved("GOLD#")) == 1
+
+
+def test_quality_log_repository_rejects_invalid_arguments(manager):
+    repository = DataQualityLogRepository(manager)
+
+    with pytest.raises(ValueError):
+        repository.get(0)
+
+    with pytest.raises(ValueError):
+        repository.resolve_unresolved("GOLD#", "", 1000)
+
+    with pytest.raises(ValueError):
+        repository.resolve_unresolved("GOLD#", "stale_tick", True)
+
+
+def test_latest_tick_lookup_uses_arrival_time(manager):
+    symbols = SymbolRepository(manager)
+    symbols.create(make_symbol())
+    ticks = MarketTickRepository(manager)
+
+    older_arrival = make_tick(
+        timestamp_ms=1_000_500,
+        received_at_ms=1_000_200,
+        source_event_id="arrival-1",
+    )
+    newer_arrival = make_tick(
+        timestamp_ms=1_000_300,
+        received_at_ms=1_000_400,
+        source_event_id="arrival-2",
+    )
+
+    ticks.create(older_arrival)
+    created_newer = ticks.create(newer_arrival)
+
+    assert ticks.get_latest_for_symbol("GOLD#") == created_newer
+    assert ticks.get_latest_for_symbol("EURUSD") is None
+
+    with pytest.raises(ValueError):
+        ticks.get_latest_for_symbol("")
+
+
+def test_monitor_records_missing_tick(manager):
+    SymbolRepository(manager).create(make_symbol())
+    monitor = make_monitor(manager)
+
+    issue = monitor.check_symbol("GOLD#", 2000)
+
+    assert issue is not None
+    assert issue.issue_type == "missing_tick"
+    assert issue.symbol == "GOLD#"
+    assert issue.resolved_at_ms is None
+    assert json.loads(issue.details_json)["reason"]
+
+
+def test_monitor_deduplicates_repeated_missing_tick(manager):
+    SymbolRepository(manager).create(make_symbol())
+    monitor = make_monitor(manager)
+    repository = DataQualityLogRepository(manager)
+
+    first = monitor.check_symbol("GOLD#", 2000)
+    second = monitor.check_symbol("GOLD#", 2100)
+
+    assert first is not None
+    assert second is not None
+    assert first.quality_log_id == second.quality_log_id
+    assert len(repository.list_unresolved("GOLD#")) == 1
+
+
+def test_monitor_records_stale_tick_using_arrival_time(manager):
+    SymbolRepository(manager).create(make_symbol())
+    MarketTickRepository(manager).create(
+        make_tick(received_at_ms=1000)
+    )
+    monitor = make_monitor(manager, max_age_ms=100)
+
+    issue = monitor.check_symbol("GOLD#", 1200)
+
+    assert issue is not None
+    assert issue.issue_type == "stale_tick"
+    details = json.loads(issue.details_json)
+    assert details["age_ms"] == 200
+    assert details["max_age_ms"] == 100
+
+
+def test_monitor_accepts_tick_at_exact_age_limit(manager):
+    SymbolRepository(manager).create(make_symbol())
+    MarketTickRepository(manager).create(
+        make_tick(received_at_ms=1000)
+    )
+    monitor = make_monitor(manager, max_age_ms=100)
+
+    assert monitor.check_symbol("GOLD#", 1100) is None
+
+
+def test_monitor_records_future_source_timestamp(manager):
+    SymbolRepository(manager).create(make_symbol())
+    MarketTickRepository(manager).create(
+        make_tick(
+            timestamp_ms=2000,
+            received_at_ms=1000,
+        )
+    )
+    monitor = make_monitor(manager)
+
+    issue = monitor.check_symbol("GOLD#", 1500)
+
+    assert issue is not None
+    assert issue.issue_type == "future_tick_timestamp"
+    assert json.loads(issue.details_json)["source_timestamp_ms"] == 2000
+
+
+def test_monitor_records_future_received_timestamp(manager):
+    SymbolRepository(manager).create(make_symbol())
+    MarketTickRepository(manager).create(
+        make_tick(
+            timestamp_ms=900,
+            received_at_ms=2000,
+        )
+    )
+    monitor = make_monitor(manager)
+
+    issue = monitor.check_symbol("GOLD#", 1500)
+
+    assert issue is not None
+    assert issue.issue_type == "future_received_timestamp"
+    assert json.loads(issue.details_json)["received_at_ms"] == 2000
+
+
+def test_monitor_resolves_missing_tick_when_fresh_data_returns(manager):
+    SymbolRepository(manager).create(make_symbol())
+    ticks = MarketTickRepository(manager)
+    monitor = make_monitor(manager)
+    logs = DataQualityLogRepository(manager)
+
+    missing = monitor.check_symbol("GOLD#", 1000)
+    assert missing is not None
+
+    ticks.create(make_tick(received_at_ms=1500))
+    assert monitor.check_symbol("GOLD#", 1550) is None
+
+    resolved = logs.get(missing.quality_log_id)
+    assert resolved is not None
+    assert resolved.resolved_at_ms == 1550
+    assert logs.list_unresolved("GOLD#") == []
+
+
+def test_monitor_resolves_stale_tick_when_new_tick_arrives(manager):
+    SymbolRepository(manager).create(make_symbol())
+    ticks = MarketTickRepository(manager)
+    monitor = make_monitor(manager, max_age_ms=100)
+    logs = DataQualityLogRepository(manager)
+
+    ticks.create(make_tick(received_at_ms=1000))
+    stale = monitor.check_symbol("GOLD#", 1200)
+
+    assert stale is not None
+    assert stale.issue_type == "stale_tick"
+
+    ticks.create(
+        make_tick(
+            timestamp_ms=1_250,
+            received_at_ms=1250,
+            source_event_id="fresh-after-stale",
+        )
+    )
+
+    assert monitor.check_symbol("GOLD#", 1300) is None
+
+    resolved = logs.get(stale.quality_log_id)
+    assert resolved is not None
+    assert resolved.resolved_at_ms == 1300
+
+
+def test_monitor_resolves_future_source_timestamp_after_correction(manager):
+    SymbolRepository(manager).create(make_symbol())
+    ticks = MarketTickRepository(manager)
+    monitor = make_monitor(manager)
+    logs = DataQualityLogRepository(manager)
+
+    ticks.create(
+        make_tick(timestamp_ms=2000, received_at_ms=1000)
+    )
+    issue = monitor.check_symbol("GOLD#", 1500)
+    assert issue is not None
+
+    ticks.create(
+        make_tick(
+            timestamp_ms=1600,
+            received_at_ms=1600,
+            source_event_id="corrected-source-time",
+        )
+    )
+    assert monitor.check_symbol("GOLD#", 1700) is None
+
+    resolved = logs.get(issue.quality_log_id)
+    assert resolved is not None
+    assert resolved.resolved_at_ms == 1700
+
+
+def test_monitor_rejects_unknown_or_disabled_symbols(manager):
+    symbols = SymbolRepository(manager)
+    monitor = make_monitor(manager)
+
+    with pytest.raises(ValueError, match="Unknown"):
+        monitor.check_symbol("UNKNOWN", 1000)
+
+    symbols.create(make_symbol(enabled=0))
+
+    with pytest.raises(ValueError, match="disabled"):
+        monitor.check_symbol("GOLD#", 1000)
+
+
+@pytest.mark.parametrize("now_ms", [-1, True, 1.5, "1000"])
+def test_monitor_rejects_invalid_monitoring_time(manager, now_ms):
+    SymbolRepository(manager).create(make_symbol())
+    monitor = make_monitor(manager)
+
+    with pytest.raises(ValueError):
+        monitor.check_symbol("GOLD#", now_ms)
+
+
+@pytest.mark.parametrize("max_age_ms", [0, -1, True, 1.5])
+def test_monitor_rejects_invalid_freshness_threshold(manager, max_age_ms):
+    with pytest.raises(ValueError):
+        make_monitor(manager, max_age_ms=max_age_ms)
+
+============================================================
+FILE: tests\unit\test_repository_safety.py
+============================================================
+import sqlite3
+
+import pytest
+
+from jphabsbot.database.connection import DatabaseManager, DatabaseName
+from jphabsbot.database.migrations.runner import apply_migrations
+from jphabsbot.database.models import (
+    AnalysisCycle,
+    MarketTick,
+    Symbol,
+    TradeProposal,
+    VirtualAccount,
+    VirtualOrder,
+)
+from jphabsbot.database.repositories import (
+    AnalysisCycleRepository,
+    MarketTickRepository,
+    SymbolRepository,
+    TradeProposalRepository,
+    VirtualAccountRepository,
+    VirtualOrderRepository,
+)
+
+
+@pytest.fixture
+def manager(tmp_path):
+    instance = DatabaseManager(tmp_path / "data")
+    instance.initialize_all()
+
+    for name in DatabaseName:
+        apply_migrations(instance, name)
+
+    return instance
+
+
+def make_symbol():
+    return Symbol(
+        symbol="GOLD#",
+        broker="XM",
+        digits=2,
+        price_scale=100,
+        point_scaled=1,
+        contract_size_scaled=100,
+        volume_min_units=1,
+        volume_step_units=1,
+        volume_max_units=100,
+        updated_at_ms=1000,
+    )
+
+
+def make_tick(source_event_id="event-1"):
+    return MarketTick(
+        symbol="GOLD#",
+        timestamp_ms=100,
+        received_at_ms=101,
+        bid_scaled=200000,
+        ask_scaled=200010,
+        volume_scaled=0,
+        source_event_id=source_event_id,
+    )
+
+
+def make_cycle(cycle_id="cycle-1"):
+    return AnalysisCycle(
+        cycle_id=cycle_id,
+        process_boot_id="boot-1",
+        started_at_ms=100,
+        cycle_status="running",
+        market_snapshot_id="snapshot-1",
+        account_state_version=1,
+        risk_config_version=1,
+    )
+
+
+def make_proposal(proposal_id="proposal-1", version=1):
+    return TradeProposal(
+        proposal_id=proposal_id,
+        cycle_id="cycle-1",
+        proposal_version=version,
+        symbol="GOLD#",
+        direction="no_trade",
+        market_snapshot_id="snapshot-1",
+        account_state_version=1,
+        risk_config_version=1,
+        expires_at_ms=300,
+        rationale_json='{"reason":"Safety test"}',
+        created_at_ms=200,
+    )
+
+
+def make_account(account_id="account-1"):
+    return VirtualAccount(
+        account_id=account_id,
+        account_name="Practice",
+        currency="USD",
+        starting_balance_minor=1_000_000,
+    )
+
+
+def make_order(
+    order_id="order-1",
+    account_id="account-1",
+    key="order-key-1",
+):
+    return VirtualOrder(
+        order_id=order_id,
+        account_id=account_id,
+        symbol="GOLD#",
+        side="buy",
+        order_type="market",
+        volume_units=1,
+        order_status="pending",
+        created_at_ms=100,
+        updated_at_ms=100,
+        idempotency_key=key,
+    )
+
+
+def test_market_tick_rejects_duplicate_source_event_id(manager):
+    SymbolRepository(manager).create(make_symbol())
+    repository = MarketTickRepository(manager)
+
+    repository.create(make_tick("duplicate-event"))
+
+    with pytest.raises(sqlite3.IntegrityError):
+        repository.create(make_tick("duplicate-event"))
+
+
+def test_market_tick_duplicate_event_does_not_add_record(manager):
+    SymbolRepository(manager).create(make_symbol())
+    repository = MarketTickRepository(manager)
+
+    repository.create(make_tick("same-event"))
+
+    with manager.connection(DatabaseName.MARKET) as connection:
+        before = connection.execute(
+            "SELECT COUNT(*) FROM market_ticks"
+        ).fetchone()[0]
+
+    with pytest.raises(sqlite3.IntegrityError):
+        repository.create(make_tick("same-event"))
+
+    with manager.connection(DatabaseName.MARKET) as connection:
+        after = connection.execute(
+            "SELECT COUNT(*) FROM market_ticks"
+        ).fetchone()[0]
+
+    assert after == before
+
+
+def test_market_tick_rejects_manually_assigned_database_id(manager):
+    SymbolRepository(manager).create(make_symbol())
+    repository = MarketTickRepository(manager)
+
+    item = make_tick().model_copy(update={"tick_id": 99})
+
+    with pytest.raises(ValueError, match="database-generated"):
+        repository.create(item)
+
+
+def test_analysis_cycle_rejects_duplicate_cycle_id(manager):
+    repository = AnalysisCycleRepository(manager)
+
+    repository.create(make_cycle())
+
+    with pytest.raises(sqlite3.IntegrityError):
+        repository.create(make_cycle())
+
+
+def test_trade_proposal_rejects_duplicate_version_in_same_cycle(manager):
+    AnalysisCycleRepository(manager).create(make_cycle())
+    repository = TradeProposalRepository(manager)
+
+    repository.create(make_proposal("proposal-1", 1))
+
+    duplicate_version = make_proposal("proposal-2", 1)
+
+    with pytest.raises(sqlite3.IntegrityError):
+        repository.create(duplicate_version)
+
+
+def test_trade_proposal_allows_next_version_in_same_cycle(manager):
+    AnalysisCycleRepository(manager).create(make_cycle())
+    repository = TradeProposalRepository(manager)
+
+    first = repository.create(make_proposal("proposal-1", 1))
+    second = repository.create(make_proposal("proposal-2", 2))
+
+    assert first.proposal_version == 1
+    assert second.proposal_version == 2
+
+
+def test_virtual_order_rejects_missing_account(manager):
+    repository = VirtualOrderRepository(manager)
+
+    with pytest.raises(sqlite3.IntegrityError):
+        repository.create(
+            make_order(account_id="account-does-not-exist")
+        )
+
+
+def test_virtual_order_foreign_key_failure_rolls_back(manager):
+    repository = VirtualOrderRepository(manager)
+
+    with pytest.raises(sqlite3.IntegrityError):
+        repository.create(
+            make_order(
+                order_id="invalid-order",
+                account_id="missing-account",
+                key="invalid-order-key",
+            )
+        )
+
+    assert repository.get("invalid-order") is None
+    assert repository.get_by_idempotency_key("invalid-order-key") is None
+
+
+def test_repositories_return_none_for_missing_records(manager):
+    assert SymbolRepository(manager).get("MISSING") is None
+    assert MarketTickRepository(manager).get(999999) is None
+    assert AnalysisCycleRepository(manager).get("MISSING") is None
+    assert TradeProposalRepository(manager).get("MISSING") is None
+    assert VirtualAccountRepository(manager).get("MISSING") is None
+    assert VirtualOrderRepository(manager).get("MISSING") is None
+    assert VirtualOrderRepository(manager).get_by_idempotency_key(
+        "MISSING"
+    ) is None
+
+
+def test_virtual_order_accepts_valid_account_reference(manager):
+    VirtualAccountRepository(manager).create(make_account())
+    repository = VirtualOrderRepository(manager)
+
+    created = repository.create(make_order())
+
+    assert created.account_id == "account-1"
+    assert repository.get(created.order_id) == created
+
+============================================================
+FILE: tests\unit\test_repository_transitions.py
+============================================================
+import sqlite3
+
+import pytest
+
+from jphabsbot.database.connection import DatabaseManager, DatabaseName
+from jphabsbot.database.migrations.runner import apply_migrations
+from jphabsbot.database.models import (
+    AnalysisCycle,
+    VirtualAccount,
+    VirtualOrder,
+)
+from jphabsbot.database.repositories import (
+    AnalysisCycleRepository,
+    VirtualAccountRepository,
+    VirtualOrderRepository,
+)
+
+
+@pytest.fixture
+def manager(tmp_path):
+    instance = DatabaseManager(tmp_path / "data")
+    instance.initialize_all()
+
+    for name in DatabaseName:
+        apply_migrations(instance, name)
+
+    return instance
+
+
+def make_cycle():
+    return AnalysisCycle(
+        cycle_id="cycle-transition",
+        process_boot_id="boot-1",
+        started_at_ms=100,
+        cycle_status="running",
+        market_snapshot_id="snapshot-1",
+        account_state_version=1,
+        risk_config_version=1,
+    )
+
+
+def make_account():
+    return VirtualAccount(
+        account_id="account-transition",
+        account_name="Practice",
+        currency="USD",
+        starting_balance_minor=1_000_000,
+    )
+
+
+def make_order(status="pending"):
+    return VirtualOrder(
+        order_id="order-transition",
+        account_id="account-transition",
+        symbol="GOLD#",
+        side="buy",
+        order_type="market",
+        volume_units=1,
+        order_status=status,
+        created_at_ms=100,
+        updated_at_ms=100,
+        idempotency_key="transition-key",
+    )
+
+
+def test_cycle_can_complete_once(manager):
+    repository = AnalysisCycleRepository(manager)
+    repository.create(make_cycle())
+
+    updated = repository.transition_status(
+        "cycle-transition", "running", "completed", 200
+    )
+
+    assert updated.cycle_status == "completed"
+    assert updated.finished_at_ms == 200
+    assert repository.get("cycle-transition") == updated
+
+
+def test_cycle_rejects_finish_time_before_start(manager):
+    repository = AnalysisCycleRepository(manager)
+    repository.create(make_cycle())
+
+    with pytest.raises(ValueError, match="precede"):
+        repository.transition_status(
+            "cycle-transition", "running", "completed", 99
+        )
+
+    assert repository.get("cycle-transition").cycle_status == "running"
+
+
+def test_cycle_terminal_state_cannot_transition_again(manager):
+    repository = AnalysisCycleRepository(manager)
+    repository.create(make_cycle())
+    repository.transition_status(
+        "cycle-transition", "running", "failed", 200
+    )
+
+    with pytest.raises(ValueError, match="Invalid"):
+        repository.transition_status(
+            "cycle-transition", "failed", "completed", 300
+        )
+
+
+def test_cycle_rejects_stale_expected_status(manager):
+    repository = AnalysisCycleRepository(manager)
+    repository.create(make_cycle())
+    repository.transition_status(
+        "cycle-transition", "running", "rejected", 200
+    )
+
+    with pytest.raises(ValueError, match="Stale state"):
+        repository.transition_status(
+            "cycle-transition", "running", "failed", 300
+        )
+
+
+def test_account_can_pause_and_resume(manager):
+    repository = VirtualAccountRepository(manager)
+    repository.create(make_account())
+
+    paused = repository.transition_status(
+        "account-transition", "active", "paused"
+    )
+    assert paused.account_status == "paused"
+
+    resumed = repository.transition_status(
+        "account-transition", "paused", "active"
+    )
+    assert resumed.account_status == "active"
+
+
+def test_closed_account_is_terminal(manager):
+    repository = VirtualAccountRepository(manager)
+    repository.create(make_account())
+
+    closed = repository.transition_status(
+        "account-transition", "active", "closed"
+    )
+    assert closed.account_status == "closed"
+
+    with pytest.raises(ValueError, match="Invalid"):
+        repository.transition_status(
+            "account-transition", "closed", "active"
+        )
+
+
+def test_account_rejects_stale_expected_status(manager):
+    repository = VirtualAccountRepository(manager)
+    repository.create(make_account())
+    repository.transition_status(
+        "account-transition", "active", "paused"
+    )
+
+    with pytest.raises(ValueError, match="Stale state"):
+        repository.transition_status(
+            "account-transition", "active", "closed"
+        )
+
+
+def test_pending_order_can_be_cancelled(manager):
+    accounts = VirtualAccountRepository(manager)
+    accounts.create(make_account())
+
+    repository = VirtualOrderRepository(manager)
+    repository.create(make_order())
+
+    updated = repository.transition_status(
+        "order-transition", "pending", "cancelled", 150
+    )
+
+    assert updated.order_status == "cancelled"
+    assert updated.updated_at_ms == 150
+    assert repository.get("order-transition") == updated
+
+
+def test_partially_filled_order_requires_dedicated_workflow(manager):
+    VirtualAccountRepository(manager).create(make_account())
+    repository = VirtualOrderRepository(manager)
+    repository.create(make_order("partially_filled"))
+
+    with pytest.raises(ValueError, match="Invalid"):
+        repository.transition_status(
+            "order-transition", "partially_filled", "cancelled", 150
+        )
+
+    stored = repository.get("order-transition")
+    assert stored.order_status == "partially_filled"
+    assert stored.updated_at_ms == 100
+
+
+def test_pending_order_cannot_be_marked_filled(manager):
+    VirtualAccountRepository(manager).create(make_account())
+    repository = VirtualOrderRepository(manager)
+    repository.create(make_order())
+
+    with pytest.raises(ValueError, match="Invalid"):
+        repository.transition_status(
+            "order-transition", "pending", "filled", 150
+        )
+
+    assert repository.get("order-transition").order_status == "pending"
+
+
+def test_order_timestamp_cannot_move_backwards(manager):
+    VirtualAccountRepository(manager).create(make_account())
+    repository = VirtualOrderRepository(manager)
+    repository.create(make_order())
+
+    with pytest.raises(ValueError, match="move backwards"):
+        repository.transition_status(
+            "order-transition", "pending", "cancelled", 99
+        )
+
+    assert repository.get("order-transition").order_status == "pending"
+
+
+def test_order_rejects_stale_expected_status(manager):
+    VirtualAccountRepository(manager).create(make_account())
+    repository = VirtualOrderRepository(manager)
+    repository.create(make_order())
+    repository.transition_status(
+        "order-transition", "pending", "expired", 150
+    )
+
+    with pytest.raises(ValueError, match="Stale state"):
+        repository.transition_status(
+            "order-transition", "pending", "cancelled", 160
+        )
+
+
+def test_missing_records_raise_lookup_error(manager):
+    with pytest.raises(LookupError):
+        AnalysisCycleRepository(manager).transition_status(
+            "missing", "running", "failed", 100
+        )
+
+    with pytest.raises(LookupError):
+        VirtualAccountRepository(manager).transition_status(
+            "missing", "active", "paused"
+        )
+
+    with pytest.raises(LookupError):
+        VirtualOrderRepository(manager).transition_status(
+            "missing", "pending", "cancelled", 100
+        )
+
+
+def test_failed_order_transition_rolls_back(manager):
+    VirtualAccountRepository(manager).create(make_account())
+    repository = VirtualOrderRepository(manager)
+    repository.create(make_order())
+
+    with pytest.raises(ValueError):
+        repository.transition_status(
+            "order-transition", "pending", "filled", 150
+        )
+
+    stored = repository.get("order-transition")
+    assert stored.order_status == "pending"
+    assert stored.updated_at_ms == 100
+PS C:\JphabsBot-ai>
+PS C:\JphabsBot-ai> Write-Output "`n========== END STARTUP AND TEST FIXTURE INSPECTION =========="
+
+========== END STARTUP AND TEST FIXTURE INSPECTION ==========
+PS C:\JphabsBot-ai>
