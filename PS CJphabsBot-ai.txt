@@ -1,1118 +1,2455 @@
-PS C:\JphabsBot-ai>
 PS C:\JphabsBot-ai> $ErrorActionPreference = "Stop"
 PS C:\JphabsBot-ai> Set-Location "C:\JphabsBot-ai"
 PS C:\JphabsBot-ai>
-PS C:\JphabsBot-ai> $pythonScript = @'
->> from pathlib import Path
+PS C:\JphabsBot-ai> @'
 >> import ast
+>> from pathlib import Path
 >>
->> ROOT = Path(r"C:\JphabsBot-ai")
->> SRC = ROOT / "src" / "jphabsbot"
->> TESTS = ROOT / "tests"
->>
->> def show_source(path, names):
->>     print("\n" + "=" * 24 + " " + str(path.relative_to(ROOT)) + " " + "=" * 24)
->>     if not path.exists():
->>         print("[MISSING]")
->>         return
->>     source = path.read_text(encoding="utf-8-sig")
->>     lines = source.splitlines()
->>     tree = ast.parse(source, filename=str(path))
->>     found = []
->>     for node in ast.walk(tree):
->>         if isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
->>             if node.name in names:
->>                 found.append(node)
->>     found.sort(key=lambda n: n.lineno)
->>     if not found:
->>         print("[NOT FOUND]", sorted(names))
->>         return
->>     for node in found:
->>         start = max(1, node.lineno - 1)
->>         end = min(len(lines), getattr(node, "end_lineno", node.lineno) + 1)
->>         print(f"\n--- {node.name}: lines {start}-{end} ---")
->>         for i in range(start, end + 1):
->>             print(f"{i:4}: {lines[i-1]}")
->>
->> def find_files(folder, pattern):
->>     return sorted(folder.rglob(pattern)) if folder.exists() else []
->>
->> print("========== STEP 8.3 SOURCE DETAIL INSPECTION ==========")
->> print("READ-ONLY. NO MT5 CONNECTION. NO FILE OR DATABASE CHANGES.")
->>
->> show_source(
->>     SRC / "database" / "models.py",
->>     {"Symbol", "MarketTick", "_validate_json_text"}
+>> ROOT = Path.cwd()
+>> SEARCH_ROOTS = [ROOT / "src/jphabsbot/database", ROOT / "tests"]
+>> TERMS = (
+>>     "transaction",
+>>     "_insert_and_fetch",
+>>     "_fetch_one",
+>>     "market_ticks",
+>>     "executemany",
+>>     "MarketTickRepository",
+>>     "DatabaseManager",
 >> )
 >>
->> show_source(
->>     SRC / "database" / "repositories" / "core.py",
->>     {"_insert_and_fetch", "_fetch_one", "SymbolRepository", "MarketTickRepository"}
->> )
+>> print("========== STEP 8.6 — TRANSACTION AND SCHEMA AUDIT ==========")
 >>
->> show_source(
->>     SRC / "database" / "connection.py",
->>     {"DatabaseManager", "transaction", "connection"}
->> )
+>> for base in SEARCH_ROOTS:
+>>     for path in sorted(base.rglob("*")):
+>>         if not path.is_file():
+>>             continue
 >>
->> market_files = find_files(SRC / "market_data", "*.py")
->> print("\nMARKET DATA FILES:")
->> for path in market_files:
->>     print(path.relative_to(ROOT))
+>>         if path.suffix == ".sql":
+>>             source = path.read_text(encoding="utf-8-sig")
+>>             if "market_ticks" in source.lower():
+>>                 print(f"\n========== SQL: {path.relative_to(ROOT)} ==========")
+>>                 print(source)
+>>             continue
 >>
->> for path in market_files:
->>     if path.name == "mt5_connector.py":
->>         show_source(
->>             path,
->>             {
->>                 "ValidatedMarketTick",
->>                 "MT5ReadOnlyAdapter",
->>                 "MT5ReadOnlyConnector",
->>                 "_read_identity",
->>                 "connect",
->>                 "get_tick",
->>                 "disconnect"
->>             }
->>         )
->>     elif path.name == "real_mt5_adapter.py":
->>         show_source(
->>             path,
->>             {
->>                 "RealMT5ReadOnlyAdapter",
->>                 "initialize",
->>                 "account_info",
->>                 "symbol_info_tick",
->>                 "shutdown"
->>             }
->>         )
->>     elif path.name == "runtime_login.py":
->>         show_source(path, {"read_expected_login"})
+>>         if path.suffix != ".py":
+>>             continue
 >>
->> print("\n========== MIGRATION VERIFICATION IMPLEMENTATION ==========")
->> migration_files = find_files(SRC / "database", "*.py")
->> for path in migration_files:
->>     try:
 >>         source = path.read_text(encoding="utf-8-sig")
->>         if "verify_migrations" in source or "apply_migrations" in source:
->>             show_source(
->>                 path,
->>                 {"verify_migrations", "apply_migrations"}
->>             )
->>     except Exception as exc:
->>         print("[REVIEW]", path, repr(exc))
+>>         try:
+>>             tree = ast.parse(source)
+>>         except SyntaxError as exc:
+>>             print(f"AST ERROR: {path.relative_to(ROOT)}: {exc}")
+>>             continue
 >>
->> print("\n========== EXISTING MARKET / MT5 TESTS ==========")
->> test_names = {
->>     "test_market_data_persistence.py",
->>     "test_mt5_readonly_connector.py",
->>     "test_real_mt5_adapter.py"
->> }
->> for path in find_files(TESTS, "test_*.py"):
->>     if path.name in test_names:
->>         print("\n" + "=" * 24 + " " + str(path.relative_to(ROOT)) + " " + "=" * 24)
->>         print(path.read_text(encoding="utf-8-sig"))
+>>         matches = []
+>>         for node in ast.walk(tree):
+>>             if not isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+>>                 continue
 >>
->> print("\n========== STEP 8.3 DETAIL INSPECTION COMPLETE ==========")
->> print("No source files edited.")
->> print("No database records modified.")
->> print("No MT5 connection attempted.")
->> '@
+>>             block = ast.get_source_segment(source, node) or ""
+>>             if any(term.lower() in node.name.lower() for term in TERMS):
+>>                 matches.append((node.lineno, node.end_lineno, node.name, block))
+>>             elif any(term.lower() in block.lower() for term in TERMS):
+>>                 matches.append((node.lineno, node.end_lineno, node.name, block))
+>>
+>>         if matches:
+>>             print(f"\n========== FILE: {path.relative_to(ROOT)} ==========")
+>>             seen = set()
+>>             for start, end, name, block in sorted(matches):
+>>                 key = (start, end)
+>>                 if key in seen:
+>>                     continue
+>>                 seen.add(key)
+>>                 print(f"\n--- {name} (lines {start}-{end}) ---")
+>>                 print(block)
+>>
+>> print("\n========== STEP 8.6 SECOND INSPECTION COMPLETE ==========")
+>> print("Read-only. No files or databases modified.")
+>> '@ | Set-Content ".\step_8_6_transaction_schema_audit.py" -Encoding UTF8
 PS C:\JphabsBot-ai>
-PS C:\JphabsBot-ai> $encoded = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($pythonScript))
-PS C:\JphabsBot-ai> & ".\.venv\Scripts\python.exe" -c "import base64; exec(compile(base64.b64decode('$encoded'), '<step83_detail_audit>', 'exec'))"
-========== STEP 8.3 SOURCE DETAIL INSPECTION ==========
-READ-ONLY. NO MT5 CONNECTION. NO FILE OR DATABASE CHANGES.
+PS C:\JphabsBot-ai> & ".\.venv\Scripts\python.exe" ".\step_8_6_transaction_schema_audit.py"
+========== STEP 8.6 — TRANSACTION AND SCHEMA AUDIT ==========
 
-======================== src\jphabsbot\database\models.py ========================
+========== FILE: src\jphabsbot\database\backup.py ==========
 
---- _validate_json_text: lines 7-14 ---
-   7:
-   8: def _validate_json_text(value: str) -> str:
-   9:     try:
-  10:         json.loads(value)
-  11:     except (TypeError, ValueError) as exc:
-  12:         raise ValueError("Must contain valid JSON text") from exc
-  13:     return value
-  14:
+--- create_backup (lines 61-164) ---
+def create_backup(
+    manager: DatabaseManager,
+    backup_root: str | Path | None = None,
+) -> Path:
+    """
+    Create one coordinated backup set containing all three SQLite databases.
 
---- Symbol: lines 23-44 ---
-  23:
-  24: class Symbol(DatabaseModel):
-  25:     symbol: str = Field(min_length=1)
-  26:     broker: str = Field(min_length=1)
-  27:     base_currency: str | None = None
-  28:     quote_currency: str | None = None
-  29:     digits: int = Field(ge=0, le=12)
-  30:     price_scale: int = Field(gt=0)
-  31:     point_scaled: int = Field(gt=0)
-  32:     contract_size_scaled: int = Field(gt=0)
-  33:     volume_min_units: int = Field(gt=0)
-  34:     volume_step_units: int = Field(gt=0)
-  35:     volume_max_units: int = Field(gt=0)
-  36:     enabled: Literal[0, 1] = 1
-  37:     updated_at_ms: int = Field(ge=0)
-  38:
-  39:     @model_validator(mode="after")
-  40:     def validate_volume_range(self):
-  41:         if self.volume_max_units < self.volume_min_units:
-  42:             raise ValueError("Maximum volume cannot be below minimum volume")
-  43:         return self
-  44:
+    All DatabaseManager writes in this process are blocked during the
+    snapshot. External processes writing directly to SQLite are not blocked.
+    """
+    if not isinstance(manager, DatabaseManager):
+        raise TypeError("A valid DatabaseManager is required.")
 
---- MarketTick: lines 45-63 ---
-  45:
-  46: class MarketTick(DatabaseModel):
-  47:     tick_id: int | None = None
-  48:     symbol: str = Field(min_length=1)
-  49:     timestamp_ms: int = Field(ge=0)
-  50:     received_at_ms: int = Field(ge=0)
-  51:     bid_scaled: int = Field(gt=0)
-  52:     ask_scaled: int = Field(gt=0)
-  53:     last_scaled: int | None = None
-  54:     volume_scaled: int | None = Field(default=None, ge=0)
-  55:     flags: int = 0
-  56:     source_event_id: str | None = None
-  57:
-  58:     @model_validator(mode="after")
-  59:     def validate_prices(self):
-  60:         if self.ask_scaled < self.bid_scaled:
-  61:             raise ValueError("Ask price cannot be below bid price")
-  62:         return self
-  63:
+    if backup_root is None:
+        backup_root = manager.data_dir.parent / "backups"
 
-======================== src\jphabsbot\database\repositories\core.py ========================
+    root = Path(backup_root).resolve()
 
---- _fetch_one: lines 23-38 ---
-  23:
-  24: def _fetch_one(
-  25:     manager: DatabaseManager,
-  26:     database: DatabaseName,
-  27:     sql: str,
-  28:     parameters: tuple,
-  29:     model_type: type[ModelT],
-  30: ) -> ModelT | None:
-  31:     with manager.connection(database) as connection:
-  32:         row = connection.execute(sql, parameters).fetchone()
-  33:
-  34:     if row is None:
-  35:         return None
-  36:
-  37:     return model_type.model_validate(dict(row))
-  38:
+    if root == manager.data_dir or manager.data_dir in root.parents:
+        raise ValueError(
+            "Backup directory cannot be inside the active database directory."
+        )
 
---- _insert_and_fetch: lines 39-57 ---
-  39:
-  40: def _insert_and_fetch(
-  41:     manager: DatabaseManager,
-  42:     database: DatabaseName,
-  43:     insert_sql: str,
-  44:     insert_parameters: tuple,
-  45:     select_sql: str,
-  46:     select_parameters: tuple,
-  47:     model_type: type[ModelT],
-  48: ) -> ModelT:
-  49:     with manager.transaction(database) as connection:
-  50:         connection.execute(insert_sql, insert_parameters)
-  51:         row = connection.execute(select_sql, select_parameters).fetchone()
-  52:
-  53:         if row is None:
-  54:             raise RuntimeError("Inserted record could not be retrieved.")
-  55:
-  56:         return model_type.model_validate(dict(row))
-  57:
+    for name in DatabaseName:
+        if not manager.database_path(name).is_file():
+            raise FileNotFoundError(
+                f"Cannot back up missing database: {name.value}"
+            )
 
---- SymbolRepository: lines 124-159 ---
- 124:
- 125: class SymbolRepository:
- 126:     def __init__(self, manager: DatabaseManager):
- 127:         self.manager = manager
- 128:
- 129:     def create(self, item: Symbol) -> Symbol:
- 130:         return _insert_and_fetch(
- 131:             self.manager,
- 132:             DatabaseName.MARKET,
- 133:             """
- 134:             INSERT INTO symbols (
- 135:                 symbol, broker, base_currency, quote_currency,
- 136:                 digits, price_scale, point_scaled, contract_size_scaled,
- 137:                 volume_min_units, volume_step_units, volume_max_units,
- 138:                 enabled, updated_at_ms
- 139:             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
- 140:             """,
- 141:             (
- 142:                 item.symbol, item.broker, item.base_currency,
- 143:                 item.quote_currency, item.digits, item.price_scale,
- 144:                 item.point_scaled, item.contract_size_scaled,
- 145:                 item.volume_min_units, item.volume_step_units,
- 146:                 item.volume_max_units, item.enabled, item.updated_at_ms,
- 147:             ),
- 148:             "SELECT * FROM symbols WHERE symbol = ?",
- 149:             (item.symbol,),
- 150:             Symbol,
- 151:         )
- 152:
- 153:     def get(self, symbol: str) -> Symbol | None:
- 154:         return _fetch_one(
- 155:             self.manager, DatabaseName.MARKET,
- 156:             "SELECT * FROM symbols WHERE symbol = ?",
- 157:             (symbol,), Symbol,
- 158:         )
- 159:
+    root.mkdir(parents=True, exist_ok=True)
 
---- MarketTickRepository: lines 160-195 ---
- 160:
- 161: class MarketTickRepository:
- 162:     def __init__(self, manager: DatabaseManager):
- 163:         self.manager = manager
- 164:
- 165:     def create(self, item: MarketTick) -> MarketTick:
- 166:         if item.tick_id is not None:
- 167:             raise ValueError("tick_id is database-generated; leave it unset.")
- 168:
- 169:         return _insert_and_fetch(
- 170:             self.manager,
- 171:             DatabaseName.MARKET,
- 172:             """
- 173:             INSERT INTO market_ticks (
- 174:                 symbol, timestamp_ms, received_at_ms,
- 175:                 bid_scaled, ask_scaled, last_scaled,
- 176:                 volume_scaled, flags, source_event_id
- 177:             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
- 178:             """,
- 179:             (
- 180:                 item.symbol, item.timestamp_ms, item.received_at_ms,
- 181:                 item.bid_scaled, item.ask_scaled, item.last_scaled,
- 182:                 item.volume_scaled, item.flags, item.source_event_id,
- 183:             ),
- 184:             "SELECT * FROM market_ticks WHERE tick_id = last_insert_rowid()",
- 185:             (),
- 186:             MarketTick,
- 187:         )
- 188:
- 189:     def get(self, tick_id: int) -> MarketTick | None:
- 190:         return _fetch_one(
- 191:             self.manager, DatabaseName.MARKET,
- 192:             "SELECT * FROM market_ticks WHERE tick_id = ?",
- 193:             (tick_id,), MarketTick,
- 194:         )
- 195:
+    timestamp = datetime.now(timezone.utc)
+    timestamp_text = timestamp.strftime("%Y%m%dT%H%M%S%fZ")
+    backup_id = f"{timestamp_text}-{uuid.uuid4().hex[:12]}"
+    final_dir = root / f"backup-{backup_id}"
 
-======================== src\jphabsbot\database\connection.py ========================
+    if final_dir.exists():
+        raise FileExistsError(f"Backup destination already exists: {final_dir}")
 
---- DatabaseManager: lines 16-187 ---
-  16:
-  17: class DatabaseManager:
-  18:     """Manages three isolated SQLite databases."""
-  19:
-  20:     _lock_registry: ClassVar[dict[str, threading.Lock]] = {}
-  21:     _registry_guard: ClassVar[threading.Lock] = threading.Lock()
-  22:
-  23:     def __init__(
-  24:         self,
-  25:         data_dir: str | Path,
-  26:         timeout_seconds: float = 10.0,
-  27:     ) -> None:
-  28:         if timeout_seconds <= 0:
-  29:             raise ValueError("Database timeout must be positive.")
-  30:
-  31:         self.data_dir = Path(data_dir).resolve()
-  32:         self.timeout_seconds = float(timeout_seconds)
-  33:         self.busy_timeout_ms = max(1, int(timeout_seconds * 1000))
-  34:
-  35:         self._write_locks = {
-  36:             name: self._get_shared_lock(self.database_path(name))
-  37:             for name in DatabaseName
-  38:         }
-  39:
-  40:     @classmethod
-  41:     def _get_shared_lock(cls, database_path: Path) -> threading.Lock:
-  42:         """Return one process-wide write lock for each resolved database path."""
-  43:         key = str(database_path.resolve()).casefold()
-  44:
-  45:         with cls._registry_guard:
-  46:             lock = cls._lock_registry.get(key)
-  47:
-  48:             if lock is None:
-  49:                 lock = threading.Lock()
-  50:                 cls._lock_registry[key] = lock
-  51:
-  52:             return lock
-  53:
-  54:     def database_path(self, name: DatabaseName) -> Path:
-  55:         if not isinstance(name, DatabaseName):
-  56:             raise TypeError("A valid DatabaseName is required.")
-  57:
-  58:         return self.data_dir / name.value
-  59:
-  60:     def initialize(self, name: DatabaseName) -> Path:
-  61:         """Create one database and enable persistent WAL mode."""
-  62:         path = self.database_path(name)
-  63:         self.data_dir.mkdir(parents=True, exist_ok=True)
-  64:
-  65:         with self._write_locks[name]:
-  66:             connection = sqlite3.connect(
-  67:                 str(path),
-  68:                 timeout=self.timeout_seconds,
-  69:                 isolation_level=None,
-  70:             )
-  71:
-  72:             try:
-  73:                 connection.execute(
-  74:                     f"PRAGMA busy_timeout = {self.busy_timeout_ms}"
-  75:                 )
-  76:
-  77:                 result = connection.execute(
-  78:                     "PRAGMA journal_mode = WAL"
-  79:                 ).fetchone()
-  80:
-  81:                 if not result or str(result[0]).lower() != "wal":
-  82:                     raise RuntimeError(
-  83:                         f"Could not enable WAL mode for {name.value}."
-  84:                     )
-  85:
-  86:                 connection.execute("PRAGMA foreign_keys = ON")
-  87:                 connection.execute("PRAGMA synchronous = FULL")
-  88:
-  89:                 enabled = connection.execute(
-  90:                     "PRAGMA foreign_keys"
-  91:                 ).fetchone()[0]
-  92:
-  93:                 if enabled != 1:
-  94:                     raise RuntimeError(
-  95:                         f"Foreign-key enforcement unavailable for {name.value}."
-  96:                     )
-  97:             finally:
-  98:                 connection.close()
-  99:
- 100:         return path
- 101:
- 102:     def initialize_all(self) -> dict[DatabaseName, Path]:
- 103:         """Explicitly initialize all three independent databases."""
- 104:         return {
- 105:             name: self.initialize(name)
- 106:             for name in DatabaseName
- 107:         }
- 108:
- 109:     @contextmanager
- 110:     def connection(
- 111:         self,
- 112:         name: DatabaseName,
- 113:     ) -> Iterator[sqlite3.Connection]:
- 114:         """Open an existing database connection."""
- 115:         path = self.database_path(name)
- 116:
- 117:         if not path.is_file():
- 118:             raise FileNotFoundError(
- 119:                 f"{path} does not exist. Initialize the database first."
- 120:             )
- 121:
- 122:         connection = sqlite3.connect(
- 123:             str(path),
- 124:             timeout=self.timeout_seconds,
- 125:             isolation_level=None,
- 126:         )
- 127:
- 128:         try:
- 129:             connection.row_factory = sqlite3.Row
- 130:             connection.execute(
- 131:                 f"PRAGMA busy_timeout = {self.busy_timeout_ms}"
- 132:             )
- 133:             connection.execute("PRAGMA foreign_keys = ON")
- 134:             connection.execute("PRAGMA synchronous = FULL")
- 135:
- 136:             yield connection
- 137:         finally:
- 138:             connection.close()
- 139:
- 140:     @contextmanager
- 141:     def transaction(
- 142:         self,
- 143:         name: DatabaseName,
- 144:     ) -> Iterator[sqlite3.Connection]:
- 145:         """Run a process-serialized write transaction with rollback on failure."""
- 146:         if not isinstance(name, DatabaseName):
- 147:             raise TypeError("A valid DatabaseName is required.")
- 148:
- 149:         with self._write_locks[name]:
- 150:             with self.connection(name) as connection:
- 151:                 connection.execute("BEGIN IMMEDIATE")
- 152:
- 153:                 try:
- 154:                     yield connection
- 155:                     connection.commit()
- 156:                 except BaseException:
- 157:                     connection.rollback()
- 158:                     raise
- 159:
- 160:     @contextmanager
- 161:     def maintenance_lock(self) -> Iterator[None]:
- 162:         """
- 163:         Lock all three databases in a stable order.
- 164:
- 165:         This coordinates DatabaseManager writers within this process.
- 166:         It does not prevent external processes or direct SQLite writers.
- 167:         """
- 168:         with ExitStack() as stack:
- 169:             for name in DatabaseName:
- 170:                 stack.enter_context(self._write_locks[name])
- 171:             yield
- 172:
- 173:     def integrity_check(self, name: DatabaseName) -> list[str]:
- 174:         with self.connection(name) as connection:
- 175:             rows = connection.execute(
- 176:                 "PRAGMA integrity_check"
- 177:             ).fetchall()
- 178:
- 179:             return [str(row[0]) for row in rows]
- 180:
- 181:     def foreign_keys_enabled(self, name: DatabaseName) -> bool:
- 182:         with self.connection(name) as connection:
- 183:             result = connection.execute(
- 184:                 "PRAGMA foreign_keys"
- 185:             ).fetchone()
- 186:
- 187:             return bool(result[0])
+    staging_dir = Path(
+        tempfile.mkdtemp(prefix=".jphabsbot-backup-", dir=str(root))
+    )
 
---- connection: lines 109-139 ---
- 109:     @contextmanager
- 110:     def connection(
- 111:         self,
- 112:         name: DatabaseName,
- 113:     ) -> Iterator[sqlite3.Connection]:
- 114:         """Open an existing database connection."""
- 115:         path = self.database_path(name)
- 116:
- 117:         if not path.is_file():
- 118:             raise FileNotFoundError(
- 119:                 f"{path} does not exist. Initialize the database first."
- 120:             )
- 121:
- 122:         connection = sqlite3.connect(
- 123:             str(path),
- 124:             timeout=self.timeout_seconds,
- 125:             isolation_level=None,
- 126:         )
- 127:
- 128:         try:
- 129:             connection.row_factory = sqlite3.Row
- 130:             connection.execute(
- 131:                 f"PRAGMA busy_timeout = {self.busy_timeout_ms}"
- 132:             )
- 133:             connection.execute("PRAGMA foreign_keys = ON")
- 134:             connection.execute("PRAGMA synchronous = FULL")
- 135:
- 136:             yield connection
- 137:         finally:
- 138:             connection.close()
- 139:
+    try:
+        database_records: list[dict[str, Any]] = []
 
---- transaction: lines 140-159 ---
- 140:     @contextmanager
- 141:     def transaction(
- 142:         self,
- 143:         name: DatabaseName,
- 144:     ) -> Iterator[sqlite3.Connection]:
- 145:         """Run a process-serialized write transaction with rollback on failure."""
- 146:         if not isinstance(name, DatabaseName):
- 147:             raise TypeError("A valid DatabaseName is required.")
- 148:
- 149:         with self._write_locks[name]:
- 150:             with self.connection(name) as connection:
- 151:                 connection.execute("BEGIN IMMEDIATE")
- 152:
- 153:                 try:
- 154:                     yield connection
- 155:                     connection.commit()
- 156:                 except BaseException:
- 157:                     connection.rollback()
- 158:                     raise
- 159:
+        with manager.maintenance_lock():
+            for name in DatabaseName:
+                source_path = manager.database_path(name)
+                destination_path = staging_dir / name.value
 
-MARKET DATA FILES:
-src\jphabsbot\market_data\__init__.py
-src\jphabsbot\market_data\mt5_connector.py
-src\jphabsbot\market_data\real_mt5_adapter.py
-src\jphabsbot\market_data\runtime_login.py
+                with manager.connection(name) as source:
+                    destination = sqlite3.connect(
+                        str(destination_path),
+                        timeout=manager.timeout_seconds,
+                    )
 
-======================== src\jphabsbot\market_data\mt5_connector.py ========================
+                    try:
+                        source.backup(
+                            destination,
+                            pages=256,
+                            sleep=0.01,
+                        )
+                    finally:
+                        destination.close()
 
---- ValidatedMarketTick: lines 29-35 ---
-  29: @dataclass(frozen=True)
-  30: class ValidatedMarketTick:
-  31:     symbol: str
-  32:     bid: float
-  33:     ask: float
-  34:     time: int
-  35:
+                _validate_database(destination_path)
 
---- MT5ReadOnlyAdapter: lines 36-51 ---
-  36:
-  37: class MT5ReadOnlyAdapter(Protocol):
-  38:     """Only the read operations required by this connector."""
-  39:
-  40:     def initialize(self) -> bool:
-  41:         ...
-  42:
-  43:     def shutdown(self) -> None:
-  44:         ...
-  45:
-  46:     def account_info(self) -> object | None:
-  47:         ...
-  48:
-  49:     def symbol_info_tick(self, symbol: str) -> object | None:
-  50:         ...
-  51:
+                database_records.append({
+                    "database": name.name,
+                    "file": name.value,
+                    "size_bytes": destination_path.stat().st_size,
+                    "sha256": _sha256_file(destination_path),
+                })
 
---- MT5ReadOnlyConnector: lines 52-185 ---
-  52:
-  53: class MT5ReadOnlyConnector:
-  54:     """Verifies broker identity and exposes validated market reads."""
-  55:
-  56:     def __init__(
-  57:         self,
-  58:         adapter: MT5ReadOnlyAdapter,
-  59:         expected_login: int,
-  60:     ) -> None:
-  61:         if type(expected_login) is not int or expected_login <= 0:
-  62:             raise ValueError("A valid expected MT5 login is required.")
-  63:
-  64:         self._adapter = adapter
-  65:         self._expected_login = expected_login
-  66:         self._connected = False
-  67:
-  68:     @property
-  69:     def connected(self) -> bool:
-  70:         return self._connected
-  71:
-  72:     def _shutdown_safely(self) -> None:
-  73:         """Attempt cleanup without replacing the original failure."""
-  74:         try:
-  75:             self._adapter.shutdown()
-  76:         except Exception:
-  77:             pass
-  78:
-  79:     @staticmethod
-  80:     def _read_identity(account: object) -> AccountIdentity:
-  81:         login = getattr(account, "login", None)
-  82:         server = getattr(account, "server", None)
-  83:         currency = getattr(account, "currency", None)
-  84:
-  85:         if type(login) is not int or login <= 0:
-  86:             raise ValueError("MT5 account login has an invalid type or value.")
-  87:
-  88:         if type(server) is not str or not server.strip():
-  89:             raise ValueError("MT5 account server is invalid.")
-  90:
-  91:         if type(currency) is not str or not currency.strip():
-  92:             raise ValueError("MT5 account currency is invalid.")
-  93:
-  94:         return AccountIdentity(
-  95:             login=login,
-  96:             server=server,
-  97:             currency=currency,
-  98:         )
-  99:
- 100:     @staticmethod
- 101:     def _validate_tick(symbol: str, tick: object) -> ValidatedMarketTick:
- 102:         bid = getattr(tick, "bid", None)
- 103:         ask = getattr(tick, "ask", None)
- 104:         timestamp = getattr(tick, "time", None)
- 105:
- 106:         if type(bid) not in (int, float) or not math.isfinite(bid):
- 107:             raise ValueError("MT5 tick bid is invalid.")
- 108:
- 109:         if type(ask) not in (int, float) or not math.isfinite(ask):
- 110:             raise ValueError("MT5 tick ask is invalid.")
- 111:
- 112:         if bid <= 0 or ask <= 0:
- 113:             raise ValueError("MT5 tick prices must be positive.")
- 114:
- 115:         if ask < bid:
- 116:             raise ValueError("MT5 tick ask cannot be below bid.")
- 117:
- 118:         if type(timestamp) is not int or timestamp <= 0:
- 119:             raise ValueError("MT5 tick timestamp is invalid.")
- 120:
- 121:         return ValidatedMarketTick(
- 122:             symbol=symbol,
- 123:             bid=float(bid),
- 124:             ask=float(ask),
- 125:             time=timestamp,
- 126:         )
- 127:
- 128:     def connect(self) -> AccountIdentity:
- 129:         if self._connected:
- 130:             raise RuntimeError("Connector is already connected.")
- 131:
- 132:         try:
- 133:             if self._adapter.initialize() is not True:
- 134:                 raise ConnectionError("MT5 initialization failed.")
- 135:
- 136:             account = self._adapter.account_info()
- 137:
- 138:             if account is None:
- 139:                 raise ConnectionError("MT5 account information is unavailable.")
- 140:
- 141:             identity = self._read_identity(account)
- 142:
- 143:             if identity.login != self._expected_login:
- 144:                 raise PermissionError("MT5 account identity verification failed.")
- 145:
- 146:             if identity.server != EXPECTED_MT5_SERVER:
- 147:                 raise PermissionError("MT5 server verification failed.")
- 148:
- 149:             if identity.currency != EXPECTED_MT5_CURRENCY:
- 150:                 raise PermissionError("MT5 account currency verification failed.")
- 151:
- 152:             self._connected = True
- 153:             return identity
- 154:
- 155:         except Exception:
- 156:             self._connected = False
- 157:             self._shutdown_safely()
- 158:             raise
- 159:
- 160:     def get_tick(self, symbol: str) -> ValidatedMarketTick:
- 161:         if not self._connected:
- 162:             raise ConnectionError("MT5 connector is not connected.")
- 163:
- 164:         if type(symbol) is not str or symbol not in ALLOWED_SYMBOLS:
- 165:             raise ValueError("Symbol is not in the approved market-data allowlist.")
- 166:
- 167:         try:
- 168:             tick = self._adapter.symbol_info_tick(symbol)
- 169:
- 170:             if tick is None:
- 171:                 raise ConnectionError("Market tick is unavailable.")
- 172:
- 173:             return self._validate_tick(symbol, tick)
- 174:
- 175:         except Exception:
- 176:             self._connected = False
- 177:             self._shutdown_safely()
- 178:             raise
- 179:
- 180:     def disconnect(self) -> None:
- 181:         if not self._connected:
- 182:             return
- 183:
- 184:         self._connected = False
- 185:         self._adapter.shutdown()
+        manifest = {
+            "format_version": 1,
+            "backup_id": backup_id,
+            "created_at_utc": timestamp.isoformat(),
+            "snapshot_method": "sqlite_online_backup",
+            "coordination": (
+                "DatabaseManager process-wide locks; "
+                "external writers are not coordinated"
+            ),
+            "databases": database_records,
+        }
 
---- _read_identity: lines 79-99 ---
-  79:     @staticmethod
-  80:     def _read_identity(account: object) -> AccountIdentity:
-  81:         login = getattr(account, "login", None)
-  82:         server = getattr(account, "server", None)
-  83:         currency = getattr(account, "currency", None)
-  84:
-  85:         if type(login) is not int or login <= 0:
-  86:             raise ValueError("MT5 account login has an invalid type or value.")
-  87:
-  88:         if type(server) is not str or not server.strip():
-  89:             raise ValueError("MT5 account server is invalid.")
-  90:
-  91:         if type(currency) is not str or not currency.strip():
-  92:             raise ValueError("MT5 account currency is invalid.")
-  93:
-  94:         return AccountIdentity(
-  95:             login=login,
-  96:             server=server,
-  97:             currency=currency,
-  98:         )
-  99:
+        manifest_path = staging_dir / MANIFEST_NAME
 
---- connect: lines 127-159 ---
- 127:
- 128:     def connect(self) -> AccountIdentity:
- 129:         if self._connected:
- 130:             raise RuntimeError("Connector is already connected.")
- 131:
- 132:         try:
- 133:             if self._adapter.initialize() is not True:
- 134:                 raise ConnectionError("MT5 initialization failed.")
- 135:
- 136:             account = self._adapter.account_info()
- 137:
- 138:             if account is None:
- 139:                 raise ConnectionError("MT5 account information is unavailable.")
- 140:
- 141:             identity = self._read_identity(account)
- 142:
- 143:             if identity.login != self._expected_login:
- 144:                 raise PermissionError("MT5 account identity verification failed.")
- 145:
- 146:             if identity.server != EXPECTED_MT5_SERVER:
- 147:                 raise PermissionError("MT5 server verification failed.")
- 148:
- 149:             if identity.currency != EXPECTED_MT5_CURRENCY:
- 150:                 raise PermissionError("MT5 account currency verification failed.")
- 151:
- 152:             self._connected = True
- 153:             return identity
- 154:
- 155:         except Exception:
- 156:             self._connected = False
- 157:             self._shutdown_safely()
- 158:             raise
- 159:
+        with manifest_path.open("w", encoding="utf-8", newline="\n") as file:
+            json.dump(manifest, file, indent=2, sort_keys=True)
+            file.write("\n")
+            file.flush()
+            os.fsync(file.fileno())
 
---- get_tick: lines 159-179 ---
- 159:
- 160:     def get_tick(self, symbol: str) -> ValidatedMarketTick:
- 161:         if not self._connected:
- 162:             raise ConnectionError("MT5 connector is not connected.")
- 163:
- 164:         if type(symbol) is not str or symbol not in ALLOWED_SYMBOLS:
- 165:             raise ValueError("Symbol is not in the approved market-data allowlist.")
- 166:
- 167:         try:
- 168:             tick = self._adapter.symbol_info_tick(symbol)
- 169:
- 170:             if tick is None:
- 171:                 raise ConnectionError("Market tick is unavailable.")
- 172:
- 173:             return self._validate_tick(symbol, tick)
- 174:
- 175:         except Exception:
- 176:             self._connected = False
- 177:             self._shutdown_safely()
- 178:             raise
- 179:
+        # Publish only after all three database snapshots and checks pass.
+        os.replace(staging_dir, final_dir)
 
---- disconnect: lines 179-185 ---
- 179:
- 180:     def disconnect(self) -> None:
- 181:         if not self._connected:
- 182:             return
- 183:
- 184:         self._connected = False
- 185:         self._adapter.shutdown()
+        return final_dir
 
-======================== src\jphabsbot\market_data\real_mt5_adapter.py ========================
+    except BaseException:
+        if staging_dir.exists():
+            shutil.rmtree(staging_dir, ignore_errors=True)
+        raise
 
---- RealMT5ReadOnlyAdapter: lines 18-90 ---
-  18:
-  19: class RealMT5ReadOnlyAdapter:
-  20:     """Real MT5 implementation of the read-only adapter protocol."""
-  21:
-  22:     def __init__(
-  23:         self,
-  24:         terminal_path: str | Path = DEFAULT_MT5_TERMINAL_PATH,
-  25:     ) -> None:
-  26:         self._terminal_path = Path(terminal_path)
-  27:         self._mt5: ModuleType | None = None
-  28:         self._initialized = False
-  29:
-  30:     @property
-  31:     def initialized(self) -> bool:
-  32:         return self._initialized
-  33:
-  34:     def initialize(self) -> bool:
-  35:         if self._initialized:
-  36:             raise RuntimeError("MT5 adapter is already initialized.")
-  37:
-  38:         if not self._terminal_path.is_file():
-  39:             raise FileNotFoundError("Configured MT5 terminal executable was not found.")
-  40:
-  41:         module = importlib.import_module("MetaTrader5")
-  42:         self._mt5 = module
-  43:
-  44:         try:
-  45:             result = module.initialize(path=str(self._terminal_path))
-  46:         except Exception:
-  47:             try:
-  48:                 module.shutdown()
-  49:             except Exception:
-  50:                 pass
-  51:             self._mt5 = None
-  52:             self._initialized = False
-  53:             raise
-  54:
-  55:         if result is not True:
-  56:             try:
-  57:                 module.shutdown()
-  58:             except Exception:
-  59:                 pass
-  60:             self._mt5 = None
-  61:             self._initialized = False
-  62:             return False
-  63:
-  64:         self._initialized = True
-  65:         return True
-  66:
-  67:     def _require_initialized(self) -> ModuleType:
-  68:         if not self._initialized or self._mt5 is None:
-  69:             raise ConnectionError("MT5 adapter is not initialized.")
-  70:         return self._mt5
-  71:
-  72:     def account_info(self) -> object | None:
-  73:         module = self._require_initialized()
-  74:         return module.account_info()
-  75:
-  76:     def symbol_info_tick(self, symbol: str) -> object | None:
-  77:         if type(symbol) is not str or symbol not in ALLOWED_SYMBOLS:
-  78:             raise ValueError("Symbol is not permitted by the MT5 read-only adapter.")
-  79:
-  80:         module = self._require_initialized()
-  81:         return module.symbol_info_tick(symbol)
-  82:
-  83:     def shutdown(self) -> None:
-  84:         if not self._initialized or self._mt5 is None:
-  85:             return
-  86:
-  87:         module = self._mt5
-  88:         self._initialized = False
-  89:         self._mt5 = None
-  90:         module.shutdown()
+--- restore_backup (lines 290-356) ---
+def restore_backup(
+    manager: DatabaseManager,
+    backup_dir: str | Path,
+    destination_dir: str | Path,
+) -> Path:
+    """
+    Restore a verified backup into a new, separate directory.
 
---- initialize: lines 33-66 ---
-  33:
-  34:     def initialize(self) -> bool:
-  35:         if self._initialized:
-  36:             raise RuntimeError("MT5 adapter is already initialized.")
-  37:
-  38:         if not self._terminal_path.is_file():
-  39:             raise FileNotFoundError("Configured MT5 terminal executable was not found.")
-  40:
-  41:         module = importlib.import_module("MetaTrader5")
-  42:         self._mt5 = module
-  43:
-  44:         try:
-  45:             result = module.initialize(path=str(self._terminal_path))
-  46:         except Exception:
-  47:             try:
-  48:                 module.shutdown()
-  49:             except Exception:
-  50:                 pass
-  51:             self._mt5 = None
-  52:             self._initialized = False
-  53:             raise
-  54:
-  55:         if result is not True:
-  56:             try:
-  57:                 module.shutdown()
-  58:             except Exception:
-  59:                 pass
-  60:             self._mt5 = None
-  61:             self._initialized = False
-  62:             return False
-  63:
-  64:         self._initialized = True
-  65:         return True
-  66:
+    Existing destinations are never overwritten.
+    The active DatabaseManager data directory is protected.
+    """
+    if not isinstance(manager, DatabaseManager):
+        raise TypeError("A valid DatabaseManager is required.")
 
---- account_info: lines 71-75 ---
-  71:
-  72:     def account_info(self) -> object | None:
-  73:         module = self._require_initialized()
-  74:         return module.account_info()
-  75:
+    backup = Path(backup_dir).resolve()
+    destination = Path(destination_dir).resolve()
+    active = manager.data_dir.resolve()
 
---- symbol_info_tick: lines 75-82 ---
-  75:
-  76:     def symbol_info_tick(self, symbol: str) -> object | None:
-  77:         if type(symbol) is not str or symbol not in ALLOWED_SYMBOLS:
-  78:             raise ValueError("Symbol is not permitted by the MT5 read-only adapter.")
-  79:
-  80:         module = self._require_initialized()
-  81:         return module.symbol_info_tick(symbol)
-  82:
+    if not backup.is_dir():
+        raise FileNotFoundError(f"Backup directory does not exist: {backup}")
 
---- shutdown: lines 82-90 ---
-  82:
-  83:     def shutdown(self) -> None:
-  84:         if not self._initialized or self._mt5 is None:
-  85:             return
-  86:
-  87:         module = self._mt5
-  88:         self._initialized = False
-  89:         self._mt5 = None
-  90:         module.shutdown()
+    if destination == active or destination in active.parents or active in destination.parents:
+        raise ValueError("Restore destination overlaps the active database directory.")
 
-======================== src\jphabsbot\market_data\runtime_login.py ========================
+    if destination == backup or destination in backup.parents or backup in destination.parents:
+        raise ValueError("Restore destination and backup directory must be separate.")
 
---- read_expected_login: lines 6-36 ---
-   6:
-   7: def read_expected_login(
-   8:     prompt: str = "Enter expected MT5 account login (input hidden): ",
-   9: ) -> int:
-  10:     """Read and validate an MT5 login without echoing or persisting it."""
-  11:     if type(prompt) is not str or not prompt.strip():
-  12:         raise ValueError("A valid hidden-input prompt is required.")
-  13:
-  14:     try:
-  15:         with warnings.catch_warnings():
-  16:             warnings.simplefilter("error", getpass.GetPassWarning)
-  17:             value = getpass.getpass(prompt)
-  18:     except getpass.GetPassWarning:
-  19:         raise RuntimeError(
-  20:             "Hidden terminal input is unavailable; visible input is not permitted."
-  21:         ) from None
-  22:
-  23:     if type(value) is not str:
-  24:         raise ValueError("MT5 login input must be numeric.")
-  25:
-  26:     value = value.strip()
-  27:
-  28:     if not value or not value.isascii() or not value.isdigit():
-  29:         raise ValueError("MT5 login must contain ASCII digits only.")
-  30:
-  31:     login = int(value)
-  32:
-  33:     if login <= 0:
-  34:         raise ValueError("MT5 login must be a positive integer.")
-  35:
-  36:     return login
+    if destination.exists():
+        raise FileExistsError(
+            f"Restore destination already exists; refusing to overwrite: {destination}"
+        )
 
-========== MIGRATION VERIFICATION IMPLEMENTATION ==========
+    validated_files = _validate_backup_manifest(backup)
+    manifest_path = backup / MANIFEST_NAME
 
-======================== src\jphabsbot\database\migrations\runner.py ========================
+    destination.parent.mkdir(parents=True, exist_ok=True)
 
---- apply_migrations: lines 59-135 ---
-  59:
-  60: def apply_migrations(
-  61:     manager: DatabaseManager,
-  62:     database_name: DatabaseName,
-  63: ) -> list[str]:
-  64:     """Apply verified migrations to an already initialized database."""
-  65:     applied_now = []
-  66:     files = _migration_files(database_name)
-  67:
-  68:     with manager.transaction(database_name) as connection:
-  69:         connection.execute(
-  70:             """
-  71:             CREATE TABLE IF NOT EXISTS schema_migrations (
-  72:                 version TEXT PRIMARY KEY,
-  73:                 filename TEXT NOT NULL,
-  74:                 checksum TEXT NOT NULL,
-  75:                 applied_at_utc TEXT NOT NULL
-  76:                     DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
-  77:             )
-  78:             """
-  79:         )
-  80:
-  81:         existing = {
-  82:             row["version"]: row
-  83:             for row in connection.execute(
-  84:                 "SELECT version, filename, checksum FROM schema_migrations"
-  85:             ).fetchall()
-  86:         }
-  87:
-  88:         known_versions = set()
-  89:
-  90:         for path in files:
-  91:             version = path.name[:3]
-  92:             known_versions.add(version)
-  93:
-  94:             raw_sql = path.read_bytes()
-  95:             checksum = hashlib.sha256(raw_sql).hexdigest()
-  96:             sql = raw_sql.decode("utf-8")
-  97:
-  98:             if version in existing:
-  99:                 record = existing[version]
- 100:
- 101:                 if (
- 102:                     record["filename"] != path.name
- 103:                     or record["checksum"] != checksum
- 104:                 ):
- 105:                     raise RuntimeError(
- 106:                         f"Migration history mismatch for {path.name}. "
- 107:                         "Applied migrations must never be modified."
- 108:                     )
- 109:
- 110:                 continue
- 111:
- 112:             for statement in _migration_statements(sql):
- 113:                 connection.execute(statement)
- 114:
- 115:             connection.execute(
- 116:                 """
- 117:                 INSERT INTO schema_migrations
- 118:                     (version, filename, checksum)
- 119:                 VALUES (?, ?, ?)
- 120:                 """,
- 121:                 (version, path.name, checksum),
- 122:             )
- 123:
- 124:             applied_now.append(path.name)
- 125:
- 126:         unknown_applied = set(existing) - known_versions
- 127:
- 128:         if unknown_applied:
- 129:             raise RuntimeError(
- 130:                 "Database contains migration versions missing from source: "
- 131:                 + ", ".join(sorted(unknown_applied))
- 132:             )
- 133:
- 134:     return applied_now
- 135:
+    staging_dir = Path(
+        tempfile.mkdtemp(
+            prefix=".jphabsbot-restore-",
+            dir=str(destination.parent),
+        )
+    )
 
---- verify_migrations: lines 136-179 ---
- 136:
- 137: def verify_migrations(
- 138:     manager: DatabaseManager,
- 139:     database_name: DatabaseName,
- 140: ) -> bool:
- 141:     """Verify recorded migration checksums without changing the database."""
- 142:     files = _migration_files(database_name)
- 143:
- 144:     with manager.connection(database_name) as connection:
- 145:         table = connection.execute(
- 146:             """
- 147:             SELECT name FROM sqlite_master
- 148:             WHERE type = 'table' AND name = 'schema_migrations'
- 149:             """
- 150:         ).fetchone()
- 151:
- 152:         if table is None:
- 153:             return False
- 154:
- 155:         records = {
- 156:             row["version"]: row
- 157:             for row in connection.execute(
- 158:                 "SELECT version, filename, checksum FROM schema_migrations"
- 159:             ).fetchall()
- 160:         }
- 161:
- 162:     if len(records) != len(files):
- 163:         return False
- 164:
- 165:     for path in files:
- 166:         version = path.name[:3]
- 167:         record = records.get(version)
- 168:
- 169:         if record is None or record["filename"] != path.name:
- 170:             return False
- 171:
- 172:         checksum = hashlib.sha256(
- 173:             path.read_bytes()
- 174:         ).hexdigest()
- 175:
- 176:         if record["checksum"] != checksum:
- 177:             return False
- 178:
- 179:     return True
+    try:
+        for name in DatabaseName:
+            source_path = validated_files[name.name]
+            restored_path = staging_dir / name.value
 
-========== EXISTING MARKET / MT5 TESTS ==========
+            shutil.copy2(source_path, restored_path)
 
-======================== tests\unit\test_market_data_persistence.py ========================
-import sqlite3
+            if _sha256_file(restored_path) != _sha256_file(source_path):
+                raise RuntimeError(f"Restored file hash mismatch: {name.value}")
 
-import pytest
-from pydantic import ValidationError
+            _validate_database(restored_path)
 
-from jphabsbot.database.connection import DatabaseManager, DatabaseName
-from jphabsbot.database.migrations.runner import apply_migrations
-from jphabsbot.database.models import MarketCandle, MarketSnapshot, Symbol
-from jphabsbot.database.repositories import (
-    MarketCandleRepository,
-    MarketSnapshotRepository,
-    SymbolRepository,
-)
+        shutil.copy2(manifest_path, staging_dir / MANIFEST_NAME)
+
+        # Publish only after every restored database has passed validation.
+        os.rename(staging_dir, destination)
+
+        return destination
+
+    except BaseException:
+        if staging_dir.exists():
+            shutil.rmtree(staging_dir, ignore_errors=True)
+        raise
+
+========== FILE: src\jphabsbot\database\connection.py ==========
+
+--- DatabaseManager (lines 17-187) ---
+class DatabaseManager:
+    """Manages three isolated SQLite databases."""
+
+    _lock_registry: ClassVar[dict[str, threading.Lock]] = {}
+    _registry_guard: ClassVar[threading.Lock] = threading.Lock()
+
+    def __init__(
+        self,
+        data_dir: str | Path,
+        timeout_seconds: float = 10.0,
+    ) -> None:
+        if timeout_seconds <= 0:
+            raise ValueError("Database timeout must be positive.")
+
+        self.data_dir = Path(data_dir).resolve()
+        self.timeout_seconds = float(timeout_seconds)
+        self.busy_timeout_ms = max(1, int(timeout_seconds * 1000))
+
+        self._write_locks = {
+            name: self._get_shared_lock(self.database_path(name))
+            for name in DatabaseName
+        }
+
+    @classmethod
+    def _get_shared_lock(cls, database_path: Path) -> threading.Lock:
+        """Return one process-wide write lock for each resolved database path."""
+        key = str(database_path.resolve()).casefold()
+
+        with cls._registry_guard:
+            lock = cls._lock_registry.get(key)
+
+            if lock is None:
+                lock = threading.Lock()
+                cls._lock_registry[key] = lock
+
+            return lock
+
+    def database_path(self, name: DatabaseName) -> Path:
+        if not isinstance(name, DatabaseName):
+            raise TypeError("A valid DatabaseName is required.")
+
+        return self.data_dir / name.value
+
+    def initialize(self, name: DatabaseName) -> Path:
+        """Create one database and enable persistent WAL mode."""
+        path = self.database_path(name)
+        self.data_dir.mkdir(parents=True, exist_ok=True)
+
+        with self._write_locks[name]:
+            connection = sqlite3.connect(
+                str(path),
+                timeout=self.timeout_seconds,
+                isolation_level=None,
+            )
+
+            try:
+                connection.execute(
+                    f"PRAGMA busy_timeout = {self.busy_timeout_ms}"
+                )
+
+                result = connection.execute(
+                    "PRAGMA journal_mode = WAL"
+                ).fetchone()
+
+                if not result or str(result[0]).lower() != "wal":
+                    raise RuntimeError(
+                        f"Could not enable WAL mode for {name.value}."
+                    )
+
+                connection.execute("PRAGMA foreign_keys = ON")
+                connection.execute("PRAGMA synchronous = FULL")
+
+                enabled = connection.execute(
+                    "PRAGMA foreign_keys"
+                ).fetchone()[0]
+
+                if enabled != 1:
+                    raise RuntimeError(
+                        f"Foreign-key enforcement unavailable for {name.value}."
+                    )
+            finally:
+                connection.close()
+
+        return path
+
+    def initialize_all(self) -> dict[DatabaseName, Path]:
+        """Explicitly initialize all three independent databases."""
+        return {
+            name: self.initialize(name)
+            for name in DatabaseName
+        }
+
+    @contextmanager
+    def connection(
+        self,
+        name: DatabaseName,
+    ) -> Iterator[sqlite3.Connection]:
+        """Open an existing database connection."""
+        path = self.database_path(name)
+
+        if not path.is_file():
+            raise FileNotFoundError(
+                f"{path} does not exist. Initialize the database first."
+            )
+
+        connection = sqlite3.connect(
+            str(path),
+            timeout=self.timeout_seconds,
+            isolation_level=None,
+        )
+
+        try:
+            connection.row_factory = sqlite3.Row
+            connection.execute(
+                f"PRAGMA busy_timeout = {self.busy_timeout_ms}"
+            )
+            connection.execute("PRAGMA foreign_keys = ON")
+            connection.execute("PRAGMA synchronous = FULL")
+
+            yield connection
+        finally:
+            connection.close()
+
+    @contextmanager
+    def transaction(
+        self,
+        name: DatabaseName,
+    ) -> Iterator[sqlite3.Connection]:
+        """Run a process-serialized write transaction with rollback on failure."""
+        if not isinstance(name, DatabaseName):
+            raise TypeError("A valid DatabaseName is required.")
+
+        with self._write_locks[name]:
+            with self.connection(name) as connection:
+                connection.execute("BEGIN IMMEDIATE")
+
+                try:
+                    yield connection
+                    connection.commit()
+                except BaseException:
+                    connection.rollback()
+                    raise
+
+    @contextmanager
+    def maintenance_lock(self) -> Iterator[None]:
+        """
+        Lock all three databases in a stable order.
+
+        This coordinates DatabaseManager writers within this process.
+        It does not prevent external processes or direct SQLite writers.
+        """
+        with ExitStack() as stack:
+            for name in DatabaseName:
+                stack.enter_context(self._write_locks[name])
+            yield
+
+    def integrity_check(self, name: DatabaseName) -> list[str]:
+        with self.connection(name) as connection:
+            rows = connection.execute(
+                "PRAGMA integrity_check"
+            ).fetchall()
+
+            return [str(row[0]) for row in rows]
+
+    def foreign_keys_enabled(self, name: DatabaseName) -> bool:
+        with self.connection(name) as connection:
+            result = connection.execute(
+                "PRAGMA foreign_keys"
+            ).fetchone()
+
+            return bool(result[0])
+
+--- transaction (lines 141-158) ---
+def transaction(
+        self,
+        name: DatabaseName,
+    ) -> Iterator[sqlite3.Connection]:
+        """Run a process-serialized write transaction with rollback on failure."""
+        if not isinstance(name, DatabaseName):
+            raise TypeError("A valid DatabaseName is required.")
+
+        with self._write_locks[name]:
+            with self.connection(name) as connection:
+                connection.execute("BEGIN IMMEDIATE")
+
+                try:
+                    yield connection
+                    connection.commit()
+                except BaseException:
+                    connection.rollback()
+                    raise
+
+--- maintenance_lock (lines 161-171) ---
+def maintenance_lock(self) -> Iterator[None]:
+        """
+        Lock all three databases in a stable order.
+
+        This coordinates DatabaseManager writers within this process.
+        It does not prevent external processes or direct SQLite writers.
+        """
+        with ExitStack() as stack:
+            for name in DatabaseName:
+                stack.enter_context(self._write_locks[name])
+            yield
+
+========== SQL: src\jphabsbot\database\migrations\market\001_initial.sql ==========
+CREATE TABLE symbols (
+    symbol TEXT PRIMARY KEY,
+    broker TEXT NOT NULL,
+    base_currency TEXT,
+    quote_currency TEXT,
+    digits INTEGER NOT NULL CHECK (digits BETWEEN 0 AND 12),
+    price_scale INTEGER NOT NULL CHECK (price_scale > 0),
+    point_scaled INTEGER NOT NULL CHECK (point_scaled > 0),
+    contract_size_scaled INTEGER NOT NULL CHECK (contract_size_scaled > 0),
+    volume_min_units INTEGER NOT NULL CHECK (volume_min_units > 0),
+    volume_step_units INTEGER NOT NULL CHECK (volume_step_units > 0),
+    volume_max_units INTEGER NOT NULL CHECK (volume_max_units >= volume_min_units),
+    enabled INTEGER NOT NULL DEFAULT 1 CHECK (enabled IN (0, 1)),
+    updated_at_ms INTEGER NOT NULL CHECK (updated_at_ms >= 0)
+);
+
+CREATE TABLE market_ticks (
+    tick_id INTEGER PRIMARY KEY,
+    symbol TEXT NOT NULL REFERENCES symbols(symbol),
+    timestamp_ms INTEGER NOT NULL CHECK (timestamp_ms >= 0),
+    received_at_ms INTEGER NOT NULL CHECK (received_at_ms >= 0),
+    bid_scaled INTEGER NOT NULL CHECK (bid_scaled > 0),
+    ask_scaled INTEGER NOT NULL CHECK (ask_scaled > 0),
+    last_scaled INTEGER,
+    volume_scaled INTEGER CHECK (volume_scaled IS NULL OR volume_scaled >= 0),
+    flags INTEGER NOT NULL DEFAULT 0,
+    source_event_id TEXT UNIQUE,
+    CHECK (ask_scaled >= bid_scaled)
+);
+
+CREATE INDEX idx_market_ticks_symbol_time
+ON market_ticks(symbol, timestamp_ms DESC);
+
+CREATE TABLE market_candles (
+    candle_id INTEGER PRIMARY KEY,
+    symbol TEXT NOT NULL REFERENCES symbols(symbol),
+    timeframe TEXT NOT NULL,
+    open_time_ms INTEGER NOT NULL CHECK (open_time_ms >= 0),
+    close_time_ms INTEGER NOT NULL CHECK (close_time_ms > open_time_ms),
+    open_scaled INTEGER NOT NULL CHECK (open_scaled > 0),
+    high_scaled INTEGER NOT NULL CHECK (high_scaled > 0),
+    low_scaled INTEGER NOT NULL CHECK (low_scaled > 0),
+    close_scaled INTEGER NOT NULL CHECK (close_scaled > 0),
+    tick_volume INTEGER NOT NULL DEFAULT 0 CHECK (tick_volume >= 0),
+    spread_points INTEGER CHECK (spread_points IS NULL OR spread_points >= 0),
+    real_volume INTEGER CHECK (real_volume IS NULL OR real_volume >= 0),
+    source TEXT NOT NULL,
+    UNIQUE(symbol, timeframe, open_time_ms),
+    CHECK (high_scaled >= open_scaled AND high_scaled >= close_scaled),
+    CHECK (low_scaled <= open_scaled AND low_scaled <= close_scaled),
+    CHECK (high_scaled >= low_scaled)
+);
+
+CREATE INDEX idx_market_candles_lookup
+ON market_candles(symbol, timeframe, open_time_ms DESC);
+
+CREATE TABLE market_snapshots (
+    snapshot_id TEXT PRIMARY KEY,
+    captured_at_ms INTEGER NOT NULL CHECK (captured_at_ms >= 0),
+    process_boot_id TEXT NOT NULL,
+    source TEXT NOT NULL,
+    quality_status TEXT NOT NULL
+        CHECK (quality_status IN ('valid', 'degraded', 'rejected')),
+    snapshot_data_json TEXT NOT NULL CHECK (json_valid(snapshot_data_json)),
+    created_at_utc TEXT NOT NULL DEFAULT
+        (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+
+CREATE INDEX idx_market_snapshots_time
+ON market_snapshots(captured_at_ms DESC);
+
+CREATE TABLE data_quality_logs (
+    quality_log_id INTEGER PRIMARY KEY,
+    symbol TEXT,
+    detected_at_ms INTEGER NOT NULL CHECK (detected_at_ms >= 0),
+    issue_type TEXT NOT NULL,
+    severity TEXT NOT NULL
+        CHECK (severity IN ('info', 'warning', 'critical')),
+    details_json TEXT NOT NULL CHECK (json_valid(details_json)),
+    resolved_at_ms INTEGER
+);
+
+CREATE INDEX idx_data_quality_symbol_time
+ON data_quality_logs(symbol, detected_at_ms DESC);
+
+CREATE TABLE market_sessions (
+    session_id INTEGER PRIMARY KEY,
+    broker TEXT NOT NULL,
+    symbol TEXT NOT NULL REFERENCES symbols(symbol),
+    session_start_utc TEXT NOT NULL,
+    session_end_utc TEXT NOT NULL,
+    broker_timezone TEXT NOT NULL,
+    source TEXT NOT NULL,
+    effective_from_ms INTEGER NOT NULL CHECK (effective_from_ms >= 0),
+    effective_until_ms INTEGER,
+    CHECK (
+        effective_until_ms IS NULL
+        OR effective_until_ms > effective_from_ms
+    )
+);
+
+CREATE INDEX idx_market_sessions_symbol
+ON market_sessions(symbol, effective_from_ms);
+
+========== SQL: src\jphabsbot\database\migrations\market\002_market_tick_native_fields.sql ==========
+ALTER TABLE market_ticks
+ADD COLUMN source_time_s INTEGER
+CHECK (source_time_s IS NULL OR source_time_s > 0);
+
+ALTER TABLE market_ticks
+ADD COLUMN bid_raw TEXT;
+
+ALTER TABLE market_ticks
+ADD COLUMN ask_raw TEXT;
+
+ALTER TABLE market_ticks
+ADD COLUMN last_raw TEXT;
+
+ALTER TABLE market_ticks
+ADD COLUMN volume_units INTEGER
+CHECK (volume_units IS NULL OR volume_units >= 0);
+
+ALTER TABLE market_ticks
+ADD COLUMN volume_real_raw TEXT;
 
 
-@pytest.fixture
+========== FILE: src\jphabsbot\database\migrations\runner.py ==========
+
+--- apply_migrations (lines 60-134) ---
+def apply_migrations(
+    manager: DatabaseManager,
+    database_name: DatabaseName,
+) -> list[str]:
+    """Apply verified migrations to an already initialized database."""
+    applied_now = []
+    files = _migration_files(database_name)
+
+    with manager.transaction(database_name) as connection:
+        connection.execute(
+            """
+            CREATE TABLE IF NOT EXISTS schema_migrations (
+                version TEXT PRIMARY KEY,
+                filename TEXT NOT NULL,
+                checksum TEXT NOT NULL,
+                applied_at_utc TEXT NOT NULL
+                    DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+            )
+            """
+        )
+
+        existing = {
+            row["version"]: row
+            for row in connection.execute(
+                "SELECT version, filename, checksum FROM schema_migrations"
+            ).fetchall()
+        }
+
+        known_versions = set()
+
+        for path in files:
+            version = path.name[:3]
+            known_versions.add(version)
+
+            raw_sql = path.read_bytes()
+            checksum = hashlib.sha256(raw_sql).hexdigest()
+            sql = raw_sql.decode("utf-8")
+
+            if version in existing:
+                record = existing[version]
+
+                if (
+                    record["filename"] != path.name
+                    or record["checksum"] != checksum
+                ):
+                    raise RuntimeError(
+                        f"Migration history mismatch for {path.name}. "
+                        "Applied migrations must never be modified."
+                    )
+
+                continue
+
+            for statement in _migration_statements(sql):
+                connection.execute(statement)
+
+            connection.execute(
+                """
+                INSERT INTO schema_migrations
+                    (version, filename, checksum)
+                VALUES (?, ?, ?)
+                """,
+                (version, path.name, checksum),
+            )
+
+            applied_now.append(path.name)
+
+        unknown_applied = set(existing) - known_versions
+
+        if unknown_applied:
+            raise RuntimeError(
+                "Database contains migration versions missing from source: "
+                + ", ".join(sorted(unknown_applied))
+            )
+
+    return applied_now
+
+--- verify_migrations (lines 137-179) ---
+def verify_migrations(
+    manager: DatabaseManager,
+    database_name: DatabaseName,
+) -> bool:
+    """Verify recorded migration checksums without changing the database."""
+    files = _migration_files(database_name)
+
+    with manager.connection(database_name) as connection:
+        table = connection.execute(
+            """
+            SELECT name FROM sqlite_master
+            WHERE type = 'table' AND name = 'schema_migrations'
+            """
+        ).fetchone()
+
+        if table is None:
+            return False
+
+        records = {
+            row["version"]: row
+            for row in connection.execute(
+                "SELECT version, filename, checksum FROM schema_migrations"
+            ).fetchall()
+        }
+
+    if len(records) != len(files):
+        return False
+
+    for path in files:
+        version = path.name[:3]
+        record = records.get(version)
+
+        if record is None or record["filename"] != path.name:
+            return False
+
+        checksum = hashlib.sha256(
+            path.read_bytes()
+        ).hexdigest()
+
+        if record["checksum"] != checksum:
+            return False
+
+    return True
+
+========== FILE: src\jphabsbot\database\repositories\core.py ==========
+
+--- _fetch_one (lines 24-37) ---
+def _fetch_one(
+    manager: DatabaseManager,
+    database: DatabaseName,
+    sql: str,
+    parameters: tuple,
+    model_type: type[ModelT],
+) -> ModelT | None:
+    with manager.connection(database) as connection:
+        row = connection.execute(sql, parameters).fetchone()
+
+    if row is None:
+        return None
+
+    return model_type.model_validate(dict(row))
+
+--- _insert_and_fetch (lines 40-56) ---
+def _insert_and_fetch(
+    manager: DatabaseManager,
+    database: DatabaseName,
+    insert_sql: str,
+    insert_parameters: tuple,
+    select_sql: str,
+    select_parameters: tuple,
+    model_type: type[ModelT],
+) -> ModelT:
+    with manager.transaction(database) as connection:
+        connection.execute(insert_sql, insert_parameters)
+        row = connection.execute(select_sql, select_parameters).fetchone()
+
+        if row is None:
+            raise RuntimeError("Inserted record could not be retrieved.")
+
+        return model_type.model_validate(dict(row))
+
+--- _transition_and_fetch (lines 59-122) ---
+def _transition_and_fetch(
+    manager: DatabaseManager,
+    database: DatabaseName,
+    table: str,
+    key_column: str,
+    key_value: str,
+    status_column: str,
+    expected_status: str,
+    new_status: str,
+    allowed_transitions: dict[str, set[str]],
+    model_type: type[ModelT],
+    extra_updates: dict[str, object] | None = None,
+) -> ModelT:
+    allowed_targets = allowed_transitions.get(expected_status, set())
+
+    if new_status not in allowed_targets:
+        raise ValueError(
+            f"Invalid {table} transition: "
+            f"{expected_status!r} -> {new_status!r}"
+        )
+
+    updates = {status_column: new_status}
+    if extra_updates:
+        updates.update(extra_updates)
+
+    assignments = ", ".join(f"{column} = ?" for column in updates)
+    values = tuple(updates.values())
+
+    with manager.transaction(database) as connection:
+        row = connection.execute(
+            f"SELECT * FROM {table} WHERE {key_column} = ?",
+            (key_value,),
+        ).fetchone()
+
+        if row is None:
+            raise LookupError(f"{table} record not found: {key_value}")
+
+        if row[status_column] != expected_status:
+            raise ValueError(
+                f"Stale state for {table} record {key_value!r}: "
+                f"expected {expected_status!r}, "
+                f"found {row[status_column]!r}"
+            )
+
+        cursor = connection.execute(
+            f"UPDATE {table} SET {assignments} "
+            f"WHERE {key_column} = ? AND {status_column} = ?",
+            values + (key_value, expected_status),
+        )
+
+        if cursor.rowcount != 1:
+            raise RuntimeError(
+                f"State transition did not update exactly one {table} record."
+            )
+
+        updated = connection.execute(
+            f"SELECT * FROM {table} WHERE {key_column} = ?",
+            (key_value,),
+        ).fetchone()
+
+        if updated is None:
+            raise RuntimeError("Updated record could not be retrieved.")
+
+        return model_type.model_validate(dict(updated))
+
+--- SymbolRepository (lines 125-236) ---
+class SymbolRepository:
+    def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+    def create(self, item: Symbol) -> Symbol:
+        return _insert_and_fetch(
+            self.manager,
+            DatabaseName.MARKET,
+            """
+            INSERT INTO symbols (
+                symbol, broker, base_currency, quote_currency,
+                digits, price_scale, point_scaled, contract_size_scaled,
+                volume_min_units, volume_step_units, volume_max_units,
+                enabled, updated_at_ms
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                item.symbol, item.broker, item.base_currency,
+                item.quote_currency, item.digits, item.price_scale,
+                item.point_scaled, item.contract_size_scaled,
+                item.volume_min_units, item.volume_step_units,
+                item.volume_max_units, item.enabled, item.updated_at_ms,
+            ),
+            "SELECT * FROM symbols WHERE symbol = ?",
+            (item.symbol,),
+            Symbol,
+        )
+
+    def get(self, symbol: str) -> Symbol | None:
+        return _fetch_one(
+            self.manager, DatabaseName.MARKET,
+            "SELECT * FROM symbols WHERE symbol = ?",
+            (symbol,), Symbol,
+        )
+
+    def register(self, item: Symbol) -> Symbol:
+        """
+        Insert a symbol if absent, or return the existing record when its
+        broker metadata matches exactly.
+
+        Existing metadata is never overwritten. The comparison and insert
+        happen inside one serialized write transaction.
+        """
+        metadata_fields = (
+            "symbol",
+            "broker",
+            "base_currency",
+            "quote_currency",
+            "digits",
+            "price_scale",
+            "point_scaled",
+            "contract_size_scaled",
+            "volume_min_units",
+            "volume_step_units",
+            "volume_max_units",
+        )
+
+        with self.manager.transaction(DatabaseName.MARKET) as connection:
+            row = connection.execute(
+                "SELECT * FROM symbols WHERE symbol = ?",
+                (item.symbol,),
+            ).fetchone()
+
+            if row is not None:
+                existing = Symbol.model_validate(dict(row))
+
+                for field in metadata_fields:
+                    if getattr(existing, field) != getattr(item, field):
+                        raise ValueError(
+                            f"Symbol metadata conflicts with the existing "
+                            f"record for {item.symbol}: {field} differs."
+                        )
+
+                return existing
+
+            connection.execute(
+                """
+                INSERT INTO symbols (
+                    symbol, broker, base_currency, quote_currency,
+                    digits, price_scale, point_scaled, contract_size_scaled,
+                    volume_min_units, volume_step_units, volume_max_units,
+                    enabled, updated_at_ms
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    item.symbol,
+                    item.broker,
+                    item.base_currency,
+                    item.quote_currency,
+                    item.digits,
+                    item.price_scale,
+                    item.point_scaled,
+                    item.contract_size_scaled,
+                    item.volume_min_units,
+                    item.volume_step_units,
+                    item.volume_max_units,
+                    item.enabled,
+                    item.updated_at_ms,
+                ),
+            )
+
+            row = connection.execute(
+                "SELECT * FROM symbols WHERE symbol = ?",
+                (item.symbol,),
+            ).fetchone()
+
+            if row is None:
+                raise RuntimeError(
+                    "Registered symbol could not be retrieved."
+                )
+
+            return Symbol.model_validate(dict(row))
+
+--- __init__ (lines 126-127) ---
+def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+--- create (lines 129-151) ---
+def create(self, item: Symbol) -> Symbol:
+        return _insert_and_fetch(
+            self.manager,
+            DatabaseName.MARKET,
+            """
+            INSERT INTO symbols (
+                symbol, broker, base_currency, quote_currency,
+                digits, price_scale, point_scaled, contract_size_scaled,
+                volume_min_units, volume_step_units, volume_max_units,
+                enabled, updated_at_ms
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                item.symbol, item.broker, item.base_currency,
+                item.quote_currency, item.digits, item.price_scale,
+                item.point_scaled, item.contract_size_scaled,
+                item.volume_min_units, item.volume_step_units,
+                item.volume_max_units, item.enabled, item.updated_at_ms,
+            ),
+            "SELECT * FROM symbols WHERE symbol = ?",
+            (item.symbol,),
+            Symbol,
+        )
+
+--- get (lines 153-158) ---
+def get(self, symbol: str) -> Symbol | None:
+        return _fetch_one(
+            self.manager, DatabaseName.MARKET,
+            "SELECT * FROM symbols WHERE symbol = ?",
+            (symbol,), Symbol,
+        )
+
+--- register (lines 160-236) ---
+def register(self, item: Symbol) -> Symbol:
+        """
+        Insert a symbol if absent, or return the existing record when its
+        broker metadata matches exactly.
+
+        Existing metadata is never overwritten. The comparison and insert
+        happen inside one serialized write transaction.
+        """
+        metadata_fields = (
+            "symbol",
+            "broker",
+            "base_currency",
+            "quote_currency",
+            "digits",
+            "price_scale",
+            "point_scaled",
+            "contract_size_scaled",
+            "volume_min_units",
+            "volume_step_units",
+            "volume_max_units",
+        )
+
+        with self.manager.transaction(DatabaseName.MARKET) as connection:
+            row = connection.execute(
+                "SELECT * FROM symbols WHERE symbol = ?",
+                (item.symbol,),
+            ).fetchone()
+
+            if row is not None:
+                existing = Symbol.model_validate(dict(row))
+
+                for field in metadata_fields:
+                    if getattr(existing, field) != getattr(item, field):
+                        raise ValueError(
+                            f"Symbol metadata conflicts with the existing "
+                            f"record for {item.symbol}: {field} differs."
+                        )
+
+                return existing
+
+            connection.execute(
+                """
+                INSERT INTO symbols (
+                    symbol, broker, base_currency, quote_currency,
+                    digits, price_scale, point_scaled, contract_size_scaled,
+                    volume_min_units, volume_step_units, volume_max_units,
+                    enabled, updated_at_ms
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    item.symbol,
+                    item.broker,
+                    item.base_currency,
+                    item.quote_currency,
+                    item.digits,
+                    item.price_scale,
+                    item.point_scaled,
+                    item.contract_size_scaled,
+                    item.volume_min_units,
+                    item.volume_step_units,
+                    item.volume_max_units,
+                    item.enabled,
+                    item.updated_at_ms,
+                ),
+            )
+
+            row = connection.execute(
+                "SELECT * FROM symbols WHERE symbol = ?",
+                (item.symbol,),
+            ).fetchone()
+
+            if row is None:
+                raise RuntimeError(
+                    "Registered symbol could not be retrieved."
+                )
+
+            return Symbol.model_validate(dict(row))
+
+--- MarketTickRepository (lines 239-276) ---
+class MarketTickRepository:
+    def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+    def create(self, item: MarketTick) -> MarketTick:
+        if item.tick_id is not None:
+            raise ValueError("tick_id is database-generated; leave it unset.")
+
+        return _insert_and_fetch(
+            self.manager,
+            DatabaseName.MARKET,
+            """
+            INSERT INTO market_ticks (
+                symbol, timestamp_ms, received_at_ms,
+                bid_scaled, ask_scaled, last_scaled,
+                volume_scaled, flags, source_event_id,
+                source_time_s, bid_raw, ask_raw, last_raw,
+                volume_units, volume_real_raw
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                item.symbol, item.timestamp_ms, item.received_at_ms,
+                item.bid_scaled, item.ask_scaled, item.last_scaled,
+                item.volume_scaled, item.flags, item.source_event_id,
+                item.source_time_s, item.bid_raw, item.ask_raw,
+                item.last_raw, item.volume_units, item.volume_real_raw,
+            ),
+            "SELECT * FROM market_ticks WHERE tick_id = last_insert_rowid()",
+            (),
+            MarketTick,
+        )
+
+    def get(self, tick_id: int) -> MarketTick | None:
+        return _fetch_one(
+            self.manager, DatabaseName.MARKET,
+            "SELECT * FROM market_ticks WHERE tick_id = ?",
+            (tick_id,), MarketTick,
+        )
+
+--- __init__ (lines 240-241) ---
+def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+--- create (lines 243-269) ---
+def create(self, item: MarketTick) -> MarketTick:
+        if item.tick_id is not None:
+            raise ValueError("tick_id is database-generated; leave it unset.")
+
+        return _insert_and_fetch(
+            self.manager,
+            DatabaseName.MARKET,
+            """
+            INSERT INTO market_ticks (
+                symbol, timestamp_ms, received_at_ms,
+                bid_scaled, ask_scaled, last_scaled,
+                volume_scaled, flags, source_event_id,
+                source_time_s, bid_raw, ask_raw, last_raw,
+                volume_units, volume_real_raw
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                item.symbol, item.timestamp_ms, item.received_at_ms,
+                item.bid_scaled, item.ask_scaled, item.last_scaled,
+                item.volume_scaled, item.flags, item.source_event_id,
+                item.source_time_s, item.bid_raw, item.ask_raw,
+                item.last_raw, item.volume_units, item.volume_real_raw,
+            ),
+            "SELECT * FROM market_ticks WHERE tick_id = last_insert_rowid()",
+            (),
+            MarketTick,
+        )
+
+--- get (lines 271-276) ---
+def get(self, tick_id: int) -> MarketTick | None:
+        return _fetch_one(
+            self.manager, DatabaseName.MARKET,
+            "SELECT * FROM market_ticks WHERE tick_id = ?",
+            (tick_id,), MarketTick,
+        )
+
+--- MarketCandleRepository (lines 279-345) ---
+class MarketCandleRepository:
+    def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+    def create(self, item: MarketCandle) -> MarketCandle:
+        if item.candle_id is not None:
+            raise ValueError(
+                "candle_id is database-generated; leave it unset."
+            )
+
+        return _insert_and_fetch(
+            self.manager,
+            DatabaseName.MARKET,
+            """
+            INSERT INTO market_candles (
+                symbol, timeframe, open_time_ms, close_time_ms,
+                open_scaled, high_scaled, low_scaled, close_scaled,
+                tick_volume, spread_points, real_volume, source
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                item.symbol,
+                item.timeframe,
+                item.open_time_ms,
+                item.close_time_ms,
+                item.open_scaled,
+                item.high_scaled,
+                item.low_scaled,
+                item.close_scaled,
+                item.tick_volume,
+                item.spread_points,
+                item.real_volume,
+                item.source,
+            ),
+            """
+            SELECT * FROM market_candles
+            WHERE symbol = ? AND timeframe = ? AND open_time_ms = ?
+            """,
+            (item.symbol, item.timeframe, item.open_time_ms),
+            MarketCandle,
+        )
+
+    def get(self, candle_id: int) -> MarketCandle | None:
+        return _fetch_one(
+            self.manager,
+            DatabaseName.MARKET,
+            "SELECT * FROM market_candles WHERE candle_id = ?",
+            (candle_id,),
+            MarketCandle,
+        )
+
+    def get_by_key(
+        self,
+        symbol: str,
+        timeframe: str,
+        open_time_ms: int,
+    ) -> MarketCandle | None:
+        return _fetch_one(
+            self.manager,
+            DatabaseName.MARKET,
+            """
+            SELECT * FROM market_candles
+            WHERE symbol = ? AND timeframe = ? AND open_time_ms = ?
+            """,
+            (symbol, timeframe, open_time_ms),
+            MarketCandle,
+        )
+
+--- __init__ (lines 280-281) ---
+def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+--- create (lines 283-319) ---
+def create(self, item: MarketCandle) -> MarketCandle:
+        if item.candle_id is not None:
+            raise ValueError(
+                "candle_id is database-generated; leave it unset."
+            )
+
+        return _insert_and_fetch(
+            self.manager,
+            DatabaseName.MARKET,
+            """
+            INSERT INTO market_candles (
+                symbol, timeframe, open_time_ms, close_time_ms,
+                open_scaled, high_scaled, low_scaled, close_scaled,
+                tick_volume, spread_points, real_volume, source
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                item.symbol,
+                item.timeframe,
+                item.open_time_ms,
+                item.close_time_ms,
+                item.open_scaled,
+                item.high_scaled,
+                item.low_scaled,
+                item.close_scaled,
+                item.tick_volume,
+                item.spread_points,
+                item.real_volume,
+                item.source,
+            ),
+            """
+            SELECT * FROM market_candles
+            WHERE symbol = ? AND timeframe = ? AND open_time_ms = ?
+            """,
+            (item.symbol, item.timeframe, item.open_time_ms),
+            MarketCandle,
+        )
+
+--- get (lines 321-328) ---
+def get(self, candle_id: int) -> MarketCandle | None:
+        return _fetch_one(
+            self.manager,
+            DatabaseName.MARKET,
+            "SELECT * FROM market_candles WHERE candle_id = ?",
+            (candle_id,),
+            MarketCandle,
+        )
+
+--- get_by_key (lines 330-345) ---
+def get_by_key(
+        self,
+        symbol: str,
+        timeframe: str,
+        open_time_ms: int,
+    ) -> MarketCandle | None:
+        return _fetch_one(
+            self.manager,
+            DatabaseName.MARKET,
+            """
+            SELECT * FROM market_candles
+            WHERE symbol = ? AND timeframe = ? AND open_time_ms = ?
+            """,
+            (symbol, timeframe, open_time_ms),
+            MarketCandle,
+        )
+
+--- MarketSnapshotRepository (lines 348-391) ---
+class MarketSnapshotRepository:
+    def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+    def create(self, item: MarketSnapshot) -> MarketSnapshot:
+        columns = (
+            "snapshot_id, captured_at_ms, process_boot_id, "
+            "source, quality_status, snapshot_data_json"
+        )
+
+        parameters = (
+            item.snapshot_id,
+            item.captured_at_ms,
+            item.process_boot_id,
+            item.source,
+            item.quality_status,
+            item.snapshot_data_json,
+        )
+
+        if item.created_at_utc is not None:
+            columns += ", created_at_utc"
+            parameters += (item.created_at_utc,)
+
+        placeholders = ", ".join("?" for _ in parameters)
+
+        return _insert_and_fetch(
+            self.manager,
+            DatabaseName.MARKET,
+            f"INSERT INTO market_snapshots ({columns}) "
+            f"VALUES ({placeholders})",
+            parameters,
+            "SELECT * FROM market_snapshots WHERE snapshot_id = ?",
+            (item.snapshot_id,),
+            MarketSnapshot,
+        )
+
+    def get(self, snapshot_id: str) -> MarketSnapshot | None:
+        return _fetch_one(
+            self.manager,
+            DatabaseName.MARKET,
+            "SELECT * FROM market_snapshots WHERE snapshot_id = ?",
+            (snapshot_id,),
+            MarketSnapshot,
+        )
+
+--- __init__ (lines 349-350) ---
+def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+--- create (lines 352-382) ---
+def create(self, item: MarketSnapshot) -> MarketSnapshot:
+        columns = (
+            "snapshot_id, captured_at_ms, process_boot_id, "
+            "source, quality_status, snapshot_data_json"
+        )
+
+        parameters = (
+            item.snapshot_id,
+            item.captured_at_ms,
+            item.process_boot_id,
+            item.source,
+            item.quality_status,
+            item.snapshot_data_json,
+        )
+
+        if item.created_at_utc is not None:
+            columns += ", created_at_utc"
+            parameters += (item.created_at_utc,)
+
+        placeholders = ", ".join("?" for _ in parameters)
+
+        return _insert_and_fetch(
+            self.manager,
+            DatabaseName.MARKET,
+            f"INSERT INTO market_snapshots ({columns}) "
+            f"VALUES ({placeholders})",
+            parameters,
+            "SELECT * FROM market_snapshots WHERE snapshot_id = ?",
+            (item.snapshot_id,),
+            MarketSnapshot,
+        )
+
+--- get (lines 384-391) ---
+def get(self, snapshot_id: str) -> MarketSnapshot | None:
+        return _fetch_one(
+            self.manager,
+            DatabaseName.MARKET,
+            "SELECT * FROM market_snapshots WHERE snapshot_id = ?",
+            (snapshot_id,),
+            MarketSnapshot,
+        )
+
+--- AnalysisCycleRepository (lines 394-456) ---
+class AnalysisCycleRepository:
+    def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+    def create(self, item: AnalysisCycle) -> AnalysisCycle:
+        return _insert_and_fetch(
+            self.manager,
+            DatabaseName.SYSTEM,
+            """
+            INSERT INTO analysis_cycles (
+                cycle_id, process_boot_id, started_at_ms,
+                finished_at_ms, cycle_status, market_snapshot_id,
+                account_state_version, risk_config_version
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                item.cycle_id, item.process_boot_id, item.started_at_ms,
+                item.finished_at_ms, item.cycle_status,
+                item.market_snapshot_id, item.account_state_version,
+                item.risk_config_version,
+            ),
+            "SELECT * FROM analysis_cycles WHERE cycle_id = ?",
+            (item.cycle_id,),
+            AnalysisCycle,
+        )
+
+    def transition_status(
+        self,
+        cycle_id: str,
+        expected_status: str,
+        new_status: str,
+        finished_at_ms: int,
+    ) -> AnalysisCycle:
+        if type(finished_at_ms) is not int or finished_at_ms < 0:
+            raise ValueError("finished_at_ms must be a non-negative integer.")
+
+        current = self.get(cycle_id)
+        if current is None:
+            raise LookupError(f"Analysis cycle not found: {cycle_id}")
+
+        if finished_at_ms < current.started_at_ms:
+            raise ValueError("Cycle finish time cannot precede its start time.")
+
+        return _transition_and_fetch(
+            self.manager,
+            DatabaseName.SYSTEM,
+            "analysis_cycles",
+            "cycle_id",
+            cycle_id,
+            "cycle_status",
+            expected_status,
+            new_status,
+            {"running": {"completed", "rejected", "failed", "timed_out"}},
+            AnalysisCycle,
+            {"finished_at_ms": finished_at_ms},
+        )
+
+    def get(self, cycle_id: str) -> AnalysisCycle | None:
+        return _fetch_one(
+            self.manager, DatabaseName.SYSTEM,
+            "SELECT * FROM analysis_cycles WHERE cycle_id = ?",
+            (cycle_id,), AnalysisCycle,
+        )
+
+--- __init__ (lines 395-396) ---
+def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+--- create (lines 398-418) ---
+def create(self, item: AnalysisCycle) -> AnalysisCycle:
+        return _insert_and_fetch(
+            self.manager,
+            DatabaseName.SYSTEM,
+            """
+            INSERT INTO analysis_cycles (
+                cycle_id, process_boot_id, started_at_ms,
+                finished_at_ms, cycle_status, market_snapshot_id,
+                account_state_version, risk_config_version
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                item.cycle_id, item.process_boot_id, item.started_at_ms,
+                item.finished_at_ms, item.cycle_status,
+                item.market_snapshot_id, item.account_state_version,
+                item.risk_config_version,
+            ),
+            "SELECT * FROM analysis_cycles WHERE cycle_id = ?",
+            (item.cycle_id,),
+            AnalysisCycle,
+        )
+
+--- get (lines 451-456) ---
+def get(self, cycle_id: str) -> AnalysisCycle | None:
+        return _fetch_one(
+            self.manager, DatabaseName.SYSTEM,
+            "SELECT * FROM analysis_cycles WHERE cycle_id = ?",
+            (cycle_id,), AnalysisCycle,
+        )
+
+--- TradeProposalRepository (lines 459-494) ---
+class TradeProposalRepository:
+    def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+    def create(self, item: TradeProposal) -> TradeProposal:
+        return _insert_and_fetch(
+            self.manager,
+            DatabaseName.SYSTEM,
+            """
+            INSERT INTO trade_proposals (
+                proposal_id, cycle_id, proposal_version, symbol,
+                direction, entry_price_scaled, stop_loss_scaled,
+                take_profit_scaled, volume_units, market_snapshot_id,
+                account_state_version, risk_config_version,
+                expires_at_ms, rationale_json, created_at_ms
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                item.proposal_id, item.cycle_id, item.proposal_version,
+                item.symbol, item.direction, item.entry_price_scaled,
+                item.stop_loss_scaled, item.take_profit_scaled,
+                item.volume_units, item.market_snapshot_id,
+                item.account_state_version, item.risk_config_version,
+                item.expires_at_ms, item.rationale_json, item.created_at_ms,
+            ),
+            "SELECT * FROM trade_proposals WHERE proposal_id = ?",
+            (item.proposal_id,),
+            TradeProposal,
+        )
+
+    def get(self, proposal_id: str) -> TradeProposal | None:
+        return _fetch_one(
+            self.manager, DatabaseName.SYSTEM,
+            "SELECT * FROM trade_proposals WHERE proposal_id = ?",
+            (proposal_id,), TradeProposal,
+        )
+
+--- __init__ (lines 460-461) ---
+def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+--- create (lines 463-487) ---
+def create(self, item: TradeProposal) -> TradeProposal:
+        return _insert_and_fetch(
+            self.manager,
+            DatabaseName.SYSTEM,
+            """
+            INSERT INTO trade_proposals (
+                proposal_id, cycle_id, proposal_version, symbol,
+                direction, entry_price_scaled, stop_loss_scaled,
+                take_profit_scaled, volume_units, market_snapshot_id,
+                account_state_version, risk_config_version,
+                expires_at_ms, rationale_json, created_at_ms
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                item.proposal_id, item.cycle_id, item.proposal_version,
+                item.symbol, item.direction, item.entry_price_scaled,
+                item.stop_loss_scaled, item.take_profit_scaled,
+                item.volume_units, item.market_snapshot_id,
+                item.account_state_version, item.risk_config_version,
+                item.expires_at_ms, item.rationale_json, item.created_at_ms,
+            ),
+            "SELECT * FROM trade_proposals WHERE proposal_id = ?",
+            (item.proposal_id,),
+            TradeProposal,
+        )
+
+--- get (lines 489-494) ---
+def get(self, proposal_id: str) -> TradeProposal | None:
+        return _fetch_one(
+            self.manager, DatabaseName.SYSTEM,
+            "SELECT * FROM trade_proposals WHERE proposal_id = ?",
+            (proposal_id,), TradeProposal,
+        )
+
+--- RiskDecisionRepository (lines 497-530) ---
+class RiskDecisionRepository:
+    def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+    def create(self, item: RiskDecision) -> RiskDecision:
+        return _insert_and_fetch(
+            self.manager,
+            DatabaseName.SYSTEM,
+            """
+            INSERT INTO risk_decisions (
+                risk_decision_id, proposal_id, proposal_version,
+                market_snapshot_id, account_state_version,
+                risk_config_version, decision, reason_json,
+                decided_at_ms, expires_at_ms, deterministic_engine_version
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                item.risk_decision_id, item.proposal_id,
+                item.proposal_version, item.market_snapshot_id,
+                item.account_state_version, item.risk_config_version,
+                item.decision, item.reason_json, item.decided_at_ms,
+                item.expires_at_ms, item.deterministic_engine_version,
+            ),
+            "SELECT * FROM risk_decisions WHERE risk_decision_id = ?",
+            (item.risk_decision_id,),
+            RiskDecision,
+        )
+
+    def get(self, risk_decision_id: str) -> RiskDecision | None:
+        return _fetch_one(
+            self.manager, DatabaseName.SYSTEM,
+            "SELECT * FROM risk_decisions WHERE risk_decision_id = ?",
+            (risk_decision_id,), RiskDecision,
+        )
+
+--- __init__ (lines 498-499) ---
+def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+--- create (lines 501-523) ---
+def create(self, item: RiskDecision) -> RiskDecision:
+        return _insert_and_fetch(
+            self.manager,
+            DatabaseName.SYSTEM,
+            """
+            INSERT INTO risk_decisions (
+                risk_decision_id, proposal_id, proposal_version,
+                market_snapshot_id, account_state_version,
+                risk_config_version, decision, reason_json,
+                decided_at_ms, expires_at_ms, deterministic_engine_version
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                item.risk_decision_id, item.proposal_id,
+                item.proposal_version, item.market_snapshot_id,
+                item.account_state_version, item.risk_config_version,
+                item.decision, item.reason_json, item.decided_at_ms,
+                item.expires_at_ms, item.deterministic_engine_version,
+            ),
+            "SELECT * FROM risk_decisions WHERE risk_decision_id = ?",
+            (item.risk_decision_id,),
+            RiskDecision,
+        )
+
+--- get (lines 525-530) ---
+def get(self, risk_decision_id: str) -> RiskDecision | None:
+        return _fetch_one(
+            self.manager, DatabaseName.SYSTEM,
+            "SELECT * FROM risk_decisions WHERE risk_decision_id = ?",
+            (risk_decision_id,), RiskDecision,
+        )
+
+--- VirtualAccountRepository (lines 533-590) ---
+class VirtualAccountRepository:
+    def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+    def create(self, item: VirtualAccount) -> VirtualAccount:
+        columns = (
+            "account_id, account_name, currency, "
+            "starting_balance_minor, account_status"
+        )
+        parameters = (
+            item.account_id, item.account_name, item.currency,
+            item.starting_balance_minor, item.account_status,
+        )
+
+        if item.created_at_utc is not None:
+            columns += ", created_at_utc"
+            parameters += (item.created_at_utc,)
+
+        placeholders = ", ".join("?" for _ in parameters)
+
+        return _insert_and_fetch(
+            self.manager,
+            DatabaseName.PRACTICE,
+            f"INSERT INTO virtual_accounts ({columns}) VALUES ({placeholders})",
+            parameters,
+            "SELECT * FROM virtual_accounts WHERE account_id = ?",
+            (item.account_id,),
+            VirtualAccount,
+        )
+
+    def transition_status(
+        self,
+        account_id: str,
+        expected_status: str,
+        new_status: str,
+    ) -> VirtualAccount:
+        return _transition_and_fetch(
+            self.manager,
+            DatabaseName.PRACTICE,
+            "virtual_accounts",
+            "account_id",
+            account_id,
+            "account_status",
+            expected_status,
+            new_status,
+            {
+                "active": {"paused", "closed"},
+                "paused": {"active", "closed"},
+            },
+            VirtualAccount,
+        )
+
+    def get(self, account_id: str) -> VirtualAccount | None:
+        return _fetch_one(
+            self.manager, DatabaseName.PRACTICE,
+            "SELECT * FROM virtual_accounts WHERE account_id = ?",
+            (account_id,), VirtualAccount,
+        )
+
+--- __init__ (lines 534-535) ---
+def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+--- create (lines 537-561) ---
+def create(self, item: VirtualAccount) -> VirtualAccount:
+        columns = (
+            "account_id, account_name, currency, "
+            "starting_balance_minor, account_status"
+        )
+        parameters = (
+            item.account_id, item.account_name, item.currency,
+            item.starting_balance_minor, item.account_status,
+        )
+
+        if item.created_at_utc is not None:
+            columns += ", created_at_utc"
+            parameters += (item.created_at_utc,)
+
+        placeholders = ", ".join("?" for _ in parameters)
+
+        return _insert_and_fetch(
+            self.manager,
+            DatabaseName.PRACTICE,
+            f"INSERT INTO virtual_accounts ({columns}) VALUES ({placeholders})",
+            parameters,
+            "SELECT * FROM virtual_accounts WHERE account_id = ?",
+            (item.account_id,),
+            VirtualAccount,
+        )
+
+--- get (lines 585-590) ---
+def get(self, account_id: str) -> VirtualAccount | None:
+        return _fetch_one(
+            self.manager, DatabaseName.PRACTICE,
+            "SELECT * FROM virtual_accounts WHERE account_id = ?",
+            (account_id,), VirtualAccount,
+        )
+
+--- VirtualOrderRepository (lines 593-670) ---
+class VirtualOrderRepository:
+    def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+    def create(self, item: VirtualOrder) -> VirtualOrder:
+        return _insert_and_fetch(
+            self.manager,
+            DatabaseName.PRACTICE,
+            """
+            INSERT INTO virtual_orders (
+                order_id, account_id, proposal_id, symbol,
+                side, order_type, volume_units, requested_price_scaled,
+                stop_loss_scaled, take_profit_scaled, order_status,
+                created_at_ms, updated_at_ms, idempotency_key
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                item.order_id, item.account_id, item.proposal_id,
+                item.symbol, item.side, item.order_type, item.volume_units,
+                item.requested_price_scaled, item.stop_loss_scaled,
+                item.take_profit_scaled, item.order_status,
+                item.created_at_ms, item.updated_at_ms,
+                item.idempotency_key,
+            ),
+            "SELECT * FROM virtual_orders WHERE order_id = ?",
+            (item.order_id,),
+            VirtualOrder,
+        )
+
+    def transition_status(
+        self,
+        order_id: str,
+        expected_status: str,
+        new_status: str,
+        updated_at_ms: int,
+    ) -> VirtualOrder:
+        if type(updated_at_ms) is not int or updated_at_ms < 0:
+            raise ValueError("updated_at_ms must be a non-negative integer.")
+
+        current = self.get(order_id)
+        if current is None:
+            raise LookupError(f"Virtual order not found: {order_id}")
+
+        if updated_at_ms < current.updated_at_ms:
+            raise ValueError("Order update time cannot move backwards.")
+
+        if updated_at_ms < current.created_at_ms:
+            raise ValueError("Order update time cannot precede creation.")
+
+        return _transition_and_fetch(
+            self.manager,
+            DatabaseName.PRACTICE,
+            "virtual_orders",
+            "order_id",
+            order_id,
+            "order_status",
+            expected_status,
+            new_status,
+            {
+                "pending": {"cancelled", "rejected", "expired"},
+            },
+            VirtualOrder,
+            {"updated_at_ms": updated_at_ms},
+        )
+
+    def get(self, order_id: str) -> VirtualOrder | None:
+        return _fetch_one(
+            self.manager, DatabaseName.PRACTICE,
+            "SELECT * FROM virtual_orders WHERE order_id = ?",
+            (order_id,), VirtualOrder,
+        )
+
+    def get_by_idempotency_key(self, key: str) -> VirtualOrder | None:
+        return _fetch_one(
+            self.manager, DatabaseName.PRACTICE,
+            "SELECT * FROM virtual_orders WHERE idempotency_key = ?",
+            (key,), VirtualOrder,
+        )
+
+--- __init__ (lines 594-595) ---
+def __init__(self, manager: DatabaseManager):
+        self.manager = manager
+
+--- create (lines 597-620) ---
+def create(self, item: VirtualOrder) -> VirtualOrder:
+        return _insert_and_fetch(
+            self.manager,
+            DatabaseName.PRACTICE,
+            """
+            INSERT INTO virtual_orders (
+                order_id, account_id, proposal_id, symbol,
+                side, order_type, volume_units, requested_price_scaled,
+                stop_loss_scaled, take_profit_scaled, order_status,
+                created_at_ms, updated_at_ms, idempotency_key
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                item.order_id, item.account_id, item.proposal_id,
+                item.symbol, item.side, item.order_type, item.volume_units,
+                item.requested_price_scaled, item.stop_loss_scaled,
+                item.take_profit_scaled, item.order_status,
+                item.created_at_ms, item.updated_at_ms,
+                item.idempotency_key,
+            ),
+            "SELECT * FROM virtual_orders WHERE order_id = ?",
+            (item.order_id,),
+            VirtualOrder,
+        )
+
+--- get (lines 658-663) ---
+def get(self, order_id: str) -> VirtualOrder | None:
+        return _fetch_one(
+            self.manager, DatabaseName.PRACTICE,
+            "SELECT * FROM virtual_orders WHERE order_id = ?",
+            (order_id,), VirtualOrder,
+        )
+
+--- get_by_idempotency_key (lines 665-670) ---
+def get_by_idempotency_key(self, key: str) -> VirtualOrder | None:
+        return _fetch_one(
+            self.manager, DatabaseName.PRACTICE,
+            "SELECT * FROM virtual_orders WHERE idempotency_key = ?",
+            (key,), VirtualOrder,
+        )
+
+========== FILE: tests\unit\test_database_backup.py ==========
+
+--- make_manager (lines 10-13) ---
+def make_manager(tmp_path):
+    manager = DatabaseManager(tmp_path / "data")
+    manager.initialize_all()
+    return manager
+
+--- test_backup_contains_committed_source_records (lines 52-71) ---
+def test_backup_contains_committed_source_records(tmp_path):
+    manager = make_manager(tmp_path)
+
+    with manager.transaction(DatabaseName.MARKET) as connection:
+        connection.execute(
+            "CREATE TABLE backup_test (value TEXT NOT NULL)"
+        )
+        connection.execute(
+            "INSERT INTO backup_test(value) VALUES (?)",
+            ("snapshot-value",),
+        )
+
+    result = create_backup(manager, tmp_path / "backups")
+
+    with sqlite3.connect(result / DatabaseName.MARKET.value) as connection:
+        value = connection.execute(
+            "SELECT value FROM backup_test"
+        ).fetchone()[0]
+
+    assert value == "snapshot-value"
+
+--- test_backup_refuses_missing_database (lines 74-79) ---
+def test_backup_refuses_missing_database(tmp_path):
+    manager = DatabaseManager(tmp_path / "data")
+    manager.initialize(DatabaseName.MARKET)
+
+    with pytest.raises(FileNotFoundError):
+        create_backup(manager, tmp_path / "backups")
+
+--- test_backup_does_not_change_live_database_records (lines 117-142) ---
+def test_backup_does_not_change_live_database_records(tmp_path):
+    manager = make_manager(tmp_path)
+
+    with manager.transaction(DatabaseName.SYSTEM) as connection:
+        connection.execute(
+            "CREATE TABLE preservation_test (value TEXT NOT NULL)"
+        )
+        connection.execute(
+            "INSERT INTO preservation_test(value) VALUES ('preserve-me')"
+        )
+
+    before = manager.integrity_check(DatabaseName.SYSTEM)
+
+    create_backup(manager, tmp_path / "backups")
+
+    after = manager.integrity_check(DatabaseName.SYSTEM)
+
+    assert before == ["ok"]
+    assert after == ["ok"]
+
+    with manager.connection(DatabaseName.SYSTEM) as connection:
+        value = connection.execute(
+            "SELECT value FROM preservation_test"
+        ).fetchone()[0]
+
+    assert value == "preserve-me"
+
+========== FILE: tests\unit\test_database_concurrency.py ==========
+
+--- test_concurrent_managers_serialize_database_writes (lines 6-59) ---
+def test_concurrent_managers_serialize_database_writes(tmp_path):
+    manager_one = DatabaseManager(tmp_path)
+    manager_two = DatabaseManager(tmp_path)
+
+    manager_one.initialize(DatabaseName.PRACTICE)
+
+    first_transaction_entered = threading.Event()
+    release_first_transaction = threading.Event()
+    second_attempt_started = threading.Event()
+    second_transaction_entered = threading.Event()
+    errors = []
+
+    def first_writer():
+        try:
+            with manager_one.transaction(DatabaseName.PRACTICE):
+                first_transaction_entered.set()
+
+                if not release_first_transaction.wait(timeout=5):
+                    raise TimeoutError("First transaction release timed out.")
+        except Exception as exc:
+            errors.append(exc)
+
+    def second_writer():
+        try:
+            second_attempt_started.set()
+
+            with manager_two.transaction(DatabaseName.PRACTICE):
+                second_transaction_entered.set()
+        except Exception as exc:
+            errors.append(exc)
+
+    thread_one = threading.Thread(target=first_writer)
+    thread_two = threading.Thread(target=second_writer)
+
+    thread_one.start()
+
+    assert first_transaction_entered.wait(timeout=5)
+
+    thread_two.start()
+
+    assert second_attempt_started.wait(timeout=5)
+
+    try:
+        assert not second_transaction_entered.wait(timeout=0.25)
+    finally:
+        release_first_transaction.set()
+
+    thread_one.join(timeout=5)
+    thread_two.join(timeout=5)
+
+    assert not thread_one.is_alive()
+    assert not thread_two.is_alive()
+    assert not errors
+    assert second_transaction_entered.is_set()
+
+--- first_writer (lines 18-26) ---
+def first_writer():
+        try:
+            with manager_one.transaction(DatabaseName.PRACTICE):
+                first_transaction_entered.set()
+
+                if not release_first_transaction.wait(timeout=5):
+                    raise TimeoutError("First transaction release timed out.")
+        except Exception as exc:
+            errors.append(exc)
+
+--- second_writer (lines 28-35) ---
+def second_writer():
+        try:
+            second_attempt_started.set()
+
+            with manager_two.transaction(DatabaseName.PRACTICE):
+                second_transaction_entered.set()
+        except Exception as exc:
+            errors.append(exc)
+
+========== FILE: tests\unit\test_database_foundation.py ==========
+
+--- make_manager (lines 8-9) ---
+def make_manager(tmp_path):
+    return DatabaseManager(tmp_path)
+
+--- test_foreign_key_constraint_is_enforced (lines 39-68) ---
+def test_foreign_key_constraint_is_enforced(tmp_path):
+    manager = make_manager(tmp_path)
+    manager.initialize(DatabaseName.PRACTICE)
+
+    with manager.transaction(DatabaseName.PRACTICE) as connection:
+        connection.execute(
+            "CREATE TABLE parent_records (id INTEGER PRIMARY KEY)"
+        )
+        connection.execute(
+            """
+            CREATE TABLE child_records (
+                id INTEGER PRIMARY KEY,
+                parent_id INTEGER NOT NULL,
+                FOREIGN KEY(parent_id) REFERENCES parent_records(id)
+            )
+            """
+        )
+
+    with pytest.raises(sqlite3.IntegrityError):
+        with manager.transaction(DatabaseName.PRACTICE) as connection:
+            connection.execute(
+                "INSERT INTO child_records (parent_id) VALUES (999)"
+            )
+
+    with manager.connection(DatabaseName.PRACTICE) as connection:
+        count = connection.execute(
+            "SELECT COUNT(*) FROM child_records"
+        ).fetchone()[0]
+
+        assert count == 0
+
+--- test_failed_transaction_rolls_back (lines 71-94) ---
+def test_failed_transaction_rolls_back(tmp_path):
+    manager = make_manager(tmp_path)
+    manager.initialize(DatabaseName.SYSTEM)
+
+    with pytest.raises(RuntimeError):
+        with manager.transaction(DatabaseName.SYSTEM) as connection:
+            connection.execute(
+                "CREATE TABLE rollback_test (id INTEGER PRIMARY KEY)"
+            )
+            connection.execute(
+                "INSERT INTO rollback_test DEFAULT VALUES"
+            )
+            raise RuntimeError("Simulated transaction failure")
+
+    with manager.connection(DatabaseName.SYSTEM) as connection:
+        result = connection.execute(
+            """
+            SELECT name
+            FROM sqlite_master
+            WHERE type = 'table' AND name = 'rollback_test'
+            """
+        ).fetchone()
+
+        assert result is None
+
+========== FILE: tests\unit\test_database_locking.py ==========
+
+--- test_managers_share_write_lock_for_same_database (lines 4-11) ---
+def test_managers_share_write_lock_for_same_database(tmp_path):
+    manager_one = DatabaseManager(tmp_path)
+    manager_two = DatabaseManager(tmp_path)
+
+    lock_one = manager_one._write_locks[DatabaseName.PRACTICE]
+    lock_two = manager_two._write_locks[DatabaseName.PRACTICE]
+
+    assert lock_one is lock_two
+
+--- test_managers_use_separate_locks_for_different_databases (lines 14-20) ---
+def test_managers_use_separate_locks_for_different_databases(tmp_path):
+    manager = DatabaseManager(tmp_path)
+
+    assert (
+        manager._write_locks[DatabaseName.MARKET]
+        is not manager._write_locks[DatabaseName.PRACTICE]
+    )
+
+--- test_managers_share_lock_for_resolved_same_directory (lines 23-30) ---
+def test_managers_share_lock_for_resolved_same_directory(tmp_path):
+    manager_one = DatabaseManager(tmp_path)
+    manager_two = DatabaseManager(tmp_path / ".")
+
+    assert (
+        manager_one._write_locks[DatabaseName.SYSTEM]
+        is manager_two._write_locks[DatabaseName.SYSTEM]
+    )
+
+--- test_timeout_never_becomes_zero (lines 33-36) ---
+def test_timeout_never_becomes_zero(tmp_path):
+    manager = DatabaseManager(tmp_path, timeout_seconds=0.0001)
+
+    assert manager.busy_timeout_ms >= 1
+
+========== FILE: tests\unit\test_database_migration_audit.py ==========
+
+--- initialized_manager (lines 14-17) ---
+def initialized_manager(tmp_path):
+    manager = DatabaseManager(tmp_path)
+    manager.initialize_all()
+    return manager
+
+--- create_practice_account (lines 20-43) ---
+def create_practice_account(manager):
+    apply_migrations(manager, DatabaseName.PRACTICE)
+
+    with manager.transaction(DatabaseName.PRACTICE) as connection:
+        connection.execute(
+            """
+            INSERT INTO virtual_accounts
+                (account_id, account_name, currency, starting_balance_minor)
+            VALUES ('A1', 'Test', 'USD', 100000)
+            """
+        )
+
+        connection.executemany(
+            """
+            INSERT INTO ledger_accounts
+                (ledger_account_id, account_id, account_code,
+                 account_type, currency)
+            VALUES (?, 'A1', ?, ?, 'USD')
+            """,
+            [
+                ("L1", "CASH", "asset"),
+                ("L2", "EQUITY", "equity"),
+            ],
+        )
+
+--- test_direct_posted_journal_insert_is_rejected (lines 46-62) ---
+def test_direct_posted_journal_insert_is_rejected(tmp_path):
+    manager = initialized_manager(tmp_path)
+    create_practice_account(manager)
+
+    with pytest.raises(sqlite3.IntegrityError):
+        with manager.transaction(DatabaseName.PRACTICE) as connection:
+            connection.execute(
+                """
+                INSERT INTO journal_entries
+                    (journal_entry_id, account_id, reference_type,
+                     reference_id, currency, entry_status, description,
+                     posted_at_utc)
+                VALUES
+                    ('J1', 'A1', 'test', 'REF1', 'USD',
+                     'posted', 'Direct insert attack', '2026-01-01T00:00:00Z')
+                """
+            )
+
+--- test_journal_line_cannot_be_moved_into_posted_entry (lines 65-127) ---
+def test_journal_line_cannot_be_moved_into_posted_entry(tmp_path):
+    manager = initialized_manager(tmp_path)
+    create_practice_account(manager)
+
+    with manager.transaction(DatabaseName.PRACTICE) as connection:
+        connection.execute(
+            """
+            INSERT INTO journal_entries
+                (journal_entry_id, account_id, reference_type,
+                 reference_id, currency, description)
+            VALUES ('J1', 'A1', 'test', 'REF1', 'USD', 'Posted journal')
+            """
+        )
+
+        connection.executemany(
+            """
+            INSERT INTO journal_lines
+                (journal_line_id, journal_entry_id, ledger_account_id,
+                 side, amount_minor, currency)
+            VALUES (?, 'J1', ?, ?, 1000, 'USD')
+            """,
+            [
+                ("JL1", "L1", "debit"),
+                ("JL2", "L2", "credit"),
+            ],
+        )
+
+        connection.execute(
+            """
+            UPDATE journal_entries
+            SET entry_status = 'posted',
+                posted_at_utc = '2026-01-01T00:00:00Z'
+            WHERE journal_entry_id = 'J1'
+            """
+        )
+
+        connection.execute(
+            """
+            INSERT INTO journal_entries
+                (journal_entry_id, account_id, reference_type,
+                 reference_id, currency, description)
+            VALUES ('J2', 'A1', 'test', 'REF2', 'USD', 'Draft journal')
+            """
+        )
+
+        connection.execute(
+            """
+            INSERT INTO journal_lines
+                (journal_line_id, journal_entry_id, ledger_account_id,
+                 side, amount_minor, currency)
+            VALUES ('JL3', 'J2', 'L1', 'debit', 500, 'USD')
+            """
+        )
+
+    with pytest.raises(sqlite3.IntegrityError):
+        with manager.transaction(DatabaseName.PRACTICE) as connection:
+            connection.execute(
+                """
+                UPDATE journal_lines
+                SET journal_entry_id = 'J1'
+                WHERE journal_line_id = 'JL3'
+                """
+            )
+
+--- test_draft_journal_cannot_have_posted_timestamp (lines 209-224) ---
+def test_draft_journal_cannot_have_posted_timestamp(tmp_path):
+    manager = initialized_manager(tmp_path)
+    create_practice_account(manager)
+
+    with pytest.raises(sqlite3.IntegrityError):
+        with manager.transaction(DatabaseName.PRACTICE) as connection:
+            connection.execute(
+                """
+                INSERT INTO journal_entries
+                    (journal_entry_id, account_id, reference_type,
+                     reference_id, currency, description, posted_at_utc)
+                VALUES
+                    ('J1', 'A1', 'test', 'REF1', 'USD',
+                     'Invalid draft timestamp', '2026-01-01T00:00:00Z')
+                """
+            )
+
+--- test_posted_journal_requires_valid_utc_timestamp (lines 227-267) ---
+def test_posted_journal_requires_valid_utc_timestamp(tmp_path):
+    manager = initialized_manager(tmp_path)
+    create_practice_account(manager)
+
+    with manager.transaction(DatabaseName.PRACTICE) as connection:
+        connection.execute(
+            """
+            INSERT INTO journal_entries
+                (journal_entry_id, account_id, reference_type,
+                 reference_id, currency, description)
+            VALUES ('J1', 'A1', 'test', 'REF1', 'USD', 'Timestamp test')
+            """
+        )
+
+        connection.executemany(
+            """
+            INSERT INTO journal_lines
+                (journal_line_id, journal_entry_id, ledger_account_id,
+                 side, amount_minor, currency)
+            VALUES (?, 'J1', ?, ?, 1000, 'USD')
+            """,
+            [
+                ("JL1", "L1", "debit"),
+                ("JL2", "L2", "credit"),
+            ],
+        )
+
+    invalid_timestamps = [None, "", "not-a-timestamp", "2026-01-01"]
+
+    for timestamp in invalid_timestamps:
+        with pytest.raises(sqlite3.IntegrityError):
+            with manager.transaction(DatabaseName.PRACTICE) as connection:
+                connection.execute(
+                    """
+                    UPDATE journal_entries
+                    SET entry_status = 'posted',
+                        posted_at_utc = ?
+                    WHERE journal_entry_id = 'J1'
+                    """,
+                    (timestamp,),
+                )
+
+--- test_posted_journal_accepts_valid_utc_timestamp (lines 270-315) ---
+def test_posted_journal_accepts_valid_utc_timestamp(tmp_path):
+    manager = initialized_manager(tmp_path)
+    create_practice_account(manager)
+
+    with manager.transaction(DatabaseName.PRACTICE) as connection:
+        connection.execute(
+            """
+            INSERT INTO journal_entries
+                (journal_entry_id, account_id, reference_type,
+                 reference_id, currency, description)
+            VALUES ('J1', 'A1', 'test', 'REF1', 'USD', 'Valid timestamp')
+            """
+        )
+
+        connection.executemany(
+            """
+            INSERT INTO journal_lines
+                (journal_line_id, journal_entry_id, ledger_account_id,
+                 side, amount_minor, currency)
+            VALUES (?, 'J1', ?, ?, 1000, 'USD')
+            """,
+            [
+                ("JL1", "L1", "debit"),
+                ("JL2", "L2", "credit"),
+            ],
+        )
+
+        connection.execute(
+            """
+            UPDATE journal_entries
+            SET entry_status = 'posted',
+                posted_at_utc = '2026-01-01T00:00:00Z'
+            WHERE journal_entry_id = 'J1'
+            """
+        )
+
+        row = connection.execute(
+            """
+            SELECT entry_status, posted_at_utc
+            FROM journal_entries
+            WHERE journal_entry_id = 'J1'
+            """
+        ).fetchone()
+
+    assert row["entry_status"] == "posted"
+    assert row["posted_at_utc"] == "2026-01-01T00:00:00Z"
+
+========== FILE: tests\unit\test_database_migrations.py ==========
+
+--- make_initialized_manager (lines 12-15) ---
+def make_initialized_manager(tmp_path):
+    manager = DatabaseManager(tmp_path)
+    manager.initialize_all()
+    return manager
+
+--- test_market_schema_has_expected_tables (lines 58-77) ---
+def test_market_schema_has_expected_tables(tmp_path):
+    manager = make_initialized_manager(tmp_path)
+    apply_migrations(manager, DatabaseName.MARKET)
+
+    with manager.connection(DatabaseName.MARKET) as connection:
+        tables = {
+            row["name"]
+            for row in connection.execute(
+                "SELECT name FROM sqlite_master WHERE type = 'table'"
+            )
+        }
+
+    assert {
+        "symbols",
+        "market_ticks",
+        "market_candles",
+        "market_snapshots",
+        "data_quality_logs",
+        "market_sessions",
+    }.issubset(tables)
+
+--- test_unbalanced_journal_cannot_be_posted (lines 128-180) ---
+def test_unbalanced_journal_cannot_be_posted(tmp_path):
+    manager = make_initialized_manager(tmp_path)
+    apply_migrations(manager, DatabaseName.PRACTICE)
+
+    with manager.transaction(DatabaseName.PRACTICE) as connection:
+        connection.execute(
+            """
+            INSERT INTO virtual_accounts
+                (account_id, account_name, currency, starting_balance_minor)
+            VALUES ('A1', 'Test', 'USD', 100000)
+            """
+        )
+
+        connection.execute(
+            """
+            INSERT INTO ledger_accounts
+                (ledger_account_id, account_id, account_code, account_type, currency)
+            VALUES
+                ('L1', 'A1', 'CASH', 'asset', 'USD'),
+                ('L2', 'A1', 'EQUITY', 'equity', 'USD')
+            """
+        )
+
+        connection.execute(
+            """
+            INSERT INTO journal_entries
+                (journal_entry_id, account_id, reference_type, reference_id,
+                 currency, description)
+            VALUES ('J1', 'A1', 'test', 'REF1', 'USD', 'Unbalanced test')
+            """
+        )
+
+        connection.execute(
+            """
+            INSERT INTO journal_lines
+                (journal_line_id, journal_entry_id, ledger_account_id,
+                 side, amount_minor, currency)
+            VALUES
+                ('JL1', 'J1', 'L1', 'debit', 1000, 'USD'),
+                ('JL2', 'J1', 'L2', 'credit', 900, 'USD')
+            """
+        )
+
+    with pytest.raises(sqlite3.IntegrityError):
+        with manager.transaction(DatabaseName.PRACTICE) as connection:
+            connection.execute(
+                """
+                UPDATE journal_entries
+                SET entry_status = 'posted',
+                    posted_at_utc = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
+                WHERE journal_entry_id = 'J1'
+                """
+            )
+
+--- test_balanced_journal_can_be_posted_and_then_is_immutable (lines 183-241) ---
+def test_balanced_journal_can_be_posted_and_then_is_immutable(tmp_path):
+    manager = make_initialized_manager(tmp_path)
+    apply_migrations(manager, DatabaseName.PRACTICE)
+
+    with manager.transaction(DatabaseName.PRACTICE) as connection:
+        connection.execute(
+            """
+            INSERT INTO virtual_accounts
+                (account_id, account_name, currency, starting_balance_minor)
+            VALUES ('A1', 'Test', 'USD', 100000)
+            """
+        )
+
+        connection.execute(
+            """
+            INSERT INTO ledger_accounts
+                (ledger_account_id, account_id, account_code, account_type, currency)
+            VALUES
+                ('L1', 'A1', 'CASH', 'asset', 'USD'),
+                ('L2', 'A1', 'EQUITY', 'equity', 'USD')
+            """
+        )
+
+        connection.execute(
+            """
+            INSERT INTO journal_entries
+                (journal_entry_id, account_id, reference_type, reference_id,
+                 currency, description)
+            VALUES ('J1', 'A1', 'test', 'REF1', 'USD', 'Balanced test')
+            """
+        )
+
+        connection.executemany(
+            """
+            INSERT INTO journal_lines
+                (journal_line_id, journal_entry_id, ledger_account_id,
+                 side, amount_minor, currency)
+            VALUES (?, 'J1', ?, ?, 1000, 'USD')
+            """,
+            [
+                ("JL1", "L1", "debit"),
+                ("JL2", "L2", "credit"),
+            ],
+        )
+
+        connection.execute(
+            """
+            UPDATE journal_entries
+            SET entry_status = 'posted',
+                posted_at_utc = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
+            WHERE journal_entry_id = 'J1'
+            """
+        )
+
+    with pytest.raises(sqlite3.IntegrityError):
+        with manager.transaction(DatabaseName.PRACTICE) as connection:
+            connection.execute(
+                "DELETE FROM journal_entries WHERE journal_entry_id = 'J1'"
+            )
+
+========== FILE: tests\unit\test_database_repositories.py ==========
+
+--- manager (lines 28-35) ---
 def manager(tmp_path):
     instance = DatabaseManager(tmp_path / "data")
     instance.initialize_all()
@@ -1122,964 +2459,423 @@ def manager(tmp_path):
 
     return instance
 
+--- test_market_tick_repository_round_trip (lines 89-106) ---
+def test_market_tick_repository_round_trip(manager):
+    SymbolRepository(manager).create(make_symbol())
+    repository = MarketTickRepository(manager)
 
-def make_symbol():
-    return Symbol(
-        symbol="GOLD#",
-        broker="XM",
-        digits=2,
-        price_scale=100,
-        point_scaled=1,
-        contract_size_scaled=100,
-        volume_min_units=1,
-        volume_step_units=1,
-        volume_max_units=100,
-        updated_at_ms=1000,
+    created = repository.create(
+        MarketTick(
+            symbol="GOLD#",
+            timestamp_ms=100,
+            received_at_ms=101,
+            bid_scaled=200000,
+            ask_scaled=200010,
+            volume_scaled=0,
+            source_event_id="tick-event-1",
+        )
     )
 
+    assert created.tick_id is not None
+    assert repository.get(created.tick_id) == created
 
-def make_candle():
-    return MarketCandle(
-        symbol="GOLD#",
-        timeframe="M1",
-        open_time_ms=1000,
-        close_time_ms=2000,
-        open_scaled=20000,
-        high_scaled=20200,
-        low_scaled=19900,
-        close_scaled=20100,
-        tick_volume=25,
-        spread_points=2,
-        real_volume=0,
-        source="test",
-    )
+--- test_market_tick_rejects_missing_symbol (lines 109-121) ---
+def test_market_tick_rejects_missing_symbol(manager):
+    repository = MarketTickRepository(manager)
 
-
-def make_snapshot():
-    return MarketSnapshot(
-        snapshot_id="snapshot-test-1",
-        captured_at_ms=2000,
-        process_boot_id="boot-test-1",
-        source="test",
-        quality_status="valid",
-        snapshot_data_json='{"symbol":"GOLD#","bid":200.00}',
-    )
-
-
-def test_market_snapshot_accepts_valid_json():
-    item = make_snapshot()
-    assert item.snapshot_id == "snapshot-test-1"
-    assert item.quality_status == "valid"
-
-
-def test_market_snapshot_rejects_invalid_json():
-    with pytest.raises(ValidationError):
-        MarketSnapshot(
-            snapshot_id="snapshot-invalid",
-            captured_at_ms=2000,
-            process_boot_id="boot-test-1",
-            source="test",
-            quality_status="valid",
-            snapshot_data_json="{invalid",
+    with pytest.raises(sqlite3.IntegrityError):
+        repository.create(
+            MarketTick(
+                symbol="MISSING",
+                timestamp_ms=100,
+                received_at_ms=101,
+                bid_scaled=200000,
+                ask_scaled=200010,
+            )
         )
 
+========== FILE: tests\unit\test_database_restore.py ==========
 
-def test_market_snapshot_rejects_unknown_quality_status():
-    with pytest.raises(ValidationError):
-        MarketSnapshot(
-            snapshot_id="snapshot-invalid",
-            captured_at_ms=100,
-            process_boot_id="boot-1",
-            source="test",
-            quality_status="unknown",
-            snapshot_data_json="{}",
-        )
+--- test_restore_creates_all_three_databases (lines 57-68) ---
+def test_restore_creates_all_three_databases(tmp_path):
+    backup = make_backup(tmp_path)
+    manager = DatabaseManager(tmp_path / "active")
+    destination = tmp_path / "restored"
 
+    result = restore_backup(manager, backup, destination)
 
-def test_market_candle_repository_round_trip(manager):
-    SymbolRepository(manager).create(make_symbol())
-    repository = MarketCandleRepository(manager)
+    assert result == destination.resolve()
+    assert {p.name for p in destination.iterdir()} == {
+        *(name.value for name in DatabaseName),
+        "manifest.json",
+    }
 
-    created = repository.create(make_candle())
+--- test_restored_hashes_match_backup (lines 71-81) ---
+def test_restored_hashes_match_backup(tmp_path):
+    backup = make_backup(tmp_path)
+    manager = DatabaseManager(tmp_path / "active")
+    destination = tmp_path / "restored"
 
-    assert created.candle_id is not None
-    assert repository.get(created.candle_id) == created
-    assert repository.get_by_key("GOLD#", "M1", 1000) == created
+    restore_backup(manager, backup, destination)
 
+    for name in DatabaseName:
+        original = hashlib.sha256((backup / name.value).read_bytes()).hexdigest()
+        restored = hashlib.sha256((destination / name.value).read_bytes()).hexdigest()
+        assert original == restored
 
-def test_market_candle_rejects_duplicate_natural_key(manager):
-    SymbolRepository(manager).create(make_symbol())
-    repository = MarketCandleRepository(manager)
+--- test_restored_databases_pass_integrity_and_foreign_key_checks (lines 84-97) ---
+def test_restored_databases_pass_integrity_and_foreign_key_checks(tmp_path):
+    backup = make_backup(tmp_path)
+    manager = DatabaseManager(tmp_path / "active")
+    destination = tmp_path / "restored"
 
-    repository.create(make_candle())
+    restore_backup(manager, backup, destination)
 
-    with pytest.raises(sqlite3.IntegrityError):
-        repository.create(make_candle())
+    for name in DatabaseName:
+        connection = sqlite3.connect(destination / name.value)
+        try:
+            assert connection.execute("PRAGMA integrity_check").fetchall() == [("ok",)]
+            assert connection.execute("PRAGMA foreign_key_check").fetchall() == []
+        finally:
+            connection.close()
 
+--- test_restore_refuses_existing_destination (lines 100-111) ---
+def test_restore_refuses_existing_destination(tmp_path):
+    backup = make_backup(tmp_path)
+    manager = DatabaseManager(tmp_path / "active")
+    destination = tmp_path / "restored"
+    destination.mkdir()
+    marker = destination / "keep.txt"
+    marker.write_text("preserve", encoding="utf-8")
 
-def test_market_candle_rejects_missing_symbol(manager):
-    repository = MarketCandleRepository(manager)
+    with pytest.raises(FileExistsError):
+        restore_backup(manager, backup, destination)
 
-    with pytest.raises(sqlite3.IntegrityError):
-        repository.create(make_candle())
+    assert marker.read_text(encoding="utf-8") == "preserve"
 
+--- test_restore_refuses_active_database_directory (lines 114-120) ---
+def test_restore_refuses_active_database_directory(tmp_path):
+    backup = make_backup(tmp_path)
+    active = tmp_path / "active"
+    manager = DatabaseManager(active)
 
-def test_market_candle_rejects_manual_database_id(manager):
-    SymbolRepository(manager).create(make_symbol())
-    repository = MarketCandleRepository(manager)
+    with pytest.raises(ValueError, match="active database"):
+        restore_backup(manager, backup, active)
 
-    item = MarketCandle(
-        **{
-            **make_candle().model_dump(),
-            "candle_id": 99,
-        }
+--- test_restore_refuses_destination_inside_active_directory (lines 123-129) ---
+def test_restore_refuses_destination_inside_active_directory(tmp_path):
+    backup = make_backup(tmp_path)
+    active = tmp_path / "active"
+    manager = DatabaseManager(active)
+
+    with pytest.raises(ValueError, match="active database"):
+        restore_backup(manager, backup, active / "nested")
+
+--- test_restore_rejects_tampered_backup_hash (lines 132-145) ---
+def test_restore_rejects_tampered_backup_hash(tmp_path):
+    backup = make_backup(tmp_path)
+    manager = DatabaseManager(tmp_path / "active")
+
+    path = backup / DatabaseName.MARKET.value
+    with path.open("ab") as file:
+        file.write(b"tampered")
+
+    destination = tmp_path / "restored"
+
+    with pytest.raises(ValueError, match="size mismatch|SHA-256 mismatch"):
+        restore_backup(manager, backup, destination)
+
+    assert not destination.exists()
+
+--- test_restore_rejects_missing_manifest (lines 148-154) ---
+def test_restore_rejects_missing_manifest(tmp_path):
+    backup = make_backup(tmp_path)
+    (backup / "manifest.json").unlink()
+    manager = DatabaseManager(tmp_path / "active")
+
+    with pytest.raises(FileNotFoundError, match="manifest"):
+        restore_backup(manager, backup, tmp_path / "restored")
+
+--- test_restore_rejects_extra_backup_file (lines 157-163) ---
+def test_restore_rejects_extra_backup_file(tmp_path):
+    backup = make_backup(tmp_path)
+    (backup / "unexpected.txt").write_text("extra", encoding="utf-8")
+    manager = DatabaseManager(tmp_path / "active")
+
+    with pytest.raises(ValueError, match="unexpected files"):
+        restore_backup(manager, backup, tmp_path / "restored")
+
+--- test_restore_does_not_change_active_database_files (lines 166-195) ---
+def test_restore_does_not_change_active_database_files(tmp_path):
+    active = tmp_path / "active"
+    active.mkdir()
+
+    for name in DatabaseName:
+        path = active / name.value
+        connection = sqlite3.connect(path)
+        try:
+            connection.execute("CREATE TABLE live (value TEXT)")
+            connection.execute("INSERT INTO live VALUES ('unchanged')")
+            connection.commit()
+        finally:
+            connection.close()
+
+    before = {
+        name.value: hashlib.sha256((active / name.value).read_bytes()).hexdigest()
+        for name in DatabaseName
+    }
+
+    backup = make_backup(tmp_path)
+    manager = DatabaseManager(active)
+
+    restore_backup(manager, backup, tmp_path / "restored")
+
+    after = {
+        name.value: hashlib.sha256((active / name.value).read_bytes()).hexdigest()
+        for name in DatabaseName
+    }
+
+    assert before == after
+
+--- test_restore_does_not_publish_partial_destination (lines 198-224) ---
+def test_restore_does_not_publish_partial_destination(tmp_path, monkeypatch):
+    import jphabsbot.database.backup as backup_module
+
+    backup = make_backup(tmp_path)
+    manager = DatabaseManager(tmp_path / "active")
+    destination = tmp_path / "restored"
+
+    original = backup_module._validate_database
+    calls = {"count": 0}
+
+    def fail_on_restored_database(path):
+        calls["count"] += 1
+        if calls["count"] == 4:
+            raise RuntimeError("simulated restored database validation failure")
+        return original(path)
+
+    monkeypatch.setattr(
+        backup_module,
+        "_validate_database",
+        fail_on_restored_database,
     )
 
-    with pytest.raises(ValueError, match="database-generated"):
-        repository.create(item)
+    with pytest.raises(RuntimeError, match="simulated"):
+        restore_backup(manager, backup, destination)
 
+    assert not destination.exists()
+    assert not list(tmp_path.glob(".jphabsbot-restore-*"))
 
-def test_market_snapshot_repository_round_trip(manager):
-    repository = MarketSnapshotRepository(manager)
-
-    created = repository.create(make_snapshot())
-
-    assert created.created_at_utc
-    assert repository.get(created.snapshot_id) == created
-
-
-def test_market_snapshot_preserves_explicit_creation_time(manager):
-    repository = MarketSnapshotRepository(manager)
-
-    item = MarketSnapshot(
-        **{
-            **make_snapshot().model_dump(),
-            "created_at_utc": "2026-12-22T12:00:00Z",
-        }
+--- test_restore_rejects_invalid_manifest_size (lines 235-244) ---
+def test_restore_rejects_invalid_manifest_size(tmp_path, bad_size):
+    backup = make_backup(tmp_path)
+    _rewrite_manifest(
+        backup,
+        lambda data: data["databases"][0].update(size_bytes=bad_size),
     )
+    manager = DatabaseManager(tmp_path / "active")
 
-    created = repository.create(item)
+    with pytest.raises(ValueError, match="size"):
+        restore_backup(manager, backup, tmp_path / "restored")
 
-    assert created.created_at_utc == "2026-12-22T12:00:00Z"
+--- test_restore_rejects_malformed_manifest_hash (lines 248-257) ---
+def test_restore_rejects_malformed_manifest_hash(tmp_path, bad_hash):
+    backup = make_backup(tmp_path)
+    _rewrite_manifest(
+        backup,
+        lambda data: data["databases"][0].update(sha256=bad_hash),
+    )
+    manager = DatabaseManager(tmp_path / "active")
 
+    with pytest.raises(ValueError, match="SHA-256"):
+        restore_backup(manager, backup, tmp_path / "restored")
 
-def test_market_snapshot_rejects_duplicate_id(manager):
-    repository = MarketSnapshotRepository(manager)
-    repository.create(make_snapshot())
+--- test_restore_rejects_duplicate_database_record (lines 260-269) ---
+def test_restore_rejects_duplicate_database_record(tmp_path):
+    backup = make_backup(tmp_path)
+    _rewrite_manifest(
+        backup,
+        lambda data: data["databases"].__setitem__(2, dict(data["databases"][0])),
+    )
+    manager = DatabaseManager(tmp_path / "active")
+
+    with pytest.raises(ValueError, match="duplicate"):
+        restore_backup(manager, backup, tmp_path / "restored")
+
+--- test_restore_rejects_unsafe_manifest_filename (lines 272-281) ---
+def test_restore_rejects_unsafe_manifest_filename(tmp_path):
+    backup = make_backup(tmp_path)
+    _rewrite_manifest(
+        backup,
+        lambda data: data["databases"][0].update(file="../outside.db"),
+    )
+    manager = DatabaseManager(tmp_path / "active")
+
+    with pytest.raises(ValueError, match="identity|filename"):
+        restore_backup(manager, backup, tmp_path / "restored")
+
+--- test_restore_rejects_missing_manifest_metadata (lines 284-293) ---
+def test_restore_rejects_missing_manifest_metadata(tmp_path):
+    backup = make_backup(tmp_path)
+    _rewrite_manifest(
+        backup,
+        lambda data: data.pop("coordination"),
+    )
+    manager = DatabaseManager(tmp_path / "active")
+
+    with pytest.raises(ValueError, match="fields"):
+        restore_backup(manager, backup, tmp_path / "restored")
+
+--- test_restore_rejects_timezone_naive_timestamp (lines 296-305) ---
+def test_restore_rejects_timezone_naive_timestamp(tmp_path):
+    backup = make_backup(tmp_path)
+    _rewrite_manifest(
+        backup,
+        lambda data: data.update(created_at_utc="2026-12-22T12:00:00"),
+    )
+    manager = DatabaseManager(tmp_path / "active")
+
+    with pytest.raises(ValueError, match="timezone"):
+        restore_backup(manager, backup, tmp_path / "restored")
+
+--- test_restore_rejects_extra_record_fields (lines 308-317) ---
+def test_restore_rejects_extra_record_fields(tmp_path):
+    backup = make_backup(tmp_path)
+    _rewrite_manifest(
+        backup,
+        lambda data: data["databases"][0].update(extra="unexpected"),
+    )
+    manager = DatabaseManager(tmp_path / "active")
+
+    with pytest.raises(ValueError, match="record fields"):
+        restore_backup(manager, backup, tmp_path / "restored")
+
+========== FILE: tests\unit\test_market_data_persistence.py ==========
+
+--- manager (lines 18-25) ---
+def manager(tmp_path):
+    instance = DatabaseManager(tmp_path / "data")
+    instance.initialize_all()
+
+    for name in DatabaseName:
+        apply_migrations(instance, name)
+
+    return instance
+
+--- test_market_tick_repository_preserves_native_mt5_fields (lines 258-275) ---
+def test_market_tick_repository_preserves_native_mt5_fields(manager):
+    SymbolRepository(manager).create(make_symbol())
+    repository = MarketTickRepository(manager)
+
+    created = repository.create(make_market_tick())
+
+    assert created.tick_id is not None
+    fetched = repository.get(created.tick_id)
+
+    assert fetched == created
+    assert fetched.timestamp_ms == 1000123
+    assert fetched.source_time_s == 1000
+    assert fetched.bid_raw == "2000.0"
+    assert fetched.ask_raw == "2000.5"
+    assert fetched.last_raw == "2000.25"
+    assert fetched.volume_units == 7
+    assert fetched.volume_real_raw == "7.5"
+    assert fetched.flags == 6
+
+========== FILE: tests\unit\test_repository_safety.py ==========
+
+--- manager (lines 26-33) ---
+def manager(tmp_path):
+    instance = DatabaseManager(tmp_path / "data")
+    instance.initialize_all()
+
+    for name in DatabaseName:
+        apply_migrations(instance, name)
+
+    return instance
+
+--- test_market_tick_rejects_duplicate_source_event_id (lines 119-126) ---
+def test_market_tick_rejects_duplicate_source_event_id(manager):
+    SymbolRepository(manager).create(make_symbol())
+    repository = MarketTickRepository(manager)
+
+    repository.create(make_tick("duplicate-event"))
 
     with pytest.raises(sqlite3.IntegrityError):
-        repository.create(make_snapshot())
+        repository.create(make_tick("duplicate-event"))
 
+--- test_market_tick_duplicate_event_does_not_add_record (lines 129-148) ---
+def test_market_tick_duplicate_event_does_not_add_record(manager):
+    SymbolRepository(manager).create(make_symbol())
+    repository = MarketTickRepository(manager)
 
-def test_market_snapshot_duplicate_does_not_add_record(manager):
-    repository = MarketSnapshotRepository(manager)
-    repository.create(make_snapshot())
+    repository.create(make_tick("same-event"))
 
     with manager.connection(DatabaseName.MARKET) as connection:
         before = connection.execute(
-            "SELECT COUNT(*) FROM market_snapshots"
+            "SELECT COUNT(*) FROM market_ticks"
         ).fetchone()[0]
 
     with pytest.raises(sqlite3.IntegrityError):
-        repository.create(make_snapshot())
+        repository.create(make_tick("same-event"))
 
     with manager.connection(DatabaseName.MARKET) as connection:
         after = connection.execute(
-            "SELECT COUNT(*) FROM market_snapshots"
+            "SELECT COUNT(*) FROM market_ticks"
         ).fetchone()[0]
 
     assert after == before
 
+--- test_market_tick_rejects_manually_assigned_database_id (lines 151-158) ---
+def test_market_tick_rejects_manually_assigned_database_id(manager):
+    SymbolRepository(manager).create(make_symbol())
+    repository = MarketTickRepository(manager)
 
-def test_market_repositories_return_none_for_missing_records(manager):
-    assert MarketCandleRepository(manager).get(999999) is None
-    assert MarketCandleRepository(manager).get_by_key(
-        "GOLD#", "M1", 1000
+    item = make_tick().model_copy(update={"tick_id": 99})
+
+    with pytest.raises(ValueError, match="database-generated"):
+        repository.create(item)
+
+--- test_repositories_return_none_for_missing_records (lines 218-227) ---
+def test_repositories_return_none_for_missing_records(manager):
+    assert SymbolRepository(manager).get("MISSING") is None
+    assert MarketTickRepository(manager).get(999999) is None
+    assert AnalysisCycleRepository(manager).get("MISSING") is None
+    assert TradeProposalRepository(manager).get("MISSING") is None
+    assert VirtualAccountRepository(manager).get("MISSING") is None
+    assert VirtualOrderRepository(manager).get("MISSING") is None
+    assert VirtualOrderRepository(manager).get_by_idempotency_key(
+        "MISSING"
     ) is None
-    assert MarketSnapshotRepository(manager).get("missing") is None
 
+========== FILE: tests\unit\test_repository_transitions.py ==========
 
-@pytest.mark.parametrize(
-    "value",
-    [
-        "2026-12-22T12:00:00",
-        "2026-12-22T12:00:00+03:00",
-        "not-a-timestamp",
-    ],
-)
-def test_market_snapshot_rejects_invalid_utc_creation_time(value):
-    with pytest.raises(ValidationError):
-        MarketSnapshot(
-            **{
-                **make_snapshot().model_dump(),
-                "created_at_utc": value,
-            }
-        )
+--- manager (lines 20-27) ---
+def manager(tmp_path):
+    instance = DatabaseManager(tmp_path / "data")
+    instance.initialize_all()
 
+    for name in DatabaseName:
+        apply_migrations(instance, name)
 
-@pytest.mark.parametrize(
-    "value",
-    [
-        "2026-12-22T12:00:00Z",
-        "2026-12-22T12:00:00+00:00",
-    ],
-)
-def test_market_snapshot_accepts_utc_creation_time(value):
-    item = MarketSnapshot(
-        **{
-            **make_snapshot().model_dump(),
-            "created_at_utc": value,
-        }
-    )
-    assert item.created_at_utc == value
+    return instance
 
+========== FILE: tests\unit\test_symbol_metadata.py ==========
 
-======================== tests\unit\test_mt5_readonly_connector.py ========================
-from types import SimpleNamespace
+--- manager (lines 20-27) ---
+def manager(tmp_path):
+    instance = DatabaseManager(tmp_path / "data")
+    instance.initialize_all()
 
-import pytest
+    for name in DatabaseName:
+        apply_migrations(instance, name)
 
-from jphabsbot.market_data.mt5_connector import (
-    ALLOWED_SYMBOLS,
-    EXPECTED_MT5_CURRENCY,
-    EXPECTED_MT5_SERVER,
-    MT5ReadOnlyConnector,
-    ValidatedMarketTick,
-)
+    return instance
 
-
-EXPECTED_LOGIN = 123456
-_DEFAULT = object()
-
-
-class FakeMT5Adapter:
-    def __init__(
-        self,
-        *,
-        initialize_result=True,
-        account=_DEFAULT,
-        tick=_DEFAULT,
-    ):
-        self.initialize_result = initialize_result
-        self.account = (
-            SimpleNamespace(
-                login=EXPECTED_LOGIN,
-                server=EXPECTED_MT5_SERVER,
-                currency=EXPECTED_MT5_CURRENCY,
-            )
-            if account is _DEFAULT
-            else account
-        )
-        self.tick = (
-            SimpleNamespace(bid=2000.0, ask=2000.5, time=1000)
-            if tick is _DEFAULT
-            else tick
-        )
-        self.initialize_calls = 0
-        self.shutdown_calls = 0
-        self.tick_calls = []
-        self.initialize_error = None
-        self.account_error = None
-        self.tick_error = None
-        self.shutdown_error = None
-
-    def initialize(self):
-        self.initialize_calls += 1
-        if self.initialize_error:
-            raise self.initialize_error
-        return self.initialize_result
-
-    def shutdown(self):
-        self.shutdown_calls += 1
-        if self.shutdown_error:
-            raise self.shutdown_error
-
-    def account_info(self):
-        if self.account_error:
-            raise self.account_error
-        return self.account
-
-    def symbol_info_tick(self, symbol):
-        self.tick_calls.append(symbol)
-        if self.tick_error:
-            raise self.tick_error
-        return self.tick
-
-
-def make_connector(adapter=None):
-    adapter = adapter or FakeMT5Adapter()
-    return adapter, MT5ReadOnlyConnector(adapter, EXPECTED_LOGIN)
-
-
-def test_connector_does_not_initialize_during_construction():
-    adapter, connector = make_connector()
-
-    assert adapter.initialize_calls == 0
-    assert adapter.shutdown_calls == 0
-    assert connector.connected is False
-
-
-def test_connector_requires_valid_expected_login():
-    adapter = FakeMT5Adapter()
-
-    for invalid_login in (0, -1, True, "123456", None):
-        with pytest.raises(ValueError):
-            MT5ReadOnlyConnector(adapter, invalid_login)
-
-
-def test_connector_verifies_approved_account():
-    adapter, connector = make_connector()
-
-    identity = connector.connect()
-
-    assert identity.login == EXPECTED_LOGIN
-    assert identity.server == EXPECTED_MT5_SERVER
-    assert identity.currency == EXPECTED_MT5_CURRENCY
-    assert connector.connected is True
-    assert adapter.initialize_calls == 1
-    assert adapter.shutdown_calls == 0
-
-
-@pytest.mark.parametrize(
-    "account",
-    [
-        SimpleNamespace(login=True, server=EXPECTED_MT5_SERVER, currency="USD"),
-        SimpleNamespace(login="123456", server=EXPECTED_MT5_SERVER, currency="USD"),
-        SimpleNamespace(login=0, server=EXPECTED_MT5_SERVER, currency="USD"),
-        SimpleNamespace(login=EXPECTED_LOGIN, server=None, currency="USD"),
-        SimpleNamespace(login=EXPECTED_LOGIN, server="", currency="USD"),
-        SimpleNamespace(login=EXPECTED_LOGIN, server=123, currency="USD"),
-        SimpleNamespace(login=EXPECTED_LOGIN, server=EXPECTED_MT5_SERVER, currency=None),
-        SimpleNamespace(login=EXPECTED_LOGIN, server=EXPECTED_MT5_SERVER, currency=""),
-        SimpleNamespace(login=EXPECTED_LOGIN, server=EXPECTED_MT5_SERVER, currency=123),
-    ],
-)
-def test_malformed_account_identity_fails_closed(account):
-    adapter, connector = make_connector(FakeMT5Adapter(account=account))
-
-    with pytest.raises(ValueError):
-        connector.connect()
-
-    assert connector.connected is False
-    assert adapter.shutdown_calls == 1
-
-
-def test_wrong_login_fails_closed_and_shuts_down():
-    account = SimpleNamespace(
-        login=EXPECTED_LOGIN + 1,
-        server=EXPECTED_MT5_SERVER,
-        currency=EXPECTED_MT5_CURRENCY,
-    )
-    adapter, connector = make_connector(FakeMT5Adapter(account=account))
-
-    with pytest.raises(PermissionError):
-        connector.connect()
-
-    assert connector.connected is False
-    assert adapter.shutdown_calls == 1
-
-
-def test_wrong_server_fails_closed_and_shuts_down():
-    account = SimpleNamespace(
-        login=EXPECTED_LOGIN,
-        server="XMGlobal-MT5 5",
-        currency=EXPECTED_MT5_CURRENCY,
-    )
-    adapter, connector = make_connector(FakeMT5Adapter(account=account))
-
-    with pytest.raises(PermissionError):
-        connector.connect()
-
-    assert connector.connected is False
-    assert adapter.shutdown_calls == 1
-
-
-def test_wrong_currency_fails_closed_and_shuts_down():
-    account = SimpleNamespace(
-        login=EXPECTED_LOGIN,
-        server=EXPECTED_MT5_SERVER,
-        currency="EUR",
-    )
-    adapter, connector = make_connector(FakeMT5Adapter(account=account))
-
-    with pytest.raises(PermissionError):
-        connector.connect()
-
-    assert connector.connected is False
-    assert adapter.shutdown_calls == 1
-
-
-def test_initialization_failure_shuts_down():
-    adapter, connector = make_connector(
-        FakeMT5Adapter(initialize_result=False)
-    )
-
-    with pytest.raises(ConnectionError):
-        connector.connect()
-
-    assert connector.connected is False
-    assert adapter.shutdown_calls == 1
-
-
-def test_initialization_exception_shuts_down():
-    adapter = FakeMT5Adapter()
-    adapter.initialize_error = RuntimeError("initialize exploded")
-    connector = MT5ReadOnlyConnector(adapter, EXPECTED_LOGIN)
-
-    with pytest.raises(RuntimeError, match="initialize exploded"):
-        connector.connect()
-
-    assert connector.connected is False
-    assert adapter.shutdown_calls == 1
-
-
-def test_missing_account_information_fails_closed():
-    adapter, connector = make_connector(FakeMT5Adapter(account=None))
-
-    with pytest.raises(ConnectionError):
-        connector.connect()
-
-    assert connector.connected is False
-    assert adapter.shutdown_calls == 1
-
-
-def test_account_read_exception_shuts_down():
-    adapter = FakeMT5Adapter()
-    adapter.account_error = RuntimeError("account read exploded")
-    connector = MT5ReadOnlyConnector(adapter, EXPECTED_LOGIN)
-
-    with pytest.raises(RuntimeError, match="account read exploded"):
-        connector.connect()
-
-    assert connector.connected is False
-    assert adapter.shutdown_calls == 1
-
-
-def test_cleanup_exception_does_not_hide_connection_failure():
-    adapter = FakeMT5Adapter(initialize_result=False)
-    adapter.shutdown_error = RuntimeError("shutdown exploded")
-    connector = MT5ReadOnlyConnector(adapter, EXPECTED_LOGIN)
-
-    with pytest.raises(ConnectionError, match="initialization failed"):
-        connector.connect()
-
-    assert connector.connected is False
-    assert adapter.shutdown_calls == 1
-
-
-def test_market_read_requires_connection():
-    adapter, connector = make_connector()
-
-    with pytest.raises(ConnectionError):
-        connector.get_tick("EURUSD")
-
-    assert adapter.tick_calls == []
-
-
-@pytest.mark.parametrize("symbol", sorted(ALLOWED_SYMBOLS))
-def test_connector_reads_only_allowlisted_symbols(symbol):
-    adapter, connector = make_connector()
-    connector.connect()
-
-    tick = connector.get_tick(symbol)
-
-    assert isinstance(tick, ValidatedMarketTick)
-    assert tick.symbol == symbol
-    assert tick.bid == 2000.0
-    assert tick.ask == 2000.5
-    assert tick.time == 1000
-    assert adapter.tick_calls == [symbol]
-
-
-@pytest.mark.parametrize(
-    "symbol",
-    ["GOLD", "XAUUSD", "US30", "UNKNOWN", "", None, 123],
-)
-def test_connector_rejects_unapproved_symbols(symbol):
-    adapter, connector = make_connector()
-    connector.connect()
-
-    with pytest.raises(ValueError):
-        connector.get_tick(symbol)
-
-    assert adapter.tick_calls == []
-    assert connector.connected is True
-
-
-@pytest.mark.parametrize(
-    "tick",
-    [
-        SimpleNamespace(bid=0, ask=2000.5, time=1000),
-        SimpleNamespace(bid=-1, ask=2000.5, time=1000),
-        SimpleNamespace(bid=float("nan"), ask=2000.5, time=1000),
-        SimpleNamespace(bid=float("inf"), ask=2000.5, time=1000),
-        SimpleNamespace(bid=2000.0, ask=float("nan"), time=1000),
-        SimpleNamespace(bid=2000.0, ask=float("inf"), time=1000),
-        SimpleNamespace(bid=2001.0, ask=2000.5, time=1000),
-        SimpleNamespace(bid=True, ask=2000.5, time=1000),
-        SimpleNamespace(bid=2000.0, ask="2000.5", time=1000),
-        SimpleNamespace(bid=2000.0, ask=2000.5, time=0),
-        SimpleNamespace(bid=2000.0, ask=2000.5, time=-1),
-        SimpleNamespace(bid=2000.0, ask=2000.5, time=True),
-        SimpleNamespace(bid=2000.0, ask=2000.5, time="1000"),
-        SimpleNamespace(bid=2000.0, ask=2000.5),
-    ],
-)
-def test_malformed_tick_fails_closed(tick):
-    adapter, connector = make_connector(FakeMT5Adapter(tick=tick))
-    connector.connect()
-
-    with pytest.raises(ValueError):
-        connector.get_tick("EURUSD")
-
-    assert connector.connected is False
-    assert adapter.shutdown_calls == 1
-
-
-def test_missing_tick_fails_closed():
-    adapter, connector = make_connector(FakeMT5Adapter(tick=None))
-    connector.connect()
-
-    with pytest.raises(ConnectionError):
-        connector.get_tick("EURUSD")
-
-    assert connector.connected is False
-    assert adapter.shutdown_calls == 1
-
-
-def test_tick_read_exception_fails_closed():
-    adapter = FakeMT5Adapter()
-    adapter.tick_error = RuntimeError("tick read exploded")
-    connector = MT5ReadOnlyConnector(adapter, EXPECTED_LOGIN)
-    connector.connect()
-
-    with pytest.raises(RuntimeError, match="tick read exploded"):
-        connector.get_tick("EURUSD")
-
-    assert connector.connected is False
-    assert adapter.shutdown_calls == 1
-
-
-def test_tick_cleanup_exception_does_not_hide_original_error():
-    adapter = FakeMT5Adapter(tick=None)
-    adapter.shutdown_error = RuntimeError("shutdown exploded")
-    connector = MT5ReadOnlyConnector(adapter, EXPECTED_LOGIN)
-    connector.connect()
-
-    with pytest.raises(ConnectionError, match="tick is unavailable"):
-        connector.get_tick("EURUSD")
-
-    assert connector.connected is False
-    assert adapter.shutdown_calls == 1
-
-
-def test_disconnect_is_idempotent():
-    adapter, connector = make_connector()
-    connector.connect()
-
-    connector.disconnect()
-    connector.disconnect()
-
-    assert connector.connected is False
-    assert adapter.shutdown_calls == 1
-
-
-def test_disconnect_failure_still_leaves_connector_disconnected():
-    adapter, connector = make_connector()
-    connector.connect()
-    adapter.shutdown_error = RuntimeError("shutdown exploded")
-
-    with pytest.raises(RuntimeError, match="shutdown exploded"):
-        connector.disconnect()
-
-    assert connector.connected is False
-    assert adapter.shutdown_calls == 1
-
-
-def test_repeated_connect_is_rejected():
-    adapter, connector = make_connector()
-    connector.connect()
-
-    with pytest.raises(RuntimeError):
-        connector.connect()
-
-    assert adapter.initialize_calls == 1
-
-
-def test_connector_exposes_no_trading_methods():
-    adapter, connector = make_connector()
-
-    for method in ("order_send", "order_modify", "order_close"):
-        assert not hasattr(connector, method)
-        assert not hasattr(adapter, method)
-
-
-======================== tests\unit\test_real_mt5_adapter.py ========================
-from types import SimpleNamespace
-
-import pytest
-
-from jphabsbot.market_data.real_mt5_adapter import (
-    DEFAULT_MT5_TERMINAL_PATH,
-    RealMT5ReadOnlyAdapter,
-)
-
-
-class FakeMT5Module:
-    def __init__(self):
-        self.initialize_calls = []
-        self.shutdown_calls = 0
-        self.account_calls = 0
-        self.tick_calls = []
-        self.initialize_result = True
-        self.initialize_error = None
-        self.shutdown_error = None
-        self.account_error = None
-        self.tick_error = None
-        self.account = SimpleNamespace(
-            login=123456,
-            server="XMGlobal-MT5 6",
-            currency="USD",
-        )
-        self.tick = SimpleNamespace(
-            bid=2000.0,
-            ask=2000.5,
-            time=1000,
-        )
-
-    def initialize(self, *, path):
-        self.initialize_calls.append(path)
-        if self.initialize_error:
-            raise self.initialize_error
-        return self.initialize_result
-
-    def shutdown(self):
-        self.shutdown_calls += 1
-        if self.shutdown_error:
-            raise self.shutdown_error
-
-    def account_info(self):
-        self.account_calls += 1
-        if self.account_error:
-            raise self.account_error
-        return self.account
-
-    def symbol_info_tick(self, symbol):
-        self.tick_calls.append(symbol)
-        if self.tick_error:
-            raise self.tick_error
-        return self.tick
-
-
-@pytest.fixture
-def fake_environment(tmp_path, monkeypatch):
-    terminal = tmp_path / "terminal64.exe"
-    terminal.write_bytes(b"FAKE TERMINAL FILE")
-
-    fake_module = FakeMT5Module()
-    imports = []
-
-    def fake_import(name):
-        imports.append(name)
-        if name != "MetaTrader5":
-            raise AssertionError("Unexpected module import.")
-        return fake_module
-
-    monkeypatch.setattr(
-        "jphabsbot.market_data.real_mt5_adapter.importlib.import_module",
-        fake_import,
-    )
-
-    adapter = RealMT5ReadOnlyAdapter(terminal)
-
-    return adapter, fake_module, imports, terminal
-
-
-def test_default_terminal_path_is_expected_location():
-    assert str(DEFAULT_MT5_TERMINAL_PATH) == (
-        r"C:\Program Files\MetaTrader 5\terminal64.exe"
-    )
-
-
-def test_construction_does_not_import_or_initialize_mt5(fake_environment):
-    adapter, fake_module, imports, _ = fake_environment
-
-    assert adapter.initialized is False
-    assert imports == []
-    assert fake_module.initialize_calls == []
-    assert fake_module.shutdown_calls == 0
-
-
-def test_initialize_imports_lazily_and_uses_terminal_path(fake_environment):
-    adapter, fake_module, imports, terminal = fake_environment
-
-    result = adapter.initialize()
-
-    assert result is True
-    assert imports == ["MetaTrader5"]
-    assert fake_module.initialize_calls == [str(terminal)]
-    assert adapter.initialized is True
-
-
-def test_missing_terminal_fails_before_mt5_import(tmp_path, monkeypatch):
-    imports = []
-
-    def fake_import(name):
-        imports.append(name)
-        raise AssertionError("MT5 must not be imported.")
-
-    monkeypatch.setattr(
-        "jphabsbot.market_data.real_mt5_adapter.importlib.import_module",
-        fake_import,
-    )
-
-    adapter = RealMT5ReadOnlyAdapter(tmp_path / "missing-terminal.exe")
-
-    with pytest.raises(FileNotFoundError):
-        adapter.initialize()
-
-    assert imports == []
-    assert adapter.initialized is False
-
-
-def test_failed_initialization_returns_false(fake_environment):
-    adapter, fake_module, _, _ = fake_environment
-    fake_module.initialize_result = False
-
-    assert adapter.initialize() is False
-    assert adapter.initialized is False
-
-    with pytest.raises(ConnectionError):
-        adapter.account_info()
-
-    assert fake_module.shutdown_calls == 1
-
-
-def test_initialization_exception_resets_adapter(fake_environment):
-    adapter, fake_module, _, _ = fake_environment
-    fake_module.initialize_error = RuntimeError("initialize failure")
-
-    with pytest.raises(RuntimeError, match="initialize failure"):
-        adapter.initialize()
-
-    assert adapter.initialized is False
-    assert fake_module.shutdown_calls == 1
-
-    with pytest.raises(ConnectionError):
-        adapter.account_info()
-
-
-def test_account_read_is_forwarded(fake_environment):
-    adapter, fake_module, _, _ = fake_environment
-    adapter.initialize()
-
-    result = adapter.account_info()
-
-    assert result is fake_module.account
-    assert fake_module.account_calls == 1
-
-
-def test_tick_read_is_forwarded(fake_environment):
-    adapter, fake_module, _, _ = fake_environment
-    adapter.initialize()
-
-    result = adapter.symbol_info_tick("GOLD#")
-
-    assert result is fake_module.tick
-    assert fake_module.tick_calls == ["GOLD#"]
-
-
-def test_account_read_requires_initialization(fake_environment):
-    adapter, fake_module, _, _ = fake_environment
-
-    with pytest.raises(ConnectionError):
-        adapter.account_info()
-
-    assert fake_module.account_calls == 0
-
-
-def test_tick_read_requires_initialization(fake_environment):
-    adapter, fake_module, _, _ = fake_environment
-
-    with pytest.raises(ConnectionError):
-        adapter.symbol_info_tick("EURUSD")
-
-    assert fake_module.tick_calls == []
-
-
-@pytest.mark.parametrize("symbol", ["", None, 123, True])
-def test_invalid_tick_symbol_is_rejected(fake_environment, symbol):
-    adapter, fake_module, _, _ = fake_environment
-    adapter.initialize()
-
-    with pytest.raises(ValueError):
-        adapter.symbol_info_tick(symbol)
-
-    assert fake_module.tick_calls == []
-
-
-def test_adapter_rejects_repeated_initialization(fake_environment):
-    adapter, fake_module, _, _ = fake_environment
-    adapter.initialize()
-
-    with pytest.raises(RuntimeError):
-        adapter.initialize()
-
-    assert len(fake_module.initialize_calls) == 1
-
-
-def test_shutdown_releases_adapter_state(fake_environment):
-    adapter, fake_module, _, _ = fake_environment
-    adapter.initialize()
-
-    adapter.shutdown()
-
-    assert adapter.initialized is False
-    assert fake_module.shutdown_calls == 1
-
-    with pytest.raises(ConnectionError):
-        adapter.account_info()
-
-
-def test_shutdown_is_idempotent(fake_environment):
-    adapter, fake_module, _, _ = fake_environment
-    adapter.initialize()
-
-    adapter.shutdown()
-    adapter.shutdown()
-
-    assert fake_module.shutdown_calls == 1
-
-
-def test_shutdown_failure_still_clears_adapter_state(fake_environment):
-    adapter, fake_module, _, _ = fake_environment
-    adapter.initialize()
-    fake_module.shutdown_error = RuntimeError("shutdown failure")
-
-    with pytest.raises(RuntimeError, match="shutdown failure"):
-        adapter.shutdown()
-
-    assert adapter.initialized is False
-
-    with pytest.raises(ConnectionError):
-        adapter.account_info()
-
-
-def test_adapter_exposes_no_trading_methods():
-    adapter = RealMT5ReadOnlyAdapter()
-
-    for method in (
-        "order_send",
-        "order_modify",
-        "order_close",
-        "positions_get",
-        "orders_get",
-    ):
-        assert not hasattr(adapter, method)
-
-
-def test_adapter_module_import_does_not_load_real_mt5():
-    import sys
-    import jphabsbot.market_data.real_mt5_adapter
-
-    assert "MetaTrader5" not in sys.modules
-
-
-def test_adapter_does_not_accept_credentials_or_login_parameters():
-    import inspect
-
-    parameters = inspect.signature(
-        RealMT5ReadOnlyAdapter.__init__
-    ).parameters
-
-    assert set(parameters) == {"self", "terminal_path"}
-
-
-def test_failed_initialization_cleanup_error_does_not_escape(fake_environment):
-    adapter, fake_module, _, _ = fake_environment
-    fake_module.initialize_result = False
-    fake_module.shutdown_error = RuntimeError("cleanup failure")
-
-    assert adapter.initialize() is False
-    assert adapter.initialized is False
-    assert fake_module.shutdown_calls == 1
-
-
-def test_initialization_error_is_preserved_when_cleanup_also_fails(fake_environment):
-    adapter, fake_module, _, _ = fake_environment
-    fake_module.initialize_error = RuntimeError("original initialize failure")
-    fake_module.shutdown_error = RuntimeError("cleanup failure")
-
-    with pytest.raises(RuntimeError, match="original initialize failure"):
-        adapter.initialize()
-
-    assert adapter.initialized is False
-    assert fake_module.shutdown_calls == 1
-
-
-@pytest.mark.parametrize("symbol", ["USDJPY", "XAUUSD", "GOLD", "", None, 123])
-def test_real_adapter_rejects_symbols_outside_allowlist(fake_environment, symbol):
-    adapter, fake_module, _, _ = fake_environment
-    adapter.initialize()
-
-    with pytest.raises(ValueError):
-        adapter.symbol_info_tick(symbol)
-
-    assert fake_module.tick_calls == []
-
-
-def test_real_adapter_allows_each_approved_symbol(fake_environment):
-    adapter, fake_module, _, _ = fake_environment
-    adapter.initialize()
-
-    for symbol in ("EURUSD", "GBPUSD", "GOLD#"):
-        assert adapter.symbol_info_tick(symbol) is fake_module.tick
-
-    assert fake_module.tick_calls == ["EURUSD", "GBPUSD", "GOLD#"]
-
-
-def test_real_adapter_integrates_with_readonly_connector(fake_environment):
-    from jphabsbot.market_data.mt5_connector import MT5ReadOnlyConnector
-
-    adapter, fake_module, _, _ = fake_environment
-    connector = MT5ReadOnlyConnector(
-        adapter=adapter,
-        expected_login=123456,
-    )
-
-    identity = connector.connect()
-
-    assert identity is not None
-    assert fake_module.initialize_calls
-    assert fake_module.account_calls == 1
-
-    tick = connector.get_tick("GOLD#")
-
-    assert tick.bid == 2000.0
-    assert tick.ask == 2000.5
-    assert fake_module.tick_calls == ["GOLD#"]
-
-    with pytest.raises(ValueError):
-        connector.get_tick("USDJPY")
-
-    assert fake_module.tick_calls == ["GOLD#"]
-
-    connector.disconnect()
-
-    assert adapter.initialized is False
-    assert fake_module.shutdown_calls == 1
-
-
-========== STEP 8.3 DETAIL INSPECTION COMPLETE ==========
-No source files edited.
-No database records modified.
-No MT5 connection attempted.
+========== STEP 8.6 SECOND INSPECTION COMPLETE ==========
+Read-only. No files or databases modified.
 PS C:\JphabsBot-ai>
 PS C:\JphabsBot-ai> if ($LASTEXITCODE -ne 0) {
->>     throw "Step 8.3 detail inspection failed with exit code $LASTEXITCODE"
+>>     throw "Step 8.6 transaction/schema audit failed."
 >> }
-PS C:\JphabsBot-ai>
-PS C:\JphabsBot-ai> Write-Host "`nInspection finished. Paste all output, then send DONE." -ForegroundColor Yellow
-
-Inspection finished. Paste all output, then send DONE.
 PS C:\JphabsBot-ai>
