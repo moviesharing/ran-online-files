@@ -1,0 +1,1274 @@
+JPHABSBOT STAGE 3C - SCHEMA GAP FOLLOW-UP
+DATE: 2026-12-24T18:43:42.583435+03:00
+READ ONLY. NO DATABASE ACCESS. NO SOURCE CHANGES.
+
+====================================================================================================
+MARKET MIGRATION: 001_initial.sql
+SHA256: 200410F3A5181F3A3E3CB72D422931B1DB763C2F7690F6F50BFB545A63BB782A
+0001: CREATE TABLE symbols (
+0002:     symbol TEXT PRIMARY KEY,
+0003:     broker TEXT NOT NULL,
+0004:     base_currency TEXT,
+0005:     quote_currency TEXT,
+0006:     digits INTEGER NOT NULL CHECK (digits BETWEEN 0 AND 12),
+0007:     price_scale INTEGER NOT NULL CHECK (price_scale > 0),
+0008:     point_scaled INTEGER NOT NULL CHECK (point_scaled > 0),
+0009:     contract_size_scaled INTEGER NOT NULL CHECK (contract_size_scaled > 0),
+0010:     volume_min_units INTEGER NOT NULL CHECK (volume_min_units > 0),
+0011:     volume_step_units INTEGER NOT NULL CHECK (volume_step_units > 0),
+0012:     volume_max_units INTEGER NOT NULL CHECK (volume_max_units >= volume_min_units),
+0013:     enabled INTEGER NOT NULL DEFAULT 1 CHECK (enabled IN (0, 1)),
+0014:     updated_at_ms INTEGER NOT NULL CHECK (updated_at_ms >= 0)
+0015: );
+0016: 
+0017: CREATE TABLE market_ticks (
+0018:     tick_id INTEGER PRIMARY KEY,
+0019:     symbol TEXT NOT NULL REFERENCES symbols(symbol),
+0020:     timestamp_ms INTEGER NOT NULL CHECK (timestamp_ms >= 0),
+0021:     received_at_ms INTEGER NOT NULL CHECK (received_at_ms >= 0),
+0022:     bid_scaled INTEGER NOT NULL CHECK (bid_scaled > 0),
+0023:     ask_scaled INTEGER NOT NULL CHECK (ask_scaled > 0),
+0024:     last_scaled INTEGER,
+0025:     volume_scaled INTEGER CHECK (volume_scaled IS NULL OR volume_scaled >= 0),
+0026:     flags INTEGER NOT NULL DEFAULT 0,
+0027:     source_event_id TEXT UNIQUE,
+0028:     CHECK (ask_scaled >= bid_scaled)
+0029: );
+0030: 
+0031: CREATE INDEX idx_market_ticks_symbol_time
+0032: ON market_ticks(symbol, timestamp_ms DESC);
+0033: 
+0034: CREATE TABLE market_candles (
+0035:     candle_id INTEGER PRIMARY KEY,
+0036:     symbol TEXT NOT NULL REFERENCES symbols(symbol),
+0037:     timeframe TEXT NOT NULL,
+0038:     open_time_ms INTEGER NOT NULL CHECK (open_time_ms >= 0),
+0039:     close_time_ms INTEGER NOT NULL CHECK (close_time_ms > open_time_ms),
+0040:     open_scaled INTEGER NOT NULL CHECK (open_scaled > 0),
+0041:     high_scaled INTEGER NOT NULL CHECK (high_scaled > 0),
+0042:     low_scaled INTEGER NOT NULL CHECK (low_scaled > 0),
+0043:     close_scaled INTEGER NOT NULL CHECK (close_scaled > 0),
+0044:     tick_volume INTEGER NOT NULL DEFAULT 0 CHECK (tick_volume >= 0),
+0045:     spread_points INTEGER CHECK (spread_points IS NULL OR spread_points >= 0),
+0046:     real_volume INTEGER CHECK (real_volume IS NULL OR real_volume >= 0),
+0047:     source TEXT NOT NULL,
+0048:     UNIQUE(symbol, timeframe, open_time_ms),
+0049:     CHECK (high_scaled >= open_scaled AND high_scaled >= close_scaled),
+0050:     CHECK (low_scaled <= open_scaled AND low_scaled <= close_scaled),
+0051:     CHECK (high_scaled >= low_scaled)
+0052: );
+0053: 
+0054: CREATE INDEX idx_market_candles_lookup
+0055: ON market_candles(symbol, timeframe, open_time_ms DESC);
+0056: 
+0057: CREATE TABLE market_snapshots (
+0058:     snapshot_id TEXT PRIMARY KEY,
+0059:     captured_at_ms INTEGER NOT NULL CHECK (captured_at_ms >= 0),
+0060:     process_boot_id TEXT NOT NULL,
+0061:     source TEXT NOT NULL,
+0062:     quality_status TEXT NOT NULL
+0063:         CHECK (quality_status IN ('valid', 'degraded', 'rejected')),
+0064:     snapshot_data_json TEXT NOT NULL CHECK (json_valid(snapshot_data_json)),
+0065:     created_at_utc TEXT NOT NULL DEFAULT
+0066:         (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+0067: );
+0068: 
+0069: CREATE INDEX idx_market_snapshots_time
+0070: ON market_snapshots(captured_at_ms DESC);
+0071: 
+0072: CREATE TABLE data_quality_logs (
+0073:     quality_log_id INTEGER PRIMARY KEY,
+0074:     symbol TEXT,
+0075:     detected_at_ms INTEGER NOT NULL CHECK (detected_at_ms >= 0),
+0076:     issue_type TEXT NOT NULL,
+0077:     severity TEXT NOT NULL
+0078:         CHECK (severity IN ('info', 'warning', 'critical')),
+0079:     details_json TEXT NOT NULL CHECK (json_valid(details_json)),
+0080:     resolved_at_ms INTEGER
+0081: );
+0082: 
+0083: CREATE INDEX idx_data_quality_symbol_time
+0084: ON data_quality_logs(symbol, detected_at_ms DESC);
+0085: 
+0086: CREATE TABLE market_sessions (
+0087:     session_id INTEGER PRIMARY KEY,
+0088:     broker TEXT NOT NULL,
+0089:     symbol TEXT NOT NULL REFERENCES symbols(symbol),
+0090:     session_start_utc TEXT NOT NULL,
+0091:     session_end_utc TEXT NOT NULL,
+0092:     broker_timezone TEXT NOT NULL,
+0093:     source TEXT NOT NULL,
+0094:     effective_from_ms INTEGER NOT NULL CHECK (effective_from_ms >= 0),
+0095:     effective_until_ms INTEGER,
+0096:     CHECK (
+0097:         effective_until_ms IS NULL
+0098:         OR effective_until_ms > effective_from_ms
+0099:     )
+0100: );
+0101: 
+0102: CREATE INDEX idx_market_sessions_symbol
+0103: ON market_sessions(symbol, effective_from_ms);
+
+====================================================================================================
+MARKET MIGRATION: 002_market_tick_native_fields.sql
+SHA256: 699C730C1D1EE839847552DC5FE332867B55E5FEED9A2181C97F3E8D0C9C7A8D
+0001: ALTER TABLE market_ticks
+0002: ADD COLUMN source_time_s INTEGER
+0003: CHECK (source_time_s IS NULL OR source_time_s > 0);
+0004: 
+0005: ALTER TABLE market_ticks
+0006: ADD COLUMN bid_raw TEXT;
+0007: 
+0008: ALTER TABLE market_ticks
+0009: ADD COLUMN ask_raw TEXT;
+0010: 
+0011: ALTER TABLE market_ticks
+0012: ADD COLUMN last_raw TEXT;
+0013: 
+0014: ALTER TABLE market_ticks
+0015: ADD COLUMN volume_units INTEGER
+0016: CHECK (volume_units IS NULL OR volume_units >= 0);
+0017: 
+0018: ALTER TABLE market_ticks
+0019: ADD COLUMN volume_real_raw TEXT;
+
+====================================================================================================
+PRACTICE MIGRATION: 001_initial.sql
+SHA256: 0C17AE4CF67184281DD8E4CFB57DBFDBBF75BD5EBF9DC4235DB06753F5E3D8AD
+0001: CREATE TABLE virtual_accounts (
+0002:     account_id TEXT PRIMARY KEY,
+0003:     account_name TEXT NOT NULL,
+0004:     currency TEXT NOT NULL CHECK (length(currency) = 3),
+0005:     starting_balance_minor INTEGER NOT NULL CHECK (starting_balance_minor >= 0),
+0006:     account_status TEXT NOT NULL DEFAULT 'active'
+0007:         CHECK (account_status IN ('active', 'paused', 'closed')),
+0008:     created_at_utc TEXT NOT NULL DEFAULT
+0009:         (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+0010: );
+0011: 
+0012: CREATE TABLE virtual_orders (
+0013:     order_id TEXT PRIMARY KEY,
+0014:     account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+0015:     proposal_id TEXT,
+0016:     symbol TEXT NOT NULL,
+0017:     side TEXT NOT NULL CHECK (side IN ('buy', 'sell')),
+0018:     order_type TEXT NOT NULL
+0019:         CHECK (order_type IN ('market', 'limit', 'stop')),
+0020:     volume_units INTEGER NOT NULL CHECK (volume_units > 0),
+0021:     requested_price_scaled INTEGER,
+0022:     stop_loss_scaled INTEGER,
+0023:     take_profit_scaled INTEGER,
+0024:     order_status TEXT NOT NULL
+0025:         CHECK (order_status IN (
+0026:             'pending', 'partially_filled', 'filled',
+0027:             'cancelled', 'rejected', 'expired'
+0028:         )),
+0029:     created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+0030:     updated_at_ms INTEGER NOT NULL CHECK (updated_at_ms >= created_at_ms),
+0031:     idempotency_key TEXT NOT NULL UNIQUE
+0032: );
+0033: 
+0034: CREATE INDEX idx_virtual_orders_account_time
+0035: ON virtual_orders(account_id, created_at_ms DESC);
+0036: 
+0037: CREATE TABLE execution_fills (
+0038:     fill_id TEXT PRIMARY KEY,
+0039:     order_id TEXT NOT NULL REFERENCES virtual_orders(order_id),
+0040:     fill_sequence INTEGER NOT NULL CHECK (fill_sequence > 0),
+0041:     volume_units INTEGER NOT NULL CHECK (volume_units > 0),
+0042:     fill_price_scaled INTEGER NOT NULL CHECK (fill_price_scaled > 0),
+0043:     market_snapshot_id TEXT NOT NULL,
+0044:     filled_at_ms INTEGER NOT NULL CHECK (filled_at_ms >= 0),
+0045:     execution_status TEXT NOT NULL
+0046:         CHECK (execution_status IN ('filled', 'reversed')),
+0047:     UNIQUE(order_id, fill_sequence)
+0048: );
+0049: 
+0050: CREATE INDEX idx_execution_fills_order
+0051: ON execution_fills(order_id, fill_sequence);
+0052: 
+0053: CREATE TABLE virtual_positions (
+0054:     position_id TEXT PRIMARY KEY,
+0055:     account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+0056:     symbol TEXT NOT NULL,
+0057:     side TEXT NOT NULL CHECK (side IN ('buy', 'sell')),
+0058:     volume_units INTEGER NOT NULL CHECK (volume_units > 0),
+0059:     average_entry_price_scaled INTEGER NOT NULL
+0060:         CHECK (average_entry_price_scaled > 0),
+0061:     stop_loss_scaled INTEGER,
+0062:     take_profit_scaled INTEGER,
+0063:     opened_at_ms INTEGER NOT NULL CHECK (opened_at_ms >= 0),
+0064:     position_status TEXT NOT NULL
+0065:         CHECK (position_status IN ('open', 'partially_closed', 'closed')),
+0066:     version INTEGER NOT NULL DEFAULT 1 CHECK (version > 0)
+0067: );
+0068: 
+0069: CREATE INDEX idx_virtual_positions_account_status
+0070: ON virtual_positions(account_id, position_status);
+0071: 
+0072: CREATE TABLE position_events (
+0073:     event_id TEXT PRIMARY KEY,
+0074:     position_id TEXT NOT NULL REFERENCES virtual_positions(position_id),
+0075:     event_type TEXT NOT NULL,
+0076:     volume_units INTEGER CHECK (volume_units IS NULL OR volume_units >= 0),
+0077:     price_scaled INTEGER,
+0078:     event_time_ms INTEGER NOT NULL CHECK (event_time_ms >= 0),
+0079:     event_data_json TEXT NOT NULL CHECK (json_valid(event_data_json))
+0080: );
+0081: 
+0082: CREATE INDEX idx_position_events_position_time
+0083: ON position_events(position_id, event_time_ms);
+0084: 
+0085: CREATE TABLE ledger_accounts (
+0086:     ledger_account_id TEXT PRIMARY KEY,
+0087:     account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+0088:     account_code TEXT NOT NULL,
+0089:     account_type TEXT NOT NULL
+0090:         CHECK (account_type IN (
+0091:             'asset', 'liability', 'equity', 'income', 'expense'
+0092:         )),
+0093:     currency TEXT NOT NULL CHECK (length(currency) = 3),
+0094:     is_active INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1)),
+0095:     UNIQUE(account_id, account_code, currency)
+0096: );
+0097: 
+0098: CREATE TABLE journal_entries (
+0099:     journal_entry_id TEXT PRIMARY KEY,
+0100:     account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+0101:     reference_type TEXT NOT NULL,
+0102:     reference_id TEXT NOT NULL,
+0103:     currency TEXT NOT NULL CHECK (length(currency) = 3),
+0104:     entry_status TEXT NOT NULL DEFAULT 'draft'
+0105:         CHECK (entry_status IN ('draft', 'posted')),
+0106:     description TEXT NOT NULL,
+0107:     created_at_utc TEXT NOT NULL DEFAULT
+0108:         (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+0109:     posted_at_utc TEXT,
+0110:     UNIQUE(reference_type, reference_id),
+0111:     CHECK (
+0112:         (
+0113:             entry_status = 'draft'
+0114:             AND posted_at_utc IS NULL
+0115:         )
+0116:         OR
+0117:         (
+0118:             entry_status = 'posted'
+0119:             AND posted_at_utc IS NOT NULL
+0120:             AND length(trim(posted_at_utc)) > 0
+0121:             AND posted_at_utc GLOB '????-??-??T??:??:??*Z'
+0122:             AND julianday(posted_at_utc) IS NOT NULL
+0123:         )
+0124:     )
+0125: );
+0126: 
+0127: CREATE TABLE journal_lines (
+0128:     journal_line_id TEXT PRIMARY KEY,
+0129:     journal_entry_id TEXT NOT NULL
+0130:         REFERENCES journal_entries(journal_entry_id),
+0131:     ledger_account_id TEXT NOT NULL
+0132:         REFERENCES ledger_accounts(ledger_account_id),
+0133:     side TEXT NOT NULL CHECK (side IN ('debit', 'credit')),
+0134:     amount_minor INTEGER NOT NULL CHECK (amount_minor > 0),
+0135:     currency TEXT NOT NULL CHECK (length(currency) = 3),
+0136:     memo TEXT
+0137: );
+0138: 
+0139: CREATE INDEX idx_journal_lines_entry
+0140: ON journal_lines(journal_entry_id);
+0141: 
+0142: CREATE INDEX idx_journal_lines_account
+0143: ON journal_lines(ledger_account_id);
+0144: 
+0145: CREATE TRIGGER journal_post_requires_balanced_lines
+0146: BEFORE UPDATE OF entry_status ON journal_entries
+0147: WHEN OLD.entry_status = 'draft' AND NEW.entry_status = 'posted'
+0148: BEGIN
+0149:     SELECT CASE
+0150:         WHEN (
+0151:             SELECT COUNT(*)
+0152:             FROM journal_lines
+0153:             WHERE journal_entry_id = NEW.journal_entry_id
+0154:         ) < 2
+0155:         THEN RAISE(ABORT, 'Posted journal requires at least two lines.')
+0156:     END;
+0157: 
+0158:     SELECT CASE
+0159:         WHEN (
+0160:             SELECT COALESCE(SUM(
+0161:                 CASE WHEN side = 'debit' THEN amount_minor ELSE 0 END
+0162:             ), 0)
+0163:             FROM journal_lines
+0164:             WHERE journal_entry_id = NEW.journal_entry_id
+0165:         ) != (
+0166:             SELECT COALESCE(SUM(
+0167:                 CASE WHEN side = 'credit' THEN amount_minor ELSE 0 END
+0168:             ), 0)
+0169:             FROM journal_lines
+0170:             WHERE journal_entry_id = NEW.journal_entry_id
+0171:         )
+0172:         THEN RAISE(ABORT, 'Journal debits and credits do not balance.')
+0173:     END;
+0174: 
+0175:     SELECT CASE
+0176:         WHEN EXISTS (
+0177:             SELECT 1
+0178:             FROM journal_lines AS jl
+0179:             JOIN ledger_accounts AS la
+0180:                 ON la.ledger_account_id = jl.ledger_account_id
+0181:             WHERE jl.journal_entry_id = NEW.journal_entry_id
+0182:               AND (
+0183:                   jl.currency != NEW.currency
+0184:                   OR la.currency != NEW.currency
+0185:                   OR la.account_id != NEW.account_id
+0186:                   OR la.is_active != 1
+0187:               )
+0188:         )
+0189:         THEN RAISE(ABORT, 'Journal line account or currency mismatch.')
+0190:     END;
+0191: END;
+0192: 
+0193: CREATE TRIGGER posted_journal_cannot_update
+0194: BEFORE UPDATE ON journal_entries
+0195: WHEN OLD.entry_status = 'posted'
+0196: BEGIN
+0197:     SELECT RAISE(ABORT, 'Posted journal entries are immutable.');
+0198: END;
+0199: 
+0200: CREATE TRIGGER posted_journal_cannot_delete
+0201: BEFORE DELETE ON journal_entries
+0202: WHEN OLD.entry_status = 'posted'
+0203: BEGIN
+0204:     SELECT RAISE(ABORT, 'Posted journal entries cannot be deleted.');
+0205: END;
+0206: 
+0207: CREATE TRIGGER posted_journal_lines_cannot_insert
+0208: BEFORE INSERT ON journal_lines
+0209: WHEN (
+0210:     SELECT entry_status FROM journal_entries
+0211:     WHERE journal_entry_id = NEW.journal_entry_id
+0212: ) = 'posted'
+0213: BEGIN
+0214:     SELECT RAISE(ABORT, 'Cannot add lines to a posted journal.');
+0215: END;
+0216: 
+0217: CREATE TRIGGER posted_journal_lines_cannot_update
+0218: BEFORE UPDATE ON journal_lines
+0219: WHEN (
+0220:     SELECT entry_status FROM journal_entries
+0221:     WHERE journal_entry_id = OLD.journal_entry_id
+0222: ) = 'posted'
+0223: BEGIN
+0224:     SELECT RAISE(ABORT, 'Cannot modify posted journal lines.');
+0225: END;
+0226: 
+0227: CREATE TRIGGER posted_journal_lines_cannot_delete
+0228: BEFORE DELETE ON journal_lines
+0229: WHEN (
+0230:     SELECT entry_status FROM journal_entries
+0231:     WHERE journal_entry_id = OLD.journal_entry_id
+0232: ) = 'posted'
+0233: BEGIN
+0234:     SELECT RAISE(ABORT, 'Cannot delete posted journal lines.');
+0235: END;
+0236: 
+0237: CREATE TABLE virtual_transactions (
+0238:     transaction_id TEXT PRIMARY KEY,
+0239:     account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+0240:     journal_entry_id TEXT NOT NULL UNIQUE
+0241:         REFERENCES journal_entries(journal_entry_id),
+0242:     transaction_type TEXT NOT NULL,
+0243:     amount_minor INTEGER NOT NULL CHECK (amount_minor >= 0),
+0244:     currency TEXT NOT NULL CHECK (length(currency) = 3),
+0245:     created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0)
+0246: );
+0247: 
+0248: CREATE TABLE virtual_execution_events (
+0249:     execution_event_id TEXT PRIMARY KEY,
+0250:     order_id TEXT REFERENCES virtual_orders(order_id),
+0251:     fill_id TEXT REFERENCES execution_fills(fill_id),
+0252:     event_type TEXT NOT NULL,
+0253:     event_time_ms INTEGER NOT NULL CHECK (event_time_ms >= 0),
+0254:     event_data_json TEXT NOT NULL CHECK (json_valid(event_data_json)),
+0255:     idempotency_key TEXT NOT NULL UNIQUE
+0256: );
+0257: 
+0258: CREATE TABLE virtual_cost_records (
+0259:     cost_record_id TEXT PRIMARY KEY,
+0260:     order_id TEXT REFERENCES virtual_orders(order_id),
+0261:     fill_id TEXT REFERENCES execution_fills(fill_id),
+0262:     position_id TEXT REFERENCES virtual_positions(position_id),
+0263:     cost_type TEXT NOT NULL
+0264:         CHECK (cost_type IN ('spread', 'commission', 'swap', 'slippage', 'other')),
+0265:     amount_minor INTEGER NOT NULL CHECK (amount_minor >= 0),
+0266:     currency TEXT NOT NULL CHECK (length(currency) = 3),
+0267:     calculated_at_ms INTEGER NOT NULL CHECK (calculated_at_ms >= 0),
+0268:     calculation_details_json TEXT NOT NULL
+0269:         CHECK (json_valid(calculation_details_json))
+0270: );
+0271: 
+0272: CREATE TABLE virtual_trade_history (
+0273:     trade_id TEXT PRIMARY KEY,
+0274:     account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+0275:     position_id TEXT NOT NULL REFERENCES virtual_positions(position_id),
+0276:     symbol TEXT NOT NULL,
+0277:     side TEXT NOT NULL CHECK (side IN ('buy', 'sell')),
+0278:     opened_at_ms INTEGER NOT NULL CHECK (opened_at_ms >= 0),
+0279:     closed_at_ms INTEGER NOT NULL CHECK (closed_at_ms >= opened_at_ms),
+0280:     volume_units INTEGER NOT NULL CHECK (volume_units > 0),
+0281:     gross_pnl_minor INTEGER NOT NULL,
+0282:     total_cost_minor INTEGER NOT NULL CHECK (total_cost_minor >= 0),
+0283:     net_pnl_minor INTEGER NOT NULL,
+0284:     currency TEXT NOT NULL CHECK (length(currency) = 3),
+0285:     CHECK (net_pnl_minor = gross_pnl_minor - total_cost_minor)
+0286: );
+0287: 
+0288: CREATE INDEX idx_trade_history_account_closed
+0289: ON virtual_trade_history(account_id, closed_at_ms DESC);
+0290: 
+0291: CREATE TABLE equity_snapshots (
+0292:     snapshot_id TEXT PRIMARY KEY,
+0293:     account_id TEXT NOT NULL REFERENCES virtual_accounts(account_id),
+0294:     captured_at_ms INTEGER NOT NULL CHECK (captured_at_ms >= 0),
+0295:     balance_minor INTEGER NOT NULL,
+0296:     equity_minor INTEGER NOT NULL,
+0297:     unrealized_pnl_minor INTEGER NOT NULL,
+0298:     currency TEXT NOT NULL CHECK (length(currency) = 3),
+0299:     UNIQUE(account_id, captured_at_ms)
+0300: );
+0301: 
+0302: CREATE INDEX idx_equity_snapshots_account_time
+0303: ON equity_snapshots(account_id, captured_at_ms DESC);
+0304: 
+0305: CREATE TABLE practice_settings (
+0306:     account_id TEXT PRIMARY KEY REFERENCES virtual_accounts(account_id),
+0307:     settings_json TEXT NOT NULL CHECK (json_valid(settings_json)),
+0308:     version INTEGER NOT NULL DEFAULT 1 CHECK (version > 0),
+0309:     updated_at_utc TEXT NOT NULL DEFAULT
+0310:         (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+0311: );
+0312: 
+0313: CREATE TRIGGER journal_cannot_insert_as_posted
+0314: BEFORE INSERT ON journal_entries
+0315: WHEN NEW.entry_status = 'posted'
+0316: BEGIN
+0317:     SELECT RAISE(
+0318:         ABORT,
+0319:         'Journal entries must be inserted as drafts.'
+0320:     );
+0321: END;
+0322: 
+0323: CREATE TRIGGER journal_lines_cannot_move_into_posted
+0324: BEFORE UPDATE OF journal_entry_id ON journal_lines
+0325: WHEN EXISTS (
+0326:     SELECT 1
+0327:     FROM journal_entries
+0328:     WHERE journal_entry_id = NEW.journal_entry_id
+0329:       AND entry_status = 'posted'
+0330: )
+0331: BEGIN
+0332:     SELECT RAISE(
+0333:         ABORT,
+0334:         'Cannot move journal lines into a posted journal.'
+0335:     );
+0336: END;
+
+====================================================================================================
+SYSTEM MIGRATION: 001_initial.sql
+SHA256: CF126FF3C0BC3786BD6BF15BE4CAC8CBAD4F5BCC7380D9BE58AA70B0D57948A0
+0001: CREATE TABLE agents (
+0002:     agent_id TEXT PRIMARY KEY,
+0003:     agent_name TEXT NOT NULL UNIQUE,
+0004:     role TEXT NOT NULL,
+0005:     is_enabled INTEGER NOT NULL DEFAULT 1 CHECK (is_enabled IN (0, 1)),
+0006:     created_at_utc TEXT NOT NULL DEFAULT
+0007:         (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+0008: );
+0009: 
+0010: CREATE TABLE agent_versions (
+0011:     agent_version_id TEXT PRIMARY KEY,
+0012:     agent_id TEXT NOT NULL REFERENCES agents(agent_id),
+0013:     version TEXT NOT NULL,
+0014:     prompt_version TEXT NOT NULL,
+0015:     model_name TEXT,
+0016:     configuration_hash TEXT NOT NULL,
+0017:     created_at_utc TEXT NOT NULL DEFAULT
+0018:         (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+0019:     UNIQUE(agent_id, version, prompt_version)
+0020: );
+0021: 
+0022: CREATE TABLE analysis_cycles (
+0023:     cycle_id TEXT PRIMARY KEY,
+0024:     process_boot_id TEXT NOT NULL,
+0025:     started_at_ms INTEGER NOT NULL CHECK (started_at_ms >= 0),
+0026:     finished_at_ms INTEGER,
+0027:     cycle_status TEXT NOT NULL
+0028:         CHECK (cycle_status IN (
+0029:             'running', 'completed', 'rejected', 'failed', 'timed_out'
+0030:         )),
+0031:     market_snapshot_id TEXT NOT NULL,
+0032:     account_state_version INTEGER NOT NULL CHECK (account_state_version >= 0),
+0033:     risk_config_version INTEGER NOT NULL CHECK (risk_config_version >= 0)
+0034: );
+0035: 
+0036: CREATE INDEX idx_analysis_cycles_started
+0037: ON analysis_cycles(started_at_ms DESC);
+0038: 
+0039: CREATE TABLE agent_messages (
+0040:     message_id TEXT PRIMARY KEY,
+0041:     cycle_id TEXT NOT NULL REFERENCES analysis_cycles(cycle_id),
+0042:     sender_agent_id TEXT NOT NULL REFERENCES agents(agent_id),
+0043:     recipient_agent_id TEXT REFERENCES agents(agent_id),
+0044:     message_type TEXT NOT NULL,
+0045:     schema_version TEXT NOT NULL,
+0046:     payload_json TEXT NOT NULL CHECK (json_valid(payload_json)),
+0047:     created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+0048:     idempotency_key TEXT NOT NULL UNIQUE,
+0049:     delivery_status TEXT NOT NULL DEFAULT 'pending'
+0050:         CHECK (delivery_status IN (
+0051:             'pending', 'delivered', 'acknowledged',
+0052:             'failed', 'dead_letter'
+0053:         ))
+0054: );
+0055: 
+0056: CREATE INDEX idx_agent_messages_cycle
+0057: ON agent_messages(cycle_id, created_at_ms);
+0058: 
+0059: CREATE TABLE agent_decisions (
+0060:     decision_id TEXT PRIMARY KEY,
+0061:     cycle_id TEXT NOT NULL REFERENCES analysis_cycles(cycle_id),
+0062:     agent_id TEXT NOT NULL REFERENCES agents(agent_id),
+0063:     agent_version_id TEXT NOT NULL REFERENCES agent_versions(agent_version_id),
+0064:     decision_type TEXT NOT NULL,
+0065:     decision_json TEXT NOT NULL CHECK (json_valid(decision_json)),
+0066:     confidence_value TEXT,
+0067:     confidence_status TEXT NOT NULL DEFAULT 'uncalibrated'
+0068:         CHECK (confidence_status IN ('uncalibrated', 'calibrated')),
+0069:     created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0)
+0070: );
+0071: 
+0072: CREATE TABLE trade_proposals (
+0073:     proposal_id TEXT PRIMARY KEY,
+0074:     cycle_id TEXT NOT NULL REFERENCES analysis_cycles(cycle_id),
+0075:     proposal_version INTEGER NOT NULL CHECK (proposal_version > 0),
+0076:     symbol TEXT NOT NULL,
+0077:     direction TEXT NOT NULL CHECK (direction IN ('buy', 'sell', 'no_trade')),
+0078:     entry_price_scaled INTEGER,
+0079:     stop_loss_scaled INTEGER,
+0080:     take_profit_scaled INTEGER,
+0081:     volume_units INTEGER,
+0082:     market_snapshot_id TEXT NOT NULL,
+0083:     account_state_version INTEGER NOT NULL CHECK (account_state_version >= 0),
+0084:     risk_config_version INTEGER NOT NULL CHECK (risk_config_version >= 0),
+0085:     expires_at_ms INTEGER NOT NULL CHECK (expires_at_ms >= 0),
+0086:     rationale_json TEXT NOT NULL CHECK (json_valid(rationale_json)),
+0087:     created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+0088:     UNIQUE(cycle_id, proposal_version)
+0089: );
+0090: 
+0091: CREATE TABLE risk_decisions (
+0092:     risk_decision_id TEXT PRIMARY KEY,
+0093:     proposal_id TEXT NOT NULL REFERENCES trade_proposals(proposal_id),
+0094:     proposal_version INTEGER NOT NULL CHECK (proposal_version > 0),
+0095:     market_snapshot_id TEXT NOT NULL,
+0096:     account_state_version INTEGER NOT NULL CHECK (account_state_version >= 0),
+0097:     risk_config_version INTEGER NOT NULL CHECK (risk_config_version >= 0),
+0098:     decision TEXT NOT NULL
+0099:         CHECK (decision IN ('approved', 'rejected', 'expired')),
+0100:     reason_json TEXT NOT NULL CHECK (json_valid(reason_json)),
+0101:     decided_at_ms INTEGER NOT NULL CHECK (decided_at_ms >= 0),
+0102:     expires_at_ms INTEGER NOT NULL CHECK (expires_at_ms >= decided_at_ms),
+0103:     deterministic_engine_version TEXT NOT NULL
+0104: );
+0105: 
+0106: CREATE INDEX idx_risk_decisions_proposal
+0107: ON risk_decisions(proposal_id, decided_at_ms DESC);
+0108: 
+0109: CREATE TABLE risk_events (
+0110:     risk_event_id TEXT PRIMARY KEY,
+0111:     cycle_id TEXT REFERENCES analysis_cycles(cycle_id),
+0112:     event_type TEXT NOT NULL,
+0113:     severity TEXT NOT NULL
+0114:         CHECK (severity IN ('info', 'warning', 'critical')),
+0115:     details_json TEXT NOT NULL CHECK (json_valid(details_json)),
+0116:     created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0)
+0117: );
+0118: 
+0119: CREATE TABLE system_events (
+0120:     system_event_id TEXT PRIMARY KEY,
+0121:     event_type TEXT NOT NULL,
+0122:     source TEXT NOT NULL,
+0123:     payload_json TEXT NOT NULL CHECK (json_valid(payload_json)),
+0124:     created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+0125:     idempotency_key TEXT NOT NULL UNIQUE
+0126: );
+0127: 
+0128: CREATE TABLE audit_logs (
+0129:     audit_id INTEGER PRIMARY KEY,
+0130:     actor_type TEXT NOT NULL,
+0131:     actor_id TEXT,
+0132:     action TEXT NOT NULL,
+0133:     entity_type TEXT NOT NULL,
+0134:     entity_id TEXT,
+0135:     details_json TEXT NOT NULL CHECK (json_valid(details_json)),
+0136:     previous_hash TEXT,
+0137:     record_hash TEXT NOT NULL,
+0138:     created_at_utc TEXT NOT NULL DEFAULT
+0139:         (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+0140: );
+0141: 
+0142: CREATE INDEX idx_audit_logs_entity
+0143: ON audit_logs(entity_type, entity_id, audit_id);
+0144: 
+0145: CREATE TABLE emergency_events (
+0146:     emergency_event_id TEXT PRIMARY KEY,
+0147:     event_type TEXT NOT NULL,
+0148:     reason TEXT NOT NULL,
+0149:     activated_at_ms INTEGER NOT NULL CHECK (activated_at_ms >= 0),
+0150:     released_at_ms INTEGER,
+0151:     release_authority TEXT,
+0152:     details_json TEXT NOT NULL CHECK (json_valid(details_json)),
+0153:     CHECK (
+0154:         released_at_ms IS NULL OR released_at_ms >= activated_at_ms
+0155:     )
+0156: );
+0157: 
+0158: CREATE TABLE system_settings (
+0159:     setting_key TEXT PRIMARY KEY,
+0160:     setting_value_json TEXT NOT NULL CHECK (json_valid(setting_value_json)),
+0161:     version INTEGER NOT NULL DEFAULT 1 CHECK (version > 0),
+0162:     updated_at_utc TEXT NOT NULL DEFAULT
+0163:         (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+0164: );
+0165: 
+0166: CREATE TABLE outbox_events (
+0167:     event_id TEXT PRIMARY KEY,
+0168:     destination TEXT NOT NULL,
+0169:     event_type TEXT NOT NULL,
+0170:     payload_json TEXT NOT NULL CHECK (json_valid(payload_json)),
+0171:     created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+0172:     delivery_status TEXT NOT NULL DEFAULT 'pending'
+0173:         CHECK (delivery_status IN ('pending', 'delivered', 'dead_letter')),
+0174:     attempt_count INTEGER NOT NULL DEFAULT 0 CHECK (attempt_count >= 0),
+0175:     delivered_at_ms INTEGER
+0176: );
+0177: 
+0178: CREATE INDEX idx_outbox_pending
+0179: ON outbox_events(delivery_status, created_at_ms);
+0180: 
+0181: CREATE TABLE inbox_events (
+0182:     event_id TEXT PRIMARY KEY,
+0183:     source TEXT NOT NULL,
+0184:     event_type TEXT NOT NULL,
+0185:     payload_json TEXT NOT NULL CHECK (json_valid(payload_json)),
+0186:     received_at_ms INTEGER NOT NULL CHECK (received_at_ms >= 0),
+0187:     processing_status TEXT NOT NULL DEFAULT 'received'
+0188:         CHECK (processing_status IN (
+0189:             'received', 'processed', 'failed'
+0190:         )),
+0191:     processed_at_ms INTEGER
+0192: );
+0193: 
+0194: CREATE INDEX idx_inbox_status
+0195: ON inbox_events(processing_status, received_at_ms);
+
+====================================================================================================
+SYSTEM MIGRATION: 002_mode_account_identity.sql
+SHA256: D7E8DE1FD9D713BB59ADD798CFE39C608F69DCB7E3BD5C8049116F0B2E258D63
+0001: -- Add isolated mode/account identity to mode-scoped System records.
+0002: -- Existing rows stay LEGACY and are never assigned to DEMO or LIVE.
+0003: 
+0004: ALTER TABLE analysis_cycles ADD COLUMN mode TEXT NOT NULL DEFAULT 'LEGACY' CHECK (mode IN ('DEMO', 'LIVE', 'LEGACY'));
+0005: ALTER TABLE analysis_cycles ADD COLUMN account_id TEXT;
+0006: CREATE INDEX idx_analysis_cycles_mode_account_time ON analysis_cycles(mode, account_id, started_at_ms DESC);
+0007: 
+0008: CREATE TRIGGER analysis_cycles_identity_insert BEFORE INSERT ON analysis_cycles WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR length(trim(NEW.account_id)) = 0)) BEGIN SELECT RAISE(ABORT, 'Invalid analysis_cycles mode/account identity.'); END;
+0009: 
+0010: CREATE TRIGGER analysis_cycles_identity_update BEFORE UPDATE OF mode, account_id ON analysis_cycles WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR length(trim(NEW.account_id)) = 0)) BEGIN SELECT RAISE(ABORT, 'Invalid analysis_cycles mode/account identity.'); END;
+0011: 
+0012: ALTER TABLE agent_messages ADD COLUMN mode TEXT NOT NULL DEFAULT 'LEGACY' CHECK (mode IN ('DEMO', 'LIVE', 'LEGACY'));
+0013: ALTER TABLE agent_messages ADD COLUMN account_id TEXT;
+0014: CREATE INDEX idx_agent_messages_mode_account_time ON agent_messages(mode, account_id, created_at_ms DESC);
+0015: 
+0016: CREATE TRIGGER agent_messages_identity_insert BEFORE INSERT ON agent_messages WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR length(trim(NEW.account_id)) = 0)) BEGIN SELECT RAISE(ABORT, 'Invalid agent_messages mode/account identity.'); END;
+0017: 
+0018: CREATE TRIGGER agent_messages_identity_update BEFORE UPDATE OF mode, account_id ON agent_messages WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR length(trim(NEW.account_id)) = 0)) BEGIN SELECT RAISE(ABORT, 'Invalid agent_messages mode/account identity.'); END;
+0019: 
+0020: ALTER TABLE agent_decisions ADD COLUMN mode TEXT NOT NULL DEFAULT 'LEGACY' CHECK (mode IN ('DEMO', 'LIVE', 'LEGACY'));
+0021: ALTER TABLE agent_decisions ADD COLUMN account_id TEXT;
+0022: CREATE INDEX idx_agent_decisions_mode_account_time ON agent_decisions(mode, account_id, created_at_ms DESC);
+0023: 
+0024: CREATE TRIGGER agent_decisions_identity_insert BEFORE INSERT ON agent_decisions WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR length(trim(NEW.account_id)) = 0)) BEGIN SELECT RAISE(ABORT, 'Invalid agent_decisions mode/account identity.'); END;
+0025: 
+0026: CREATE TRIGGER agent_decisions_identity_update BEFORE UPDATE OF mode, account_id ON agent_decisions WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR length(trim(NEW.account_id)) = 0)) BEGIN SELECT RAISE(ABORT, 'Invalid agent_decisions mode/account identity.'); END;
+0027: 
+0028: ALTER TABLE trade_proposals ADD COLUMN mode TEXT NOT NULL DEFAULT 'LEGACY' CHECK (mode IN ('DEMO', 'LIVE', 'LEGACY'));
+0029: ALTER TABLE trade_proposals ADD COLUMN account_id TEXT;
+0030: CREATE INDEX idx_trade_proposals_mode_account_time ON trade_proposals(mode, account_id, created_at_ms DESC);
+0031: 
+0032: CREATE TRIGGER trade_proposals_identity_insert BEFORE INSERT ON trade_proposals WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR length(trim(NEW.account_id)) = 0)) BEGIN SELECT RAISE(ABORT, 'Invalid trade_proposals mode/account identity.'); END;
+0033: 
+0034: CREATE TRIGGER trade_proposals_identity_update BEFORE UPDATE OF mode, account_id ON trade_proposals WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR length(trim(NEW.account_id)) = 0)) BEGIN SELECT RAISE(ABORT, 'Invalid trade_proposals mode/account identity.'); END;
+0035: 
+0036: ALTER TABLE risk_decisions ADD COLUMN mode TEXT NOT NULL DEFAULT 'LEGACY' CHECK (mode IN ('DEMO', 'LIVE', 'LEGACY'));
+0037: ALTER TABLE risk_decisions ADD COLUMN account_id TEXT;
+0038: CREATE INDEX idx_risk_decisions_mode_account_time ON risk_decisions(mode, account_id, decided_at_ms DESC);
+0039: 
+0040: CREATE TRIGGER risk_decisions_identity_insert BEFORE INSERT ON risk_decisions WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR length(trim(NEW.account_id)) = 0)) BEGIN SELECT RAISE(ABORT, 'Invalid risk_decisions mode/account identity.'); END;
+0041: 
+0042: CREATE TRIGGER risk_decisions_identity_update BEFORE UPDATE OF mode, account_id ON risk_decisions WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR length(trim(NEW.account_id)) = 0)) BEGIN SELECT RAISE(ABORT, 'Invalid risk_decisions mode/account identity.'); END;
+0043: 
+0044: ALTER TABLE risk_events ADD COLUMN mode TEXT NOT NULL DEFAULT 'LEGACY' CHECK (mode IN ('DEMO', 'LIVE', 'LEGACY'));
+0045: ALTER TABLE risk_events ADD COLUMN account_id TEXT;
+0046: CREATE INDEX idx_risk_events_mode_account_time ON risk_events(mode, account_id, created_at_ms DESC);
+0047: 
+0048: CREATE TRIGGER risk_events_identity_insert BEFORE INSERT ON risk_events WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR length(trim(NEW.account_id)) = 0)) BEGIN SELECT RAISE(ABORT, 'Invalid risk_events mode/account identity.'); END;
+0049: 
+0050: CREATE TRIGGER risk_events_identity_update BEFORE UPDATE OF mode, account_id ON risk_events WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR length(trim(NEW.account_id)) = 0)) BEGIN SELECT RAISE(ABORT, 'Invalid risk_events mode/account identity.'); END;
+0051: 
+0052: ALTER TABLE system_events ADD COLUMN mode TEXT NOT NULL DEFAULT 'LEGACY' CHECK (mode IN ('DEMO', 'LIVE', 'LEGACY'));
+0053: ALTER TABLE system_events ADD COLUMN account_id TEXT;
+0054: CREATE INDEX idx_system_events_mode_account_time ON system_events(mode, account_id, created_at_ms DESC);
+0055: 
+0056: CREATE TRIGGER system_events_identity_insert BEFORE INSERT ON system_events WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR length(trim(NEW.account_id)) = 0)) BEGIN SELECT RAISE(ABORT, 'Invalid system_events mode/account identity.'); END;
+0057: 
+0058: CREATE TRIGGER system_events_identity_update BEFORE UPDATE OF mode, account_id ON system_events WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR length(trim(NEW.account_id)) = 0)) BEGIN SELECT RAISE(ABORT, 'Invalid system_events mode/account identity.'); END;
+0059: 
+0060: ALTER TABLE audit_logs ADD COLUMN mode TEXT NOT NULL DEFAULT 'LEGACY' CHECK (mode IN ('DEMO', 'LIVE', 'LEGACY'));
+0061: ALTER TABLE audit_logs ADD COLUMN account_id TEXT;
+0062: CREATE INDEX idx_audit_logs_mode_account_time ON audit_logs(mode, account_id, audit_id DESC);
+0063: 
+0064: CREATE TRIGGER audit_logs_identity_insert BEFORE INSERT ON audit_logs WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR length(trim(NEW.account_id)) = 0)) BEGIN SELECT RAISE(ABORT, 'Invalid audit_logs mode/account identity.'); END;
+0065: 
+0066: CREATE TRIGGER audit_logs_identity_update BEFORE UPDATE OF mode, account_id ON audit_logs WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR length(trim(NEW.account_id)) = 0)) BEGIN SELECT RAISE(ABORT, 'Invalid audit_logs mode/account identity.'); END;
+0067: 
+0068: ALTER TABLE emergency_events ADD COLUMN mode TEXT NOT NULL DEFAULT 'LEGACY' CHECK (mode IN ('DEMO', 'LIVE', 'LEGACY'));
+0069: ALTER TABLE emergency_events ADD COLUMN account_id TEXT;
+0070: CREATE INDEX idx_emergency_events_mode_account_time ON emergency_events(mode, account_id, activated_at_ms DESC);
+0071: 
+0072: CREATE TRIGGER emergency_events_identity_insert BEFORE INSERT ON emergency_events WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR length(trim(NEW.account_id)) = 0)) BEGIN SELECT RAISE(ABORT, 'Invalid emergency_events mode/account identity.'); END;
+0073: 
+0074: CREATE TRIGGER emergency_events_identity_update BEFORE UPDATE OF mode, account_id ON emergency_events WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR length(trim(NEW.account_id)) = 0)) BEGIN SELECT RAISE(ABORT, 'Invalid emergency_events mode/account identity.'); END;
+0075: 
+0076: CREATE TRIGGER agent_messages_parent_identity_insert BEFORE INSERT ON agent_messages WHEN NOT EXISTS (SELECT 1 FROM analysis_cycles p WHERE p.cycle_id = NEW.cycle_id AND p.mode = NEW.mode AND p.account_id IS NEW.account_id) BEGIN SELECT RAISE(ABORT, 'agent_messages parent mode/account mismatch.'); END;
+0077: 
+0078: CREATE TRIGGER agent_messages_parent_identity_update BEFORE UPDATE OF mode, account_id, cycle_id ON agent_messages WHEN NOT EXISTS (SELECT 1 FROM analysis_cycles p WHERE p.cycle_id = NEW.cycle_id AND p.mode = NEW.mode AND p.account_id IS NEW.account_id) BEGIN SELECT RAISE(ABORT, 'agent_messages parent mode/account mismatch.'); END;
+0079: 
+0080: CREATE TRIGGER agent_decisions_parent_identity_insert BEFORE INSERT ON agent_decisions WHEN NOT EXISTS (SELECT 1 FROM analysis_cycles p WHERE p.cycle_id = NEW.cycle_id AND p.mode = NEW.mode AND p.account_id IS NEW.account_id) BEGIN SELECT RAISE(ABORT, 'agent_decisions parent mode/account mismatch.'); END;
+0081: 
+0082: CREATE TRIGGER agent_decisions_parent_identity_update BEFORE UPDATE OF mode, account_id, cycle_id ON agent_decisions WHEN NOT EXISTS (SELECT 1 FROM analysis_cycles p WHERE p.cycle_id = NEW.cycle_id AND p.mode = NEW.mode AND p.account_id IS NEW.account_id) BEGIN SELECT RAISE(ABORT, 'agent_decisions parent mode/account mismatch.'); END;
+0083: 
+0084: CREATE TRIGGER trade_proposals_parent_identity_insert BEFORE INSERT ON trade_proposals WHEN NOT EXISTS (SELECT 1 FROM analysis_cycles p WHERE p.cycle_id = NEW.cycle_id AND p.mode = NEW.mode AND p.account_id IS NEW.account_id) BEGIN SELECT RAISE(ABORT, 'trade_proposals parent mode/account mismatch.'); END;
+0085: 
+0086: CREATE TRIGGER trade_proposals_parent_identity_update BEFORE UPDATE OF mode, account_id, cycle_id ON trade_proposals WHEN NOT EXISTS (SELECT 1 FROM analysis_cycles p WHERE p.cycle_id = NEW.cycle_id AND p.mode = NEW.mode AND p.account_id IS NEW.account_id) BEGIN SELECT RAISE(ABORT, 'trade_proposals parent mode/account mismatch.'); END;
+0087: 
+0088: CREATE TRIGGER risk_decisions_parent_identity_insert BEFORE INSERT ON risk_decisions WHEN NOT EXISTS (SELECT 1 FROM trade_proposals p WHERE p.proposal_id = NEW.proposal_id AND p.mode = NEW.mode AND p.account_id IS NEW.account_id) BEGIN SELECT RAISE(ABORT, 'risk_decisions parent mode/account mismatch.'); END;
+0089: 
+0090: CREATE TRIGGER risk_decisions_parent_identity_update BEFORE UPDATE OF mode, account_id, proposal_id ON risk_decisions WHEN NOT EXISTS (SELECT 1 FROM trade_proposals p WHERE p.proposal_id = NEW.proposal_id AND p.mode = NEW.mode AND p.account_id IS NEW.account_id) BEGIN SELECT RAISE(ABORT, 'risk_decisions parent mode/account mismatch.'); END;
+0091: 
+0092: CREATE TRIGGER risk_events_parent_identity_insert BEFORE INSERT ON risk_events WHEN NEW.cycle_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM analysis_cycles p WHERE p.cycle_id = NEW.cycle_id AND p.mode = NEW.mode AND p.account_id IS NEW.account_id) BEGIN SELECT RAISE(ABORT, 'risk_events parent mode/account mismatch.'); END;
+0093: 
+0094: CREATE TRIGGER risk_events_parent_identity_update BEFORE UPDATE OF mode, account_id, cycle_id ON risk_events WHEN NEW.cycle_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM analysis_cycles p WHERE p.cycle_id = NEW.cycle_id AND p.mode = NEW.mode AND p.account_id IS NEW.account_id) BEGIN SELECT RAISE(ABORT, 'risk_events parent mode/account mismatch.'); END;
+0095: 
+0096: 
+0097: CREATE TRIGGER analysis_cycles_identity_children_update
+0098: BEFORE UPDATE OF mode, account_id ON analysis_cycles
+0099: WHEN
+0100:     EXISTS (SELECT 1 FROM agent_messages x WHERE x.cycle_id = OLD.cycle_id AND (x.mode != NEW.mode OR x.account_id IS NOT NEW.account_id))
+0101:     OR EXISTS (SELECT 1 FROM agent_decisions x WHERE x.cycle_id = OLD.cycle_id AND (x.mode != NEW.mode OR x.account_id IS NOT NEW.account_id))
+0102:     OR EXISTS (SELECT 1 FROM trade_proposals x WHERE x.cycle_id = OLD.cycle_id AND (x.mode != NEW.mode OR x.account_id IS NOT NEW.account_id))
+0103:     OR EXISTS (SELECT 1 FROM risk_events x WHERE x.cycle_id = OLD.cycle_id AND (x.mode != NEW.mode OR x.account_id IS NOT NEW.account_id))
+0104: BEGIN SELECT RAISE(ABORT, 'Analysis cycle identity conflicts with existing children.'); END;
+0105: 
+0106: CREATE TRIGGER trade_proposals_identity_children_update
+0107: BEFORE UPDATE OF mode, account_id ON trade_proposals
+0108: WHEN EXISTS (
+0109:     SELECT 1 FROM risk_decisions x WHERE x.proposal_id = OLD.proposal_id
+0110:     AND (x.mode != NEW.mode OR x.account_id IS NOT NEW.account_id)
+0111: )
+0112: BEGIN SELECT RAISE(ABORT, 'Trade proposal identity conflicts with existing risk decisions.'); END;
+
+====================================================================================================
+SYSTEM MIGRATION: 003_strict_account_id_whitespace.sql
+SHA256: 92290359BF6D7C5F2A520BC46E0C9B5FB7A2B8F8CC84D681E8F0D52A9C58EDB5
+0001: -- Stage 3B: enforce Python-compatible account ID whitespace rules.
+0002: -- Migration 002 remains unchanged.
+0003: -- Existing rows are revalidated without changing their values.
+0004: 
+0005: DROP TRIGGER IF EXISTS analysis_cycles_identity_insert;
+0006: DROP TRIGGER IF EXISTS analysis_cycles_identity_update;
+0007: DROP TRIGGER IF EXISTS agent_messages_identity_insert;
+0008: DROP TRIGGER IF EXISTS agent_messages_identity_update;
+0009: DROP TRIGGER IF EXISTS agent_decisions_identity_insert;
+0010: DROP TRIGGER IF EXISTS agent_decisions_identity_update;
+0011: DROP TRIGGER IF EXISTS trade_proposals_identity_insert;
+0012: DROP TRIGGER IF EXISTS trade_proposals_identity_update;
+0013: DROP TRIGGER IF EXISTS risk_decisions_identity_insert;
+0014: DROP TRIGGER IF EXISTS risk_decisions_identity_update;
+0015: DROP TRIGGER IF EXISTS risk_events_identity_insert;
+0016: DROP TRIGGER IF EXISTS risk_events_identity_update;
+0017: DROP TRIGGER IF EXISTS system_events_identity_insert;
+0018: DROP TRIGGER IF EXISTS system_events_identity_update;
+0019: DROP TRIGGER IF EXISTS audit_logs_identity_insert;
+0020: DROP TRIGGER IF EXISTS audit_logs_identity_update;
+0021: DROP TRIGGER IF EXISTS emergency_events_identity_insert;
+0022: DROP TRIGGER IF EXISTS emergency_events_identity_update;
+0023: 
+0024: CREATE TRIGGER analysis_cycles_identity_insert
+0025: BEFORE INSERT ON analysis_cycles
+0026: WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR trim(NEW.account_id, char(9)||char(10)||char(11)||char(12)||char(13)||char(28)||char(29)||char(30)||char(31)||char(32)||char(133)||char(160)||char(5760)||char(8192)||char(8193)||char(8194)||char(8195)||char(8196)||char(8197)||char(8198)||char(8199)||char(8200)||char(8201)||char(8202)||char(8232)||char(8233)||char(8239)||char(8287)||char(12288)) = ''))
+0027: BEGIN
+0028:     SELECT RAISE(ABORT, 'Invalid analysis_cycles mode/account identity.');
+0029: END;
+0030: 
+0031: CREATE TRIGGER analysis_cycles_identity_update
+0032: BEFORE UPDATE OF mode, account_id ON analysis_cycles
+0033: WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR trim(NEW.account_id, char(9)||char(10)||char(11)||char(12)||char(13)||char(28)||char(29)||char(30)||char(31)||char(32)||char(133)||char(160)||char(5760)||char(8192)||char(8193)||char(8194)||char(8195)||char(8196)||char(8197)||char(8198)||char(8199)||char(8200)||char(8201)||char(8202)||char(8232)||char(8233)||char(8239)||char(8287)||char(12288)) = ''))
+0034: BEGIN
+0035:     SELECT RAISE(ABORT, 'Invalid analysis_cycles mode/account identity.');
+0036: END;
+0037: 
+0038: CREATE TRIGGER agent_messages_identity_insert
+0039: BEFORE INSERT ON agent_messages
+0040: WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR trim(NEW.account_id, char(9)||char(10)||char(11)||char(12)||char(13)||char(28)||char(29)||char(30)||char(31)||char(32)||char(133)||char(160)||char(5760)||char(8192)||char(8193)||char(8194)||char(8195)||char(8196)||char(8197)||char(8198)||char(8199)||char(8200)||char(8201)||char(8202)||char(8232)||char(8233)||char(8239)||char(8287)||char(12288)) = ''))
+0041: BEGIN
+0042:     SELECT RAISE(ABORT, 'Invalid agent_messages mode/account identity.');
+0043: END;
+0044: 
+0045: CREATE TRIGGER agent_messages_identity_update
+0046: BEFORE UPDATE OF mode, account_id ON agent_messages
+0047: WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR trim(NEW.account_id, char(9)||char(10)||char(11)||char(12)||char(13)||char(28)||char(29)||char(30)||char(31)||char(32)||char(133)||char(160)||char(5760)||char(8192)||char(8193)||char(8194)||char(8195)||char(8196)||char(8197)||char(8198)||char(8199)||char(8200)||char(8201)||char(8202)||char(8232)||char(8233)||char(8239)||char(8287)||char(12288)) = ''))
+0048: BEGIN
+0049:     SELECT RAISE(ABORT, 'Invalid agent_messages mode/account identity.');
+0050: END;
+0051: 
+0052: CREATE TRIGGER agent_decisions_identity_insert
+0053: BEFORE INSERT ON agent_decisions
+0054: WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR trim(NEW.account_id, char(9)||char(10)||char(11)||char(12)||char(13)||char(28)||char(29)||char(30)||char(31)||char(32)||char(133)||char(160)||char(5760)||char(8192)||char(8193)||char(8194)||char(8195)||char(8196)||char(8197)||char(8198)||char(8199)||char(8200)||char(8201)||char(8202)||char(8232)||char(8233)||char(8239)||char(8287)||char(12288)) = ''))
+0055: BEGIN
+0056:     SELECT RAISE(ABORT, 'Invalid agent_decisions mode/account identity.');
+0057: END;
+0058: 
+0059: CREATE TRIGGER agent_decisions_identity_update
+0060: BEFORE UPDATE OF mode, account_id ON agent_decisions
+0061: WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR trim(NEW.account_id, char(9)||char(10)||char(11)||char(12)||char(13)||char(28)||char(29)||char(30)||char(31)||char(32)||char(133)||char(160)||char(5760)||char(8192)||char(8193)||char(8194)||char(8195)||char(8196)||char(8197)||char(8198)||char(8199)||char(8200)||char(8201)||char(8202)||char(8232)||char(8233)||char(8239)||char(8287)||char(12288)) = ''))
+0062: BEGIN
+0063:     SELECT RAISE(ABORT, 'Invalid agent_decisions mode/account identity.');
+0064: END;
+0065: 
+0066: CREATE TRIGGER trade_proposals_identity_insert
+0067: BEFORE INSERT ON trade_proposals
+0068: WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR trim(NEW.account_id, char(9)||char(10)||char(11)||char(12)||char(13)||char(28)||char(29)||char(30)||char(31)||char(32)||char(133)||char(160)||char(5760)||char(8192)||char(8193)||char(8194)||char(8195)||char(8196)||char(8197)||char(8198)||char(8199)||char(8200)||char(8201)||char(8202)||char(8232)||char(8233)||char(8239)||char(8287)||char(12288)) = ''))
+0069: BEGIN
+0070:     SELECT RAISE(ABORT, 'Invalid trade_proposals mode/account identity.');
+0071: END;
+0072: 
+0073: CREATE TRIGGER trade_proposals_identity_update
+0074: BEFORE UPDATE OF mode, account_id ON trade_proposals
+0075: WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR trim(NEW.account_id, char(9)||char(10)||char(11)||char(12)||char(13)||char(28)||char(29)||char(30)||char(31)||char(32)||char(133)||char(160)||char(5760)||char(8192)||char(8193)||char(8194)||char(8195)||char(8196)||char(8197)||char(8198)||char(8199)||char(8200)||char(8201)||char(8202)||char(8232)||char(8233)||char(8239)||char(8287)||char(12288)) = ''))
+0076: BEGIN
+0077:     SELECT RAISE(ABORT, 'Invalid trade_proposals mode/account identity.');
+0078: END;
+0079: 
+0080: CREATE TRIGGER risk_decisions_identity_insert
+0081: BEFORE INSERT ON risk_decisions
+0082: WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR trim(NEW.account_id, char(9)||char(10)||char(11)||char(12)||char(13)||char(28)||char(29)||char(30)||char(31)||char(32)||char(133)||char(160)||char(5760)||char(8192)||char(8193)||char(8194)||char(8195)||char(8196)||char(8197)||char(8198)||char(8199)||char(8200)||char(8201)||char(8202)||char(8232)||char(8233)||char(8239)||char(8287)||char(12288)) = ''))
+0083: BEGIN
+0084:     SELECT RAISE(ABORT, 'Invalid risk_decisions mode/account identity.');
+0085: END;
+0086: 
+0087: CREATE TRIGGER risk_decisions_identity_update
+0088: BEFORE UPDATE OF mode, account_id ON risk_decisions
+0089: WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR trim(NEW.account_id, char(9)||char(10)||char(11)||char(12)||char(13)||char(28)||char(29)||char(30)||char(31)||char(32)||char(133)||char(160)||char(5760)||char(8192)||char(8193)||char(8194)||char(8195)||char(8196)||char(8197)||char(8198)||char(8199)||char(8200)||char(8201)||char(8202)||char(8232)||char(8233)||char(8239)||char(8287)||char(12288)) = ''))
+0090: BEGIN
+0091:     SELECT RAISE(ABORT, 'Invalid risk_decisions mode/account identity.');
+0092: END;
+0093: 
+0094: CREATE TRIGGER risk_events_identity_insert
+0095: BEFORE INSERT ON risk_events
+0096: WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR trim(NEW.account_id, char(9)||char(10)||char(11)||char(12)||char(13)||char(28)||char(29)||char(30)||char(31)||char(32)||char(133)||char(160)||char(5760)||char(8192)||char(8193)||char(8194)||char(8195)||char(8196)||char(8197)||char(8198)||char(8199)||char(8200)||char(8201)||char(8202)||char(8232)||char(8233)||char(8239)||char(8287)||char(12288)) = ''))
+0097: BEGIN
+0098:     SELECT RAISE(ABORT, 'Invalid risk_events mode/account identity.');
+0099: END;
+0100: 
+0101: CREATE TRIGGER risk_events_identity_update
+0102: BEFORE UPDATE OF mode, account_id ON risk_events
+0103: WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR trim(NEW.account_id, char(9)||char(10)||char(11)||char(12)||char(13)||char(28)||char(29)||char(30)||char(31)||char(32)||char(133)||char(160)||char(5760)||char(8192)||char(8193)||char(8194)||char(8195)||char(8196)||char(8197)||char(8198)||char(8199)||char(8200)||char(8201)||char(8202)||char(8232)||char(8233)||char(8239)||char(8287)||char(12288)) = ''))
+0104: BEGIN
+0105:     SELECT RAISE(ABORT, 'Invalid risk_events mode/account identity.');
+0106: END;
+0107: 
+0108: CREATE TRIGGER system_events_identity_insert
+0109: BEFORE INSERT ON system_events
+0110: WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR trim(NEW.account_id, char(9)||char(10)||char(11)||char(12)||char(13)||char(28)||char(29)||char(30)||char(31)||char(32)||char(133)||char(160)||char(5760)||char(8192)||char(8193)||char(8194)||char(8195)||char(8196)||char(8197)||char(8198)||char(8199)||char(8200)||char(8201)||char(8202)||char(8232)||char(8233)||char(8239)||char(8287)||char(12288)) = ''))
+0111: BEGIN
+0112:     SELECT RAISE(ABORT, 'Invalid system_events mode/account identity.');
+0113: END;
+0114: 
+0115: CREATE TRIGGER system_events_identity_update
+0116: BEFORE UPDATE OF mode, account_id ON system_events
+0117: WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR trim(NEW.account_id, char(9)||char(10)||char(11)||char(12)||char(13)||char(28)||char(29)||char(30)||char(31)||char(32)||char(133)||char(160)||char(5760)||char(8192)||char(8193)||char(8194)||char(8195)||char(8196)||char(8197)||char(8198)||char(8199)||char(8200)||char(8201)||char(8202)||char(8232)||char(8233)||char(8239)||char(8287)||char(12288)) = ''))
+0118: BEGIN
+0119:     SELECT RAISE(ABORT, 'Invalid system_events mode/account identity.');
+0120: END;
+0121: 
+0122: CREATE TRIGGER audit_logs_identity_insert
+0123: BEFORE INSERT ON audit_logs
+0124: WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR trim(NEW.account_id, char(9)||char(10)||char(11)||char(12)||char(13)||char(28)||char(29)||char(30)||char(31)||char(32)||char(133)||char(160)||char(5760)||char(8192)||char(8193)||char(8194)||char(8195)||char(8196)||char(8197)||char(8198)||char(8199)||char(8200)||char(8201)||char(8202)||char(8232)||char(8233)||char(8239)||char(8287)||char(12288)) = ''))
+0125: BEGIN
+0126:     SELECT RAISE(ABORT, 'Invalid audit_logs mode/account identity.');
+0127: END;
+0128: 
+0129: CREATE TRIGGER audit_logs_identity_update
+0130: BEFORE UPDATE OF mode, account_id ON audit_logs
+0131: WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR trim(NEW.account_id, char(9)||char(10)||char(11)||char(12)||char(13)||char(28)||char(29)||char(30)||char(31)||char(32)||char(133)||char(160)||char(5760)||char(8192)||char(8193)||char(8194)||char(8195)||char(8196)||char(8197)||char(8198)||char(8199)||char(8200)||char(8201)||char(8202)||char(8232)||char(8233)||char(8239)||char(8287)||char(12288)) = ''))
+0132: BEGIN
+0133:     SELECT RAISE(ABORT, 'Invalid audit_logs mode/account identity.');
+0134: END;
+0135: 
+0136: CREATE TRIGGER emergency_events_identity_insert
+0137: BEFORE INSERT ON emergency_events
+0138: WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR trim(NEW.account_id, char(9)||char(10)||char(11)||char(12)||char(13)||char(28)||char(29)||char(30)||char(31)||char(32)||char(133)||char(160)||char(5760)||char(8192)||char(8193)||char(8194)||char(8195)||char(8196)||char(8197)||char(8198)||char(8199)||char(8200)||char(8201)||char(8202)||char(8232)||char(8233)||char(8239)||char(8287)||char(12288)) = ''))
+0139: BEGIN
+0140:     SELECT RAISE(ABORT, 'Invalid emergency_events mode/account identity.');
+0141: END;
+0142: 
+0143: CREATE TRIGGER emergency_events_identity_update
+0144: BEFORE UPDATE OF mode, account_id ON emergency_events
+0145: WHEN (NEW.mode = 'LEGACY' AND NEW.account_id IS NOT NULL) OR (NEW.mode IN ('DEMO', 'LIVE') AND (NEW.account_id IS NULL OR trim(NEW.account_id, char(9)||char(10)||char(11)||char(12)||char(13)||char(28)||char(29)||char(30)||char(31)||char(32)||char(133)||char(160)||char(5760)||char(8192)||char(8193)||char(8194)||char(8195)||char(8196)||char(8197)||char(8198)||char(8199)||char(8200)||char(8201)||char(8202)||char(8232)||char(8233)||char(8239)||char(8287)||char(12288)) = ''))
+0146: BEGIN
+0147:     SELECT RAISE(ABORT, 'Invalid emergency_events mode/account identity.');
+0148: END;
+0149: 
+0150: -- Force validation of existing rows. These assignments preserve
+0151: -- the stored values but execute the new UPDATE identity triggers.
+0152: 
+0153: UPDATE analysis_cycles SET account_id = account_id WHERE mode IN ('DEMO', 'LIVE', 'LEGACY');
+0154: UPDATE agent_messages SET account_id = account_id WHERE mode IN ('DEMO', 'LIVE', 'LEGACY');
+0155: UPDATE agent_decisions SET account_id = account_id WHERE mode IN ('DEMO', 'LIVE', 'LEGACY');
+0156: UPDATE trade_proposals SET account_id = account_id WHERE mode IN ('DEMO', 'LIVE', 'LEGACY');
+0157: UPDATE risk_decisions SET account_id = account_id WHERE mode IN ('DEMO', 'LIVE', 'LEGACY');
+0158: UPDATE risk_events SET account_id = account_id WHERE mode IN ('DEMO', 'LIVE', 'LEGACY');
+0159: UPDATE system_events SET account_id = account_id WHERE mode IN ('DEMO', 'LIVE', 'LEGACY');
+0160: UPDATE audit_logs SET account_id = account_id WHERE mode IN ('DEMO', 'LIVE', 'LEGACY');
+0161: UPDATE emergency_events SET account_id = account_id WHERE mode IN ('DEMO', 'LIVE', 'LEGACY');
+
+====================================================================================================
+src\jphabsbot\database\migrations\runner.py
+SHA256: D39D8ED11261159BB3BDB63C82E1772C6D4B0125FBFCB3B5F5A70DEB94402EF3
+0001: from __future__ import annotations
+0002: 
+0003: import hashlib
+0004: import sqlite3
+0005: from pathlib import Path
+0006: 
+0007: from jphabsbot.database import DatabaseIdentity, DatabaseName, DatabaseManager, ModeDatabaseName
+0008: 
+0009: 
+0010: MIGRATION_DIRECTORIES = {
+0011:     DatabaseName.MARKET: "market",
+0012:     DatabaseName.PRACTICE: "practice",
+0013:     DatabaseName.SYSTEM: "system",
+0014:     ModeDatabaseName.DEMO: "demo",
+0015:     ModeDatabaseName.LIVE: "live",
+0016: }
+0017: def _migration_statements(sql: str) -> list[str]:
+0018:     """Split SQL safely, including multi-statement trigger definitions."""
+0019:     statements = []
+0020:     buffer = ""
+0021: 
+0022:     for line in sql.splitlines():
+0023:         buffer += line + "\n"
+0024: 
+0025:         if sqlite3.complete_statement(buffer):
+0026:             statement = buffer.strip()
+0027: 
+0028:             if statement:
+0029:                 statements.append(statement)
+0030: 
+0031:             buffer = ""
+0032: 
+0033:     if buffer.strip():
+0034:         raise ValueError("Incomplete SQL statement in migration.")
+0035: 
+0036:     return statements
+0037: 
+0038: 
+0039: def _migration_files(database_name: DatabaseIdentity) -> list[Path]:
+0040:     directory_name = MIGRATION_DIRECTORIES.get(database_name)
+0041: 
+0042:     if directory_name is None:
+0043:         raise ValueError("Unknown database migration directory.")
+0044: 
+0045:     directory = Path(__file__).parent / directory_name
+0046: 
+0047:     if not directory.is_dir():
+0048:         raise FileNotFoundError(
+0049:             f"Migration directory does not exist: {directory}"
+0050:         )
+0051: 
+0052:     files = sorted(directory.glob("[0-9][0-9][0-9]_*.sql"))
+0053: 
+0054:     versions = [path.name[:3] for path in files]
+0055: 
+0056:     if len(versions) != len(set(versions)):
+0057:         raise ValueError("Duplicate migration versions detected.")
+0058: 
+0059:     return files
+0060: 
+0061: 
+0062: def apply_migrations(
+0063:     manager: DatabaseManager,
+0064:     database_name: DatabaseIdentity,
+0065: ) -> list[str]:
+0066:     """Apply verified migrations to an already initialized database."""
+0067:     applied_now = []
+0068:     files = _migration_files(database_name)
+0069: 
+0070:     with manager.transaction(database_name) as connection:
+0071:         connection.execute(
+0072:             """
+0073:             CREATE TABLE IF NOT EXISTS schema_migrations (
+0074:                 version TEXT PRIMARY KEY,
+0075:                 filename TEXT NOT NULL,
+0076:                 checksum TEXT NOT NULL,
+0077:                 applied_at_utc TEXT NOT NULL
+0078:                     DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+0079:             )
+0080:             """
+0081:         )
+0082: 
+0083:         existing = {
+0084:             row["version"]: row
+0085:             for row in connection.execute(
+0086:                 "SELECT version, filename, checksum FROM schema_migrations"
+0087:             ).fetchall()
+0088:         }
+0089: 
+0090:         known_versions = set()
+0091: 
+0092:         for path in files:
+0093:             version = path.name[:3]
+0094:             known_versions.add(version)
+0095: 
+0096:             raw_sql = path.read_bytes()
+0097:             checksum = hashlib.sha256(raw_sql).hexdigest()
+0098:             sql = raw_sql.decode("utf-8")
+0099: 
+0100:             if version in existing:
+0101:                 record = existing[version]
+0102: 
+0103:                 if (
+0104:                     record["filename"] != path.name
+0105:                     or record["checksum"] != checksum
+0106:                 ):
+0107:                     raise RuntimeError(
+0108:                         f"Migration history mismatch for {path.name}. "
+0109:                         "Applied migrations must never be modified."
+0110:                     )
+0111: 
+0112:                 continue
+0113: 
+0114:             for statement in _migration_statements(sql):
+0115:                 connection.execute(statement)
+0116: 
+0117:             connection.execute(
+0118:                 """
+0119:                 INSERT INTO schema_migrations
+0120:                     (version, filename, checksum)
+0121:                 VALUES (?, ?, ?)
+0122:                 """,
+0123:                 (version, path.name, checksum),
+0124:             )
+0125: 
+0126:             applied_now.append(path.name)
+0127: 
+0128:         unknown_applied = set(existing) - known_versions
+0129: 
+0130:         if unknown_applied:
+0131:             raise RuntimeError(
+0132:                 "Database contains migration versions missing from source: "
+0133:                 + ", ".join(sorted(unknown_applied))
+0134:             )
+0135: 
+0136:     return applied_now
+0137: 
+0138: 
+0139: def verify_migrations(
+0140:     manager: DatabaseManager,
+0141:     database_name: DatabaseIdentity,
+0142: ) -> bool:
+0143:     """Verify recorded migration checksums without changing the database."""
+0144:     files = _migration_files(database_name)
+0145: 
+0146:     with manager.connection(database_name) as connection:
+0147:         table = connection.execute(
+0148:             """
+0149:             SELECT name FROM sqlite_master
+0150:             WHERE type = 'table' AND name = 'schema_migrations'
+0151:             """
+0152:         ).fetchone()
+0153: 
+0154:         if table is None:
+0155:             return False
+0156: 
+0157:         records = {
+0158:             row["version"]: row
+0159:             for row in connection.execute(
+0160:                 "SELECT version, filename, checksum FROM schema_migrations"
+0161:             ).fetchall()
+0162:         }
+0163: 
+0164:     if len(records) != len(files):
+0165:         return False
+0166: 
+0167:     for path in files:
+0168:         version = path.name[:3]
+0169:         record = records.get(version)
+0170: 
+0171:         if record is None or record["filename"] != path.name:
+0172:             return False
+0173: 
+0174:         checksum = hashlib.sha256(
+0175:             path.read_bytes()
+0176:         ).hexdigest()
+0177: 
+0178:         if record["checksum"] != checksum:
+0179:             return False
+0180: 
+0181:     return True
+
+====================================================================================================
+src\jphabsbot\database\migrations\__init__.py
+SHA256: E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855
+
+====================================================================================================
+src\jphabsbot\database\__init__.py
+SHA256: 9AC429941C536DB03E614249AACF5BD2F55CF2BC7CC68A7696514EF22EC658F5
+0001: from .connection import (
+0002:     ALL_DATABASES,
+0003:     CORE_DATABASES,
+0004:     MODE_DATABASES,
+0005:     DatabaseIdentity,
+0006:     DatabaseManager,
+0007:     DatabaseName,
+0008:     ModeDatabaseName,
+0009: )
+0010: from .backup import create_backup, restore_backup
+0011: from .recovery import inspect_staging_directories
+0012: 
+0013: __all__ = [
+0014:     "ALL_DATABASES",
+0015:     "CORE_DATABASES",
+0016:     "MODE_DATABASES",
+0017:     "DatabaseIdentity",
+0018:     "DatabaseManager",
+0019:     "DatabaseName",
+0020:     "ModeDatabaseName",
+0021:     "create_backup",
+0022:     "restore_backup",
+0023:     "inspect_staging_directories",
+0024: ]
+
+====================================================================================================
+MODEL HELPERS AND DATABASE MODEL BASE
+FILE SHA256: 7A6B95888F0306ED7D9A38F35FB50ABD52E918328040901F11F09B09D0C27D5D
+----- _validate_json_text LINES 9-14 -----
+0009: def _validate_json_text(value: str) -> str:
+0010:     try:
+0011:         json.loads(value)
+0012:     except (TypeError, ValueError) as exc:
+0013:         raise ValueError("Must contain valid JSON text") from exc
+0014:     return value
+----- DatabaseModel LINES 17-22 -----
+0017: class DatabaseModel(BaseModel):
+0018:     model_config = ConfigDict(
+0019:         extra="forbid",
+0020:         strict=True,
+0021:         frozen=True,
+0022:     )
+----- _validate_raw_decimal_text LINES 341-357 -----
+0341: def _validate_raw_decimal_text(value: str | None) -> str | None:
+0342:     """Validate decimal text without changing its original representation."""
+0343:     if value is None:
+0344:         return None
+0345: 
+0346:     if type(value) is not str or not value or value.strip() != value:
+0347:         raise ValueError("Raw numeric values must be non-empty, unpadded strings")
+0348: 
+0349:     try:
+0350:         parsed = Decimal(value)
+0351:     except (InvalidOperation, ValueError):
+0352:         raise ValueError("Raw numeric value must be valid decimal text") from None
+0353: 
+0354:     if not parsed.is_finite():
+0355:         raise ValueError("Raw numeric value must be finite")
+0356: 
+0357:     return value
+----- _validate_nonblank_identifier LINES 361-366 -----
+0361: def _validate_nonblank_identifier(value: str | None) -> str | None:
+0362:     if value is None:
+0363:         return None
+0364:     if type(value) is not str or not value.strip():
+0365:         raise ValueError("Identifier must be a non-empty, non-whitespace string.")
+0366:     return value
+FOUND: DatabaseModel, _validate_json_text, _validate_nonblank_identifier, _validate_raw_decimal_text
+MISSING: 
+
+====================================================================================================
+REPOSITORY SHARED HELPERS AND BASE
+FILE SHA256: F82AB2916059EB7B20D8DE0EE9DA2F4F711B0B5EF1667F125A0B5A24C7764A89
+----- _require_text_identifier LINES 21-24 -----
+0021: def _require_text_identifier(value: str, field_name: str) -> str:
+0022:     if type(value) is not str or not value or not value.strip():
+0023:         raise ValueError(f"{field_name} must be a non-empty string.")
+0024:     return value
+----- _validate_limit LINES 27-30 -----
+0027: def _validate_limit(limit: int) -> int:
+0028:     if type(limit) is not int or not 1 <= limit <= 1000:
+0029:         raise ValueError("limit must be an integer between 1 and 1000.")
+0030:     return limit
+----- _ModeObservationRepository LINES 81-115 -----
+0081: class _ModeObservationRepository:
+0082:     """Base for repositories permanently bound to one mode database."""
+0083: 
+0084:     def __init__(
+0085:         self,
+0086:         manager: DatabaseManager,
+0087:         database: ModeDatabaseName,
+0088:     ) -> None:
+0089:         if not isinstance(database, ModeDatabaseName):
+0090:             raise TypeError(
+0091:                 "Observation repositories require ModeDatabaseName.DEMO "
+0092:                 "or ModeDatabaseName.LIVE."
+0093:             )
+0094: 
+0095:         self.manager = manager
+0096:         self.database = database
+0097: 
+0098:     @staticmethod
+0099:     def _account_id(account_id: str) -> str:
+0100:         return _require_text_identifier(account_id, "account_id")
+0101: 
+0102:     def _validate_identity_mode(self, item: AccountIdentity) -> AccountIdentity:
+0103:         if not isinstance(item, AccountIdentity):
+0104:             raise TypeError("item must be an AccountIdentity.")
+0105: 
+0106:         item = AccountIdentity.model_validate(item.model_dump())
+0107:         self._account_id(item.account_id)
+0108: 
+0109:         if item.account_type != self.database.name:
+0110:             raise ValueError(
+0111:                 f"Account type {item.account_type!r} cannot be stored in "
+0112:                 f"the {self.database.name} database."
+0113:             )
+0114: 
+0115:         return item
+FOUND: _ModeObservationRepository, _require_text_identifier, _validate_limit
+MISSING: _account_id, _validate_identity_mode
+
+====================================================================================================
+METHOD INVENTORY: src\jphabsbot\database\migrations\runner.py :: MigrationRunner
+CLASS NOT FOUND
+
+====================================================================================================
+END OF READ-ONLY FOLLOW-UP
