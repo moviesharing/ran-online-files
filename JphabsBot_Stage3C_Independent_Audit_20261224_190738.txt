@@ -1,0 +1,1953 @@
+JPHABSBOT STAGE 3C - INDEPENDENT FINAL SOURCE AUDIT
+DATE: 2026-12-24T19:07:39.306242+03:00
+PROJECT: C:\JphabsBot-ai
+READ ONLY. NO DATABASE CONNECTIONS. NO SOURCE CHANGES.
+
+FILE EXISTS: C:\JphabsBot-ai\src\jphabsbot\database\models.py = True
+SHA256: 7a6b95888f0306ed7d9a38f35fb50abd52e918328040901f11f09b09d0c27d5d
+FILE EXISTS: C:\JphabsBot-ai\src\jphabsbot\database\repositories\observations.py = True
+SHA256: f82ab2916059eb7b20d8de0ee9da2f4f711b0b5ef1667f125a0b5a24c7764a89
+FILE EXISTS: C:\JphabsBot-ai\HANDOVER.md = True
+SHA256: c821421841089b2bc647799065be1dea1c22429f875c327e6a2cb6492aa23fb4
+
+==========================================================================================
+1. HANDOVER CONTENT
+==========================================================================================
+# JphabsBot Project Handover
+
+Last updated: December 24, 2026
+
+Project root: C:\JphabsBot-ai
+Current stage: Stage 3C — IN PROGRESS; account observation persistence foundations
+Current status: Stage 3A CLOSED — Stage 3B CLOSED — Stage 3C AUTHORIZED AND IN PROGRESS
+
+## 1. Mandatory first-read instruction
+
+Before doing any JphabsBot analysis, read this entire HANDOVER.md.
+
+Then inspect the latest project files and terminal output. This document records the last known state, not a guarantee that the project has not changed since.
+
+Never assume a previous patch, test, migration, or repair succeeded without current evidence.
+
+If this file is not available in a new ChatGPT conversation, ask the user to provide it before analyzing the project.
+
+## 2. What we are building
+
+JphabsBot is a real-time AI Forex auto-trading system connected to MetaTrader 5.
+
+The final application has exactly TWO modes:
+
+### DEMO MODE
+- Connects to the user's actual MT5 DEMO account.
+- Uses genuine real-time broker market data.
+- Will eventually perform actual order execution on that DEMO account through a dedicated execution adapter.
+- Records real market data, decisions, orders, fills, positions, account observations, and outcomes.
+- Serves as the live testing and strategy-validation environment.
+- It is not a fake broker or simulated practice account.
+
+### LIVE MODE
+- Connects to the user's actual XM LIVE account.
+- Uses genuine real-time broker market data.
+- Real-money execution is allowed only after DEMO validation and explicit user authorization.
+- Must remain isolated from DEMO account state and trading records.
+
+There is NO third Virtual Practice Mode in the final product. Existing Practice database code may remain temporarily for backward compatibility, but it must not become a third final application mode.
+
+### Historical data and learning
+- Target approximately 15 years of historical candles, up to 20 years where reliable data exists.
+- Never fabricate missing historical or tick data.
+- Separate training, validation, and out-of-sample data.
+- Give deeper validation to recent market regimes, including roughly the latest 2–3 years.
+- Continue testing using actual DEMO account data and execution.
+- Record outcomes and make controlled strategy improvements.
+- Guard against overfitting.
+- Never promise that autonomous learning guarantees profitable trading.
+
+## 3. User workflow preferences
+
+- Use direct, plain English. No unnecessary explanations or corporate tone.
+- Provide complete copy-paste-ready PowerShell commands.
+- Target Windows PowerShell 5.1.
+- Avoid complicated multiline commands and patterns that leave the terminal at a `>>` prompt.
+- Use normal PowerShell privileges unless elevation is genuinely required.
+- Always use the project virtual environment:
+
+  C:\JphabsBot-ai\.venv\Scripts\python.exe
+
+- Do not use global Python for project work.
+- Do not switch project roots or environments.
+- The user may send terminal output in chunks. Wait for the user's explicit DONE before analyzing a multi-part submission.
+- Do not claim success without actual verification.
+- Save JphabsBot inspection reports as .txt files in Windows Downloads, not TEMP.
+- Do not address the user by name unless asked.
+
+## 4. Approved architecture and safety boundaries
+
+Preserve the existing project foundation. Do not rebuild from scratch.
+
+The current Stage 3 work is database foundation only.
+
+Keep:
+- DEMO and LIVE database identity separate.
+- Market data shared through the Market database where appropriate.
+- The existing MT5 read-only market-data connector strictly read-only.
+- Market-data collection separate from order execution.
+- Legacy Practice code isolated from the new DEMO/LIVE architecture.
+- Account observations stored only in their explicitly selected DEMO or LIVE database.
+- Broker numeric observations preserved in their original raw text representation.
+
+Do NOT modify during Stage 3:
+- MT5 connectors or their read-only boundary.
+- DEMO or LIVE execution adapters.
+- Real order submission, cancellation, modification, or position management.
+- Stage 2 application/configuration identity files.
+- Step 8.8 Market Snapshot Service.
+- Stage 4.
+- Active database migration history or live database conversion.
+
+Never submit real orders during Stage 3. Stage 3 observation persistence is not an execution system.
+
+## 5. Stage approvals
+
+### Stage 2 — CLOSED
+The user approved the two-mode configuration and application identity correction.
+
+Only these files were changed:
+- src\jphabsbot\config.py
+- src\jphabsbot\main.py
+- src\jphabsbot\api\routes.py
+- tests\unit\test_foundation.py
+
+Recorded verification:
+- Focused tests: 14 passed.
+- Full suite: 377 passed.
+- compileall passed.
+- pip check passed.
+- Execution remained disabled in both modes.
+- DEMO is the default; only DEMO and LIVE are accepted.
+
+The user explicitly approved Stage 2 closure. Do not casually reopen it.
+
+### Stage 3 — AUTHORIZED
+The user explicitly approved Stage 3A through Stage 3D.
+
+Restrictions:
+- Preserve existing databases and migration history.
+- Preserve compatibility with existing three-database backups.
+- Do not enable order execution.
+- Do not modify MT5 connectors.
+- Do not start Stage 4 without separate approval.
+
+### Stage 3A — CLOSED
+Backup:
+C:\JphabsBot-ai\backups\stage_3a_foundation_20261223_191101
+
+Changed:
+- src\jphabsbot\database\connection.py
+- src\jphabsbot\database\__init__.py
+
+Created:
+- tests\unit\test_database_mode_foundation.py
+
+Added:
+- DatabaseName: MARKET, PRACTICE, SYSTEM.
+- ModeDatabaseName: DEMO, LIVE.
+- DatabaseIdentity union.
+- CORE_DATABASES, MODE_DATABASES, ALL_DATABASES.
+- Explicit initialize_mode_databases().
+
+Important behavior:
+- initialize_all() still initializes only the original three core databases.
+- Missing databases are not silently created by connection().
+- Shared per-database write locks and transaction handling remain.
+- Existing public APIs were preserved with intentional type extensions.
+
+Recorded verification:
+- Targeted test groups: 158 passed.
+- Full suite passed.
+- compileall passed.
+- pip check passed.
+
+The user approved Stage 3A closure and instructed the assistant to proceed to Stage 3B.
+
+## 6. Existing database layout
+
+Active database folder:
+
+C:\JphabsBot-ai\data
+
+Active core databases:
+- jphabsbot_market.db
+- jphabsbot_practice.db
+- jphabsbot_system.db
+
+DEMO and LIVE mode databases:
+- jphabsbot_demo.db — not created in the active data folder
+- jphabsbot_live.db — not created in the active data folder
+
+Stage 3C tests use temporary DEMO and LIVE databases. No active mode database has been created or migrated.
+
+The original DatabaseName enum must remain unchanged.
+
+## 7. Migration history requirements
+
+Verified migration inventory (10 SQL files; checked December 24, 2026):
+
+MARKET:
+- 001_initial.sql
+- 002_market_tick_native_fields.sql
+
+PRACTICE:
+- 001_initial.sql
+
+SYSTEM:
+- 001_initial.sql
+- 002_mode_account_identity.sql
+- 003_strict_account_id_whitespace.sql
+
+DEMO:
+- 001_initial.sql
+- 002_observed_account_integrity.sql
+
+LIVE:
+- 001_initial.sql
+- 002_observed_account_integrity.sql
+
+The DEMO and LIVE 002 migrations were added during Stage 3C. They rebuild the observed position, order, and deal tables with account-scoped ticket keys and same-account snapshot ownership constraints. The already-existing 001 migrations were not modified.
+
+Never edit already-applied migration SQL files. Preserve original checksums.
+
+System migration 001 must remain untouched.
+
+System migration 002 adds mode/account identity to mode-scoped System records. Existing rows must retain:
+
+mode = LEGACY
+account_id = NULL
+
+Never relabel old records as DEMO or LIVE.
+
+Allowed modes:
+- DEMO
+- LIVE
+- LEGACY
+
+DEMO/LIVE records require a nonempty account_id.
+LEGACY records require account_id NULL.
+
+Parent and child records must have matching mode/account identity.
+
+## 8. Backup compatibility
+
+Preserve existing backup behavior.
+
+- Backup manifest V1 remains the default and contains exactly the original three databases.
+- V1 restore remains backward compatible.
+- Explicit V2 may contain all five databases.
+- V2 must contain both DEMO and LIVE; never create a partial five-database backup.
+- Restore follows the manifest's database identities.
+- Preserve strict filename, size, SHA256, SQLite integrity, foreign-key, and exact-file-set checks.
+- Never overwrite an existing restore destination.
+- Never weaken backup validation just to pass tests.
+
+The existing Market backup copy was older than the active Market schema and lacked migration 002. A fresh verified backup is required before any future active database migration.
+
+No active database migrations are authorized during Stage 3.
+
+## 9. Stage 3B Closure Status
+
+Stage 3B was explicitly approved for closure by the user on December 23, 2026.
+
+Final verification results:
+- Full pytest suite passed.
+- Python compileall passed.
+- pip check passed with no broken requirements.
+- Temporary migration rehearsal passed for MARKET, PRACTICE, SYSTEM, DEMO, and LIVE.
+- SYSTEM migration history and checksums for migrations 001, 002, and 003 were verified.
+- Whitespace-only account IDs were rejected by database triggers.
+- Valid LEGACY, DEMO, and LIVE identities were accepted.
+- Active database files and sidecars remained unchanged during final verification.
+- Protected migration hashes remained unchanged.
+
+Verified migration inventory:
+- MARKET: 001_initial.sql; 002_market_tick_native_fields.sql
+- PRACTICE: 001_initial.sql
+- SYSTEM: 001_initial.sql; 002_mode_account_identity.sql; 003_strict_account_id_whitespace.sql
+- DEMO: 001_initial.sql
+- LIVE: 001_initial.sql
+
+Backup V2 behavior was tested using temporary databases. No production backup or restore was performed.
+
+No MT5 connector or execution changes were made. No active user database migration was performed.
+
+Stage 3B is CLOSED. Its completed work must not be reopened unless explicitly requested by the user.
+## 10. Stage 3C Implementation Status
+
+Stage 3C was explicitly authorized by the user with the instruction "I AUTHORIZE STAGE 3C START" on December 23, 2026.
+
+Current implementation focus: DEMO/LIVE account observation persistence foundations. Stage 3C remains IN PROGRESS; this section does not declare Stage 3C closed.
+
+### Step 1 — Observed-account schema integrity
+
+Created:
+- src\jphabsbot\database\migrations\demo\002_observed_account_integrity.sql
+- src\jphabsbot\database\migrations\live\002_observed_account_integrity.sql
+- tests\unit\test_database_mode_observed_integrity.py
+- tests\unit\test_database_mode_observed_upgrade.py
+
+Both new 002 migration files have SHA256:
+AA80868C00DF1785C12773E05FE1CFC00DA6AF6C105AE8B20AAD37902B0FE1B6
+
+The schema enforces account-scoped position/order/deal ticket keys and requires observed records to reference snapshots belonging to the same account. The existing DEMO and LIVE 001 migrations were preserved. Temporary upgrade tests verified preservation of previously stored observations.
+
+Verification:
+- Focused integrity tests passed.
+- DEMO and LIVE upgrade-preservation tests: 2 passed.
+- The combined 18-file database regression passed.
+- Active database files remained unchanged.
+- All seven initially protected migration files remained unchanged during the regression.
+
+### Step 2A — Pydantic observation models
+
+Changed:
+- src\jphabsbot\database\models.py
+
+Created:
+- tests\unit\test_database_mode_observed_models.py
+
+Added six models matching the observed-account tables:
+- AccountIdentity
+- AccountSnapshot
+- ObservedPosition
+- ObservedOrder
+- ObservedDeal
+- AccountSyncRun
+
+Raw broker decimal values remain strings and are validated without normalizing their original representation. Model tests cover field shapes, mode identity, invalid numeric text, JSON validation, and time constraints.
+
+Verification:
+- Database regression: 19 test files passed.
+- Active database files remained unchanged.
+- All seven protected migration hashes remained unchanged.
+
+Backup:
+C:\JphabsBot-ai\backups\stage_3c_step2_models_20261224_175358_c106ab38\models.py
+
+### Step 2B — DEMO/LIVE observation repositories
+
+Created:
+- src\jphabsbot\database\repositories\observations.py
+- tests\unit\test_database_mode_observed_repositories.py
+
+Updated exports:
+- src\jphabsbot\database\repositories\__init__.py
+
+Added six repositories:
+- AccountIdentityRepository
+- AccountSnapshotRepository
+- ObservedPositionRepository
+- ObservedOrderRepository
+- ObservedDealRepository
+- AccountSyncRunRepository
+
+Repositories require ModeDatabaseName.DEMO or ModeDatabaseName.LIVE. They do not select the Practice or System database. Deal records are insert-only; position and order observations use account-scoped ticket upserts. Sync completion is restricted to an existing running sync.
+
+Verification:
+- Database regression: 20 test files passed.
+- Both modes were tested using temporary migrated databases.
+- Cross-account ticket isolation and DEMO/LIVE physical separation passed.
+- Snapshot ownership enforcement passed.
+- Duplicate deal insertion did not overwrite the original deal.
+- Active database files remained unchanged.
+- All seven protected migration hashes remained unchanged.
+- connection.py and repositories\core.py hashes remained unchanged.
+
+Backup:
+C:\JphabsBot-ai\backups\stage_3c_step2b_repositories_20261224_175840_86e3624c\repositories__init__.py
+
+### Final project-level verification — December 24, 2026
+
+The final audit passed:
+- Full project pytest suite: exit code 0.
+- Python compileall: exit code 0.
+- pip check: no broken requirements.
+- All six observation repository exports imported successfully.
+- MetaTrader5 was not imported by the repository import check.
+- Static AST review of observations.py found no MT5 imports or execution calls.
+- The observation repository source uses ModeDatabaseName and has no Practice database reference.
+- All nine active database files (three database files and their six sidecars) remained unchanged.
+- All 10 SQL migration files remained unchanged during the final audit.
+- All five protected implementation and test files remained unchanged during the final audit.
+
+Final audit report:
+C:\Users\jphabskhalifa.Jphabs\Downloads\JphabsBot_Stage3C_Final_Audit_20261224_180133.txt
+
+No active DEMO or LIVE database was created or migrated. No real MT5 account connection, order submission, or execution operation was performed.
+
+## 11. Next Stage Authorization
+
+Stage 3C is AUTHORIZED and IN PROGRESS. Do not request Stage 3C authorization again.
+
+Next task: independently review the Stage 3C observation model/repository contracts against all ten migration schemas and their constraints. Address only verified defects or missing tests. Then prepare explicit Stage 3C closure evidence for user review.
+
+Stage 3D remains within the user's broader Stage 3 authorization, but do not skip the Stage 3C review or treat Stage 3C as closed prematurely.
+
+Stage 4 requires separate explicit user approval.
+
+Until Stage 3C closure and any later stage authorization:
+- Do not modify MT5 connectors or execution adapters.
+- Do not submit, cancel, or modify orders or positions.
+- Do not run active database migrations or create active DEMO/LIVE databases.
+- Preserve all existing databases, backups, and migration history.
+
+## 12. Step 8.8 — PAUSED
+
+The Market Snapshot Service design was approved previously but is paused.
+
+Its design:
+- Reads persisted market data only.
+- No MT5 connection.
+- Market DB only.
+- Consistent read transaction.
+- Quality states: valid, degraded, rejected.
+- Per-symbol timestamp/age, spread, metadata, and issue reporting.
+- No fabricated prices.
+- No worker or trading logic.
+
+Do not implement it during Stage 3. It remains paused and requires separate approval.
+
+## 13. Important paths
+
+Project:
+C:\JphabsBot-ai
+
+Python:
+C:\JphabsBot-ai\.venv\Scripts\python.exe
+
+Data:
+C:\JphabsBot-ai\data
+
+Backups:
+C:\JphabsBot-ai\backups
+
+Relevant source:
+- src\jphabsbot\config.py
+- src\jphabsbot\main.py
+- src\jphabsbot\api\routes.py
+- src\jphabsbot\database\connection.py
+- src\jphabsbot\database\models.py
+- src\jphabsbot\database\repositories\core.py
+- src\jphabsbot\database\repositories\observations.py
+- src\jphabsbot\database\repositories\__init__.py
+- src\jphabsbot\database\migrations\runner.py
+- src\jphabsbot\database\migrations\market
+- src\jphabsbot\database\migrations\practice
+- src\jphabsbot\database\migrations\system
+- src\jphabsbot\database\migrations\demo
+- src\jphabsbot\database\migrations\live
+
+Relevant tests:
+- tests\unit\test_database_mode_foundation.py
+- tests\unit\test_database_mode_migrations.py
+- tests\unit\test_database_migrations.py
+- tests\unit\test_database_repositories.py
+- tests\unit\test_database_backup.py
+- tests\unit\test_database_restore.py
+- tests\unit\test_database_recovery.py
+- tests\unit\test_repository_safety.py
+- tests\unit\test_repository_transitions.py
+- tests\unit\test_database_mode_observed_integrity.py
+- tests\unit\test_database_mode_observed_upgrade.py
+- tests\unit\test_database_mode_observed_models.py
+- tests\unit\test_database_mode_observed_repositories.py
+
+Check the current file tree before assuming any listed file exists.
+
+## 14. Final guardrails
+
+- Exactly two final modes: DEMO and LIVE.
+- Keep legacy Practice only for backward compatibility during the transition.
+- Stage 3 is database foundations only.
+- Never use the LIVE account for testing.
+- Never submit real orders during Stage 3.
+- Never weaken the MT5 read-only boundary.
+- Never run active database migrations during Stage 3.
+- Never edit already-applied migration SQL.
+- Never relabel legacy rows DEMO or LIVE.
+- Never let DEMO and LIVE records cross-reference one another.
+- Never delete existing databases, backups, or migration history.
+- Never report a failed tool call as successful work.
+- Stage 3A and Stage 3B are CLOSED.
+- Stage 3C is AUTHORIZED and IN PROGRESS; do not claim closure before final review and verification.
+- No MT5 execution or order-management operations are permitted during Stage 3.
+- Stage 4 requires separate user approval.
+
+CURRENT NEXT TASK:
+Independently audit Stage 3C observation model and repository contracts against the migration schemas, repair only verified issues, and prepare Stage 3C closure evidence.
+Preserve active databases, backups, and migration history.
+
+==========================================================================================
+2. DEMO AND LIVE MIGRATION INVENTORY
+==========================================================================================
+
+MODE: DEMO
+FOLDER: C:\JphabsBot-ai\src\jphabsbot\database\migrations\demo
+SQL FILE COUNT: 2
+
+--- MIGRATION: 001_initial.sql ---
+SHA256: 953cffed373c4b68b2493306b4022f1045361da8706c2eb03baf0c57ac936326
+-- DEMO database: broker-observed MT5 account state only.
+-- No credentials, outbound order commands, or execution adapters.
+CREATE TABLE account_identity (
+    account_id TEXT PRIMARY KEY,
+    account_type TEXT NOT NULL CHECK (account_type = 'DEMO'),
+    broker TEXT NOT NULL CHECK (length(trim(broker)) > 0),
+    server TEXT NOT NULL CHECK (length(trim(server)) > 0),
+    login_identifier TEXT NOT NULL CHECK (length(trim(login_identifier)) > 0),
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    leverage INTEGER CHECK (leverage IS NULL OR leverage > 0),
+    trade_allowed INTEGER CHECK (trade_allowed IS NULL OR trade_allowed IN (0, 1)),
+    expert_allowed INTEGER CHECK (expert_allowed IS NULL OR expert_allowed IN (0, 1)),
+    observed_at_ms INTEGER NOT NULL CHECK (observed_at_ms >= 0)
+);
+CREATE TABLE account_snapshots (
+    snapshot_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES account_identity(account_id),
+    captured_at_ms INTEGER NOT NULL CHECK (captured_at_ms >= 0),
+    balance_raw TEXT NOT NULL, equity_raw TEXT NOT NULL, profit_raw TEXT NOT NULL,
+    margin_raw TEXT NOT NULL, free_margin_raw TEXT NOT NULL, margin_level_raw TEXT,
+    credit_raw TEXT, currency TEXT NOT NULL CHECK (length(currency) = 3),
+    source TEXT NOT NULL, UNIQUE(account_id, captured_at_ms)
+);
+CREATE INDEX idx_account_snapshots_time ON account_snapshots(account_id, captured_at_ms DESC);
+CREATE TABLE observed_positions (
+    position_ticket TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES account_identity(account_id),
+    snapshot_id TEXT NOT NULL REFERENCES account_snapshots(snapshot_id),
+    symbol TEXT NOT NULL, position_type TEXT NOT NULL CHECK (position_type IN ('buy', 'sell')),
+    volume_raw TEXT NOT NULL, price_open_raw TEXT NOT NULL, price_current_raw TEXT NOT NULL,
+    stop_loss_raw TEXT, take_profit_raw TEXT, profit_raw TEXT NOT NULL, swap_raw TEXT,
+    commission_raw TEXT, opened_at_ms INTEGER NOT NULL CHECK (opened_at_ms >= 0),
+    observed_at_ms INTEGER NOT NULL CHECK (observed_at_ms >= opened_at_ms)
+);
+CREATE INDEX idx_observed_positions_account_symbol ON observed_positions(account_id, symbol, observed_at_ms DESC);
+CREATE TABLE observed_orders (
+    order_ticket TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES account_identity(account_id),
+    snapshot_id TEXT NOT NULL REFERENCES account_snapshots(snapshot_id),
+    symbol TEXT NOT NULL, order_type TEXT NOT NULL, order_state TEXT NOT NULL,
+    volume_initial_raw TEXT NOT NULL, volume_current_raw TEXT NOT NULL,
+    price_open_raw TEXT, price_current_raw TEXT, stop_loss_raw TEXT, take_profit_raw TEXT,
+    setup_at_ms INTEGER, done_at_ms INTEGER,
+    observed_at_ms INTEGER NOT NULL CHECK (observed_at_ms >= 0)
+);
+CREATE INDEX idx_observed_orders_account_time ON observed_orders(account_id, observed_at_ms DESC);
+CREATE TABLE observed_deals (
+    deal_ticket TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES account_identity(account_id),
+    snapshot_id TEXT NOT NULL REFERENCES account_snapshots(snapshot_id),
+    order_ticket TEXT, position_ticket TEXT, symbol TEXT NOT NULL, deal_type TEXT NOT NULL,
+    deal_entry TEXT, volume_raw TEXT NOT NULL, price_raw TEXT NOT NULL, profit_raw TEXT NOT NULL,
+    commission_raw TEXT, swap_raw TEXT, fee_raw TEXT,
+    deal_time_ms INTEGER NOT NULL CHECK (deal_time_ms >= 0)
+);
+CREATE INDEX idx_observed_deals_account_time ON observed_deals(account_id, deal_time_ms DESC);
+CREATE TABLE account_sync_runs (
+    sync_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES account_identity(account_id),
+    started_at_ms INTEGER NOT NULL CHECK (started_at_ms >= 0), finished_at_ms INTEGER,
+    sync_status TEXT NOT NULL CHECK (sync_status IN ('running', 'completed', 'degraded', 'failed')),
+    positions_count INTEGER NOT NULL DEFAULT 0 CHECK (positions_count >= 0),
+    orders_count INTEGER NOT NULL DEFAULT 0 CHECK (orders_count >= 0),
+    deals_count INTEGER NOT NULL DEFAULT 0 CHECK (deals_count >= 0),
+    issues_json TEXT NOT NULL DEFAULT '[]' CHECK (json_valid(issues_json)),
+    CHECK (finished_at_ms IS NULL OR finished_at_ms >= started_at_ms)
+);
+CREATE INDEX idx_account_sync_runs_time ON account_sync_runs(account_id, started_at_ms DESC);
+
+
+--- MIGRATION: 002_observed_account_integrity.sql ---
+SHA256: aa80868c00df1785c12773e05fe1cfc00da6af6c105ae8b20aad37902b0fe1b6
+-- Stage 3C: enforce observed-record account/snapshot ownership.
+-- Ticket identifiers are scoped to their owning broker account.
+-- Existing migration 001 remains unchanged.
+
+CREATE UNIQUE INDEX uq_account_snapshots_account_snapshot
+ON account_snapshots(account_id, snapshot_id);
+
+CREATE TABLE observed_positions_stage3c_new (
+    position_ticket TEXT NOT NULL,
+    account_id TEXT NOT NULL,
+    snapshot_id TEXT NOT NULL,
+    symbol TEXT NOT NULL,
+    position_type TEXT NOT NULL CHECK (position_type IN ('buy', 'sell')),
+    volume_raw TEXT NOT NULL,
+    price_open_raw TEXT NOT NULL,
+    price_current_raw TEXT NOT NULL,
+    stop_loss_raw TEXT,
+    take_profit_raw TEXT,
+    profit_raw TEXT NOT NULL,
+    swap_raw TEXT,
+    commission_raw TEXT,
+    opened_at_ms INTEGER NOT NULL CHECK (opened_at_ms >= 0),
+    observed_at_ms INTEGER NOT NULL CHECK (observed_at_ms >= opened_at_ms),
+    PRIMARY KEY (account_id, position_ticket),
+    FOREIGN KEY (account_id) REFERENCES account_identity(account_id),
+    FOREIGN KEY (account_id, snapshot_id)
+        REFERENCES account_snapshots(account_id, snapshot_id)
+);
+
+INSERT INTO observed_positions_stage3c_new (
+    position_ticket, account_id, snapshot_id, symbol, position_type,
+    volume_raw, price_open_raw, price_current_raw, stop_loss_raw,
+    take_profit_raw, profit_raw, swap_raw, commission_raw,
+    opened_at_ms, observed_at_ms
+)
+SELECT
+    position_ticket, account_id, snapshot_id, symbol, position_type,
+    volume_raw, price_open_raw, price_current_raw, stop_loss_raw,
+    take_profit_raw, profit_raw, swap_raw, commission_raw,
+    opened_at_ms, observed_at_ms
+FROM observed_positions;
+
+DROP TABLE observed_positions;
+
+ALTER TABLE observed_positions_stage3c_new
+RENAME TO observed_positions;
+
+CREATE INDEX idx_observed_positions_account_symbol
+ON observed_positions(account_id, symbol, observed_at_ms DESC);
+
+CREATE TABLE observed_orders_stage3c_new (
+    order_ticket TEXT NOT NULL,
+    account_id TEXT NOT NULL,
+    snapshot_id TEXT NOT NULL,
+    symbol TEXT NOT NULL,
+    order_type TEXT NOT NULL,
+    order_state TEXT NOT NULL,
+    volume_initial_raw TEXT NOT NULL,
+    volume_current_raw TEXT NOT NULL,
+    price_open_raw TEXT,
+    price_current_raw TEXT,
+    stop_loss_raw TEXT,
+    take_profit_raw TEXT,
+    setup_at_ms INTEGER,
+    done_at_ms INTEGER,
+    observed_at_ms INTEGER NOT NULL CHECK (observed_at_ms >= 0),
+    PRIMARY KEY (account_id, order_ticket),
+    FOREIGN KEY (account_id) REFERENCES account_identity(account_id),
+    FOREIGN KEY (account_id, snapshot_id)
+        REFERENCES account_snapshots(account_id, snapshot_id)
+);
+
+INSERT INTO observed_orders_stage3c_new (
+    order_ticket, account_id, snapshot_id, symbol, order_type, order_state,
+    volume_initial_raw, volume_current_raw, price_open_raw,
+    price_current_raw, stop_loss_raw, take_profit_raw,
+    setup_at_ms, done_at_ms, observed_at_ms
+)
+SELECT
+    order_ticket, account_id, snapshot_id, symbol, order_type, order_state,
+    volume_initial_raw, volume_current_raw, price_open_raw,
+    price_current_raw, stop_loss_raw, take_profit_raw,
+    setup_at_ms, done_at_ms, observed_at_ms
+FROM observed_orders;
+
+DROP TABLE observed_orders;
+
+ALTER TABLE observed_orders_stage3c_new
+RENAME TO observed_orders;
+
+CREATE INDEX idx_observed_orders_account_time
+ON observed_orders(account_id, observed_at_ms DESC);
+
+CREATE TABLE observed_deals_stage3c_new (
+    deal_ticket TEXT NOT NULL,
+    account_id TEXT NOT NULL,
+    snapshot_id TEXT NOT NULL,
+    order_ticket TEXT,
+    position_ticket TEXT,
+    symbol TEXT NOT NULL,
+    deal_type TEXT NOT NULL,
+    deal_entry TEXT,
+    volume_raw TEXT NOT NULL,
+    price_raw TEXT NOT NULL,
+    profit_raw TEXT NOT NULL,
+    commission_raw TEXT,
+    swap_raw TEXT,
+    fee_raw TEXT,
+    deal_time_ms INTEGER NOT NULL CHECK (deal_time_ms >= 0),
+    PRIMARY KEY (account_id, deal_ticket),
+    FOREIGN KEY (account_id) REFERENCES account_identity(account_id),
+    FOREIGN KEY (account_id, snapshot_id)
+        REFERENCES account_snapshots(account_id, snapshot_id)
+);
+
+INSERT INTO observed_deals_stage3c_new (
+    deal_ticket, account_id, snapshot_id, order_ticket, position_ticket,
+    symbol, deal_type, deal_entry, volume_raw, price_raw, profit_raw,
+    commission_raw, swap_raw, fee_raw, deal_time_ms
+)
+SELECT
+    deal_ticket, account_id, snapshot_id, order_ticket, position_ticket,
+    symbol, deal_type, deal_entry, volume_raw, price_raw, profit_raw,
+    commission_raw, swap_raw, fee_raw, deal_time_ms
+FROM observed_deals;
+
+DROP TABLE observed_deals;
+
+ALTER TABLE observed_deals_stage3c_new
+RENAME TO observed_deals;
+
+CREATE INDEX idx_observed_deals_account_time
+ON observed_deals(account_id, deal_time_ms DESC);
+
+MODE: LIVE
+FOLDER: C:\JphabsBot-ai\src\jphabsbot\database\migrations\live
+SQL FILE COUNT: 2
+
+--- MIGRATION: 001_initial.sql ---
+SHA256: 9ae38265ac885fdf2b54453db850e65480cd3212c830d8fa0b5ebfe51e541cc0
+-- LIVE database: broker-observed MT5 account state only.
+-- No credentials, outbound order commands, or execution adapters.
+CREATE TABLE account_identity (
+    account_id TEXT PRIMARY KEY,
+    account_type TEXT NOT NULL CHECK (account_type = 'LIVE'),
+    broker TEXT NOT NULL CHECK (length(trim(broker)) > 0),
+    server TEXT NOT NULL CHECK (length(trim(server)) > 0),
+    login_identifier TEXT NOT NULL CHECK (length(trim(login_identifier)) > 0),
+    currency TEXT NOT NULL CHECK (length(currency) = 3),
+    leverage INTEGER CHECK (leverage IS NULL OR leverage > 0),
+    trade_allowed INTEGER CHECK (trade_allowed IS NULL OR trade_allowed IN (0, 1)),
+    expert_allowed INTEGER CHECK (expert_allowed IS NULL OR expert_allowed IN (0, 1)),
+    observed_at_ms INTEGER NOT NULL CHECK (observed_at_ms >= 0)
+);
+CREATE TABLE account_snapshots (
+    snapshot_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES account_identity(account_id),
+    captured_at_ms INTEGER NOT NULL CHECK (captured_at_ms >= 0),
+    balance_raw TEXT NOT NULL, equity_raw TEXT NOT NULL, profit_raw TEXT NOT NULL,
+    margin_raw TEXT NOT NULL, free_margin_raw TEXT NOT NULL, margin_level_raw TEXT,
+    credit_raw TEXT, currency TEXT NOT NULL CHECK (length(currency) = 3),
+    source TEXT NOT NULL, UNIQUE(account_id, captured_at_ms)
+);
+CREATE INDEX idx_account_snapshots_time ON account_snapshots(account_id, captured_at_ms DESC);
+CREATE TABLE observed_positions (
+    position_ticket TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES account_identity(account_id),
+    snapshot_id TEXT NOT NULL REFERENCES account_snapshots(snapshot_id),
+    symbol TEXT NOT NULL, position_type TEXT NOT NULL CHECK (position_type IN ('buy', 'sell')),
+    volume_raw TEXT NOT NULL, price_open_raw TEXT NOT NULL, price_current_raw TEXT NOT NULL,
+    stop_loss_raw TEXT, take_profit_raw TEXT, profit_raw TEXT NOT NULL, swap_raw TEXT,
+    commission_raw TEXT, opened_at_ms INTEGER NOT NULL CHECK (opened_at_ms >= 0),
+    observed_at_ms INTEGER NOT NULL CHECK (observed_at_ms >= opened_at_ms)
+);
+CREATE INDEX idx_observed_positions_account_symbol ON observed_positions(account_id, symbol, observed_at_ms DESC);
+CREATE TABLE observed_orders (
+    order_ticket TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES account_identity(account_id),
+    snapshot_id TEXT NOT NULL REFERENCES account_snapshots(snapshot_id),
+    symbol TEXT NOT NULL, order_type TEXT NOT NULL, order_state TEXT NOT NULL,
+    volume_initial_raw TEXT NOT NULL, volume_current_raw TEXT NOT NULL,
+    price_open_raw TEXT, price_current_raw TEXT, stop_loss_raw TEXT, take_profit_raw TEXT,
+    setup_at_ms INTEGER, done_at_ms INTEGER,
+    observed_at_ms INTEGER NOT NULL CHECK (observed_at_ms >= 0)
+);
+CREATE INDEX idx_observed_orders_account_time ON observed_orders(account_id, observed_at_ms DESC);
+CREATE TABLE observed_deals (
+    deal_ticket TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES account_identity(account_id),
+    snapshot_id TEXT NOT NULL REFERENCES account_snapshots(snapshot_id),
+    order_ticket TEXT, position_ticket TEXT, symbol TEXT NOT NULL, deal_type TEXT NOT NULL,
+    deal_entry TEXT, volume_raw TEXT NOT NULL, price_raw TEXT NOT NULL, profit_raw TEXT NOT NULL,
+    commission_raw TEXT, swap_raw TEXT, fee_raw TEXT,
+    deal_time_ms INTEGER NOT NULL CHECK (deal_time_ms >= 0)
+);
+CREATE INDEX idx_observed_deals_account_time ON observed_deals(account_id, deal_time_ms DESC);
+CREATE TABLE account_sync_runs (
+    sync_id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL REFERENCES account_identity(account_id),
+    started_at_ms INTEGER NOT NULL CHECK (started_at_ms >= 0), finished_at_ms INTEGER,
+    sync_status TEXT NOT NULL CHECK (sync_status IN ('running', 'completed', 'degraded', 'failed')),
+    positions_count INTEGER NOT NULL DEFAULT 0 CHECK (positions_count >= 0),
+    orders_count INTEGER NOT NULL DEFAULT 0 CHECK (orders_count >= 0),
+    deals_count INTEGER NOT NULL DEFAULT 0 CHECK (deals_count >= 0),
+    issues_json TEXT NOT NULL DEFAULT '[]' CHECK (json_valid(issues_json)),
+    CHECK (finished_at_ms IS NULL OR finished_at_ms >= started_at_ms)
+);
+CREATE INDEX idx_account_sync_runs_time ON account_sync_runs(account_id, started_at_ms DESC);
+
+
+--- MIGRATION: 002_observed_account_integrity.sql ---
+SHA256: aa80868c00df1785c12773e05fe1cfc00da6af6c105ae8b20aad37902b0fe1b6
+-- Stage 3C: enforce observed-record account/snapshot ownership.
+-- Ticket identifiers are scoped to their owning broker account.
+-- Existing migration 001 remains unchanged.
+
+CREATE UNIQUE INDEX uq_account_snapshots_account_snapshot
+ON account_snapshots(account_id, snapshot_id);
+
+CREATE TABLE observed_positions_stage3c_new (
+    position_ticket TEXT NOT NULL,
+    account_id TEXT NOT NULL,
+    snapshot_id TEXT NOT NULL,
+    symbol TEXT NOT NULL,
+    position_type TEXT NOT NULL CHECK (position_type IN ('buy', 'sell')),
+    volume_raw TEXT NOT NULL,
+    price_open_raw TEXT NOT NULL,
+    price_current_raw TEXT NOT NULL,
+    stop_loss_raw TEXT,
+    take_profit_raw TEXT,
+    profit_raw TEXT NOT NULL,
+    swap_raw TEXT,
+    commission_raw TEXT,
+    opened_at_ms INTEGER NOT NULL CHECK (opened_at_ms >= 0),
+    observed_at_ms INTEGER NOT NULL CHECK (observed_at_ms >= opened_at_ms),
+    PRIMARY KEY (account_id, position_ticket),
+    FOREIGN KEY (account_id) REFERENCES account_identity(account_id),
+    FOREIGN KEY (account_id, snapshot_id)
+        REFERENCES account_snapshots(account_id, snapshot_id)
+);
+
+INSERT INTO observed_positions_stage3c_new (
+    position_ticket, account_id, snapshot_id, symbol, position_type,
+    volume_raw, price_open_raw, price_current_raw, stop_loss_raw,
+    take_profit_raw, profit_raw, swap_raw, commission_raw,
+    opened_at_ms, observed_at_ms
+)
+SELECT
+    position_ticket, account_id, snapshot_id, symbol, position_type,
+    volume_raw, price_open_raw, price_current_raw, stop_loss_raw,
+    take_profit_raw, profit_raw, swap_raw, commission_raw,
+    opened_at_ms, observed_at_ms
+FROM observed_positions;
+
+DROP TABLE observed_positions;
+
+ALTER TABLE observed_positions_stage3c_new
+RENAME TO observed_positions;
+
+CREATE INDEX idx_observed_positions_account_symbol
+ON observed_positions(account_id, symbol, observed_at_ms DESC);
+
+CREATE TABLE observed_orders_stage3c_new (
+    order_ticket TEXT NOT NULL,
+    account_id TEXT NOT NULL,
+    snapshot_id TEXT NOT NULL,
+    symbol TEXT NOT NULL,
+    order_type TEXT NOT NULL,
+    order_state TEXT NOT NULL,
+    volume_initial_raw TEXT NOT NULL,
+    volume_current_raw TEXT NOT NULL,
+    price_open_raw TEXT,
+    price_current_raw TEXT,
+    stop_loss_raw TEXT,
+    take_profit_raw TEXT,
+    setup_at_ms INTEGER,
+    done_at_ms INTEGER,
+    observed_at_ms INTEGER NOT NULL CHECK (observed_at_ms >= 0),
+    PRIMARY KEY (account_id, order_ticket),
+    FOREIGN KEY (account_id) REFERENCES account_identity(account_id),
+    FOREIGN KEY (account_id, snapshot_id)
+        REFERENCES account_snapshots(account_id, snapshot_id)
+);
+
+INSERT INTO observed_orders_stage3c_new (
+    order_ticket, account_id, snapshot_id, symbol, order_type, order_state,
+    volume_initial_raw, volume_current_raw, price_open_raw,
+    price_current_raw, stop_loss_raw, take_profit_raw,
+    setup_at_ms, done_at_ms, observed_at_ms
+)
+SELECT
+    order_ticket, account_id, snapshot_id, symbol, order_type, order_state,
+    volume_initial_raw, volume_current_raw, price_open_raw,
+    price_current_raw, stop_loss_raw, take_profit_raw,
+    setup_at_ms, done_at_ms, observed_at_ms
+FROM observed_orders;
+
+DROP TABLE observed_orders;
+
+ALTER TABLE observed_orders_stage3c_new
+RENAME TO observed_orders;
+
+CREATE INDEX idx_observed_orders_account_time
+ON observed_orders(account_id, observed_at_ms DESC);
+
+CREATE TABLE observed_deals_stage3c_new (
+    deal_ticket TEXT NOT NULL,
+    account_id TEXT NOT NULL,
+    snapshot_id TEXT NOT NULL,
+    order_ticket TEXT,
+    position_ticket TEXT,
+    symbol TEXT NOT NULL,
+    deal_type TEXT NOT NULL,
+    deal_entry TEXT,
+    volume_raw TEXT NOT NULL,
+    price_raw TEXT NOT NULL,
+    profit_raw TEXT NOT NULL,
+    commission_raw TEXT,
+    swap_raw TEXT,
+    fee_raw TEXT,
+    deal_time_ms INTEGER NOT NULL CHECK (deal_time_ms >= 0),
+    PRIMARY KEY (account_id, deal_ticket),
+    FOREIGN KEY (account_id) REFERENCES account_identity(account_id),
+    FOREIGN KEY (account_id, snapshot_id)
+        REFERENCES account_snapshots(account_id, snapshot_id)
+);
+
+INSERT INTO observed_deals_stage3c_new (
+    deal_ticket, account_id, snapshot_id, order_ticket, position_ticket,
+    symbol, deal_type, deal_entry, volume_raw, price_raw, profit_raw,
+    commission_raw, swap_raw, fee_raw, deal_time_ms
+)
+SELECT
+    deal_ticket, account_id, snapshot_id, order_ticket, position_ticket,
+    symbol, deal_type, deal_entry, volume_raw, price_raw, profit_raw,
+    commission_raw, swap_raw, fee_raw, deal_time_ms
+FROM observed_deals;
+
+DROP TABLE observed_deals;
+
+ALTER TABLE observed_deals_stage3c_new
+RENAME TO observed_deals;
+
+CREATE INDEX idx_observed_deals_account_time
+ON observed_deals(account_id, deal_time_ms DESC);
+
+==========================================================================================
+3. SIX OBSERVATION MODEL DEFINITIONS
+==========================================================================================
+SOURCE: C:\JphabsBot-ai\src\jphabsbot\database\models.py
+
+--- CLASS AccountIdentity | LINES 369-386 ---
+
+class AccountIdentity(DatabaseModel):
+    account_id: str = Field(min_length=1)
+    account_type: Literal["DEMO", "LIVE"]
+    broker: str = Field(min_length=1)
+    server: str = Field(min_length=1)
+    login_identifier: str = Field(min_length=1)
+    currency: str = Field(min_length=3, max_length=3)
+    leverage: int | None = Field(default=None, gt=0)
+    trade_allowed: Literal[0, 1] | None = None
+    expert_allowed: Literal[0, 1] | None = None
+    observed_at_ms: int = Field(ge=0)
+
+    @field_validator("account_id", "broker", "server", "login_identifier")
+    @classmethod
+    def validate_identity_text(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("Identity text cannot contain only whitespace")
+        return value
+
+--- CLASS AccountSnapshot | LINES 389-415 ---
+
+class AccountSnapshot(DatabaseModel):
+    snapshot_id: str = Field(min_length=1)
+    account_id: str = Field(min_length=1)
+    captured_at_ms: int = Field(ge=0)
+    balance_raw: str = Field(min_length=1)
+    equity_raw: str = Field(min_length=1)
+    profit_raw: str = Field(min_length=1)
+    margin_raw: str = Field(min_length=1)
+    free_margin_raw: str = Field(min_length=1)
+    margin_level_raw: str | None = None
+    credit_raw: str | None = None
+    currency: str = Field(min_length=3, max_length=3)
+    source: str = Field(min_length=1)
+
+    _validate_identifiers = field_validator("snapshot_id", "account_id")(
+        _validate_nonblank_identifier
+    )
+
+    _validate_raw_values = field_validator(
+        "balance_raw",
+        "equity_raw",
+        "profit_raw",
+        "margin_raw",
+        "free_margin_raw",
+        "margin_level_raw",
+        "credit_raw",
+    )(_validate_raw_decimal_text)
+
+--- CLASS ObservedPosition | LINES 418-454 ---
+
+class ObservedPosition(DatabaseModel):
+    position_ticket: str = Field(min_length=1)
+    account_id: str = Field(min_length=1)
+    snapshot_id: str = Field(min_length=1)
+    symbol: str = Field(min_length=1)
+    position_type: Literal["buy", "sell"]
+    volume_raw: str = Field(min_length=1)
+    price_open_raw: str = Field(min_length=1)
+    price_current_raw: str = Field(min_length=1)
+    stop_loss_raw: str | None = None
+    take_profit_raw: str | None = None
+    profit_raw: str = Field(min_length=1)
+    swap_raw: str | None = None
+    commission_raw: str | None = None
+    opened_at_ms: int = Field(ge=0)
+    observed_at_ms: int = Field(ge=0)
+
+    _validate_identifiers = field_validator(
+        "position_ticket", "account_id", "snapshot_id"
+    )(_validate_nonblank_identifier)
+
+    _validate_raw_values = field_validator(
+        "volume_raw",
+        "price_open_raw",
+        "price_current_raw",
+        "stop_loss_raw",
+        "take_profit_raw",
+        "profit_raw",
+        "swap_raw",
+        "commission_raw",
+    )(_validate_raw_decimal_text)
+
+    @model_validator(mode="after")
+    def validate_observation_time(self):
+        if self.observed_at_ms < self.opened_at_ms:
+            raise ValueError("Position observation cannot precede its open time")
+        return self
+
+--- CLASS ObservedOrder | LINES 457-495 ---
+
+class ObservedOrder(DatabaseModel):
+    order_ticket: str = Field(min_length=1)
+    account_id: str = Field(min_length=1)
+    snapshot_id: str = Field(min_length=1)
+    symbol: str = Field(min_length=1)
+    order_type: str = Field(min_length=1)
+    order_state: str = Field(min_length=1)
+    volume_initial_raw: str = Field(min_length=1)
+    volume_current_raw: str = Field(min_length=1)
+    price_open_raw: str | None = None
+    price_current_raw: str | None = None
+    stop_loss_raw: str | None = None
+    take_profit_raw: str | None = None
+    setup_at_ms: int | None = Field(default=None, ge=0)
+    done_at_ms: int | None = Field(default=None, ge=0)
+    observed_at_ms: int = Field(ge=0)
+
+    _validate_identifiers = field_validator(
+        "order_ticket", "account_id", "snapshot_id"
+    )(_validate_nonblank_identifier)
+
+    _validate_raw_values = field_validator(
+        "volume_initial_raw",
+        "volume_current_raw",
+        "price_open_raw",
+        "price_current_raw",
+        "stop_loss_raw",
+        "take_profit_raw",
+    )(_validate_raw_decimal_text)
+
+    @model_validator(mode="after")
+    def validate_order_times(self):
+        if (
+            self.setup_at_ms is not None
+            and self.done_at_ms is not None
+            and self.done_at_ms < self.setup_at_ms
+        ):
+            raise ValueError("Order completion cannot precede setup time")
+        return self
+
+--- CLASS ObservedDeal | LINES 498-527 ---
+
+class ObservedDeal(DatabaseModel):
+    deal_ticket: str = Field(min_length=1)
+    account_id: str = Field(min_length=1)
+    snapshot_id: str = Field(min_length=1)
+    order_ticket: str | None = None
+    position_ticket: str | None = None
+    symbol: str = Field(min_length=1)
+    deal_type: str = Field(min_length=1)
+    deal_entry: str | None = None
+    volume_raw: str = Field(min_length=1)
+    price_raw: str = Field(min_length=1)
+    profit_raw: str = Field(min_length=1)
+    commission_raw: str | None = None
+    swap_raw: str | None = None
+    fee_raw: str | None = None
+    deal_time_ms: int = Field(ge=0)
+
+    _validate_identifiers = field_validator(
+        "deal_ticket", "account_id", "snapshot_id",
+        "order_ticket", "position_ticket"
+    )(_validate_nonblank_identifier)
+
+    _validate_raw_values = field_validator(
+        "volume_raw",
+        "price_raw",
+        "profit_raw",
+        "commission_raw",
+        "swap_raw",
+        "fee_raw",
+    )(_validate_raw_decimal_text)
+
+--- CLASS AccountSyncRun | LINES 530-557 ---
+
+class AccountSyncRun(DatabaseModel):
+    sync_id: str = Field(min_length=1)
+    account_id: str = Field(min_length=1)
+    started_at_ms: int = Field(ge=0)
+    finished_at_ms: int | None = Field(default=None, ge=0)
+    sync_status: Literal["running", "completed", "degraded", "failed"]
+    positions_count: int = Field(default=0, ge=0)
+    orders_count: int = Field(default=0, ge=0)
+    deals_count: int = Field(default=0, ge=0)
+    issues_json: str = "[]"
+
+    _validate_identifiers = field_validator("sync_id", "account_id")(
+        _validate_nonblank_identifier
+    )
+
+    _validate_issues = field_validator("issues_json")(_validate_json_text)
+
+    @model_validator(mode="after")
+    def validate_sync_times(self):
+        if self.sync_status == "running":
+            if self.finished_at_ms is not None:
+                raise ValueError("Running syncs must not have a finish timestamp")
+        else:
+            if self.finished_at_ms is None:
+                raise ValueError("Terminal syncs must have a finish timestamp")
+            if self.finished_at_ms < self.started_at_ms:
+                raise ValueError("Sync finish time cannot precede start time")
+        return self
+
+MISSING MODEL CLASSES: []
+
+==========================================================================================
+4. SIX OBSERVATION REPOSITORIES AND SHARED BASE
+==========================================================================================
+SOURCE: C:\JphabsBot-ai\src\jphabsbot\database\repositories\observations.py
+
+--- CLASS _ModeObservationRepository | LINES 81-115 ---
+
+class _ModeObservationRepository:
+    """Base for repositories permanently bound to one mode database."""
+
+    def __init__(
+        self,
+        manager: DatabaseManager,
+        database: ModeDatabaseName,
+    ) -> None:
+        if not isinstance(database, ModeDatabaseName):
+            raise TypeError(
+                "Observation repositories require ModeDatabaseName.DEMO "
+                "or ModeDatabaseName.LIVE."
+            )
+
+        self.manager = manager
+        self.database = database
+
+    @staticmethod
+    def _account_id(account_id: str) -> str:
+        return _require_text_identifier(account_id, "account_id")
+
+    def _validate_identity_mode(self, item: AccountIdentity) -> AccountIdentity:
+        if not isinstance(item, AccountIdentity):
+            raise TypeError("item must be an AccountIdentity.")
+
+        item = AccountIdentity.model_validate(item.model_dump())
+        self._account_id(item.account_id)
+
+        if item.account_type != self.database.name:
+            raise ValueError(
+                f"Account type {item.account_type!r} cannot be stored in "
+                f"the {self.database.name} database."
+            )
+
+        return item
+
+--- CLASS AccountIdentityRepository | LINES 118-174 ---
+
+class AccountIdentityRepository(_ModeObservationRepository):
+    def upsert(self, item: AccountIdentity) -> AccountIdentity:
+        item = self._validate_identity_mode(item)
+
+        columns = (
+            "account_id, account_type, broker, server, login_identifier, "
+            "currency, leverage, trade_allowed, expert_allowed, observed_at_ms"
+        )
+
+        values = (
+            item.account_id,
+            item.account_type,
+            item.broker,
+            item.server,
+            item.login_identifier,
+            item.currency,
+            item.leverage,
+            item.trade_allowed,
+            item.expert_allowed,
+            item.observed_at_ms,
+        )
+
+        updates = (
+            "account_type = excluded.account_type, "
+            "broker = excluded.broker, "
+            "server = excluded.server, "
+            "login_identifier = excluded.login_identifier, "
+            "currency = excluded.currency, "
+            "leverage = excluded.leverage, "
+            "trade_allowed = excluded.trade_allowed, "
+            "expert_allowed = excluded.expert_allowed, "
+            "observed_at_ms = excluded.observed_at_ms"
+        )
+
+        return _insert_and_fetch(
+            self.manager,
+            self.database,
+            f"""
+            INSERT INTO account_identity ({columns})
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(account_id) DO UPDATE SET {updates}
+            """,
+            values,
+            "SELECT * FROM account_identity WHERE account_id = ?",
+            (item.account_id,),
+            AccountIdentity,
+        )
+
+    def get(self, account_id: str) -> AccountIdentity | None:
+        account_id = self._account_id(account_id)
+        return _fetch_one(
+            self.manager,
+            self.database,
+            "SELECT * FROM account_identity WHERE account_id = ?",
+            (account_id,),
+            AccountIdentity,
+        )
+
+--- CLASS AccountSnapshotRepository | LINES 177-259 ---
+
+class AccountSnapshotRepository(_ModeObservationRepository):
+    def create(self, item: AccountSnapshot) -> AccountSnapshot:
+        if not isinstance(item, AccountSnapshot):
+            raise TypeError("item must be an AccountSnapshot.")
+
+        item = AccountSnapshot.model_validate(item.model_dump())
+        account_id = self._account_id(item.account_id)
+        snapshot_id = _require_text_identifier(item.snapshot_id, "snapshot_id")
+
+        columns = (
+            "snapshot_id, account_id, captured_at_ms, balance_raw, equity_raw, "
+            "profit_raw, margin_raw, free_margin_raw, margin_level_raw, "
+            "credit_raw, currency, source"
+        )
+
+        values = (
+            snapshot_id,
+            account_id,
+            item.captured_at_ms,
+            item.balance_raw,
+            item.equity_raw,
+            item.profit_raw,
+            item.margin_raw,
+            item.free_margin_raw,
+            item.margin_level_raw,
+            item.credit_raw,
+            item.currency,
+            item.source,
+        )
+
+        return _insert_and_fetch(
+            self.manager,
+            self.database,
+            f"INSERT INTO account_snapshots ({columns}) VALUES "
+            "(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            values,
+            """
+            SELECT * FROM account_snapshots
+            WHERE account_id = ? AND snapshot_id = ?
+            """,
+            (account_id, snapshot_id),
+            AccountSnapshot,
+        )
+
+    def get(
+        self,
+        account_id: str,
+        snapshot_id: str,
+    ) -> AccountSnapshot | None:
+        account_id = self._account_id(account_id)
+        snapshot_id = _require_text_identifier(snapshot_id, "snapshot_id")
+
+        return _fetch_one(
+            self.manager,
+            self.database,
+            """
+            SELECT * FROM account_snapshots
+            WHERE account_id = ? AND snapshot_id = ?
+            """,
+            (account_id, snapshot_id),
+            AccountSnapshot,
+        )
+
+    def list_for_account(
+        self,
+        account_id: str,
+        limit: int = 100,
+    ) -> list[AccountSnapshot]:
+        account_id = self._account_id(account_id)
+        limit = _validate_limit(limit)
+
+        return _fetch_many(
+            self.manager,
+            self.database,
+            """
+            SELECT * FROM account_snapshots
+            WHERE account_id = ?
+            ORDER BY captured_at_ms DESC, snapshot_id ASC
+            LIMIT ?
+            """,
+            (account_id, limit),
+            AccountSnapshot,
+        )
+
+--- CLASS ObservedPositionRepository | LINES 262-385 ---
+
+class ObservedPositionRepository(_ModeObservationRepository):
+    def upsert(self, item: ObservedPosition) -> ObservedPosition:
+        if not isinstance(item, ObservedPosition):
+            raise TypeError("item must be an ObservedPosition.")
+
+        item = ObservedPosition.model_validate(item.model_dump())
+        account_id = self._account_id(item.account_id)
+        ticket = _require_text_identifier(item.position_ticket, "position_ticket")
+        snapshot_id = _require_text_identifier(item.snapshot_id, "snapshot_id")
+
+        columns = (
+            "position_ticket, account_id, snapshot_id, symbol, position_type, "
+            "volume_raw, price_open_raw, price_current_raw, stop_loss_raw, "
+            "take_profit_raw, profit_raw, swap_raw, commission_raw, "
+            "opened_at_ms, observed_at_ms"
+        )
+
+        values = (
+            ticket,
+            account_id,
+            snapshot_id,
+            item.symbol,
+            item.position_type,
+            item.volume_raw,
+            item.price_open_raw,
+            item.price_current_raw,
+            item.stop_loss_raw,
+            item.take_profit_raw,
+            item.profit_raw,
+            item.swap_raw,
+            item.commission_raw,
+            item.opened_at_ms,
+            item.observed_at_ms,
+        )
+
+        updates = (
+            "snapshot_id = excluded.snapshot_id, "
+            "symbol = excluded.symbol, "
+            "position_type = excluded.position_type, "
+            "volume_raw = excluded.volume_raw, "
+            "price_open_raw = excluded.price_open_raw, "
+            "price_current_raw = excluded.price_current_raw, "
+            "stop_loss_raw = excluded.stop_loss_raw, "
+            "take_profit_raw = excluded.take_profit_raw, "
+            "profit_raw = excluded.profit_raw, "
+            "swap_raw = excluded.swap_raw, "
+            "commission_raw = excluded.commission_raw, "
+            "opened_at_ms = excluded.opened_at_ms, "
+            "observed_at_ms = excluded.observed_at_ms"
+        )
+
+        return _insert_and_fetch(
+            self.manager,
+            self.database,
+            f"""
+            INSERT INTO observed_positions ({columns})
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(account_id, position_ticket) DO UPDATE SET {updates}
+            """,
+            values,
+            """
+            SELECT * FROM observed_positions
+            WHERE account_id = ? AND position_ticket = ?
+            """,
+            (account_id, ticket),
+            ObservedPosition,
+        )
+
+    def get(
+        self,
+        account_id: str,
+        position_ticket: str,
+    ) -> ObservedPosition | None:
+        account_id = self._account_id(account_id)
+        position_ticket = _require_text_identifier(
+            position_ticket,
+            "position_ticket",
+        )
+
+        return _fetch_one(
+            self.manager,
+            self.database,
+            """
+            SELECT * FROM observed_positions
+            WHERE account_id = ? AND position_ticket = ?
+            """,
+            (account_id, position_ticket),
+            ObservedPosition,
+        )
+
+    def list_for_account(
+        self,
+        account_id: str,
+        snapshot_id: str | None = None,
+        limit: int = 100,
+    ) -> list[ObservedPosition]:
+        account_id = self._account_id(account_id)
+        limit = _validate_limit(limit)
+
+        if snapshot_id is None:
+            sql = """
+                SELECT * FROM observed_positions
+                WHERE account_id = ?
+                ORDER BY observed_at_ms DESC, position_ticket ASC
+                LIMIT ?
+            """
+            parameters = (account_id, limit)
+        else:
+            snapshot_id = _require_text_identifier(snapshot_id, "snapshot_id")
+            sql = """
+                SELECT * FROM observed_positions
+                WHERE account_id = ? AND snapshot_id = ?
+                ORDER BY observed_at_ms DESC, position_ticket ASC
+                LIMIT ?
+            """
+            parameters = (account_id, snapshot_id, limit)
+
+        return _fetch_many(
+            self.manager,
+            self.database,
+            sql,
+            parameters,
+            ObservedPosition,
+        )
+
+--- CLASS ObservedOrderRepository | LINES 388-508 ---
+
+class ObservedOrderRepository(_ModeObservationRepository):
+    def upsert(self, item: ObservedOrder) -> ObservedOrder:
+        if not isinstance(item, ObservedOrder):
+            raise TypeError("item must be an ObservedOrder.")
+
+        item = ObservedOrder.model_validate(item.model_dump())
+        account_id = self._account_id(item.account_id)
+        ticket = _require_text_identifier(item.order_ticket, "order_ticket")
+        snapshot_id = _require_text_identifier(item.snapshot_id, "snapshot_id")
+
+        columns = (
+            "order_ticket, account_id, snapshot_id, symbol, order_type, "
+            "order_state, volume_initial_raw, volume_current_raw, "
+            "price_open_raw, price_current_raw, stop_loss_raw, "
+            "take_profit_raw, setup_at_ms, done_at_ms, observed_at_ms"
+        )
+
+        values = (
+            ticket,
+            account_id,
+            snapshot_id,
+            item.symbol,
+            item.order_type,
+            item.order_state,
+            item.volume_initial_raw,
+            item.volume_current_raw,
+            item.price_open_raw,
+            item.price_current_raw,
+            item.stop_loss_raw,
+            item.take_profit_raw,
+            item.setup_at_ms,
+            item.done_at_ms,
+            item.observed_at_ms,
+        )
+
+        updates = (
+            "snapshot_id = excluded.snapshot_id, "
+            "symbol = excluded.symbol, "
+            "order_type = excluded.order_type, "
+            "order_state = excluded.order_state, "
+            "volume_initial_raw = excluded.volume_initial_raw, "
+            "volume_current_raw = excluded.volume_current_raw, "
+            "price_open_raw = excluded.price_open_raw, "
+            "price_current_raw = excluded.price_current_raw, "
+            "stop_loss_raw = excluded.stop_loss_raw, "
+            "take_profit_raw = excluded.take_profit_raw, "
+            "setup_at_ms = excluded.setup_at_ms, "
+            "done_at_ms = excluded.done_at_ms, "
+            "observed_at_ms = excluded.observed_at_ms"
+        )
+
+        return _insert_and_fetch(
+            self.manager,
+            self.database,
+            f"""
+            INSERT INTO observed_orders ({columns})
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(account_id, order_ticket) DO UPDATE SET {updates}
+            """,
+            values,
+            """
+            SELECT * FROM observed_orders
+            WHERE account_id = ? AND order_ticket = ?
+            """,
+            (account_id, ticket),
+            ObservedOrder,
+        )
+
+    def get(
+        self,
+        account_id: str,
+        order_ticket: str,
+    ) -> ObservedOrder | None:
+        account_id = self._account_id(account_id)
+        order_ticket = _require_text_identifier(order_ticket, "order_ticket")
+
+        return _fetch_one(
+            self.manager,
+            self.database,
+            """
+            SELECT * FROM observed_orders
+            WHERE account_id = ? AND order_ticket = ?
+            """,
+            (account_id, order_ticket),
+            ObservedOrder,
+        )
+
+    def list_for_account(
+        self,
+        account_id: str,
+        snapshot_id: str | None = None,
+        limit: int = 100,
+    ) -> list[ObservedOrder]:
+        account_id = self._account_id(account_id)
+        limit = _validate_limit(limit)
+
+        if snapshot_id is None:
+            sql = """
+                SELECT * FROM observed_orders
+                WHERE account_id = ?
+                ORDER BY observed_at_ms DESC, order_ticket ASC
+                LIMIT ?
+            """
+            parameters = (account_id, limit)
+        else:
+            snapshot_id = _require_text_identifier(snapshot_id, "snapshot_id")
+            sql = """
+                SELECT * FROM observed_orders
+                WHERE account_id = ? AND snapshot_id = ?
+                ORDER BY observed_at_ms DESC, order_ticket ASC
+                LIMIT ?
+            """
+            parameters = (account_id, snapshot_id, limit)
+
+        return _fetch_many(
+            self.manager,
+            self.database,
+            sql,
+            parameters,
+            ObservedOrder,
+        )
+
+--- CLASS ObservedDealRepository | LINES 511-608 ---
+
+class ObservedDealRepository(_ModeObservationRepository):
+    """Immutable broker deal observations; duplicate tickets are not overwritten."""
+
+    def create(self, item: ObservedDeal) -> ObservedDeal:
+        if not isinstance(item, ObservedDeal):
+            raise TypeError("item must be an ObservedDeal.")
+
+        item = ObservedDeal.model_validate(item.model_dump())
+        account_id = self._account_id(item.account_id)
+        ticket = _require_text_identifier(item.deal_ticket, "deal_ticket")
+        snapshot_id = _require_text_identifier(item.snapshot_id, "snapshot_id")
+        order_ticket = (
+            None if item.order_ticket is None
+            else _require_text_identifier(item.order_ticket, "order_ticket")
+        )
+        position_ticket = (
+            None if item.position_ticket is None
+            else _require_text_identifier(item.position_ticket, "position_ticket")
+        )
+
+        columns = (
+            "deal_ticket, account_id, snapshot_id, order_ticket, "
+            "position_ticket, symbol, deal_type, deal_entry, volume_raw, "
+            "price_raw, profit_raw, commission_raw, swap_raw, fee_raw, "
+            "deal_time_ms"
+        )
+
+        values = (
+            ticket,
+            account_id,
+            snapshot_id,
+            order_ticket,
+            position_ticket,
+            item.symbol,
+            item.deal_type,
+            item.deal_entry,
+            item.volume_raw,
+            item.price_raw,
+            item.profit_raw,
+            item.commission_raw,
+            item.swap_raw,
+            item.fee_raw,
+            item.deal_time_ms,
+        )
+
+        return _insert_and_fetch(
+            self.manager,
+            self.database,
+            f"INSERT INTO observed_deals ({columns}) VALUES "
+            "(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            values,
+            """
+            SELECT * FROM observed_deals
+            WHERE account_id = ? AND deal_ticket = ?
+            """,
+            (account_id, ticket),
+            ObservedDeal,
+        )
+
+    def get(
+        self,
+        account_id: str,
+        deal_ticket: str,
+    ) -> ObservedDeal | None:
+        account_id = self._account_id(account_id)
+        deal_ticket = _require_text_identifier(deal_ticket, "deal_ticket")
+
+        return _fetch_one(
+            self.manager,
+            self.database,
+            """
+            SELECT * FROM observed_deals
+            WHERE account_id = ? AND deal_ticket = ?
+            """,
+            (account_id, deal_ticket),
+            ObservedDeal,
+        )
+
+    def list_for_account(
+        self,
+        account_id: str,
+        limit: int = 100,
+    ) -> list[ObservedDeal]:
+        account_id = self._account_id(account_id)
+        limit = _validate_limit(limit)
+
+        return _fetch_many(
+            self.manager,
+            self.database,
+            """
+            SELECT * FROM observed_deals
+            WHERE account_id = ?
+            ORDER BY deal_time_ms DESC, deal_ticket ASC
+            LIMIT ?
+            """,
+            (account_id, limit),
+            ObservedDeal,
+        )
+
+--- CLASS AccountSyncRunRepository | LINES 611-775 ---
+
+class AccountSyncRunRepository(_ModeObservationRepository):
+    def create(self, item: AccountSyncRun) -> AccountSyncRun:
+        if not isinstance(item, AccountSyncRun):
+            raise TypeError("item must be an AccountSyncRun.")
+
+        # Revalidate dumped data: model_copy(update=...) skips validation.
+        item = AccountSyncRun.model_validate(item.model_dump())
+        account_id = self._account_id(item.account_id)
+        sync_id = _require_text_identifier(item.sync_id, "sync_id")
+
+        columns = (
+            "sync_id, account_id, started_at_ms, finished_at_ms, "
+            "sync_status, positions_count, orders_count, deals_count, issues_json"
+        )
+
+        values = (
+            sync_id,
+            account_id,
+            item.started_at_ms,
+            item.finished_at_ms,
+            item.sync_status,
+            item.positions_count,
+            item.orders_count,
+            item.deals_count,
+            item.issues_json,
+        )
+
+        return _insert_and_fetch(
+            self.manager,
+            self.database,
+            f"INSERT INTO account_sync_runs ({columns}) VALUES "
+            "(?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            values,
+            """
+            SELECT * FROM account_sync_runs
+            WHERE account_id = ? AND sync_id = ?
+            """,
+            (account_id, sync_id),
+            AccountSyncRun,
+        )
+
+    def finish(
+        self,
+        account_id: str,
+        sync_id: str,
+        finished_at_ms: int,
+        sync_status: str,
+        positions_count: int = 0,
+        orders_count: int = 0,
+        deals_count: int = 0,
+        issues_json: str = "[]",
+    ) -> AccountSyncRun:
+        account_id = self._account_id(account_id)
+        sync_id = _require_text_identifier(sync_id, "sync_id")
+
+        if sync_status not in {"completed", "degraded", "failed"}:
+            raise ValueError(
+                "A running sync can finish as completed, degraded, or failed."
+            )
+
+        with self.manager.transaction(self.database) as connection:
+            row = connection.execute(
+                """
+                SELECT * FROM account_sync_runs
+                WHERE account_id = ? AND sync_id = ?
+                """,
+                (account_id, sync_id),
+            ).fetchone()
+
+            if row is None:
+                raise LookupError(f"Sync run not found: {sync_id}")
+
+            if row["sync_status"] != "running":
+                raise ValueError("Only a running sync can be finished.")
+
+            candidate = dict(row)
+            candidate.update(
+                {
+                    "finished_at_ms": finished_at_ms,
+                    "sync_status": sync_status,
+                    "positions_count": positions_count,
+                    "orders_count": orders_count,
+                    "deals_count": deals_count,
+                    "issues_json": issues_json,
+                }
+            )
+
+            validated = AccountSyncRun.model_validate(candidate)
+
+            cursor = connection.execute(
+                """
+                UPDATE account_sync_runs
+                SET finished_at_ms = ?, sync_status = ?,
+                    positions_count = ?, orders_count = ?,
+                    deals_count = ?, issues_json = ?
+                WHERE account_id = ? AND sync_id = ?
+                  AND sync_status = 'running'
+                """,
+                (
+                    validated.finished_at_ms,
+                    validated.sync_status,
+                    validated.positions_count,
+                    validated.orders_count,
+                    validated.deals_count,
+                    validated.issues_json,
+                    account_id,
+                    sync_id,
+                ),
+            )
+
+            if cursor.rowcount != 1:
+                raise RuntimeError("Sync run changed during its finish operation.")
+
+            result = connection.execute(
+                """
+                SELECT * FROM account_sync_runs
+                WHERE account_id = ? AND sync_id = ?
+                """,
+                (account_id, sync_id),
+            ).fetchone()
+
+            if result is None:
+                raise RuntimeError("Finished sync run could not be retrieved.")
+
+            return AccountSyncRun.model_validate(dict(result))
+
+    def get(
+        self,
+        account_id: str,
+        sync_id: str,
+    ) -> AccountSyncRun | None:
+        account_id = self._account_id(account_id)
+        sync_id = _require_text_identifier(sync_id, "sync_id")
+
+        return _fetch_one(
+            self.manager,
+            self.database,
+            """
+            SELECT * FROM account_sync_runs
+            WHERE account_id = ? AND sync_id = ?
+            """,
+            (account_id, sync_id),
+            AccountSyncRun,
+        )
+
+    def list_for_account(
+        self,
+        account_id: str,
+        limit: int = 100,
+    ) -> list[AccountSyncRun]:
+        account_id = self._account_id(account_id)
+        limit = _validate_limit(limit)
+
+        return _fetch_many(
+            self.manager,
+            self.database,
+            """
+            SELECT * FROM account_sync_runs
+            WHERE account_id = ?
+            ORDER BY started_at_ms DESC, sync_id ASC
+            LIMIT ?
+            """,
+            (account_id, limit),
+            AccountSyncRun,
+        )
+
+MISSING REPOSITORY CLASSES: []
+
+==========================================================================================
+5. SHARED IDENTIFIER VALIDATOR REFERENCES
+==========================================================================================
+
+--- models.py ---
+359: 
+360: 
+361: def _validate_nonblank_identifier(value: str | None) -> str | None:
+362:     if value is None:
+363:         return None
+364:     if type(value) is not str or not value.strip():
+402: 
+403:     _validate_identifiers = field_validator("snapshot_id", "account_id")(
+404:         _validate_nonblank_identifier
+405:     )
+406: 
+407:     _validate_raw_values = field_validator(
+435:     _validate_identifiers = field_validator(
+436:         "position_ticket", "account_id", "snapshot_id"
+437:     )(_validate_nonblank_identifier)
+438: 
+439:     _validate_raw_values = field_validator(
+440:         "volume_raw",
+474:     _validate_identifiers = field_validator(
+475:         "order_ticket", "account_id", "snapshot_id"
+476:     )(_validate_nonblank_identifier)
+477: 
+478:     _validate_raw_values = field_validator(
+479:         "volume_initial_raw",
+516:         "deal_ticket", "account_id", "snapshot_id",
+517:         "order_ticket", "position_ticket"
+518:     )(_validate_nonblank_identifier)
+519: 
+520:     _validate_raw_values = field_validator(
+521:         "volume_raw",
+540: 
+541:     _validate_identifiers = field_validator("sync_id", "account_id")(
+542:         _validate_nonblank_identifier
+543:     )
+544: 
+545:     _validate_issues = field_validator("issues_json")(_validate_json_text)
+
+--- observations.py ---
+44:         return None
+45: 
+46:     return model_type.model_validate(dict(row))
+47: 
+48: 
+49: def _fetch_many(
+57:         rows = connection.execute(sql, parameters).fetchall()
+58: 
+59:     return [model_type.model_validate(dict(row)) for row in rows]
+60: 
+61: 
+62: def _insert_and_fetch(
+76:             raise RuntimeError("Persisted observation could not be retrieved.")
+77: 
+78:         return model_type.model_validate(dict(row))
+79: 
+80: 
+81: class _ModeObservationRepository:
+104:             raise TypeError("item must be an AccountIdentity.")
+105: 
+106:         item = AccountIdentity.model_validate(item.model_dump())
+107:         self._account_id(item.account_id)
+108: 
+109:         if item.account_type != self.database.name:
+180:             raise TypeError("item must be an AccountSnapshot.")
+181: 
+182:         item = AccountSnapshot.model_validate(item.model_dump())
+183:         account_id = self._account_id(item.account_id)
+184:         snapshot_id = _require_text_identifier(item.snapshot_id, "snapshot_id")
+185: 
+265:             raise TypeError("item must be an ObservedPosition.")
+266: 
+267:         item = ObservedPosition.model_validate(item.model_dump())
+268:         account_id = self._account_id(item.account_id)
+269:         ticket = _require_text_identifier(item.position_ticket, "position_ticket")
+270:         snapshot_id = _require_text_identifier(item.snapshot_id, "snapshot_id")
+391:             raise TypeError("item must be an ObservedOrder.")
+392: 
+393:         item = ObservedOrder.model_validate(item.model_dump())
+394:         account_id = self._account_id(item.account_id)
+395:         ticket = _require_text_identifier(item.order_ticket, "order_ticket")
+396:         snapshot_id = _require_text_identifier(item.snapshot_id, "snapshot_id")
+516:             raise TypeError("item must be an ObservedDeal.")
+517: 
+518:         item = ObservedDeal.model_validate(item.model_dump())
+519:         account_id = self._account_id(item.account_id)
+520:         ticket = _require_text_identifier(item.deal_ticket, "deal_ticket")
+521:         snapshot_id = _require_text_identifier(item.snapshot_id, "snapshot_id")
+615: 
+616:         # Revalidate dumped data: model_copy(update=...) skips validation.
+617:         item = AccountSyncRun.model_validate(item.model_dump())
+618:         account_id = self._account_id(item.account_id)
+619:         sync_id = _require_text_identifier(item.sync_id, "sync_id")
+620: 
+696:             )
+697: 
+698:             validated = AccountSyncRun.model_validate(candidate)
+699: 
+700:             cursor = connection.execute(
+701:                 """
+733:                 raise RuntimeError("Finished sync run could not be retrieved.")
+734: 
+735:             return AccountSyncRun.model_validate(dict(result))
+736: 
+737:     def get(
+738:         self,
+
+==========================================================================================
+6. STATIC AUDIT SUMMARY
+==========================================================================================
+MODEL CLASSES FOUND: 6/6
+REPOSITORY CLASSES FOUND: 7/7 INCLUDING SHARED BASE
+DEMO SQL MIGRATIONS FOUND: 2
+LIVE SQL MIGRATIONS FOUND: 2
+MODEL SOURCE PARSES: PASS
+REPOSITORY SOURCE PARSES: PASS
+STRUCTURAL RESULT: SOURCE INVENTORY COMPLETE - SEMANTIC REVIEW REQUIRED
+
+IMPORTANT: This is source evidence, not automatic approval.
+No database files were opened or modified by this audit.
