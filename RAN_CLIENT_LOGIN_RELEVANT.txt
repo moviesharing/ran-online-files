@@ -1,0 +1,1007 @@
+﻿PS C:\Users\jphabskhalifa.Jphabs> $f="$env:USERPROFILE\Downloads\RAN_CLIENT_LOGIN_SCAN.txt"; Select-String -Path $f -Pattern 'FILE:|LINE .*127\.0\.0\.1|LINE .*192\.168\.|LINE .*15000|LINE .*15001|LINE .*15103|LINE .*15104|login_server|login_ip|serverlist|server_ip|server_addr' | Select-Object -First 150 | Out-String -Width 300
+
+Downloads\RAN_CLIENT_LOGIN_SCAN.txt:1:FILE:
+Downloads\RAN_CLIENT_LOGIN_SCAN.txt:2:LINE 11380:  #<Ds  X  X S@ S@0PB +Z  XT@T@ T@ T@T@0T@0T@ V@ V@pT@`T@PT@@T@ T@ T@ T@ T@ T@ T@PT@@T@ T@ T@ T@ T@ T@
+T@@T                     S T@defaultrbwbmap/set<T> too longlist<T> too long s  X  X S@ S@0PB +Z  XT@T@ T@ T@T@0T@0T@ V@ V@ e@ e@`e@ d@Pd@ c@ c@ c@ c@ c@`e@ d@`c@`c@`c@0c@`c@0c@ d@p`@
+_@0`@ _@ d@`_@`_@`_@ ^@ _@0`@ _@ ^@ ^@ ^@ ^@ ^@ ^@ _@p^@ ]@ a@ d@ _@ A?@@   < CpA A A@ @ B   >  L?  L> O.cfg    (49) Bike-v2-10(48) Bike-v2-09(47) Bike-v2-08(46) Bike-v2-07(45) Bike-v2-06(44) Bike-v2-05(43) Bike-v2-04(42) Bike-v2-03(41)
+Bike-v2-02(40) Bike-v2-01(39) Reserve-06(38) Reserve-05(37) Reserve-04(36) Reserve-03(35) Reserve-02(34) Reserve-01(33) RearCar(32) Car-D(31) Car-C(30) Car-B(29) Car-A(28) SKILL-H(27) SKILL-G(26) SKILL-F(25) Flight(24) BIKE-EV1(23) BIKE-C(22) BIKE-B(21)
+BIKE-A(20) Gathering(19) SKILL-E(18) SKILL-D(17) SKILL-C(16) SKILL-B(15) Special(14) Duel Looser(13) Duel Winner(12) Guard (Insufficient SP)(11) Shock(MIX)(10) Action(Gesture)(09) SKILL-A(08) Talk(07) Produce(06) Die(05) Shock(04) Attack(03)
+Run(02) Walk(01) Rest(00) Guard (Neutral)(49) Abl Anim(48) Abl Anim(47) Abl Anim(46) Abl Anim(45) Abl Anim(44) Abl Anim(43) Abl Anim(42) Abl Anim(41) Abl Anim(40) Abl Anim(39) Abl Anim(38) Abl Anim(37) Abl Anim(36) Abl Anim(35) Abl Anim(34)
+Abl Anim(33) Abl Anim(32) Abl Anim(31) Abl Anim(30) Abl Anim(29) Abl Anim(28) Abl Anim(27) Abl Anim(26) Abl Anim(25) Abl Anim(24) Abl Anim(23) Abl Anim(22) Abl Anim(21) Abl Anim(20) Abl Anim(19) Abl Anim(18) Abl Anim(17) Abl Anim(16) Abl
+Anim(15) Abl Anim(14) Abl Anim(13) Abl Anim(12) Abl Anim(11) Abl Anim(10) Abl Anim(09) Abl Anim(08) Abl Anim(07) Abl Anim(06) Abl Anim(05) Abl Anim(04) Abl Anim(03) Abl Anim(02) Abl Free(01) Abl Attack(00) Abl Stay(49) Vehicle Anim(48) Vehicle
+Anim(47) Vehicle Anim(46) Vehicle Anim(45) Vehicle Anim(44) Vehicle Anim(43) Vehicle Anim(42) Vehicle Anim(41) Vehicle Anim(40) Vehicle Anim(39) Vehicle Anim(38) Vehicle Anim(37) Vehicle Anim(36) Vehicle Anim(35) Vehicle Anim(34) Vehicle Anim(33) Vehicle
+Anim(32) Vehicle Anim(31) Vehicle Anim(30) Vehicle Anim(29) Vehicle Anim(28) Vehicle Anim(27) Vehicle Anim(26) Vehicle Anim(25) Vehicle Anim(24) Vehicle Anim(23) Vehicle Anim(22) Vehicle Anim(21) Vehicle Anim(20) Vehicle Anim(19) Vehicle Anim(18) Vehicle
+Anim(17) Vehicle Anim(16) Vehicle Anim None(15) Vehicle Anim 05(14) Vehicle Anim 04(13) Vehicle Anim 03(12) Vehicle Anim 02(11) Vehicle Anim 01(10) Vehicle Skill-D(09) Vehicle Skill-C(08) Vehicle Skill-B(07) Vehicle Skill-A(06) Vehicle Attack(05) Vehicle
+Shock(04) Vehicle Down(03) Vehicle Run(02) Vehicle Booster(01) Vehicle Walk(00) Vehicle StaySUB_99SUB_98SUB_97SUB_96SUB_95SUB_94SUB_93SUB_92SUB_91SUB_90SUB_89SUB_88SUB_87SUB_86SUB_85SUB_84SUB_83SUB_82SUB_81SUB_80SUB_79SUB_78SUB_77SUB_7
+6SUB_75SUB_74SUB_73SUB_72SUB_71SUB_70SUB_69SUB_68SUB_67SUB_66SUB_65SUB_64SUB_63SUB_62SUB_61SUB_60SUB_59SUB_58SUB_57SUB_56SUB_55SUB_54SUB_53SUB_52SUB_51SUB_50SUB_49SUB_48SUB_47SUB_46SUB_45SUB_44SUB_43SUB_42SUB_41SUB_40SUB_39S
+UB_38SUB_37SUB_36SUB_35SUB_34SUB_33SUB_32SUB_31SUB_30(29) Shaper Umbrella(28) Shaper Shield(27) Shaper Hammer(26) Magician Rope(25) Magician Cube(24) Magician Wand(23) Extreme Fist(22) Assassin Shuriken(21) Assassin Dual Spear(20) Assassin Scythe(19)
+Gunner Gun(18) Gunner Dual Gun(17) HoverBoard(16) Broom(15) Guant(14) Two Single Handed Blade(13) Big Two Handed Blade(12) Two Handed Blade(11) Single Handed Blade(10) Stick(09) Big Two Handed Sword(08) Magic(07) Throw(06) Bow(05) Spear(04) Dagger(03) Two
+Single Handed Sword(02) Two Handed Sword(01) Single Handed Sword(00)
+NoneSUB_29SUB_28SUB_27SUB_26SUB_25SUB_24SUB_23SUB_22SUB_21SUB_20SUB_19SUB_18SUB_17SUB_16SUB_15SUB_14SUB_13SUB_12SUB_11SUB_10SUB_09SUB_08SUB_07SUB_06SUB_05SUB_04SUB_03SUB_02SUB_01SUB_00(11) Vehicle Back Death(10) Vehicle Back Boost(09)
+Vehicle Back Run(08) Vehicle Back Walk(07) Vehicle Back Stay(06) Vehicle Back Board(05) Vehicle Front Death(04) Vehicle Front Boost(03) Vehicle Front Run(02) Vehicle Front Walk(01) Vehicle Front Stay(00) Vehicle Front BoardTARGETSELFBODYNULL sh@...w+b  s 
+i@r+b127.0.0.1TahomacommonLauncher.xmlgameintext.xmlgameextext.xmlgameword.xmlservertext.xmluioutercfg01.xmluioutercfg02.xmluioutercfg03.xmluiinnercfg01.xmluiinnercfg02.xmluiinnercfg03.xmluiinnercfg04.xmluiinnercfg05.xmluiinnercfg06.xmluiext
+cfg01.xmluiextcfg02.xmluiinnerTextureList.xmlUIXmlList.xmllog_in.wldlogincha_select.wldselect_charactercreate_cameratest   B     h s n@ lA UNNAMED   >   =8 Q =  : D B A Bo :  s o@ p@  @  @p @DIRECTIONAL-[NIGHT]DIRECTIONAL-[NOON]
+  s @@ @@ @` @  @p @  Bo  
+Downloads\RAN_CLIENT_LOGIN_SCAN.txt:4:FILE:
+Downloads\RAN_CLIENT_LOGIN_SCAN.txt:5:LINE 11523: Same IP/PORT Field Server Detectedip_proxyuse_ip_proxyipclient_maxfield_serveragent_serverchannelsession_serverlogin_servermy_odbc_response_timemy_odbc_pool_sizemy_odbc_databasemy_odbc_passmy_odbc_usermy_
+odbc_namekor_odbc_response_timekor_odbc_pool_sizekor_odbc_databasekor_odbc_passkor_odbc_userkor_odbc_namegsp_odbc_response_timegsp_odbc_pool_sizegsp_odbc_databasegsp_odbc_passgsp_odbc_usergsp_odbc_nameterra_odbc_response_timeterra_odbc_pool_sizeterra_odbc_
+databaseterra_odbc_passterra_odbc_userterra_odbc_nameshop_odbc_response_timeshop_odbc_pool_sizeshop_odbc_databaseshop_odbc_passshop_odbc_usershop_odbc_namelog_odbc_response_timelog_odbc_pool_sizelog_odbc_databaselog_odbc_passlog_odbc_userlog_odbc_namegame_odbc_response_
+timegame_odbc_pool_sizegame_odbc_databasegame_odbc_passgame_odbc_usergame_odbc_nameuser_odbc_response_timeuser_odbc_pool_sizeuser_odbc_databaseuser_odbc_passuser_odbc_useruser_odbc_namelanguage_setmax_threadwhiterock_portwhiterock_nameservice_providerserver_channel_
+numberserver_channelserver_fieldserver_numberserver_groupserver_typeserver_control_portserver_service_portserver_ipserver_max_channel_clientserver_max_clientserver_namepatch_versionserver_versiongameguardheartbeattestserveruse_event_threadadultpkpkl
+
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1:PS C:\Users\jphabskhalifa.Jphabs> 
+$f="$env:USERPROFILE\Downloads\RAN_CLIENT_LOGIN_SCAN.txt"; Select-String -Path $f -Pattern 'FILE:|LINE 
+.*127\.0\.0\.1|LINE .*192\.168\.|LINE .*15000|LINE .*15001|LINE .*15103|LINE 
+.*15104|login_server|login_ip|serverlist|server_ip|server_addr' | Select-Object -First 150 | Out-String -Width 300
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:2:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:3:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:1:FILE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:4:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:2:LINE 
+11380:  #<Ds  X  X S@ S@0PB +Z  XT@T@ T@ T@T@0T@0T@ V@ V@pT@`T@PT@@T@ T@ T@ T@ T@ T@ T@PT@@T@ T@ T@ T@ T@ T@
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:5:T@@T                     S 
+T@defaultrbwbmap/set<T> too longlist<T> too long s  X  X S@ S@0PB +Z  XT@T@ T@ T@T@0T@0T@ V@ V@ e@ e@`e@ d@Pd@ c@ c@ 
+c@ c@ c@`e@ d@`c@`c@`c@0c@`c@0c@ d@p`@
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:6:_@0`@ _@ d@`_@`_@`_@ ^@ _@0`@ _@ ^@ ^@ ^@ 
+^@ ^@ ^@ _@p^@ ]@ a@ d@ _@ A?@@   < CpA A A@ @ B   >  L?  L> O.cfg    (49) Bike-v2-10(48) Bike-v2-09(47) 
+Bike-v2-08(46) Bike-v2-07(45) Bike-v2-06(44) Bike-v2-05(43) Bike-v2-04(42) Bike-v2-03(41)
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:20:NoneSUB_29SUB_28SUB_27SUB_26SUB_25SUB_24SU
+B_23SUB_22SUB_21SUB_20SUB_19SUB_18SUB_17SUB_16SUB_15SUB_14SUB_13SUB_12SUB_11SUB_10SUB_09SUB_08SUB_07SUB_06SUB_05SUB_04S
+UB_03SUB_02SUB_01SUB_00(11) Vehicle Back Death(10) Vehicle Back Boost(09)
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:21:Vehicle Back Run(08) Vehicle Back 
+Walk(07) Vehicle Back Stay(06) Vehicle Back Board(05) Vehicle Front Death(04) Vehicle Front Boost(03) Vehicle Front 
+Run(02) Vehicle Front Walk(01) Vehicle Front Stay(00) Vehicle Front BoardTARGETSELFBODYNULL sh@...w+b  s 
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:22:i@r+b127.0.0.1TahomacommonLauncher.xmlgame
+intext.xmlgameextext.xmlgameword.xmlservertext.xmluioutercfg01.xmluioutercfg02.xmluioutercfg03.xmluiinnercfg01.xmluiinn
+ercfg02.xmluiinnercfg03.xmluiinnercfg04.xmluiinnercfg05.xmluiinnercfg06.xmluiext
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:23:cfg01.xmluiextcfg02.xmluiinnerTextureList.
+xmlUIXmlList.xmllog_in.wldlogincha_select.wldselect_charactercreate_cameratest   B     h s n@ lA UNNAMED   >   =8 Q =  
+: D B A Bo :  s o@ p@  @  @p @DIRECTIONAL-[NIGHT]DIRECTIONAL-[NOON]
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:24:  s @@ @@ @` @  @p @  Bo  
+> 
+C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:25:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:4:FILE:
+> 
+C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:26:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:5:LINE 
+11523: Same IP/PORT Field Server Detectedip_proxyuse_ip_proxyipclient_maxfield_serveragent_serverchannelsession_serverl
+ogin_servermy_odbc_response_timemy_odbc_pool_sizemy_odbc_databasemy_odbc_passmy_odbc_usermy_
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:27:odbc_namekor_odbc_response_timekor_odbc_po
+ol_sizekor_odbc_databasekor_odbc_passkor_odbc_userkor_odbc_namegsp_odbc_response_timegsp_odbc_pool_sizegsp_odbc_databas
+egsp_odbc_passgsp_odbc_usergsp_odbc_nameterra_odbc_response_timeterra_odbc_pool_sizeterra_odbc_
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:28:databaseterra_odbc_passterra_odbc_userterr
+a_odbc_nameshop_odbc_response_timeshop_odbc_pool_sizeshop_odbc_databaseshop_odbc_passshop_odbc_usershop_odbc_namelog_od
+bc_response_timelog_odbc_pool_sizelog_odbc_databaselog_odbc_passlog_odbc_userlog_odbc_namegame_odbc_response_
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:29:timegame_odbc_pool_sizegame_odbc_databaseg
+ame_odbc_passgame_odbc_usergame_odbc_nameuser_odbc_response_timeuser_odbc_pool_sizeuser_odbc_databaseuser_odbc_passuser
+_odbc_useruser_odbc_namelanguage_setmax_threadwhiterock_portwhiterock_nameservice_providerserver_channel_
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:30:numberserver_channelserver_fieldserver_num
+berserver_groupserver_typeserver_control_portserver_service_portserver_ipserver_max_channel_clientserver_max_clientserv
+er_namepatch_versionserver_versiongameguardheartbeattestserveruse_event_threadadultpkpkl
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:31:ess$ s  Bp s  B  sp  s` BAccept Client 
+Failed (Client ID:%d) (%s:%d)(Client ID:%d) (%s:%d)ERROR:CClientManager::SendClient 
+Client(%d)ERR(%d)INFO:ResetPreSleepCID Error SleepCID %dERROR:Already CloseClient %dERROR:SendClient dwSndBytes > 
+NET_DATA_BUFSIZEERROR:SendClient
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:32:pBuffer NULLT sCFind Server %dCan't Find 
+ServerMsgSndCurSvrInfo %sMsgSndAllSvrInfo %s %d %d33s?INFO:Server state change 'STOP' command %dINFO:Server state 
+change 'RESTART' command %dINFO:Server state change 'RESUME' command %dINFO:Server state change 'PAUSE' command
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:33:%dINFO:Server state change command 
+%dERROR:Can't Find ServerNotice MessageINFO:Can't Find ServerINFO:SetSvrInfo %s %d %d %d %dChat messageINFO:Inform 
+Agent, Reconnect To Fieldlogin_ip.txth s *C  B  s *C )C  s *C )CH s /CCSMsgList::AddMsg nSize < 0 || nSize >
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:34:NET_DATA_BUFSIZE dwClient %u, nSize %d  
+sp3CERROR:CSMsgManager::MsgQueueInsert strMsg == NULL s 3CMultiCore Processorx86 ProcessorItanium x64 ProcessorARM 
+Processorx64 Processor%s %s (%s)Unknown OS, s :Cout of memoryinternal error - lzo_init() failed !
+> 
+C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:35:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:7:FILE:
+> 
+C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:36:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:10:FILE:
+> 
+C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:37:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:11:LINE 
+13239: 
+WSAAcceptIWSASendWS2_32.dllODBC32.dllCreateStdAccessibleObjectAccessibleObjectFromWindowLresultFromObjectOLEACC.dll 
+GdipFree!GdipAlloc GdipDeleteGraphics GdipDisposeImageMGdipCreateBitmapFromHBITMAPuGdiplusStartup
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:38:tGdiplusShutdown[GdipCreateFromHDCGdipSetI
+nterpolationMode GdipDrawImageRectI6GdipCloneImage,GdipGetImageWidth"GdipGetImageHeight'GdipGetImagePixelFormat&GdipGet
+ImagePaletteSize%GdipGetImagePaletteQGdipCreateBitmapFromStreamPGdipCreateBitmapFromScan0+GdipBitmapLockBits
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:39:.GdipBitmapUnlockBits!GdipGetImageGraphics
+Context GdipDrawImageIgdiplus.dll timeGetTimevmmioAscend mmioReadymmioDescend{mmioGetInfoxmmioCreateChunk mmioSeek 
+mmioSetInfoummioAdvance mmioWritewmmioClose~mmioOpenPlaySoundAWINMM.dllhImmReleaseContext8ImmGet
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:99:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:100:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:101: :n.?AVSFileHandle@@ 
+:n.?AVSFileSystem@@127.0.0.1
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:102:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:103:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:110:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:111: \data\help\help.htm
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:112:127.0.0.1\package\data.rpf
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:113: A`  
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:114:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:127:.?AUSSound@@ A  S jAU S S  S jA S  SU S  
+S :n.?AVfacet@locale@std@@ :n.?AV?$num_put@DV?$ostreambuf_iterator@DU?$char_tr
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:128:aits@D@std@@@std@@@std@@ 
+:n.?AV?$numpunct@D@std@@ :n.?AVbad_cast@std@@ I ]  ۊcV    2  R
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:129:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:13:FI
+LE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:130:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:14:LI
+NE 9888:  #<Pjs4@4@ ]@^@ #B    Z4@^@ ^@@^@@^@
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:131:^@0^@0^@`@P`@ 
+^@p^@`^@P^@@^@@^@@^@@^@@^@@^@`^@P^@@^@@^@@^@@^@@^@@^@P^@g Sg Sg Sg Sg Sg Sg Sg Sg Sg Sg Sg Sg Sg Sg Sg Sg Sg Sg Sg Sg 
+S ^@defaultrbwbmap/set<T> too longlist<T> too long js4@4@ ]@^@ #B   Z4@^@ ^@@^@@^@
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:132:^@0^@0^@`@P`@ k@ k@ i@ i@ 
+j@pj@pj@pj@@j@j@ i@ i@ i@ i@ i@Pi@ i@Pi@k@ f@Pf@f@ e@0k@@e@@e@@e@e@Pf@f@ e@e@e@e@ d@e@ d@ e@ d@Pc@ g@ i@ e@ A?@@   < 
+CpA A A@ @ B   >  L?  L> O.cfg   (49) Bike-v2-10(48) Bike-v2-09(47)
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:146:NoneSUB_29SUB_28SUB_27SUB_26SUB_25SUB_24S
+UB_23SUB_22SUB_21SUB_20SUB_19SUB_18SUB_17SUB_16SUB_15SUB_14SUB_13SUB_12SUB_11SUB_10SUB_09SUB_08SUB_07SUB_06SUB_05SUB_04
+SUB_03SUB_02SUB_01SUB_00(11) Vehicle Back Death(10) Vehicle Back Boost(09)
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:147:Vehicle Back Run(08) Vehicle Back 
+Walk(07) Vehicle Back Stay(06) Vehicle Back Board(05) Vehicle Front Death(04) Vehicle Front Boost(03) Vehicle Front 
+Run(02) Vehicle Front Walk(01) Vehicle Front Stay(00) Vehicle Front BoardTARGETSELFBODYNULL js n@...w+b,ks0
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:148:p@r+b127.0.0.1TahomacommonLauncher.xmlgam
+eintext.xmlgameextext.xmlgameword.xmlservertext.xmluioutercfg01.xmluioutercfg02.xmluioutercfg03.xmluiinnercfg01.xmluiin
+nercfg02.xmluiinnercfg03.xmluiinnercfg04.xmluiinnercfg05.xmluiinnercfg06.xmluiext
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:149:cfg01.xmluiextcfg02.xmluiinnerTextureList
+.xmlUIXmlList.xmllog_in.wldlogincha_select.wldselect_charactercreate_cameratest   B     tksu@uA UNNAMED   >   =8 Q =  
+: D B A Bo : ks u@г@  @  @  @DIRECTIONAL-[NIGHT]DIRECTIONAL-[NOON]
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:150:ls@ @p @p @  @  @  @ Co  
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:151:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:16:FI
+LE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:152:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:17:LI
+NE 10040: KS K `~!@#$%^&*()-_=+\|[{]};:'",<.>/?ysiB sB iB jB aB bBPaB eB cBkBг@г@г@г@pCServer Resume FailedServer 
+Resume
+  
+C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:153:OK================================Session 
+Server Connection FailedCloseAllClientCreateIoCompletionPort ErrorCurrent Connect Client Number %dReached Max Client 
+Number, Not available client slotERROR:WSAAccept %dWorkProc EndERROR:WorkProc have bytes, not send
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:154:completedERROR:WorkProc WSARecv 
+Client(%d) ERR(%d)Inspecting EndInspecting StartServer Stop OKStop CFGStop DataBaseStop Meessage QueueStop IOCP== 
+Please wait until server stop Server Pause OK.......IPFilter IPBlock :%d BlockRef:%I64uIPFilter IPKnown :%d
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:157:IPServer Start OK%s IP Already in 
+Blocked ListInvalid IP%s IP Not Exist in Blocked List%s IP Already in Known List%s IP Not Exist in Known ListIPFilter 
+Drop Client:%d IP:%sPROFILE OFFPROFILE
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:158:ONipfilter_saveipfilter_del_knownipfilter
+_del_blockipfilter_add_knownipfilter_add_blockprofile_offprofile_onreqprint_ipIPFilter failed to add block 
+IP:%sIPFilter added to block IP:%sIPFilterSessionBlockAdd Invalid IPINFO:Server Will PauseINFO:Server Will
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:159:ResumeINFO:Server Will 
+RestartINFO:Received Server Command From Session ServerSessionMsgSvrInfo %sGroup %d Channel %d is not FullGroup %d 
+Channel %d is FullSession Server Connection OKERROR:CLoginServer::SessionConnect connect %dERROR:WSASocket 
+sSession==INVALID_SOCKET
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:160:%dINFO:CLoginServer::SessionConnect 
+already connectedlogin_ip.txtCreateIoCompletionPort OK%d Worker Thread Create Error code : %d%d st Worker Thread 
+Create OK%d Worker Thread------------------------------------------------------%u System Processor Detected%s %u
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:161:Mhz--------------- System Information 
+-------------------Server Update Thread Create OKServer Update Thread Create Failed Error code : %dServer Accept 
+Thread Create OKServer Accept Thread Create Failed Error code : %dListen error. Error code:%d%s:%dBind OKbind Error. 
+Error
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:162:Code:%dinet_addr errorWSASocket 
+OKCServer::StartListenThread WSASocket failed. Error code : %dService Provider:MINCOMS KOREAService Provider:Global 
+ServiceService Provider:MALAYSIAService Provider:Global Service PlatformService Provider:THAILANDService
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:163:Provider:Philippines/VietnamService 
+Provider:JAPANService Provider:CHINAService Provider:TAIWANService Provider:KOREAERROR:MaxClient > %dERROR:CFG file 
+load error, cant find
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:164:%s ys  Bg Sg Sg Sg Sg Sg Sg Sg Sg Sg Sg 
+Sg Sg Sg SwIPFilter.cfgblockallow// ,
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:165:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:19:FI
+LE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:166:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:20:LI
+NE 10043: Same IP/PORT Field Server Detectedip_proxyuse_ip_proxyipclient_maxfield_serveragent_serverchannelsession_serv
+erlogin_servermy_odbc_response_timemy_odbc_pool_sizemy_odbc_databasemy_odbc_passmy_odbc_usermy
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:167:_odbc_namekor_odbc_response_timekor_odbc_
+pool_sizekor_odbc_databasekor_odbc_passkor_odbc_userkor_odbc_namegsp_odbc_response_timegsp_odbc_pool_sizegsp_odbc_datab
+asegsp_odbc_passgsp_odbc_usergsp_odbc_nameterra_odbc_response_timeterra_odbc_pool_sizeterra_odbc
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:168:_databaseterra_odbc_passterra_odbc_userte
+rra_odbc_nameshop_odbc_response_timeshop_odbc_pool_sizeshop_odbc_databaseshop_odbc_passshop_odbc_usershop_odbc_namelog_
+odbc_response_timelog_odbc_pool_sizelog_odbc_databaselog_odbc_passlog_odbc_userlog_odbc_namegame_odbc_response
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:169:_timegame_odbc_pool_sizegame_odbc_databas
+egame_odbc_passgame_odbc_usergame_odbc_nameuser_odbc_response_timeuser_odbc_pool_sizeuser_odbc_databaseuser_odbc_passus
+er_odbc_useruser_odbc_namelanguage_setmax_threadwhiterock_portwhiterock_nameservice_providerserver_channel
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:170:_numberserver_channelserver_fieldserver_n
+umberserver_groupserver_typeserver_control_portserver_service_portserver_ipserver_max_channel_clientserver_max_clientse
+rver_namepatch_versionserver_versiongameguardheartbeattestserveruse_event_threadadultpkpk
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:171:lessD|sg Sg SpCpC C C C C C C C C C C 
+CpC C C C CpCpCpC C C C C C CpCpC C CC C CpC C C C C CpC C C C CpC CC CpCpC C C
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:172:CpCpCpCpCpCpCpCC0C C CpC C C C C CpC C C 
+CpCpCpCC C C CpC C C C C C C C C CpCpC C C C C C CpC C C C C CCCpCC
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:176:                                         
+                                                                               D DD D !D#D $D %DuC *D )D 'DpVC ^C .D 
+{C 2Dp2D 4D@6D@>DID 0D }CvC ~CND
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:177:BD BD DDCDpCD RD`RD`C C C 
+CDB:%s_VerifyTimeValid.txtTime Error Function:%s Variable:%s Year:%d Month:%d Day:%d Hour:%d Minute:%d Second:%d %s, 
+NativeError:%d, %s |s
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:178:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:22:FI
+LE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:179:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:25:FI
+LE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:180:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:26:LI
+NE 13628: (2
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:181:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:182:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:240:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:241:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:242:T&n.?AVSFileHandle@@T&n.?AVSFileSystem@@1
+27.0.0.1
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:243:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:244:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:251:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:252: 
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:253:\data\help\help.htm127.0.0.1\package\data
+.rpf
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:254: A`  
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:255:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:268:fdT&n.?AUSSound@@ A  S  @l SM S  S
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:269: @M S  Sl S  ST&n.?AVfacet@locale@std@@T&
+n.?AV?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@T&n.?AV?$numpunct@D@std@@T&n.?AVbad_cast@std@
+@ I ]  ۊcV    2  R
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:270:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:28:FI
+LE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:271:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:29:LI
+NE 15741: %s\%slog.%d%d%d%d%d.txtDebugSet%s~~Version Error! Function:%s FileName:%s Version:%d (%x)%s~~Version Error! 
+Function:%s Version:%d (%x)%s~~Code Error! Function:%s Error:%sC%s~~File Error! Function:%s FileName:%s.NullD
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:272:ebugSetErrorVersion.txtDebugSetErrorFile.
+txtDebugSetErrorCode.txtGLogicServer.rccSkinObject.rccMap.rccEffectChar.rccEffect.rccAnimation.rcc\Textures\\Sounds\\Da
+ta\GLogicServer\\Data\GLogic\\Data\\cfg\\Logs\\cache\\RanGaming\ScreenShot\\RanGaming\Profile\\
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:273:RanGaming\D3DXFONT127.0.0.1TahomacommonLa
+uncher.xmlgameintext.xmlgameextext.xmlgameword.xmlservertext.xmluioutercfg01.xmluioutercfg02.xmluioutercfg03.xmluiinner
+cfg01.xmluiinnercfg02.xmluiinnercfg03.xmluiinnercfg04.xmluiinnercfg05.xmluiinnercf
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:274:g06.xmluiextcfg01.xmluiextcfg02.xmluiinne
+rTextureList.xmlUIXmlList.xmllog_in.wldlogincha_select.wldtestfCaptchaWaitTimerfCaptchaShowTimerbAllowBTGPartybVIPSyste
+mfAutoPilotRangeMaxfAutoPotionDelaybComboWhoreNoticewEnchantNoticeMinLevelbEnchantNoticebUseH
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:275:elpWindowbMaxRvPreviewRebuildbMaxRvPrevie
+wMobGenbMaxRvPreviewEnablebDiscardItemQuestionfCaptureTheFlagAFKDCTimebCaptureTheFlagAFKDCbGameItemShopbRBSystemfTyrann
+yAFKDCTimebTyrannyAFKDCbSCCSbSCCCfSRC2fSRC1bUsePostfForceAutoReviveTimebMobItemDropDirec
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:276:tPlusbUserVerifiedLoudSpeakerfPartyFinder
+JoinDelayfPartyFinderSearchDelaybUsePartyFinderwPersonalLockMaxAttemptfPersonalLockCoolDownTimebUsePersonalLockfKickOut
+MaxTimefKickOutMinTimebClubWarGMMapStaydwChatBlockMaxMinutebCheckWearSlotbCheckWearUsebClubWarRankingsf
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:278:launch_paramallow_lunchbox_removeallow_sk
+ill_tab_change_buff_resetallow_skill_tab_changeuse_target_informationallow_buff_removeforce_revive_timeuse_inven_sortbU
+seClubAlliancebEventClubDeathMatchbEventSchoolWarsbEventCaptureTheFlagbEventTyrannydwItemTransferCos
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:279:tbChangeSchoolWipeQuestbChangeSchoolReqMa
+xLevelbChangeSchoolReqCleanGuildbChangeSchoolReqCleanQuestbChatShowStaffNamebClubWarVerifyDisablePushPullfBlockDamageBa
+ckTimerbBlockDamageBackdwRegionalChatCostnRegionalChatColorBnRegionalChatColorGnRegionalChatColorRbRegionalChat
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:280:ColorbPetSkillDisplaywSkillRangeCheckAddb
+HideGMInfobUseRecoveryEXPbViewCharAllowPrivatefViewCharInfoDelaybViewCharInfobActivitybStudentRecordbProductIconbProduc
+tGAME_FEATUREszClientWindowTitlebLoginPageUseChannelnLoginPageRPMaxLengthnLoginPagePassMaxLengthn
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:281:LoginPageUserMaxLengthbLoginPageControlst
+rCreateCharMapCameraAnistrCreateCharMapCameraPosstrCreateCharMapFilestrSelectCharMapCameraAnistrSelectCharMapCameraPoss
+trSelectCharMapFilestrLoginMapCameraAnistrLoginMapCameraPosstrLoginMapFilebCreateMagicianbCreateAssassinb
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:282:CreateGunneruse_login_control_md5use_logi
+n_controlbCharacterDeleteMD5bCharacterDeleteemRegisterReferralbRegisterPCIDCheckregister_captcha_maxregister_captcha_mi
+nregister_sa_maxregister_sa_minregister_fullname_maxregister_fullname_minregister_mail_maxregister_mail
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:283:_minregister_pass2_maxregister_pass2_minr
+egister_pass_maxregister_pass_minregister_user_maxregister_user_minregister_email_checkbRegisterUseMD5GAME_LOBBYbRegist
+erbPCIDCheckLoginbPCIDSingleLoginclient_tick_count_max_errorclient_tick_count_max_diffclient_tick_count
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:284:_timerclient_tick_count_checkclient_hash_
+check_game_file_2client_hash_check_game_file_1client_hash_check_usedwQuickSlotDelayGAME_CHECKbQuickSlotDelaystrErrorCod
+e_LogFileNamestrErrorFile_LogFileNamestrErrorVersion_LogFileNamebErrorCode_WriteLogbErrorCode_MessageBoxbErro
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:285:rFile_ClipBoardbErrorFile_RememberbErrorF
+ile_WriteLogbErrorFile_MessageBoxbErrorVersion_WriteLogDEBUGSETbErrorVersion_MessageBoxRPFDataPathItemShopAddressETC 
+OPTIONHelpAddressstrUIXmlListstrUITextureListstrUIExtCfg02strUIExtCfg01strUIInnerCfg06strUIInnerCfg05s
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:286:trUIInnerCfg04strUIInnerCfg03strUIInnerCf
+g02strUIInnerCfg01strUIOuterCfg03strUIOuterCfg02strUIOuterCfg01strServerTextstrGameWordstrGameExTextstrGameInTextstrLau
+ncherTextstrCountryTEXT FILEbXML_USEstrGDIFontGUI
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:287:OPTIONdwLangSetbUsePassiveDNstrConnection
+URLstrNewsURLHttpAddressLoginPortLoginAddressLOGIN_%dSERVER SETdwServiceType }  K@ K  K  OP O I  K 3G
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:288: KP K0 O O0 K  K  KP Kp KP K0 K K K  K  
+K  Kp KP K0 K K K K KоK KоK  K  K K KпK O0 K0 K0 K  O K KпK  O  O  K  O  K  O  K K0 K  Kfile read error : %sfile write 
+error : %srbwbFILE_DUMP_%dOffset Error2! %lu~%luOffset Error1!
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:289:%lu~%luCSerialFile::DumpToDisk Unable to 
+create File %s_DUMP_[FILE:%s, SECTION:%s]
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:290:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:31:FI
+LE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:291:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:34:FI
+LE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:292:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:35:LI
+NE 17763: 127.0.0.1
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:293:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:294:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:301:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:302: \data\help\help.htm
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:303:127.0.0.1\package\data.rpf A`  
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:304:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:305:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:415:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:416: ?  .?AVDxLandGate@@m  .?AUDXLANDEFF@@  
+.?AVDxEffSingleGroup@@  .?AVCUnzipper@@ I ]  ۊcV    2  R
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:417:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:37:FI
+LE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:418:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:38:LI
+NE 14622: %s\%slog.%d%d%d%d%d.txtDebugSet%s~~Version Error! Function:%s FileName:%s Version:%d (%x)%s~~Version Error! 
+Function:%s Version:%d (%x)%s~~Code Error! Function:%s Error:%sC%s~~File Error! Function:%s FileName:%s.NullD
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:419:ebugSetErrorVersion.txtDebugSetErrorFile.
+txtDebugSetErrorCode.txtGLogicServer.rccSkinObject.rccMap.rccEffectChar.rccEffect.rccAnimation.rcc\Textures\\Sounds\\Da
+ta\GLogicServer\\Data\GLogic\\Data\\cfg\\Logs\\cache\\RanGaming\ScreenShot\\RanGaming\Profile\\
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:420:RanGaming\D3DXFONT127.0.0.1TahomacommonLa
+uncher.xmlgameintext.xmlgameextext.xmlgameword.xmlservertext.xmluioutercfg01.xmluioutercfg02.xmluioutercfg03.xmluiinner
+cfg01.xmluiinnercfg02.xmluiinnercfg03.xmluiinnercfg04.xmluiinnercfg05.xmluiinnercf
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:421:g06.xmluiextcfg01.xmluiextcfg02.xmluiinne
+rTextureList.xmlUIXmlList.xmllog_in.wldlogincha_select.wldtestfCaptchaWaitTimerfCaptchaShowTimerbAllowBTGPartybVIPSyste
+mfAutoPilotRangeMaxfAutoPotionDelaybComboWhoreNoticewEnchantNoticeMinLevelbEnchantNoticebUseH
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:422:elpWindowbMaxRvPreviewRebuildbMaxRvPrevie
+wMobGenbMaxRvPreviewEnablebDiscardItemQuestionfCaptureTheFlagAFKDCTimebCaptureTheFlagAFKDCbGameItemShopbRBSystemfTyrann
+yAFKDCTimebTyrannyAFKDCbSCCSbSCCCfSRC2fSRC1bUsePostfForceAutoReviveTimebMobItemDropDirec
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:423:tPlusbUserVerifiedLoudSpeakerfPartyFinder
+JoinDelayfPartyFinderSearchDelaybUsePartyFinderwPersonalLockMaxAttemptfPersonalLockCoolDownTimebUsePersonalLockfKickOut
+MaxTimefKickOutMinTimebClubWarGMMapStaydwChatBlockMaxMinutebCheckWearSlotbCheckWearUsebClubWarRankingsf
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:425:launch_paramallow_lunchbox_removeallow_sk
+ill_tab_change_buff_resetallow_skill_tab_changeuse_target_informationallow_buff_removeforce_revive_timeuse_inven_sortbU
+seClubAlliancebEventClubDeathMatchbEventSchoolWarsbEventCaptureTheFlagbEventTyrannydwItemTransferCos
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:426:tbChangeSchoolWipeQuestbChangeSchoolReqMa
+xLevelbChangeSchoolReqCleanGuildbChangeSchoolReqCleanQuestbChatShowStaffNamebClubWarVerifyDisablePushPullfBlockDamageBa
+ckTimerbBlockDamageBackdwRegionalChatCostnRegionalChatColorBnRegionalChatColorGnRegionalChatColorRbRegionalChat
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:427:ColorbPetSkillDisplaywSkillRangeCheckAddb
+HideGMInfobUseRecoveryEXPbViewCharAllowPrivatefViewCharInfoDelaybViewCharInfobActivitybStudentRecordbProductIconbProduc
+tGAME_FEATUREszClientWindowTitlebLoginPageUseChannelnLoginPageRPMaxLengthnLoginPagePassMaxLengthn
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:428:LoginPageUserMaxLengthbLoginPageControlst
+rCreateCharMapCameraAnistrCreateCharMapCameraPosstrCreateCharMapFilestrSelectCharMapCameraAnistrSelectCharMapCameraPoss
+trSelectCharMapFilestrLoginMapCameraAnistrLoginMapCameraPosstrLoginMapFilebCreateMagicianbCreateAssassinb
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:429:CreateGunneruse_login_control_md5use_logi
+n_controlbCharacterDeleteMD5bCharacterDeleteemRegisterReferralbRegisterPCIDCheckregister_captcha_maxregister_captcha_mi
+nregister_sa_maxregister_sa_minregister_fullname_maxregister_fullname_minregister_mail_maxregister_mail
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:430:_minregister_pass2_maxregister_pass2_minr
+egister_pass_maxregister_pass_minregister_user_maxregister_user_minregister_email_checkbRegisterUseMD5GAME_LOBBYbRegist
+erbPCIDCheckLoginbPCIDSingleLoginclient_tick_count_max_errorclient_tick_count_max_diffclient_tick_count
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:431:_timerclient_tick_count_checkclient_hash_
+check_game_file_2client_hash_check_game_file_1client_hash_check_usedwQuickSlotDelayGAME_CHECKbQuickSlotDelaystrErrorCod
+e_LogFileNamestrErrorFile_LogFileNamestrErrorVersion_LogFileNamebErrorCode_WriteLogbErrorCode_MessageBoxbErro
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:432:rFile_ClipBoardbErrorFile_RememberbErrorF
+ile_WriteLogbErrorFile_MessageBoxbErrorVersion_WriteLogDEBUGSETbErrorVersion_MessageBoxRPFDataPathItemShopAddressETC 
+OPTIONHelpAddressstrUIXmlListstrUITextureListstrUIExtCfg02strUIExtCfg01strUIInnerCfg06strUIInnerCfg05s
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:433:trUIInnerCfg04strUIInnerCfg03strUIInnerCf
+g02strUIInnerCfg01strUIOuterCfg03strUIOuterCfg02strUIOuterCfg01strServerTextstrGameWordstrGameExTextstrGameInTextstrLau
+ncherTextstrCountryTEXT FILEbXML_USEstrGDIFontGUI
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:434:OPTIONdwLangSetbUsePassiveDNstrConnection
+URLstrNewsURLHttpAddressLoginPortLoginAddressLOGIN_%dSERVER SETdwServiceType    I I I  L  L  LPI  C I I  L L I0Ip!I0 I 
+` ␦I@ I ␦I ␦I ␦I ␦I ␦I ␦I@`␦I`␦I`␦I@␦I`␦I@␦I
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:435:␦II    I    L    L L  L  L0 L I IIfile 
+read error : %sfile write error : %srbwbFILE_DUMP_%dOffset Error2! %lu~%luOffset Error1! 
+%lu~%luCSerialFile::DumpToDisk Unable to create File %s_DUMP_H   3IDxSimMesh::Create()
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:436:-- szFilename -- NULLERROR : 
+OptimizeInplace() %s, hr: %sERROR : D3DXLoadMeshFromX() %s, hr: %sERROR : D3DXLoadMeshFromXInMemory() %s, hr: 
+%sDxSimMesh::CreateMesh file vertex not same number.DxSimMesh::Create() -- pd3dDevice -- NULLDxSimpleMeshMan::Load() 
+-- Create() --
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:453:Vehicle Back Run(08) Vehicle Back 
+Walk(07) Vehicle Back Stay(06) Vehicle Back Board(05) Vehicle Front Death(04) Vehicle Front Boost(03) Vehicle Front 
+Run(02) Vehicle Front Walk(01) Vehicle Front Stay(00) Vehicle Front
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:454:BoardTARGETSELFBODY[Unnamed]   
+;Bip01_Spine1__ROOTDxSkeleton::LoadFile[FILE:%s, SECTION:%s]
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:455:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:40:FI
+LE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:456:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:43:FI
+LE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:457:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:44:LI
+NE 16501: 127.0.0.1
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:458:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:459:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:466:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:467: \data\help\help.htm
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:468:127.0.0.1\package\data.rpf A`  
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:469:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:470:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:580:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:581: ? I ]  ۊcV    2  R
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:582:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:46:FI
+LE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:583:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:47:LI
+NE 15887: %s\%slog.%d%d%d%d%d.txtDebugSet%s~~Version Error! Function:%s FileName:%s Version:%d (%x)%s~~Version Error! 
+Function:%s Version:%d (%x)%s~~Code Error! Function:%s Error:%sC%s~~File Error! Function:%s FileName:%s.NullD
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:584:ebugSetErrorVersion.txtDebugSetErrorFile.
+txtDebugSetErrorCode.txt.cfgDxSkinDataDummy::LoadFileGLogicServer.rccSkinObject.rccMap.rccEffectChar.rccEffect.rccAnima
+tion.rcc\Textures\\Sounds\\Data\GLogicServer\\Data\GLogic\\Data\\cfg\\Logs\\cache\\RanGamin
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:585:g\ScreenShot\\RanGaming\Profile\\RanGamin
+g\D3DXFONT127.0.0.1TahomacommonLauncher.xmlgameintext.xmlgameextext.xmlgameword.xmlservertext.xmluioutercfg01.xmluioute
+rcfg02.xmluioutercfg03.xmluiinnercfg01.xmluiinnercfg02.xmluiinnercfg03.xmluiinnercfg04.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:586:xmluiinnercfg05.xmluiinnercfg06.xmluiextc
+fg01.xmluiextcfg02.xmluiinnerTextureList.xmlUIXmlList.xmllog_in.wldlogincha_select.wldtestfCaptchaWaitTimerfCaptchaShow
+TimerbAllowBTGPartybVIPSystemfAutoPilotRangeMaxfAutoPotionDelaybComboWhoreNoticewEnchantN
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:587:oticeMinLevelbEnchantNoticebUseHelpWindow
+bMaxRvPreviewRebuildbMaxRvPreviewMobGenbMaxRvPreviewEnablebDiscardItemQuestionfCaptureTheFlagAFKDCTimebCaptureTheFlagAF
+KDCbGameItemShopbRBSystemfTyrannyAFKDCTimebTyrannyAFKDCbSCCSbSCCCfSRC2fSRC1bUsePostfForc
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:588:eAutoReviveTimebMobItemDropDirectPlusbUse
+rVerifiedLoudSpeakerfPartyFinderJoinDelayfPartyFinderSearchDelaybUsePartyFinderwPersonalLockMaxAttemptfPersonalLockCool
+DownTimebUsePersonalLockfKickOutMaxTimefKickOutMinTimebClubWarGMMapStaydwChatBlockMaxMinutebCheckWearSlotb
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:590:drop_itemextended_buff_infogame_launch_pa
+ramallow_lunchbox_removeallow_skill_tab_change_buff_resetallow_skill_tab_changeuse_target_informationallow_buff_removef
+orce_revive_timeuse_inven_sortbUseClubAlliancebEventClubDeathMatchbEventSchoolWarsbEventCaptureTheFlag
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:591:bEventTyrannydwItemTransferCostbChangeSch
+oolWipeQuestbChangeSchoolReqMaxLevelbChangeSchoolReqCleanGuildbChangeSchoolReqCleanQuestbChatShowStaffNamebClubWarVerif
+yDisablePushPullfBlockDamageBackTimerbBlockDamageBackdwRegionalChatCostnRegionalChatColorBnRegionalChatColo
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:592:rGnRegionalChatColorRbRegionalChatColorbP
+etSkillDisplaywSkillRangeCheckAddbHideGMInfobUseRecoveryEXPbViewCharAllowPrivatefViewCharInfoDelaybViewCharInfobActivit
+ybStudentRecordbProductIconbProductGAME_FEATUREszClientWindowTitlebLoginPageUseChannelnLoginPageRPM
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:593:axLengthnLoginPagePassMaxLengthnLoginPage
+UserMaxLengthbLoginPageControlstrCreateCharMapCameraAnistrCreateCharMapCameraPosstrCreateCharMapFilestrSelectCharMapCam
+eraAnistrSelectCharMapCameraPosstrSelectCharMapFilestrLoginMapCameraAnistrLoginMapCameraPosstrLoginMapFi
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:594:lebCreateMagicianbCreateAssassinbCreateGu
+nneruse_login_control_md5use_login_controlbCharacterDeleteMD5bCharacterDeleteemRegisterReferralbRegisterPCIDCheckregist
+er_captcha_maxregister_captcha_minregister_sa_maxregister_sa_minregister_fullname_maxregister_fullname_min
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:595:register_mail_maxregister_mail_minregiste
+r_pass2_maxregister_pass2_minregister_pass_maxregister_pass_minregister_user_maxregister_user_minregister_email_checkbR
+egisterUseMD5GAME_LOBBYbRegisterbPCIDCheckLoginbPCIDSingleLoginclient_tick_count_max_errorclient_ti
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:596:ck_count_max_diffclient_tick_count_timerc
+lient_tick_count_checkclient_hash_check_game_file_2client_hash_check_game_file_1client_hash_check_usedwQuickSlotDelayGA
+ME_CHECKbQuickSlotDelaystrErrorCode_LogFileNamestrErrorFile_LogFileNamestrErrorVersion_LogFileNamebErrorCode_Wr
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:597:iteLogbErrorCode_MessageBoxbErrorFile_Cli
+pBoardbErrorFile_RememberbErrorFile_WriteLogbErrorFile_MessageBoxbErrorVersion_WriteLogDEBUGSETbErrorVersion_MessageBox
+RPFDataPathItemShopAddressETC OPTIONHelpAddressstrUIXmlListstrUITextureListstrUIExtCfg02strUIExtCfg01
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:598:strUIInnerCfg06strUIInnerCfg05strUIInnerC
+fg04strUIInnerCfg03strUIInnerCfg02strUIInnerCfg01strUIOuterCfg03strUIOuterCfg02strUIOuterCfg01strServerTextstrGameWords
+trGameExTextstrGameInTextstrLauncherTextstrCountryTEXT FILEbXML_USEstrGDIFontGUI
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:599:OPTIONdwLangSetbUsePassiveDNstrConnection
+URLstrNewsURLHttpAddressLoginPortLoginAddressLOGIN_%dSERVER SETdwServiceTypeCROW_GATE_NAMECROW_ZONE_NAMECROW_MATERIALCR
+OW_SUMMONCROW_PETCROW_MONEYCROW_ITEMCROW_MOBCROW_NPCCROW_PCGambling GameEvent
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:600:TowerPost BoxNormal 
+NPCFlag-BFlag-ANONEPHXSGLong RangeShort RangeBone     ġ %s, %s   @DxSkinCharData::LoadFile, %s    f  f  f  Np N` 
+NpJJ@7J 7J 7J8J 9J 7  k :J N Np Np NpJJ N 7J 7J 'P 9J 7JT 0 NP;J
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:601: NP N  N  NpJJP N 7J 7J 'P 9J 
+7Jsd_stone.X   <_Eff_flare.tga BHC   >J >J  N N N` NpJJ  N 7J 7J  N 9J 7J   @J @Jp#O OO OpJJ O 7J 7JO 9J 
+7J1d_Lighting.bmpDolphin3.xDolphin2.x8  S CJ OOP*O`<O )OpJJ(O 7J 7J (O 9J
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:621: J  J  J  J  J NP J  Jp Jfile read error 
+: %sfile write error : %srbwbFILE_DUMP_%dOffset Error2! %lu~%luOffset Error1! %lu~%luCSerialFile::DumpToDisk Unable to 
+create File %s_DUMP_
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:622:                                         
+                    @KK K 
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:623:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:49:FI
+LE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:624:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:52:FI
+LE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:625:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:53:LI
+NE 17934: 127.0.0.1
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:626:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:627:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:634:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:635: \data\help\help.htm
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:636:127.0.0.1\package\data.rpf A`  
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:637:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:638:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:752:  .?AVDxSkinPieceContainer@@ ?  
+.?AVCSerialFile@@  .?AVCStringFile@@  .?AVCBaseString@@
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:753: I ]  ۊcV    2  R
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:754:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:55:FI
+LE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:755:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:56:LI
+NE 14454:  #=5  <@?ARROW01@@@ A       &       n       m_simple_shuriken.cpsm_simple_dual_spear_r.cpsm_simple_scythe.cps
+m_simple_portal_gun.ablm_simple_rail_gun.ablm_simple_gun_r.ablm_simple_bow.cpsm_simple_gaunt
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:756:.cpsm_simple_spear.cpsm_simple_blade.cpsm
+_simple_sword.cpsm_simple_dual_spear_l.cpsm_simple_gun_l.ablw_simple_shuriken.cpsw_simple_dual_spear_r.cpsw_simple_scyt
+he.cpsw_simple_portal_gun.ablw_simple_rail_gun.ablw_simple_gun_r.ablw_simple_bow.cpsw_simple_gaunt.cpsw_simp
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:757:le_spear.cpsw_simple_blade.cpsw_simple_sw
+ord.cpsw_simple_dual_spear_l.cpsw_simple_gun_l.abl\Textures\\Sounds\\Data\GLogicServer\\Data\GLogic\\Data\\cfg\\Logs\\c
+ache\\RanGaming\ScreenShot\\RanGaming\Profile\\RanGaming\TahomaD3DXFONTD3DFONT127.0.0.1commonLa
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:758:uncher.xmlgameintext.xmlgameextext.xmlgam
+eword.xmlservertext.xmluioutercfg01.xmluioutercfg02.xmluioutercfg03.xmluiinnercfg01.xmluiinnercfg02.xmluiinnercfg03.xml
+uiinnercfg04.xmluiinnercfg05.xmluiinnercfg06.xmluiextcfg01.xmluiextcfg02.xmluiinnerTex
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:759:tureList.xmlUIXmlList.xmllog_in.wldloginc
+ha_select.wldtestfCaptchaWaitTimerfCaptchaShowTimerbAllowBTGPartybVIPSystemfAutoPilotRangeMaxfAutoPotionDelaybComboWhor
+eNoticewEnchantNoticeMinLevelbEnchantNoticebUseHelpWindowbMaxRvPreviewRebuildbMaxRvPreviewMobGe
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:760:nbMaxRvPreviewEnablebDiscardItemQuestionf
+CaptureTheFlagAFKDCTimebCaptureTheFlagAFKDCbGameItemShopbRBSystemfTyrannyAFKDCTimebTyrannyAFKDCbSCCSbSCCCfSRC2fSRC1bUse
+PostfForceAutoReviveTimebMobItemDropDirectPlusbUserVerifiedLoudSpeakerfPartyFinderJoinDe
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:761:layfPartyFinderSearchDelaybUsePartyFinder
+wPersonalLockMaxAttemptfPersonalLockCoolDownTimebUsePersonalLockfKickOutMaxTimefKickOutMinTimebClubWarGMMapStaydwChatBl
+ockMaxMinutebCheckWearSlotbCheckWearUsebClubWarRankingsfRenderSettingChangeTimepet_call_delayitem_rando
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:763:b_change_buff_resetallow_skill_tab_change
+use_target_informationallow_buff_removeforce_revive_timeuse_inven_sortbUseClubAlliancebEventClubDeathMatchbEventSchoolW
+arsbEventCaptureTheFlagbEventTyrannydwItemTransferCostbChangeSchoolWipeQuestbChangeSchoolReqMaxLevel
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:764:bChangeSchoolReqCleanGuildbChangeSchoolRe
+qCleanQuestbChatShowStaffNamebClubWarVerifyDisablePushPullfBlockDamageBackTimerbBlockDamageBackdwRegionalChatCostnRegio
+nalChatColorBnRegionalChatColorGnRegionalChatColorRbRegionalChatColorbPetSkillDisplaywSkillRangeCheckAddbHideG
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:765:MInfobUseRecoveryEXPbViewCharAllowPrivate
+fViewCharInfoDelaybViewCharInfobActivitybStudentRecordbProductIconbProductGAME_FEATUREszClientWindowTitlebLoginPageUseC
+hannelnLoginPageRPMaxLengthnLoginPagePassMaxLengthnLoginPageUserMaxLengthbLoginPageControlstrCreateC
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:766:harMapCameraAnistrCreateCharMapCameraPoss
+trCreateCharMapFilestrSelectCharMapCameraAnistrSelectCharMapCameraPosstrSelectCharMapFilestrLoginMapCameraAnistrLoginMa
+pCameraPosstrLoginMapFilebCreateMagicianbCreateAssassinbCreateGunneruse_login_control_md5use_login_cont
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:767:rolbCharacterDeleteMD5bCharacterDeleteemR
+egisterReferralbRegisterPCIDCheckregister_captcha_maxregister_captcha_minregister_sa_maxregister_sa_minregister_fullnam
+e_maxregister_fullname_minregister_mail_maxregister_mail_minregister_pass2_maxregister_pass2_minregist
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:768:er_pass_maxregister_pass_minregister_user
+_maxregister_user_minregister_email_checkbRegisterUseMD5GAME_LOBBYbRegisterbPCIDCheckLoginbPCIDSingleLoginclient_tick_c
+ount_max_errorclient_tick_count_max_diffclient_tick_count_timerclient_tick_count_checkclient_hash_check_game
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:769:_file_2client_hash_check_game_file_1clien
+t_hash_check_usedwQuickSlotDelayGAME_CHECKbQuickSlotDelaystrErrorCode_LogFileNamestrErrorFile_LogFileNamestrErrorVersio
+n_LogFileNamebErrorCode_WriteLogbErrorCode_MessageBoxbErrorFile_ClipBoardbErrorFile_RememberbErrorFile_Wri
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:770:teLogbErrorFile_MessageBoxbErrorVersion_W
+riteLogDEBUGSETbErrorVersion_MessageBoxRPFDataPathItemShopAddressETC OPTIONHelpAddressstrUIXmlListstrUITextureListstrUI
+ExtCfg02strUIExtCfg01strUIInnerCfg06strUIInnerCfg05strUIInnerCfg04strUIInnerCfg03strUIInnerCfg02strUII
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:771:nnerCfg01strUIOuterCfg03strUIOuterCfg02st
+rUIOuterCfg01strServerTextstrGameWordstrGameExTextstrGameInTextstrLauncherTextstrCountryTEXT FILEbXML_USEstrGDIFontGUI
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:772:OPTIONdwLangSetbUsePassiveDNstrConnection
+URLstrNewsURLHttpAddressLoginPortLoginAddressLOGIN_%dSERVER SETdwServiceType[%s]%s
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:773:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:58:FI
+LE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:774:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:61:FI
+LE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:775:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:62:LI
+NE 16510:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:776:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:777:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:832:0000042a
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:833: **
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:834:127.0.0.1
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:835:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:836:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:842:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:843:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:844: \data\help\help.htm127.0.0.1
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:845:\package\data.rpf A`  
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:846:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:933:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:934: ? ?
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:935:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:64:FI
+LE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:936:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:65:LI
+NE 14655:  #=@?ARROW01.mxf@ create_cameraselect_characterP         &       n       m_simple_shuriken.cpsm_simple_dual_s
+pear_r.cpsm_simple_scythe.cpsm_simple_portal_gun.ablm_simple_rail_gun.ablm_simple_gun_r.ablm_simple_b
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:937:ow.cpsm_simple_gaunt.cpsm_simple_spear.cp
+sm_simple_blade.cpsm_simple_sword.cpsm_simple_dual_spear_l.cpsm_simple_gun_l.ablw_simple_shuriken.cpsw_simple_dual_spea
+r_r.cpsw_simple_scythe.cpsw_simple_portal_gun.ablw_simple_rail_gun.ablw_simple_gun_r.ablw_simple_bow.cpsw_
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:938:simple_gaunt.cpsw_simple_spear.cpsw_simpl
+e_blade.cpsw_simple_sword.cpsw_simple_dual_spear_l.cpsw_simple_gun_l.abl A\Textures\\Sounds\\Data\GLogicServer\\Data\GL
+ogic\\Data\\cfg\\Logs\\cache\\RanGaming\ScreenShot\\RanGaming\Profile\\RanGaming\D3DXFONT127.0.0.1
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:939:TahomacommonLauncher.xmlgameintext.xmlgam
+eextext.xmlgameword.xmlservertext.xmluioutercfg01.xmluioutercfg02.xmluioutercfg03.xmluiinnercfg01.xmluiinnercfg02.xmlui
+innercfg03.xmluiinnercfg04.xmluiinnercfg05.xmluiinnercfg06.xmluiextcfg01.xmluiextc
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:940:fg02.xmluiinnerTextureList.xmlUIXmlList.x
+mllog_in.wldlogincha_select.wldtestfCaptchaWaitTimerfCaptchaShowTimerbAllowBTGPartybVIPSystemfAutoPilotRangeMaxfAutoPot
+ionDelaybComboWhoreNoticewEnchantNoticeMinLevelbEnchantNoticebUseHelpWindowbMaxRvPreviewRebuild
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:941:bMaxRvPreviewMobGenbMaxRvPreviewEnablebDi
+scardItemQuestionfCaptureTheFlagAFKDCTimebCaptureTheFlagAFKDCbGameItemShopbRBSystemfTyrannyAFKDCTimebTyrannyAFKDCbSCCSb
+SCCCfSRC2fSRC1bUsePostfForceAutoReviveTimebMobItemDropDirectPlusbUserVerifiedLoudSpeaker
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:942:fPartyFinderJoinDelayfPartyFinderSearchDe
+laybUsePartyFinderwPersonalLockMaxAttemptfPersonalLockCoolDownTimebUsePersonalLockfKickOutMaxTimefKickOutMinTimebClubWa
+rGMMapStaydwChatBlockMaxMinutebCheckWearSlotbCheckWearUsebClubWarRankingsfRenderSettingChangeTimepet_ca
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:944:oveallow_skill_tab_change_buff_resetallow
+_skill_tab_changeuse_target_informationallow_buff_removeforce_revive_timeuse_inven_sortbUseClubAlliancebEventClubDeathM
+atchbEventSchoolWarsbEventCaptureTheFlagbEventTyrannydwItemTransferCostbChangeSchoolWipeQuestbChang
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:945:eSchoolReqMaxLevelbChangeSchoolReqCleanGu
+ildbChangeSchoolReqCleanQuestbChatShowStaffNamebClubWarVerifyDisablePushPullfBlockDamageBackTimerbBlockDamageBackdwRegi
+onalChatCostnRegionalChatColorBnRegionalChatColorGnRegionalChatColorRbRegionalChatColorbPetSkillDisplaywSkill
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:946:RangeCheckAddbHideGMInfobUseRecoveryEXPbV
+iewCharAllowPrivatefViewCharInfoDelaybViewCharInfobActivitybStudentRecordbProductIconbProductGAME_FEATUREszClientWindow
+TitlebLoginPageUseChannelnLoginPageRPMaxLengthnLoginPagePassMaxLengthnLoginPageUserMaxLengthbLoginPage
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:947:ControlstrCreateCharMapCameraAnistrCreate
+CharMapCameraPosstrCreateCharMapFilestrSelectCharMapCameraAnistrSelectCharMapCameraPosstrSelectCharMapFilestrLoginMapCa
+meraAnistrLoginMapCameraPosstrLoginMapFilebCreateMagicianbCreateAssassinbCreateGunneruse_login_control_
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:948:md5use_login_controlbCharacterDeleteMD5bC
+haracterDeleteemRegisterReferralbRegisterPCIDCheckregister_captcha_maxregister_captcha_minregister_sa_maxregister_sa_mi
+nregister_fullname_maxregister_fullname_minregister_mail_maxregister_mail_minregister_pass2_maxregist
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:949:er_pass2_minregister_pass_maxregister_pas
+s_minregister_user_maxregister_user_minregister_email_checkbRegisterUseMD5GAME_LOBBYbRegisterbPCIDCheckLoginbPCIDSingle
+Loginclient_tick_count_max_errorclient_tick_count_max_diffclient_tick_count_timerclient_tick_count_checkcl
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:950:ient_hash_check_game_file_2client_hash_ch
+eck_game_file_1client_hash_check_usedwQuickSlotDelayGAME_CHECKbQuickSlotDelaystrErrorCode_LogFileNamestrErrorFile_LogFi
+leNamestrErrorVersion_LogFileNamebErrorCode_WriteLogbErrorCode_MessageBoxbErrorFile_ClipBoardbErrorFile_Rem
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:951:emberbErrorFile_WriteLogbErrorFile_Messag
+eBoxbErrorVersion_WriteLogDEBUGSETbErrorVersion_MessageBoxRPFDataPathItemShopAddressETC OPTIONHelpAddressstrUIXmlListst
+rUITextureListstrUIExtCfg02strUIExtCfg01strUIInnerCfg06strUIInnerCfg05strUIInnerCfg04strUIInnerCfg03st
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:952:rUIInnerCfg02strUIInnerCfg01strUIOuterCfg
+03strUIOuterCfg02strUIOuterCfg01strServerTextstrGameWordstrGameExTextstrGameInTextstrLauncherTextstrCountryTEXT 
+FILEbXML_USEstrGDIFontGUI
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:953:OPTIONdwLangSetbUsePassiveDNstrConnection
+URLstrNewsURLHttpAddressLoginPortLoginAddressLOGIN_%dSERVER SETdwServiceType[%s]%s
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:954:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:67:FI
+LE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:955:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:70:FI
+LE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:956:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:71:LI
+NE 16731: 127.0.0.1
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:957:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:958:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:965:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:966: \data\help\help.htm
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:967:127.0.0.1\package\data.rpf A`  
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:968:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:969:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1081:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1082: ?   .?AVCSerialFile@@ I ]  ۊcV    2  R
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1083:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:73:F
+ILE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1084:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:74:L
+INE 14630:  #=@?ARROW01.mxf@ create_cameraselect_characterP         &       n       m_simple_shuriken.cpsm_simple_dual_
+spear_r.cpsm_simple_scythe.cpsm_simple_portal_gun.ablm_simple_rail_gun.ablm_simple_gun_r.ablm_simple_b
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1085:ow.cpsm_simple_gaunt.cpsm_simple_spear.c
+psm_simple_blade.cpsm_simple_sword.cpsm_simple_dual_spear_l.cpsm_simple_gun_l.ablw_simple_shuriken.cpsw_simple_dual_spe
+ar_r.cpsw_simple_scythe.cpsw_simple_portal_gun.ablw_simple_rail_gun.ablw_simple_gun_r.ablw_simple_bow.cpsw_
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1086:simple_gaunt.cpsw_simple_spear.cpsw_simp
+le_blade.cpsw_simple_sword.cpsw_simple_dual_spear_l.cpsw_simple_gun_l.abl AEnumDisplayDevicesAGetMonitorInfoAEnumDispla
+yMonitorsMonitorFromPointMonitorFromRectMonitorFromWindowGetSystemMetricsUSER32=\Textures\\Sounds\
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1087:\Data\GLogicServer\\Data\GLogic\\Data\\c
+fg\\Logs\\cache\\RanGaming\ScreenShot\\RanGaming\Profile\\RanGaming\D3DXFONT127.0.0.1TahomacommonLauncher.xmlgameintext
+.xmlgameextext.xmlgameword.xmlservertext.xmluioutercfg01.xmluioutercfg02.xmluioutercfg03.x
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1088:mluiinnercfg01.xmluiinnercfg02.xmluiinne
+rcfg03.xmluiinnercfg04.xmluiinnercfg05.xmluiinnercfg06.xmluiextcfg01.xmluiextcfg02.xmluiinnerTextureList.xmlUIXmlList.x
+mllog_in.wldlogincha_select.wldtestfCaptchaWaitTimerfCaptchaShowTimerbAllowBTGPartybV
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1089:IPSystemfAutoPilotRangeMaxfAutoPotionDel
+aybComboWhoreNoticewEnchantNoticeMinLevelbEnchantNoticebUseHelpWindowbMaxRvPreviewRebuildbMaxRvPreviewMobGenbMaxRvPrevi
+ewEnablebDiscardItemQuestionfCaptureTheFlagAFKDCTimebCaptureTheFlagAFKDCbGameItemShopbRBSystemfTyran
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1090:nyAFKDCTimebTyrannyAFKDCbSCCSbSCCCfSRC2f
+SRC1bUsePostfForceAutoReviveTimebMobItemDropDirectPlusbUserVerifiedLoudSpeakerfPartyFinderJoinDelayfPartyFinderSearchDe
+laybUsePartyFinderwPersonalLockMaxAttemptfPersonalLockCoolDownTimebUsePersonalLockfKickOutMaxTim
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1093:ubAlliancebEventClubDeathMatchbEventScho
+olWarsbEventCaptureTheFlagbEventTyrannydwItemTransferCostbChangeSchoolWipeQuestbChangeSchoolReqMaxLevelbChangeSchoolReq
+CleanGuildbChangeSchoolReqCleanQuestbChatShowStaffNamebClubWarVerifyDisablePushPullfBlockDamageBackTimer
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1094:bBlockDamageBackdwRegionalChatCostnRegio
+nalChatColorBnRegionalChatColorGnRegionalChatColorRbRegionalChatColorbPetSkillDisplaywSkillRangeCheckAddbHideGMInfobUse
+RecoveryEXPbViewCharAllowPrivatefViewCharInfoDelaybViewCharInfobActivitybStudentRecordbProductIconbProdu
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1095:ctGAME_FEATUREszClientWindowTitlebLoginP
+ageUseChannelnLoginPageRPMaxLengthnLoginPagePassMaxLengthnLoginPageUserMaxLengthbLoginPageControlstrCreateCharMapCamera
+AnistrCreateCharMapCameraPosstrCreateCharMapFilestrSelectCharMapCameraAnistrSelectCharMapCameraPosstrSel
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1096:ectCharMapFilestrLoginMapCameraAnistrLog
+inMapCameraPosstrLoginMapFilebCreateMagicianbCreateAssassinbCreateGunneruse_login_control_md5use_login_controlbCharacte
+rDeleteMD5bCharacterDeleteemRegisterReferralbRegisterPCIDCheckregister_captcha_maxregister_captcha_min
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1097:register_sa_maxregister_sa_minregister_f
+ullname_maxregister_fullname_minregister_mail_maxregister_mail_minregister_pass2_maxregister_pass2_minregister_pass_max
+register_pass_minregister_user_maxregister_user_minregister_email_checkbRegisterUseMD5GAME_LOBBYbRegis
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1098:terbPCIDCheckLoginbPCIDSingleLoginclient
+_tick_count_max_errorclient_tick_count_max_diffclient_tick_count_timerclient_tick_count_checkclient_hash_check_game_fil
+e_2client_hash_check_game_file_1client_hash_check_usedwQuickSlotDelayGAME_CHECKbQuickSlotDelaystrErrorCode_LogFi
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1099:leNamestrErrorFile_LogFileNamestrErrorVe
+rsion_LogFileNamebErrorCode_WriteLogbErrorCode_MessageBoxbErrorFile_ClipBoardbErrorFile_RememberbErrorFile_WriteLogbErr
+orFile_MessageBoxbErrorVersion_WriteLogDEBUGSETbErrorVersion_MessageBoxRPFDataPathItemShopAddressETC OPTION
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1100:HelpAddressstrUIXmlListstrUITextureLists
+trUIExtCfg02strUIExtCfg01strUIInnerCfg06strUIInnerCfg05strUIInnerCfg04strUIInnerCfg03strUIInnerCfg02strUIInnerCfg01strU
+IOuterCfg03strUIOuterCfg02strUIOuterCfg01strServerTextstrGameWordstrGameExTextstrGameInTextstrLauncherTex
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1101:tstrCountryTEXT 
+FILEbXML_USEstrGDIFontGUI 
+OPTIONdwLangSetbUsePassiveDNstrConnectionURLstrNewsURLHttpAddressLoginPortLoginAddressLOGIN_%dSERVER 
+SETdwServiceType[%s]%s
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1102:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:76:F
+ILE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1103:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:79:F
+ILE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1104:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:80:L
+INE 16708: 127.0.0.1
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1105:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1106:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1113:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1114: \data\help\help.htm
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1115:127.0.0.1\package\data.rpf A`  
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1116:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1117:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1229:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1230: ? I ]  ۊcV    2  R
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1231:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:82:F
+ILE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1232:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:83:L
+INE 14808: %s\%slog.%d%d%d%d%d.txtDebugSet%s~~Version Error! Function:%s FileName:%s Version:%d (%x)%s~~Version Error! 
+Function:%s Version:%d (%x)%s~~Code Error! Function:%s Error:%sC%s~~File Error! Function:%s FileName:%s.NullD
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1233:ebugSetErrorVersion.txtDebugSetErrorFile
+.txtDebugSetErrorCode.txtGLogicServer.rccSkinObject.rccMap.rccEffectChar.rccEffect.rccAnimation.rcc\Textures\\Sounds\\D
+ata\GLogicServer\\Data\GLogic\\Data\\cfg\\Logs\\cache\\RanGaming\ScreenShot\\RanGaming\Profile\\
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1234:RanGaming\D3DXFONT127.0.0.1TahomacommonL
+auncher.xmlgameintext.xmlgameextext.xmlgameword.xmlservertext.xmluioutercfg01.xmluioutercfg02.xmluioutercfg03.xmluiinne
+rcfg01.xmluiinnercfg02.xmluiinnercfg03.xmluiinnercfg04.xmluiinnercfg05.xmluiinnercf
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1235:g06.xmluiextcfg01.xmluiextcfg02.xmluiinn
+erTextureList.xmlUIXmlList.xmllog_in.wldlogincha_select.wldtestfCaptchaWaitTimerfCaptchaShowTimerbAllowBTGPartybVIPSyst
+emfAutoPilotRangeMaxfAutoPotionDelaybComboWhoreNoticewEnchantNoticeMinLevelbEnchantNoticebUseH
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1236:elpWindowbMaxRvPreviewRebuildbMaxRvPrevi
+ewMobGenbMaxRvPreviewEnablebDiscardItemQuestionfCaptureTheFlagAFKDCTimebCaptureTheFlagAFKDCbGameItemShopbRBSystemfTyran
+nyAFKDCTimebTyrannyAFKDCbSCCSbSCCCfSRC2fSRC1bUsePostfForceAutoReviveTimebMobItemDropDirec
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1237:tPlusbUserVerifiedLoudSpeakerfPartyFinde
+rJoinDelayfPartyFinderSearchDelaybUsePartyFinderwPersonalLockMaxAttemptfPersonalLockCoolDownTimebUsePersonalLockfKickOu
+tMaxTimefKickOutMinTimebClubWarGMMapStaydwChatBlockMaxMinutebCheckWearSlotbCheckWearUsebClubWarRankingsf
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1239:launch_paramallow_lunchbox_removeallow_s
+kill_tab_change_buff_resetallow_skill_tab_changeuse_target_informationallow_buff_removeforce_revive_timeuse_inven_sortb
+UseClubAlliancebEventClubDeathMatchbEventSchoolWarsbEventCaptureTheFlagbEventTyrannydwItemTransferCos
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1240:tbChangeSchoolWipeQuestbChangeSchoolReqM
+axLevelbChangeSchoolReqCleanGuildbChangeSchoolReqCleanQuestbChatShowStaffNamebClubWarVerifyDisablePushPullfBlockDamageB
+ackTimerbBlockDamageBackdwRegionalChatCostnRegionalChatColorBnRegionalChatColorGnRegionalChatColorRbRegionalChat
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1241:ColorbPetSkillDisplaywSkillRangeCheckAdd
+bHideGMInfobUseRecoveryEXPbViewCharAllowPrivatefViewCharInfoDelaybViewCharInfobActivitybStudentRecordbProductIconbProdu
+ctGAME_FEATUREszClientWindowTitlebLoginPageUseChannelnLoginPageRPMaxLengthnLoginPagePassMaxLengthn
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1242:LoginPageUserMaxLengthbLoginPageControls
+trCreateCharMapCameraAnistrCreateCharMapCameraPosstrCreateCharMapFilestrSelectCharMapCameraAnistrSelectCharMapCameraPos
+strSelectCharMapFilestrLoginMapCameraAnistrLoginMapCameraPosstrLoginMapFilebCreateMagicianbCreateAssassinb
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1243:CreateGunneruse_login_control_md5use_log
+in_controlbCharacterDeleteMD5bCharacterDeleteemRegisterReferralbRegisterPCIDCheckregister_captcha_maxregister_captcha_m
+inregister_sa_maxregister_sa_minregister_fullname_maxregister_fullname_minregister_mail_maxregister_mail
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1244:_minregister_pass2_maxregister_pass2_min
+register_pass_maxregister_pass_minregister_user_maxregister_user_minregister_email_checkbRegisterUseMD5GAME_LOBBYbRegis
+terbPCIDCheckLoginbPCIDSingleLoginclient_tick_count_max_errorclient_tick_count_max_diffclient_tick_count
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1245:_timerclient_tick_count_checkclient_hash
+_check_game_file_2client_hash_check_game_file_1client_hash_check_usedwQuickSlotDelayGAME_CHECKbQuickSlotDelaystrErrorCo
+de_LogFileNamestrErrorFile_LogFileNamestrErrorVersion_LogFileNamebErrorCode_WriteLogbErrorCode_MessageBoxbErro
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1246:rFile_ClipBoardbErrorFile_RememberbError
+File_WriteLogbErrorFile_MessageBoxbErrorVersion_WriteLogDEBUGSETbErrorVersion_MessageBoxRPFDataPathItemShopAddressETC 
+OPTIONHelpAddressstrUIXmlListstrUITextureListstrUIExtCfg02strUIExtCfg01strUIInnerCfg06strUIInnerCfg05s
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1247:trUIInnerCfg04strUIInnerCfg03strUIInnerC
+fg02strUIInnerCfg01strUIOuterCfg03strUIOuterCfg02strUIOuterCfg01strServerTextstrGameWordstrGameExTextstrGameInTextstrLa
+uncherTextstrCountryTEXT FILEbXML_USEstrGDIFontGUI
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1248:OPTIONdwLangSetbUsePassiveDNstrConnectio
+nURLstrNewsURLHttpAddressLoginPortLoginAddressLOGIN_%dSERVER SETdwServiceType i fi fi fPrN@sN0tN JJAJ@AJ AJ AJpCJ @J ` 
+k DJ` N` N  N  N JJP@AJ AJ`)PpCJ @J,      EJ
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1249:EJ` N  N N N JJ  N@AJ AJ`)PpCJ 
+@Jsd_stone.X   <_Eff_flare.tga BHCx        HJ HJ NP NP N  N JJ N@AJ AJ NpCJ @J      N JJ O  N` N  N JJ N@AJ AJP NpCJ 
+@J1d_Lighting.bmpDolphin3.xDolphin2.x
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1250:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:85:F
+ILE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1251:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:88:F
+ILE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1252:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:89:L
+INE 17097: 127.0.0.1
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1253:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1254:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1261:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1262: \data\help\help.htm
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1263:127.0.0.1\package\data.rpf A`  
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1264:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1265:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1271: =HC C B
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1272: 
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1273:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:91:F
+ILE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1274:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:92:L
+INE 15778: %s\%slog.%d%d%d%d%d.txtDebugSet%s~~Version Error! Function:%s FileName:%s Version:%d (%x)%s~~Version Error! 
+Function:%s Version:%d (%x)%s~~Code Error! Function:%s Error:%sC%s~~File Error! Function:%s FileName:%s.NullD
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1275:ebugSetErrorVersion.txtDebugSetErrorFile
+.txtDebugSetErrorCode.txtGLogicServer.rccSkinObject.rccMap.rccEffectChar.rccEffect.rccAnimation.rcc\Textures\\Sounds\\D
+ata\GLogicServer\\Data\GLogic\\Data\\cfg\\Logs\\cache\\RanGaming\ScreenShot\\RanGaming\Profile\\
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1276:RanGaming\D3DXFONT127.0.0.1TahomacommonL
+auncher.xmlgameintext.xmlgameextext.xmlgameword.xmlservertext.xmluioutercfg01.xmluioutercfg02.xmluioutercfg03.xmluiinne
+rcfg01.xmluiinnercfg02.xmluiinnercfg03.xmluiinnercfg04.xmluiinnercfg05.xmluiinnercf
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1277:g06.xmluiextcfg01.xmluiextcfg02.xmluiinn
+erTextureList.xmlUIXmlList.xmllog_in.wldlogincha_select.wldtestfCaptchaWaitTimerfCaptchaShowTimerbAllowBTGPartybVIPSyst
+emfAutoPilotRangeMaxfAutoPotionDelaybComboWhoreNoticewEnchantNoticeMinLevelbEnchantNoticebUseH
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1278:elpWindowbMaxRvPreviewRebuildbMaxRvPrevi
+ewMobGenbMaxRvPreviewEnablebDiscardItemQuestionfCaptureTheFlagAFKDCTimebCaptureTheFlagAFKDCbGameItemShopbRBSystemfTyran
+nyAFKDCTimebTyrannyAFKDCbSCCSbSCCCfSRC2fSRC1bUsePostfForceAutoReviveTimebMobItemDropDirec
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1279:tPlusbUserVerifiedLoudSpeakerfPartyFinde
+rJoinDelayfPartyFinderSearchDelaybUsePartyFinderwPersonalLockMaxAttemptfPersonalLockCoolDownTimebUsePersonalLockfKickOu
+tMaxTimefKickOutMinTimebClubWarGMMapStaydwChatBlockMaxMinutebCheckWearSlotbCheckWearUsebClubWarRankingsf
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1281:launch_paramallow_lunchbox_removeallow_s
+kill_tab_change_buff_resetallow_skill_tab_changeuse_target_informationallow_buff_removeforce_revive_timeuse_inven_sortb
+UseClubAlliancebEventClubDeathMatchbEventSchoolWarsbEventCaptureTheFlagbEventTyrannydwItemTransferCos
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1282:tbChangeSchoolWipeQuestbChangeSchoolReqM
+axLevelbChangeSchoolReqCleanGuildbChangeSchoolReqCleanQuestbChatShowStaffNamebClubWarVerifyDisablePushPullfBlockDamageB
+ackTimerbBlockDamageBackdwRegionalChatCostnRegionalChatColorBnRegionalChatColorGnRegionalChatColorRbRegionalChat
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1283:ColorbPetSkillDisplaywSkillRangeCheckAdd
+bHideGMInfobUseRecoveryEXPbViewCharAllowPrivatefViewCharInfoDelaybViewCharInfobActivitybStudentRecordbProductIconbProdu
+ctGAME_FEATUREszClientWindowTitlebLoginPageUseChannelnLoginPageRPMaxLengthnLoginPagePassMaxLengthn
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1284:LoginPageUserMaxLengthbLoginPageControls
+trCreateCharMapCameraAnistrCreateCharMapCameraPosstrCreateCharMapFilestrSelectCharMapCameraAnistrSelectCharMapCameraPos
+strSelectCharMapFilestrLoginMapCameraAnistrLoginMapCameraPosstrLoginMapFilebCreateMagicianbCreateAssassinb
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1285:CreateGunneruse_login_control_md5use_log
+in_controlbCharacterDeleteMD5bCharacterDeleteemRegisterReferralbRegisterPCIDCheckregister_captcha_maxregister_captcha_m
+inregister_sa_maxregister_sa_minregister_fullname_maxregister_fullname_minregister_mail_maxregister_mail
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1286:_minregister_pass2_maxregister_pass2_min
+register_pass_maxregister_pass_minregister_user_maxregister_user_minregister_email_checkbRegisterUseMD5GAME_LOBBYbRegis
+terbPCIDCheckLoginbPCIDSingleLoginclient_tick_count_max_errorclient_tick_count_max_diffclient_tick_count
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1287:_timerclient_tick_count_checkclient_hash
+_check_game_file_2client_hash_check_game_file_1client_hash_check_usedwQuickSlotDelayGAME_CHECKbQuickSlotDelaystrErrorCo
+de_LogFileNamestrErrorFile_LogFileNamestrErrorVersion_LogFileNamebErrorCode_WriteLogbErrorCode_MessageBoxbErro
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1288:rFile_ClipBoardbErrorFile_RememberbError
+File_WriteLogbErrorFile_MessageBoxbErrorVersion_WriteLogDEBUGSETbErrorVersion_MessageBoxRPFDataPathItemShopAddressETC 
+OPTIONHelpAddressstrUIXmlListstrUITextureListstrUIExtCfg02strUIExtCfg01strUIInnerCfg06strUIInnerCfg05s
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1289:trUIInnerCfg04strUIInnerCfg03strUIInnerC
+fg02strUIInnerCfg01strUIOuterCfg03strUIOuterCfg02strUIOuterCfg01strServerTextstrGameWordstrGameExTextstrGameInTextstrLa
+uncherTextstrCountryTEXT FILEbXML_USEstrGDIFontGUI
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1290:OPTIONdwLangSetbUsePassiveDNstrConnectio
+nURLstrNewsURLHttpAddressLoginPortLoginAddressLOGIN_%dSERVER SETdwServiceType.cfgDxSkinDataDummy::LoadFileTF   KЫK  K 
+Kp Kp OP KHG  O K
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1291: K  K K  K  KP K0 K K0 K K K  K  K  Kp 
+KP K0 K K K K K K K K  Kp K  OP KЮK  O O O O  O  OP KЮK  O  O  K  O  K  OЭK  K  K` Kfile read error : %sfile write 
+error : %srbwbFILE_DUMP_%dOffset Error2! %lu~%luOffset Error1!
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1292:%lu~%luCSerialFile::DumpToDisk Unable 
+to create File %s_DUMP_ F 0 K K  K  K  K KparamWarning !CStringFile::m_pBuffer Not enough. File:%s, Line:%u(Over Char 
+Number:%d)[FILE:%s, SECTION:%s]
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1293:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:94:F
+ILE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1294:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:97:F
+ILE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1295:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:98:L
+INE 17688: 127.0.0.1
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1296:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1297:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1304:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1305: \data\help\help.htm
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1306:127.0.0.1\package\data.rpf A`  
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1307:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1308:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1419:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1420: ?@H .?AVDxSimMesh@@@H .?AVCUnzipper@@ 
+I ]  ۊcV    2  R
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1421:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:100:
+FILE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1422:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:101:
+LINE 11341: jv.  ,r  迢Kf␦ p K£Ql   $ օ5 p j l7LwH'   4 
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1423:                                        
+                                                        9J  NOʜ[ o.htoc xxǌ     lP      xq g   j  g r n<: O RQ h  ك  
+[FileCrypt ERROR: in CSHA::AddData(), Data Length should be > 0!FileCrypt ERROR: in CSHA::FinalDigest(), No data Added
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1424:before call!CDoubleBuffering: 
+Referenced File not Opened or in Bad State!CDoubleBuffering: Illegal Construction Data!CDoubleBuffering: m_iSize 
+should be Even Number!CDoubleBuffering::GetData(): Illegal iDataLen!  r E͑]͑]͑]͑]͑]  r  c  c 5F E
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1427:%lu~%luCSerialFile::DumpToDisk Unable 
+to create File %s_DUMP_D r͑]͑]͑] -A͑]͑] /H͑]͑]͑]p/H`hM !M /H` E  E B  >load ani_bin 
+[%s]SANIMCONINFOSANIMCONINFO::LoadFilee  r@ FFSMATERIAL_PIECE::LoadFile  '7SMATERIAL_PIECE::R2LoadFile   ;  u=  4?  r
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1428:͑]͑]͑] !M`hM`hM !M !M !M͑] 5F E E 5F 
+-A`hM  c͑]͑] E !M !M 5F͑] 5F 5F͑]͑]͑] 6FEMNT_SPEC_AMBIENT_FLOWEMNT_SPEC_AMBIENT_ILLUMIEMNT_SPEC_ILLUMIEMNT_SPEC_AMBIENT
+EMNT_FLOWEMNT_AMBIENTEMNT_ILLUMIEMNT_REFLECTEMNT_SPECEMNT_BASE r:F`8F`AF`8
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1429:F`9F@GF4 r IF͑]͑]͑]͑]͑]H r@JF͑]͑]͑]͑]͑]1
+27.0.0.1TahomacommonLauncher.xmlgameintext.xmlgameextext.xmlgameword.xmlservertext.xmluioutercfg01.xmluioutercfg02.xmlu
+ioutercfg03.xmluiinnercfg01.xmluiinnercfg02.xmluiinnercfg03.xmluiinnercfg04.xml
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1430:uiinnercfg05.xmluiinnercfg06.xmluiextcfg
+01.xmluiextcfg02.xmluiinnerTextureList.xmlUIXmlList.xmllog_in.wldlogincha_select.wldselect_charactercreate_cameratest\ 
+rLF  8o     >5 < ␦Ѿ|٠? Dؘr !M`hM`hM !M !M !M@ F`hM0kF kF oF  F ȿ  ?vs.1.1
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1431:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:103:
+FILE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1432:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:106:
+FILE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1433:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:107:
+LINE 13189:     127.0.0.1
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1434:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1435:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1442:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1443: \data\help\help.htm
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1444:127.0.0.1\package\data.rpf A`  
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1445:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1446:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1473:d 
+m.?AVDxEffCharAmbient@@DxEffCharReflection2
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1474:d m.?AVDxEffCharReflection2@@
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1475:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:109:
+FILE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1476:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:110:
+LINE 8660: .
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1477:                                        
+            ۤO  H G
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1478:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1481: h A?  @    I@\ 
+>.GLPartyFinder::LoadFile %s failedPartyFinder.iniCGMCommandPass::LoadFile %s failedGMCommandPass.iniGLCrowSale::Load 
+%u insert failed %u/%u pos %u/%uGLCrowSale::Load
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1482:%u insert failed %u/%uGLCrowSale::Load 
+%s invalid param num %uGLCrowSale::Load %s failedGLItemExchange::Load %u existGLItemExchange::Load %s 
+failedGLNPCShop::Load %u/%u item invalid typeGLNPCShop::Load %u/%u exist itemGLNPCShop::Load %u exist 
+typeGLNPCShop::Load %s
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1483:failedRPROFILE::Load() empty char 
+idROPTION::Load() %s failedRPARAM::Load() %s failed.xml.xmlxGameLogs.txtoption.iniparam.iniInfoBase[TEXT/%s]Count:%d, 
+ID:%s Data is not valid\ h  A )B QB B <B <BP_\P_\P_\P_\P_\P_\P_\P_\P_\P_\ `B
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1484:*B@ BCRanXMLParser::_ParseSENTENSE 
+duplicated %sSENTENSE/VALUESENTENSE/VALUE/LangLangVALUESENTENSE/IdIdSENTENSE/VerVerTEXTCommonCRanXMLParser::_ParseWORD 
+duplicated %sWORD/VALUE[%s] error! possible duplicated
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1485:index:[%s]WORD/VALUE/IndexIndexWORD/VALU
+E/LangWORD/IdWORD/VerCRanXMLParser::_ParseNUMBER duplicated %sNUMBER/VALUENUMBER/VALUE/LangkrNUMBERXML Errorseparator 
+must one char. h  A  A@ A@ A  A  AparamWarning !CStringFile::m_pBuffer Not enough. File:%s,
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1486:Line:%u(Over Char Number:%d)127.0.0.1Tah
+omacommonLauncher.xmlgameintext.xmlgameextext.xmlgameword.xmlservertext.xmluioutercfg01.xmluioutercfg02.xmluioutercfg03
+.xmluiinnercfg01.xmluiinnercfg02.xmluiinnercfg03.xmluiinnercfg04.xmluiinnercfg05.xml
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1487:uiinnercfg06.xmluiextcfg01.xmluiextcfg02
+.xmluiinnerTextureList.xmlUIXmlList.xmllog_in.wldlogincha_select.wldselect_charactercreate_cameratestIllegal Key 
+Data!Illegal Key Length! cannot be Correctly Decrypted!FileCrypt ERROR: File FileCrypt ERROR: The same File
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1488:for Input and Output FileCrypt ERROR: 
+Cannot open File Illegal Block Size!FileCrypt ERROR: Key Data Length should be > 0!FileCrypt ERROR: No Key 
+DataSpecified!FileCrypt ERROR: Illegal Padding Mode!FileCrypt ERROR: Illegal Operation Mode!FileCrypt ERROR: 
+Encryption/Decryption Object
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1489:not Initialized!  h  A T T T T T T / B 
+D7q     ۵ [ V9  Y  ?  ^    [   1$ }
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1491:                                        
+                                                        $o, -  tJܩ \ڈ vRQ> m 1  '  Y  
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1492:        G   Qc g)) 
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1493:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:112:
+FILE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1494:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:115:
+FILE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1495:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:116:
+LINE 10305:  T N³9a&g  ` MGiI wn>JjѮ Z  f
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1496:                                        
+                                          @ ; 7S   Ş  ϲG   0򽽊º 0  S   $6к   )W T g #.zf  Ja ] +o*7 
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1497:                      
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1499:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1500: d
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1501:.?AVTiXmlDocument@@ d.?AVTiXmlNode@@ 
+d.?AVTiXmlBase@@ d.?AVCStringFile@@ d.?AVCBaseString@@127.0.0.1
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1502:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1503:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1510:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1511: \data\help\help.htm
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1512:127.0.0.1\package\data.rpf A` 
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1513: 
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1514:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1558:                                        
+        P Ò    ׎ 9< :|-q*&    .$ޞ  @_W ũ¾O  ( ' 52I   Z ?R  u w ; 
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1559:    { D   
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1560:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:118:
+FILE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1561:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:119:
+LINE 6125: jv.  ,r  迢Kf␦ p K£Ql   $ օ5 p j l7LwH'   4 
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1562:                                        
+                                                       9J  NOʜ[ o.htoc xxǌ     lP      xq g    j  g r n<: O RQ h  ك  
+[FileCrypt ERROR: in CSHA::AddData(), Data Length should be > 0!FileCrypt ERROR: in CSHA::FinalDigest(), No data Added
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1563:before call!CDoubleBuffering: 
+Referenced File not Opened or in Bad State!CDoubleBuffering: Illegal Construction Data!CDoubleBuffering: m_iSize 
+should be Even Number!CDoubleBuffering::GetData(): Illegal 
+iDataLen!127.0.0.1TahomacommonLauncher.xmlgameintext.xmlgameextext.xml
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1564:gameword.xmlservertext.xmluioutercfg01.x
+mluioutercfg02.xmluioutercfg03.xmluiinnercfg01.xmluiinnercfg02.xmluiinnercfg03.xmluiinnercfg04.xmluiinnercfg05.xmluiinn
+ercfg06.xmluiextcfg01.xmluiextcfg02.xmluiinnerTextureList.xmlUIXmlList.xmllog_in.wldlog
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1565:incha_select.wldselect_charactercreate_c
+ameratesth Y :CP6B -@  Y)QC (B -@: B Bb I  B  I  IX B& C  Bf B  B  Bl B  E  B  B  B= I  BX B(C  B>'Cd B
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1566:                        B; B  B  B=C C} 
+B[ B4 B^ B  B  B  B
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1567:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:121:
+FILE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1568:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:122:
+LINE 6912:      127.0.0.1
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1569:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1570:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1577:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1578: \data\help\help.htm
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1579:127.0.0.1\package\data.rpf A`  
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1580:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1581:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1597:enderTarget@@PAV2@@@P 
+Y.PAVCUserException@@P Y.?AV?$IAccessibleProxyImpl@VCAccessibleProxy@ATL@@@ATL@@P Y.?AUIAccessible@@P 
+Y.?AUIDispatch@@P Y.?AUIUnknown@@P Y.?AUIAccessibleProxy@@P Y.?AV?$CMFCComObject@VCAccessibleProxy@ATL@@@@P Y.?
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1598:AVCAccessibleProxy@ATL@@P 
+Y.?AV?$CComObjectRootEx@VCComSingleThreadModel@ATL@@@ATL@@P Y.?AVCComObjectRootBase@ATL@@P Y.?AUIOleWindow@@$eW
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1599:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:124:
+FILE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1600:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:125:
+LINE 8: server_ip               127.0.0.1
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1601:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:127:
+FILE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1602:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:128:
+LINE 9: server_service_port             15000
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1603:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:130:
+FILE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1604:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:131:
+LINE 26: ip_proxy                               127.0.0.1
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1605:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:133:
+FILE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1606:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:134:
+LINE 8: server_ip                       127.0.0.1
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1607:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:136:
+FILE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1608:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:137:
+LINE 9: server_service_port             15001
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1609:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:139:
+FILE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1610:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:140:
+LINE 26: ip_proxy                               127.0.0.1
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1611:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:142:
+FILE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1612:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:143:
+LINE 29: session_server SvrSession 127.0.0.1   15000 ran_user sqllocaltest
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1613:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:145:
+FILE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1614:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:146:
+LINE 8: server_ip                               127.0.0.1
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1615:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:148:
+FILE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1616:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:149:
+LINE 9: server_service_port             15103
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1617:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:151:
+FILE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1618:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:152:
+LINE 28: ip_proxy                               127.0.0.1
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1619:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:154:
+FILE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1620:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:155:
+LINE 31: session_server SvrSession  127.0.0.1   15000 ran_user sqllocaltest
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1621:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:157:
+FILE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1622:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:158:
+LINE 34: agent_server SvrAgent 127.0.0.1
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1623:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:160:
+FILE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1624:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:161:
+LINE 9: server_ip                               127.0.0.1
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1625:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:163:
+FILE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1626:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:164:
+LINE 10: server_service_port            15104
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1627:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:166:
+FILE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1628:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:167:
+LINE 28: ip_proxy                               127.0.0.1
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1629:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:169:
+FILE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1630:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:170:
+LINE 31: session_server SvrSession  127.0.0.1   15000 ran_user sqllocaltest
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1631:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:172:
+FILE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1632:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:173:
+LINE 36: field_server 0 0 SvrField 127.0.0.1  15103
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1633:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:175:
+FILE:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1634:Downloads\RAN_CLIENT_LOGIN_SCAN.txt:176:
+LINE 1: allow 127.0.0.1
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1635:
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\RAN_CLIENT_LOGIN_SCAN_FULL.txt:1636:
+
+
