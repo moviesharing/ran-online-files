@@ -1,0 +1,438 @@
+VISUAL STUDIO ERROR DETAILS
+DATE: 12/27/2026 18:36:37
+
+========================================
+FILE: dd_setup_20261227181452_errors.log
+========================================
+Something went wrong with the install.
+
+You can troubleshoot the package failures by:
+
+    1. Search for solutions using the search URL below for each package failure
+    2. Modify your selections for the affected workloads or components and then retry the installation
+    3. Remove the product from your machine and then install again
+
+If the issue has already been reported on the Developer Community, you can find solutions or workarounds there. If the issue has not been reported, we encourage you to create a new issue so that other developers will be able to find solutions or workarounds. You can create a new issue from within the Visual Studio Installer in the upper-right hand corner using the "Provide feedback" button.
+
+========================================
+FILE: dd_setup_20261227181452.log
+========================================
+
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83536:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Validation, Version=18.7.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83537:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Interop, Version=18.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated 
+will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83538:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'PolyType, Version=1.4.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51' or one of its 
+dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83539:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'System.Collections.Immutable, Version=10.0.0.14, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83540:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Nerdbank.MessagePack, Version=1.3.0.0, Culture=neutral, PublicKeyToken=d4b172c8050bbbc3' or one 
+of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83541:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Threading, Version=18.13.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83542:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Shell.Framework, Version=18.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83543:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Services.WebApi, Version=20.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83544:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Threading, Version=18.13.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated 
+will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83545:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'StreamJsonRpc, Version=2.26.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a' or one of 
+its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83546:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'System.Memory, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51' or one of its 
+dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83547:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.Internal.VisualStudio.Shell.Framework, Version=18.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated 
+will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83548:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.Internal.VisualStudio.Shell.Framework, Version=18.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83549:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.ServiceHub.Framework, Version=4.11.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83550:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'System.Text.Json, Version=10.0.0.14, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51' or one 
+of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83551:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Shell.15.0, Version=18.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83552:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Interop, Version=18.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83553:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Shell.15.0, Version=18.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated 
+will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83554:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.Internal.VisualStudio.Interop, Version=18.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83555:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Shell.Framework, Version=18.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated 
+will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83556:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.Internal.VisualStudio.Interop, Version=18.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated 
+will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83557:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Telemetry, Version=16.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated 
+will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83558:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Imaging.Interop.14.0.DesignTime, Version=14.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83559:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.RpcContracts, Version=18.13.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated 
+will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83560:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Imaging.Interop.14.0.DesignTime, Version=14.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated 
+will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83561:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.CoreUtility, Version=18.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83562:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed' or one of 
+its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83563:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Validation, Version=18.7.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated 
+will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83564:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'System.Collections.Immutable, Version=10.0.0.14, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated 
+will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83565:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'OpenTelemetry.Consolidated, Version=1.15.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a' 
+or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83566:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'System.Diagnostics.DiagnosticSource, Version=10.0.0.14, Culture=neutral, 
+PublicKeyToken=cc7b13ffcd2ddd51' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83567:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.OpenTelemetry, Version=1.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated 
+will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83568:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Utilities.Internal, Version=14.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83569:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'System.Threading.Tasks.Extensions, Version=4.2.4.0, Culture=neutral, 
+PublicKeyToken=cc7b13ffcd2ddd51' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83570:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.ExtensibilityHosting, Version=18.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated 
+will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83571:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.RpcContracts, Version=18.13.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83572:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.ServiceHub.Framework, Version=4.11.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated 
+will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83573:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.Bcl.AsyncInterfaces, Version=10.0.0.14, Culture=neutral, 
+PublicKeyToken=cc7b13ffcd2ddd51' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83574:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.Bcl.AsyncInterfaces, Version=10.0.0.14, Culture=neutral, 
+PublicKeyToken=cc7b13ffcd2ddd51' or one of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated 
+will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83575:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Search, Version=18.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated 
+will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83576:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.IO.Redist, Version=6.1.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51' or one 
+of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83577:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'System.Threading.Tasks.Extensions, Version=4.2.4.0, Culture=neutral, 
+PublicKeyToken=cc7b13ffcd2ddd51' or one of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated 
+will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83578:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Nerdbank.MessagePack, Version=1.3.0.0, Culture=neutral, PublicKeyToken=d4b172c8050bbbc3' or one 
+of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83579:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'System.Text.Json, Version=10.0.0.14, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51' or one 
+of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83580:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.ServiceHub.Client, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a' 
+or one of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83581:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Extensibility.Editor.Contracts, Version=18.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83582:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.ServiceHub.Client, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a' 
+or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83583:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.ExtensionManager, Version=18.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83584:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Services.Client.Interactive, Version=20.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83585:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Services.Common, Version=20.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83586:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.Developer.IdentityService.Core, Version=1.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83587:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Services.WebApi, Version=20.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated 
+will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83588:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Composition, Version=18.9.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated 
+will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83589:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'System.Buffers, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51' or one of 
+its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83590:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'System.Runtime.CompilerServices.Unsafe, Version=6.0.3.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83591:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Workspace.VSIntegration.Contracts, Version=17.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83592:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Text.Data, Version=18.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83593:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'System.IO.Pipelines, Version=10.0.0.14, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51' or 
+one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83594:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Setup, Version=1.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated 
+will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83595:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Setup, Version=1.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83596:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Setup.Common, Version=1.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83597:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Setup.Common, Version=1.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated 
+will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83598:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'MessagePack, Version=2.5.0.0, Culture=neutral, PublicKeyToken=b4a0369545f0a1be' or one of its 
+dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83599:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.ExtensionsExplorer.UI, Version=18.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated 
+will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83600:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.ExtensionsExplorer, Version=18.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated 
+will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83601:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.ExtensionsExplorer.UI, Version=18.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83602:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'StreamJsonRpc, Version=2.26.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a' or one of 
+its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83603:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Search.Implementation, Version=18.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated 
+will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83604:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Search.Implementation, Version=18.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83605:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Search, Version=18.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83606:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Editor, Version=18.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83607:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Text.Data, Version=18.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated 
+will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83608:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Workspace, Version=17.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated 
+will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83609:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'System.Threading.Tasks.Dataflow, Version=10.0.0.14, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83610:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'SQLite-net, Version=1.9.172.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a' or one of its 
+dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83611:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.ExtensibilityHosting, Version=18.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83612:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Composition, Version=18.9.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83613:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.LiveShare, Version=2.19.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated 
+will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83614:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.Developer.IdentityService.Core, Version=1.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated 
+will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83615:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Text.Internal, Version=18.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83616:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Extensibility.Editor.Contracts, Version=18.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated 
+will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83617:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Services.Client.Interactive, Version=20.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated 
+will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83618:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Services.Common, Version=20.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated 
+will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83619:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.ExtensionManager, Version=18.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated 
+will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83620:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.ExtensionsExplorer, Version=18.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83621:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Text.UI, Version=18.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83622:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Text.Logic, Version=18.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83623:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.CoreUtility, Version=18.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated 
+will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83624:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.ProjectSystem.Query, Version=17.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83625:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.Workspace, Version=17.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83626:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.Developer.IdentityService.Client, Version=1.0.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated 
+will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83627:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.VisualStudio.LiveShare, Version=2.19.0.0, Culture=neutral, 
+PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83628:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Nerdbank.Streams, Version=2.13.0.0, Culture=neutral, PublicKeyToken=cac503e1823ce71c' or one of 
+its dependencies. The system cannot find the file specified.. If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83629:3>Warning: System.IO.FileNotFoundException: Could not load file or assembly 'Nerdbank.Streams, Version=2.13.0.0, Culture=neutral, PublicKeyToken=cac503e1823ce71c' or one of 
+its dependencies. The system cannot find the file specified. (Exception from HRESULT: 0x80070002). If this assembly is found during runtime of an application, then the native image currently being generated will not be used.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83630:3>Error compiling C:\Program Files\Microsoft Visual Studio\18\Community\common7\IDE\Microsoft.VisualStudio.Shell.UI.Internal.dll: The system cannot find the file specified. 
+(Exception from HRESULT: 0x80070002)
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83631:3>Uninstalling assembly C:\Program Files\Microsoft Visual Studio\18\Community\common7\IDE\Microsoft.VisualStudio.Shell.UI.Internal.dll because of an error during 
+compilation: The system cannot find the file specified. (Exception from HRESULT: 0x80070002)
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83632:The system cannot find the file specified. (Exception from HRESULT: 0x80070002)
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83633:, Exit Code: -1, Timed Out: False
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83634:[0dc0:0011][2026-12-27T18:16:44] 'ngen.exe eqi 1' failed with exit code 0
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83635:[0dc0:0011][2026-12-27T18:16:44] Warning: Failed to run ngen with priority 1.
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83636:[0dc0:0011][2026-12-27T18:16:44] END: Queuing NGEN tasks
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83637:[0dc0:0011][2026-12-27T18:16:44] BEGIN: SendCompletionActivitiesProgress
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_setup_20261227181452.log:83638:[0dc0:0011][2026-12-27T18:16:44] END: SendCompletionActivitiesProgress
+
+
+
+
+========================================
+FILE: dd_installer_20261227174057.log
+========================================
+
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:363:* GitHub Copilot modernization  
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:364:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:365:[252c:0013][2026-12-27T17:50:57] Showing an error dialog with an option to remove it or cancel.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:366:[252c:002d][2026-12-27T17:50:57] Showing error: It looks like you're trying to remove a component that's required by the following:  
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:367:* GitHub Copilot  
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:368:* GitHub Copilot modernization  
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:369:* GitHub Copilot modernization  
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:372:[252c:0001][2026-12-27T17:51:04] Button selected: cancel
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:373:[252c:002d][2026-12-27T17:51:04] User canceled. Bailing out and notifying VMs
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:374:[252c:002d][2026-12-27T17:51:04] SelectionCommand.ShowingErrorDialog completed in 6396ms
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:375:[252c:0001][2026-12-27T17:51:06] SelectableViewModel: Microsoft.VisualStudio.Component.IntelliCode selected state: NotSelected
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:376:[252c:001c][2026-12-27T17:51:06] Planning graph selection
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:377:[252c:001c][2026-12-27T17:51:06] Graph.PlanSelection completed in 0ms
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:382:* GitHub Copilot modernization  
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:383:
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:384:[252c:001c][2026-12-27T17:51:06] Showing an error dialog with an option to remove it or cancel.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:385:[252c:0020][2026-12-27T17:51:06] Showing error: It looks like you're trying to remove a component that's required by the following:  
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:386:* GitHub Copilot  
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:387:* GitHub Copilot modernization  
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:388:* GitHub Copilot modernization  
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:390:If you continue, we'll remove the component and any items listed above that depend on it.
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:391:[252c:0001][2026-12-27T17:51:07] Button selected: remove
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:392:[252c:002e][2026-12-27T17:51:07] SelectionCommand.ShowingErrorDialog completed in 1704ms
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:393:[252c:002e][2026-12-27T17:51:07] Committing graph selection
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:394:[252c:002e][2026-12-27T17:51:07] Graph.CommitSelection completed in 7ms
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:395:[252c:002e][2026-12-27T17:51:07] Updating graph selection
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:422:[252c:0001][2026-12-27T17:53:12] No eligible source products found for automatic migration to target major version 18.
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:423:[252c:0001][2026-12-27T17:53:12] No eligible source products found for automatic migration to target major version 22.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:424:[252c:000d][2026-12-27T17:53:13] Authenticode verification returned 0x00000000 for path: C:\Program Files (x86)\Microsoft Visual Studio\Installer\setup.exe.
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:425:[252c:0018][2026-12-27T17:55:26] Warning: No previous catalog found at 'C:\ProgramData\Microsoft\VisualStudio\Packages\_Instances\dbbb44f2\catalog.previous.json'
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:426:[252c:0018][2026-12-27T17:55:26] Setup Engine v4.13.39, Microsoft Windows NT 10.0.26300.0
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:427:[252c:0018][2026-12-27T17:55:26] Command line: "C:\Program Files (x86)\Microsoft Visual Studio\Installer\setup.exe" 
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:576:[252c:0018][2026-12-27T17:55:29] Compatible ProductCode '{6BD90AD2-5528-4AFE-82AE-A56EBCB79CEA}' found for package 
+'Microsoft.VisualStudio.Graphics.Msi,version=18.9.11915.232,chip=x64'
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:577:[252c:0018][2026-12-27T17:55:29] Compatible package is not installed. Code '{6BD90AD2-5528-4AFE-82AE-A56EBCB79CEA}' will not be used for repair/uninstall attempts.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:578:[252c:0033][2026-12-27T17:55:30] Showing error: The install operation failed.
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:579:[252c:0022][2026-12-27T17:55:30] Warning: No previous catalog found at 'C:\ProgramData\Microsoft\VisualStudio\Packages\_Instances\dbbb44f2\catalog.previous.json'
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:580:[252c:0022][2026-12-27T17:55:30] Status changed to NoUpdate
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:581:[252c:0033][2026-12-27T17:55:30] ManifestVerifier Result: Success
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:746:[252c:0001][2026-12-27T17:59:36] No eligible source products found for automatic migration to target major version 18.
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:747:[252c:0001][2026-12-27T17:59:36] No eligible source products found for automatic migration to target major version 22.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:748:[252c:0022][2026-12-27T17:59:37] Authenticode verification returned 0x00000000 for path: C:\Program Files (x86)\Microsoft Visual Studio\Installer\setup.exe.
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:749:[252c:0001][2026-12-27T18:00:30] OpenUrlCommand executed. Uri: https://docs.microsoft.com/en-us/visualstudio/releases/18/release-notes-v18.13#18.13.2, LinkId: 
+ProductCardProgressReleaseNotes
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:750:[252c:0001][2026-12-27T18:00:30] Button clicked: ButtonName: Hyperlink, Action: None, Message: 
+https://docs.microsoft.com/en-us/visualstudio/releases/18/release-notes-v18.13#18.13.2
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:751:[252c:001e][2026-12-27T18:01:42] Warning: No previous catalog found at 'C:\ProgramData\Microsoft\VisualStudio\Packages\_Instances\dbbb44f2\catalog.previous.json'
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:902:[252c:001e][2026-12-27T18:01:46] Compatible ProductCode '{6BD90AD2-5528-4AFE-82AE-A56EBCB79CEA}' found for package 
+'Microsoft.VisualStudio.Graphics.Msi,version=18.9.11915.232,chip=x64'
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:903:[252c:001e][2026-12-27T18:01:46] Compatible package is not installed. Code '{6BD90AD2-5528-4AFE-82AE-A56EBCB79CEA}' will not be used for repair/uninstall attempts.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:904:[252c:0005][2026-12-27T18:01:46] Showing error: The install operation failed.
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:905:[252c:0030][2026-12-27T18:01:46] Warning: No previous catalog found at 'C:\ProgramData\Microsoft\VisualStudio\Packages\_Instances\dbbb44f2\catalog.previous.json'
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:906:[252c:0005][2026-12-27T18:01:46] Status changed to NoUpdate
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:907:[252c:0012][2026-12-27T18:01:46] ManifestVerifier Result: Success
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:909:[252c:0001][2026-12-27T18:01:46] No eligible source products found for automatic migration to target major version 22.
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:910:[252c:0001][2026-12-27T18:03:23] Button selected: ok
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:911:[252c:001d][2026-12-27T18:03:45] Showing package errors
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:912:[252c:0026][2026-12-27T18:03:49] Setup Engine v4.13.39, Microsoft Windows NT 10.0.26300.0
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:913:[252c:0026][2026-12-27T18:03:49] Command line: "C:\Program Files (x86)\Microsoft Visual Studio\Installer\setup.exe" 
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:914:[252c:0026][2026-12-27T18:03:49] Loading packages for instance 'dbbb44f2'
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:1073:[252c:0001][2026-12-27T18:04:05] No eligible source products found for automatic migration to target major version 18.
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:1074:[252c:0001][2026-12-27T18:04:05] No eligible source products found for automatic migration to target major version 22.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:1075:[252c:0026][2026-12-27T18:04:06] Authenticode verification returned 0x00000000 for path: C:\Program Files (x86)\Microsoft Visual Studio\Installer\setup.exe.
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:1076:[252c:003b][2026-12-27T18:06:09] Warning: No previous catalog found at 'C:\ProgramData\Microsoft\VisualStudio\Packages\_Instances\dbbb44f2\catalog.previous.json'
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:1077:[252c:003b][2026-12-27T18:06:09] Setup Engine v4.13.39, Microsoft Windows NT 10.0.26300.0
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:1078:[252c:003b][2026-12-27T18:06:09] Command line: "C:\Program Files (x86)\Microsoft Visual Studio\Installer\setup.exe" 
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:1227:[252c:003b][2026-12-27T18:06:12] Compatible ProductCode '{6BD90AD2-5528-4AFE-82AE-A56EBCB79CEA}' found for package 
+'Microsoft.VisualStudio.Graphics.Msi,version=18.9.11915.232,chip=x64'
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:1228:[252c:003b][2026-12-27T18:06:12] Compatible package is not installed. Code '{6BD90AD2-5528-4AFE-82AE-A56EBCB79CEA}' will not be used for repair/uninstall attempts.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:1229:[252c:003a][2026-12-27T18:06:13] Showing error: The install operation failed.
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:1230:[252c:0040][2026-12-27T18:06:13] Warning: No previous catalog found at 'C:\ProgramData\Microsoft\VisualStudio\Packages\_Instances\dbbb44f2\catalog.previous.json'
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:1231:[252c:0012][2026-12-27T18:06:13] Status changed to NoUpdate
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:1232:[252c:0019][2026-12-27T18:06:13] ManifestVerifier Result: Success
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:1397:[252c:0001][2026-12-27T18:06:31] No eligible source products found for automatic migration to target major version 18.
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:1398:[252c:0001][2026-12-27T18:06:31] No eligible source products found for automatic migration to target major version 22.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:1399:[252c:003b][2026-12-27T18:06:32] Authenticode verification returned 0x00000000 for path: C:\Program Files (x86)\Microsoft Visual Studio\Installer\setup.exe.
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:1400:[252c:0031][2026-12-27T18:10:59] Warning: No previous catalog found at 'C:\ProgramData\Microsoft\VisualStudio\Packages\_Instances\dbbb44f2\catalog.previous.json'
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:1401:[252c:0031][2026-12-27T18:10:59] Setup Engine v4.13.39, Microsoft Windows NT 10.0.26300.0
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:1402:[252c:0031][2026-12-27T18:10:59] Command line: "C:\Program Files (x86)\Microsoft Visual Studio\Installer\setup.exe" 
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:1551:[252c:0031][2026-12-27T18:11:05] Compatible ProductCode '{6BD90AD2-5528-4AFE-82AE-A56EBCB79CEA}' found for package 
+'Microsoft.VisualStudio.Graphics.Msi,version=18.9.11915.232,chip=x64'
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:1552:[252c:0031][2026-12-27T18:11:05] Compatible package is not installed. Code '{6BD90AD2-5528-4AFE-82AE-A56EBCB79CEA}' will not be used for repair/uninstall attempts.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:1553:[252c:0019][2026-12-27T18:11:05] Showing error: The install operation failed.
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:1554:[252c:0030][2026-12-27T18:11:06] Warning: No previous catalog found at 'C:\ProgramData\Microsoft\VisualStudio\Packages\_Instances\dbbb44f2\catalog.previous.json'
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:1555:[252c:0030][2026-12-27T18:11:06] Status changed to NoUpdate
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:1556:[252c:0012][2026-12-27T18:11:06] ManifestVerifier Result: Success
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:1721:[252c:0001][2026-12-27T18:12:05] No eligible source products found for automatic migration to target major version 18.
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:1722:[252c:0001][2026-12-27T18:12:05] No eligible source products found for automatic migration to target major version 22.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:1723:[252c:0019][2026-12-27T18:12:06] Authenticode verification returned 0x00000000 for path: C:\Program Files (x86)\Microsoft Visual Studio\Installer\setup.exe.
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:1724:[252c:0045][2026-12-27T18:13:56] Warning: No previous catalog found at 'C:\ProgramData\Microsoft\VisualStudio\Packages\_Instances\dbbb44f2\catalog.previous.json'
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:1725:[252c:0045][2026-12-27T18:13:56] Setup Engine v4.13.39, Microsoft Windows NT 10.0.26300.0
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:1726:[252c:0045][2026-12-27T18:13:56] Command line: "C:\Program Files (x86)\Microsoft Visual Studio\Installer\setup.exe" 
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:1875:[252c:0045][2026-12-27T18:14:00] Compatible ProductCode '{6BD90AD2-5528-4AFE-82AE-A56EBCB79CEA}' found for package 
+'Microsoft.VisualStudio.Graphics.Msi,version=18.9.11915.232,chip=x64'
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:1876:[252c:0045][2026-12-27T18:14:00] Compatible package is not installed. Code '{6BD90AD2-5528-4AFE-82AE-A56EBCB79CEA}' will not be used for repair/uninstall attempts.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:1877:[252c:004a][2026-12-27T18:14:01] Showing error: The install operation failed.
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:1878:[252c:0044][2026-12-27T18:14:01] Warning: No previous catalog found at 'C:\ProgramData\Microsoft\VisualStudio\Packages\_Instances\dbbb44f2\catalog.previous.json'
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:1879:[252c:004a][2026-12-27T18:14:01] Status changed to NoUpdate
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:1880:[252c:0011][2026-12-27T18:14:01] ManifestVerifier Result: Success
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:2045:[252c:0001][2026-12-27T18:14:50] No eligible source products found for automatic migration to target major version 18.
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:2046:[252c:0001][2026-12-27T18:14:50] No eligible source products found for automatic migration to target major version 22.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:2047:[252c:0045][2026-12-27T18:14:51] Authenticode verification returned 0x00000000 for path: C:\Program Files (x86)\Microsoft Visual Studio\Installer\setup.exe.
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:2048:[252c:0037][2026-12-27T18:16:45] Warning: No previous catalog found at 'C:\ProgramData\Microsoft\VisualStudio\Packages\_Instances\dbbb44f2\catalog.previous.json'
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:2049:[252c:0037][2026-12-27T18:16:45] Setup Engine v4.13.39, Microsoft Windows NT 10.0.26300.0
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:2050:[252c:0037][2026-12-27T18:16:45] Command line: "C:\Program Files (x86)\Microsoft Visual Studio\Installer\setup.exe" 
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:2199:[252c:0037][2026-12-27T18:16:48] Compatible ProductCode '{6BD90AD2-5528-4AFE-82AE-A56EBCB79CEA}' found for package 
+'Microsoft.VisualStudio.Graphics.Msi,version=18.9.11915.232,chip=x64'
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:2200:[252c:0037][2026-12-27T18:16:48] Compatible package is not installed. Code '{6BD90AD2-5528-4AFE-82AE-A56EBCB79CEA}' will not be used for repair/uninstall attempts.
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:2201:[252c:002e][2026-12-27T18:16:49] Showing error: The install operation failed.
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:2202:[252c:003f][2026-12-27T18:16:49] Warning: No previous catalog found at 'C:\ProgramData\Microsoft\VisualStudio\Packages\_Instances\dbbb44f2\catalog.previous.json'
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:2203:[252c:0047][2026-12-27T18:16:49] Status changed to NoUpdate
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:2204:[252c:0025][2026-12-27T18:16:49] ManifestVerifier Result: Success
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:2206:[252c:0001][2026-12-27T18:16:49] No eligible source products found for automatic migration to target major version 22.
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:2207:[252c:0001][2026-12-27T18:17:03] Button selected: ok
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:2208:[252c:0001][2026-12-27T18:17:45] Shutting down the application with exit code 0
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:2209:[252c:0001][2026-12-27T18:17:45] Releasing singleton lock.
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:2210:[252c:0001][2026-12-27T18:17:45] Releasing singleton lock succeed.
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:2211:[252c:0001][2026-12-27T18:17:46] Releasing singleton lock.
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:2212:[252c:0001][2026-12-27T18:17:46] Singleton lock does not exist. Releasing singleton lock skipped.
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:2213:[252c:0001][2026-12-27T18:17:46] ManifestVerifier Result: Success
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:2214:[252c:0001][2026-12-27T18:17:46] Closing the installer with exit code 0
+> C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:2215:[252c:0001][2026-12-27T18:17:46] Exit Code: 0
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:2216:[252c:0001][2026-12-27T18:17:46] Cleared previous session ID.
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:2217:[252c:0001][2026-12-27T18:17:46] Trying to remove channel manifest: 
+C:\Users\jphabskhalifa.Jphabs\AppData\Local\Microsoft\VisualStudio\Packages\_Channels\e250b06f\installChannelManifest.json
+  C:\Users\JPHABS~1.JPH\AppData\Local\Temp\dd_installer_20261227174057.log:2218:[252c:0001][2026-12-27T18:17:46] Trying to remove product manifest: 
+C:\Users\jphabskhalifa.Jphabs\AppData\Local\Microsoft\VisualStudio\Packages\_Channels\e250b06f\install_catalog.json
+
+
+
+
+========================================
+FILE: dd_bootstrapper_20261227183347.log
+========================================
+[3a44:0001][2026-12-27T18:33:47] Assembly version: 3.14.2094.42856.
+[3a44:0001][2026-12-27T18:33:47] Creating new ExperimentationService
+[3a44:0001][2026-12-27T18:33:48] Telemetry property VS.ABExp.Flights : lazytoolboxinit;fwlargebuffer;refactoring;spmoretempsbtn1;asloff;keybindgoldbarext;asynccsproj;vsfricheditor;completionapi
+[3a44:0001][2026-12-27T18:33:48] Command line arguments = --quiet,--wait,--campaign,winget,--env,_SFX_CAB_EXE_PACKAGE:C:\Users\jphabskhalifa.Jphabs\AppData\Local\Temp\WinGet\Microsoft.VisualStudio.2022.Community.17.14.47\vs_Community.exe _SFX_CAB_EXE_ORIGINALWORKINGDIR:C:\Users\jphabskhalifa.Jphabs
+[3a44:0001][2026-12-27T18:33:48] C2R signature did not exist or could not be read: 
+[3a44:0001][2026-12-27T18:33:48] Parent process name = vs_Community
+[3a44:0001][2026-12-27T18:33:48] Parent process product version = 17.14.38010.16
+[3a44:0001][2026-12-27T18:33:48] CampaignId = 
+[3a44:0001][2026-12-27T18:33:48] Warning: ResponseId not available in 'vs_setup_bootstrapper.config'. Trying to parse filename.
+[3a44:0001][2026-12-27T18:33:48] Warning: loading config settings: -update --update --layout -offline --offline --locale --layout --originalworkingdir --installLayoutPath --env
+[3a44:0001][2026-12-27T18:33:48] DownloadURL = https://aka.ms/vs/17/release/572711541_1874228081/installer
+[3a44:0001][2026-12-27T18:33:48] InstallLocation = C:\Program Files (x86)\Microsoft Visual Studio\Installer
+[3a44:0001][2026-12-27T18:33:48] OfflineFilePath = 
+[3a44:0001][2026-12-27T18:33:48] LayoutLocation = 
+[3a44:0001][2026-12-27T18:33:48] ExecutableArguments = /finalizeInstall install --in "C:\ProgramData\Microsoft\VisualStudio\Packages\_bootstrapper\vs_setup_bootstrapper_202612271833481126.json" --quiet --campaign winget --locale en-US --activityId "bee51d79-71c4-4bc4-943f-1bff5c9600a0"
+[3a44:0001][2026-12-27T18:33:48] OSVersion = Microsoft Windows NT 10.0.26300.0
+[3a44:0001][2026-12-27T18:33:48] Starting to detect the existing VS and .NET...
+[3a44:0001][2026-12-27T18:33:48] Finished detecting the existing VS and .Net
+[3a44:0008][2026-12-27T18:33:48] Authentication Environment variable setting value: null
+[3a44:0008][2026-12-27T18:33:48] Authenticate: True
+[3a44:0006][2026-12-27T18:33:48] Telemetry property VS.ABExp.Flights : lazytoolboxinit;fwlargebuffer;refactoring;spmoretempsbtn1;asloff;keybindgoldbarext;asynccsproj;vsfricheditor;completionapi;4f604693:30775293
+
+========================================
+FILE: dd_bootstrapper_20261227182043.log
+========================================
+[3294:0001][2026-12-27T18:20:43] Assembly version: 4.13.39.59135.
+[3294:0001][2026-12-27T18:20:43] Creating new ExperimentationService
+[3294:0001][2026-12-27T18:20:43] Telemetry property VS.ABExp.Flights : lazytoolboxinit;fwlargebuffer;refactoring;spmoretempsbtn1;asloff;keybindgoldbarext;asynccsproj;vsfricheditor;completionapi
+[3294:0001][2026-12-27T18:20:43] Command line arguments = --env,_SFX_CAB_EXE_PACKAGE:C:\Users\jphabskhalifa.Jphabs\Downloads\VisualStudioSetup.exe _SFX_CAB_EXE_ORIGINALWORKINGDIR:C:\Users\jphabskhalifa.Jphabs\Downloads
+[3294:0001][2026-12-27T18:20:43] C2R signature arguments = {sku, community, channel, Stable, cid, 2500}
+[3294:0001][2026-12-27T18:20:43] Parent process name = VisualStudioSetup
+[3294:0001][2026-12-27T18:20:43] Parent process product version = 18.13.12514.329
+[3294:0001][2026-12-27T18:20:43] CampaignId = 2500
+[3294:0001][2026-12-27T18:20:43] Warning: ResponseId not available in 'vs_setup_bootstrapper.config'. Trying to parse filename.
+[3294:0001][2026-12-27T18:20:43] Warning: loading config settings: -update --update --layout -offline --offline --locale --layout --originalworkingdir --installLayoutPath --env
+[3294:0001][2026-12-27T18:20:43] DownloadURL = https://aka.ms/vs/18/stable/installer
+[3294:0001][2026-12-27T18:20:43] InstallLocation = C:\Program Files (x86)\Microsoft Visual Studio\Installer
+[3294:0001][2026-12-27T18:20:43] OfflineFilePath = 
+[3294:0001][2026-12-27T18:20:43] LayoutLocation = 
+[3294:0001][2026-12-27T18:20:43] ExecutableArguments = /finalizeInstall install --in "C:\ProgramData\Microsoft\VisualStudio\Packages\_bootstrapper\vs_setup_bootstrapper_202612271820434279.json" --locale en-US --activityId "efc54193-f162-4ff4-b057-350dd7eff618" --campaign "2500"
+[3294:0001][2026-12-27T18:20:43] OSVersion = Microsoft Windows NT 10.0.26300.0
+[3294:0001][2026-12-27T18:20:43] Starting to detect the existing VS and .NET...
+[3294:0001][2026-12-27T18:20:43] Finished detecting the existing VS and .Net
