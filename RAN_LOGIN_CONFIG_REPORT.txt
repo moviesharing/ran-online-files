@@ -1,0 +1,1652 @@
+﻿FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\cfg\1-ServerSession.cfg
+8: server_ip               127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\cfg\1-ServerSession.cfg
+9: server_service_port		15000
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\cfg\1-ServerSession.cfg
+26: ip_proxy				127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\cfg\2-ServerLogin.cfg
+8: server_ip			127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\cfg\2-ServerLogin.cfg
+9: server_service_port		15001
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\cfg\2-ServerLogin.cfg
+26: ip_proxy				127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\cfg\2-ServerLogin.cfg
+29: session_server SvrSession 127.0.0.1   15000 ran_user sqllocaltest
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\cfg\3-ServerField.cfg
+8: server_ip				127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\cfg\3-ServerField.cfg
+9: server_service_port		15103
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\cfg\3-ServerField.cfg
+28: ip_proxy				127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\cfg\3-ServerField.cfg
+31: session_server SvrSession  127.0.0.1   15000 ran_user sqllocaltest
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\cfg\3-ServerField.cfg
+34: agent_server SvrAgent 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\cfg\4-ServerAgent.cfg
+9: server_ip				127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\cfg\4-ServerAgent.cfg
+10: server_service_port		15104
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\cfg\4-ServerAgent.cfg
+28: ip_proxy				127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\cfg\4-ServerAgent.cfg
+31: session_server SvrSession  127.0.0.1   15000 ran_user sqllocaltest
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\cfg\4-ServerAgent.cfg
+36: field_server 0 0 SvrField 127.0.0.1  15103
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\cfg\IPFilter.cfg
+1: allow 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+1: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+2: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+3: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+4: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+5: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+6: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+7: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+8: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+9: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+10: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+11: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+12: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+13: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+14: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+15: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+16: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+17: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+18: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+19: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+20: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+21: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+22: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+23: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+24: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+25: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+26: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+27: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+28: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+29: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+30: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+31: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+32: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+33: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+34: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+35: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+36: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+37: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+38: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+39: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+40: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+41: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+42: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+43: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+44: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+45: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+46: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+47: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+48: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+49: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+50: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+51: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+52: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+53: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+54: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+55: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+56: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+57: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+58: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+59: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+60: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+61: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+62: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+63: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+64: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+65: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+66: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+67: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+68: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+69: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+70: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+71: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+72: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+73: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+74: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+75: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+76: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+77: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+78: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+79: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+80: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+81: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+82: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+83: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+84: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+85: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+86: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+87: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+88: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+89: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+90: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+91: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+92: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+93: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+94: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+95: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+96: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+97: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+98: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+99: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+100: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+101: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+102: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+103: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+104: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+105: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+106: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+107: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+108: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+109: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+110: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+111: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+112: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+113: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+114: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+115: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+116: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+117: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+118: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+119: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+120: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+121: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+122: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+123: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+124: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+125: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+126: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+127: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\Logs\login_ip.txt
+128: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+1: [2026-12-18 15:03:04]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+2: [2026-12-18 15:03:07]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+3: [2026-12-18 15:03:13]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+4: [2026-12-18 15:03:13]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+5: [2026-12-18 15:07:59]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+6: [2026-12-18 15:11:22]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+7: [2026-12-20 00:27:49]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+8: [2026-12-20 00:28:36]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+9: [2026-12-20 00:28:39]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+10: [2026-12-20 00:28:45]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+11: [2026-12-20 00:28:45]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+12: [2026-12-20 00:28:57]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+13: [2026-12-20 00:28:58]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+14: [2026-12-20 00:36:08]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+15: [2026-12-20 00:36:17]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+16: [2026-12-20 06:39:59]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+17: [2026-12-20 06:40:02]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+18: [2026-12-20 06:40:09]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+19: [2026-12-20 06:40:09]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+20: [2026-12-20 06:40:20]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+21: [2026-12-20 06:40:50]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+22: [2026-12-20 06:48:42]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+23: [2026-12-20 06:50:05]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+24: [2026-12-20 06:50:53]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+25: [2026-12-20 06:51:37]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+26: [2026-12-20 06:51:37]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+27: [2026-12-20 06:57:32]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+28: [2026-12-20 06:57:32]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+29: [2026-12-20 06:57:48]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+30: [2026-12-20 06:57:48]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+31: [2026-12-20 06:57:58]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+32: [2026-12-20 06:57:58]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+33: [2026-12-20 06:59:14]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+34: [2026-12-20 06:59:42]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+35: [2026-12-20 06:59:48]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+36: [2026-12-20 06:59:48]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+37: [2026-12-20 07:00:16]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+38: [2026-12-20 07:15:33]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+39: [2026-12-20 07:15:35]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+40: [2026-12-20 07:15:42]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+41: [2026-12-20 07:15:42]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+42: [2026-12-20 07:15:53]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+43: [2026-12-20 07:17:00]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+44: [2026-12-20 07:17:03]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+45: [2026-12-20 07:17:09]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+46: [2026-12-20 07:17:09]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+47: [2026-12-20 07:17:21]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+48: [2026-12-20 18:41:16]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+49: [2026-12-20 18:41:19]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+50: [2026-12-20 18:41:29]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+51: [2026-12-20 18:41:29]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+52: [2026-12-20 18:41:37]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+53: [2026-12-20 18:58:19]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+54: [2026-12-20 18:58:21]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+55: [2026-12-20 18:58:27]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+56: [2026-12-20 18:58:27]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+57: [2026-12-20 20:05:08]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+58: [2026-12-20 20:05:11]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+59: [2026-12-20 20:05:18]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+60: [2026-12-20 20:05:18]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+61: [2026-12-20 20:05:29]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+62: [2026-12-20 20:10:49]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+63: [2026-12-20 20:11:17]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+64: [2026-12-20 20:11:33]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+65: [2026-12-20 20:11:47]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+66: [2026-12-20 20:14:20]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+67: [2026-12-20 20:14:23]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+68: [2026-12-20 20:14:28]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+69: [2026-12-20 20:14:28]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+70: [2026-12-20 20:14:31]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+71: [2026-12-20 20:23:23]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+72: [2026-12-20 20:33:29]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+73: [2026-12-20 20:36:40]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+74: [2026-12-20 20:36:43]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+75: [2026-12-20 20:36:48]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+76: [2026-12-20 20:36:48]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+77: [2026-12-20 20:36:52]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+78: [2026-12-20 20:40:47]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+79: [2026-12-20 20:40:49]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+80: [2026-12-20 20:40:58]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+81: [2026-12-20 20:40:58]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+82: [2026-12-20 20:40:59]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+83: [2026-12-20 21:02:28]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+84: [2026-12-20 21:02:30]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+85: [2026-12-20 21:02:34]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+86: [2026-12-20 21:02:34]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+87: [2026-12-20 21:02:55]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+88: [2026-12-20 21:36:16]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+89: [2026-12-20 21:36:18]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+90: [2026-12-20 21:36:21]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+91: [2026-12-20 21:36:21]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+92: [2026-12-20 21:36:24]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+93: [2026-12-20 21:36:49]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+94: [2026-12-20 21:37:00]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+95: [2026-12-20 21:37:10]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+96: [2026-12-20 21:38:19]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+97: [2026-12-20 21:53:17]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+98: [2026-12-20 21:53:20]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+99: [2026-12-20 21:53:23]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+100: [2026-12-20 21:53:23]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+101: [2026-12-20 21:53:38]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+102: [2026-12-20 23:53:11]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+103: [2026-12-20 23:53:13]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+104: [2026-12-20 23:53:16]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+105: [2026-12-20 23:53:16]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+106: [2026-12-20 23:53:32]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+107: [2026-12-21 00:27:19]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+108: [2026-12-21 00:27:22]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+109: [2026-12-21 00:27:25]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+110: [2026-12-21 00:27:25]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+111: [2026-12-21 00:27:40]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+112: [2026-12-21 00:43:20]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+113: [2026-12-21 00:43:22]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+114: [2026-12-21 00:43:25]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+115: [2026-12-21 00:43:25]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+116: [2026-12-21 00:43:41]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+117: [2026-12-21 02:30:17]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+118: [2026-12-21 02:30:20]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+119: [2026-12-21 02:30:29]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+120: [2026-12-21 02:30:29]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+121: [2026-12-21 02:30:38]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+122: [2026-12-21 02:38:25]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+123: [2026-12-21 02:38:28]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+124: [2026-12-21 02:38:33]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+125: [2026-12-21 02:38:33]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+126: [2026-12-21 02:38:46]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+127: [2026-12-21 02:40:44]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+128: [2026-12-21 02:40:47]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+129: [2026-12-21 02:40:52]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+130: [2026-12-21 02:40:52]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+131: [2026-12-21 02:41:14]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+132: [2026-12-21 02:41:55]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+133: [2026-12-21 02:43:38]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+134: [2026-12-21 02:44:10]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+135: [2026-12-21 02:55:33]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+136: [2026-12-21 02:55:35]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+137: [2026-12-21 02:55:41]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+138: [2026-12-21 02:55:41]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+139: [2026-12-21 02:55:54]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+140: [2026-12-21 02:56:19]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+141: [2026-12-21 02:56:40]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+142: [2026-12-21 02:57:13]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+143: [2026-12-21 02:57:16]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+144: [2026-12-21 02:57:21]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+145: [2026-12-21 02:57:27]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+146: [2026-12-21 02:58:00]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+147: [2026-12-21 02:58:00]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+148: [2026-12-21 08:50:20]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+149: [2026-12-21 08:50:23]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+150: [2026-12-21 08:50:26]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+151: [2026-12-21 08:50:26]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+152: [2026-12-21 08:50:41]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+153: [2026-12-21 08:58:30]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+154: [2026-12-21 08:58:32]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+155: [2026-12-21 08:58:35]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+156: [2026-12-21 08:58:35]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+157: [2026-12-21 08:58:51]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+158: [2026-12-21 10:54:12]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+159: [2026-12-21 10:54:14]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+160: [2026-12-21 10:54:17]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+161: [2026-12-21 10:54:17]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg.txt
+162: [2026-12-21 10:54:32]CNetUser::Client invalid Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+1: [2026-12-18 14:08:22]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  LOGIN MESSAGE!! LOGIN_MSG NUM 1553, MSG NUM 1749
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+2: [2026-12-18 14:08:22]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3924
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+3: [2026-12-18 15:03:04]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  LOBBY MESSAGE!! LOBBY_MSG NUM 2053, MSG NUM 2467
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+4: [2026-12-18 15:03:07]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3497
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+5: [2026-12-18 15:03:13]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3136
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+6: [2026-12-18 15:03:13]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3137
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+7: [2026-12-18 15:07:59]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+8: [2026-12-18 15:11:22]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+9: [2026-12-20 00:27:49]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  LOGIN MESSAGE!! LOGIN_MSG NUM 1553, MSG NUM 1749
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+10: [2026-12-20 00:27:49]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3924
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+11: [2026-12-20 00:27:49]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3924
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+12: [2026-12-20 00:28:36]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  LOBBY MESSAGE!! LOBBY_MSG NUM 2053, MSG NUM 2467
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+13: [2026-12-20 00:28:39]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3497
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+14: [2026-12-20 00:28:45]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3136
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+15: [2026-12-20 00:28:45]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3137
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+16: [2026-12-20 00:28:57]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+17: [2026-12-20 00:28:58]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+18: [2026-12-20 00:36:08]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+19: [2026-12-20 00:36:17]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+20: [2026-12-20 06:39:59]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  LOBBY MESSAGE!! LOBBY_MSG NUM 2053, MSG NUM 2467
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+21: [2026-12-20 06:40:02]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3497
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+22: [2026-12-20 06:40:09]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3136
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+23: [2026-12-20 06:40:09]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3137
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+24: [2026-12-20 06:40:20]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+25: [2026-12-20 06:40:50]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+26: [2026-12-20 06:48:42]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+27: [2026-12-20 06:50:05]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+28: [2026-12-20 06:50:53]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+29: [2026-12-20 06:51:37]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3136
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+30: [2026-12-20 06:51:37]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3137
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+31: [2026-12-20 06:57:32]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3136
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+32: [2026-12-20 06:57:32]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3137
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+33: [2026-12-20 06:57:48]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3136
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+34: [2026-12-20 06:57:48]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3137
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+35: [2026-12-20 06:57:58]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3136
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+36: [2026-12-20 06:57:58]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3137
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+37: [2026-12-20 06:59:14]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+38: [2026-12-20 06:59:42]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3383
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+39: [2026-12-20 06:59:48]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3136
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+40: [2026-12-20 06:59:48]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3137
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+41: [2026-12-20 07:00:16]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+42: [2026-12-20 07:15:33]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  LOBBY MESSAGE!! LOBBY_MSG NUM 2053, MSG NUM 2467
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+43: [2026-12-20 07:15:35]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3497
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+44: [2026-12-20 07:15:42]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3136
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+45: [2026-12-20 07:15:42]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3137
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+46: [2026-12-20 07:15:53]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+47: [2026-12-20 07:17:00]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  LOBBY MESSAGE!! LOBBY_MSG NUM 2053, MSG NUM 2467
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+48: [2026-12-20 07:17:03]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3497
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+49: [2026-12-20 07:17:09]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3136
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+50: [2026-12-20 07:17:09]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3137
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+51: [2026-12-20 07:17:21]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+52: [2026-12-20 18:39:38]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  LOGIN MESSAGE!! LOGIN_MSG NUM 1553, MSG NUM 1749
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+53: [2026-12-20 18:39:38]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3924
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+54: [2026-12-20 18:41:16]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  LOBBY MESSAGE!! LOBBY_MSG NUM 2053, MSG NUM 2467
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+55: [2026-12-20 18:41:19]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3497
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+56: [2026-12-20 18:41:29]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3136
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+57: [2026-12-20 18:41:29]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3137
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+58: [2026-12-20 18:41:37]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+59: [2026-12-20 18:57:05]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  LOGIN MESSAGE!! LOGIN_MSG NUM 1553, MSG NUM 1749
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+60: [2026-12-20 18:57:05]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3924
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+61: [2026-12-20 18:57:05]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3924
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+62: [2026-12-20 18:58:19]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  LOBBY MESSAGE!! LOBBY_MSG NUM 2053, MSG NUM 2467
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+63: [2026-12-20 18:58:21]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3497
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+64: [2026-12-20 18:58:27]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3136
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+65: [2026-12-20 18:58:27]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3137
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+66: [2026-12-20 20:05:08]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  LOBBY MESSAGE!! LOBBY_MSG NUM 2053, MSG NUM 2467
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+67: [2026-12-20 20:05:11]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3497
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+68: [2026-12-20 20:05:18]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3136
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+69: [2026-12-20 20:05:18]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3137
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+70: [2026-12-20 20:05:29]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+71: [2026-12-20 20:10:49]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+72: [2026-12-20 20:11:17]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+73: [2026-12-20 20:11:33]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+74: [2026-12-20 20:11:47]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+75: [2026-12-20 20:14:20]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  LOBBY MESSAGE!! LOBBY_MSG NUM 2053, MSG NUM 2467
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+76: [2026-12-20 20:14:23]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3497
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+77: [2026-12-20 20:14:28]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3136
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+78: [2026-12-20 20:14:28]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3137
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+79: [2026-12-20 20:14:31]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+80: [2026-12-20 20:23:23]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+81: [2026-12-20 20:33:29]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+82: [2026-12-20 20:36:40]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  LOBBY MESSAGE!! LOBBY_MSG NUM 2053, MSG NUM 2467
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+83: [2026-12-20 20:36:43]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3497
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+84: [2026-12-20 20:36:48]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3136
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+85: [2026-12-20 20:36:48]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3137
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+86: [2026-12-20 20:36:52]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+87: [2026-12-20 20:40:47]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  LOBBY MESSAGE!! LOBBY_MSG NUM 2053, MSG NUM 2467
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+88: [2026-12-20 20:40:49]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3497
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+89: [2026-12-20 20:40:58]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3136
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+90: [2026-12-20 20:40:58]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3137
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+91: [2026-12-20 20:40:59]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+92: [2026-12-20 21:02:28]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  LOBBY MESSAGE!! LOBBY_MSG NUM 2053, MSG NUM 2467
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+93: [2026-12-20 21:02:30]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3497
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+94: [2026-12-20 21:02:34]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3136
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+95: [2026-12-20 21:02:34]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3137
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+96: [2026-12-20 21:02:55]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+97: [2026-12-20 21:36:16]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  LOBBY MESSAGE!! LOBBY_MSG NUM 2053, MSG NUM 2467
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+98: [2026-12-20 21:36:18]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3497
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+99: [2026-12-20 21:36:21]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3136
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+100: [2026-12-20 21:36:21]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3137
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+101: [2026-12-20 21:36:24]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+102: [2026-12-20 21:36:49]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+103: [2026-12-20 21:37:00]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+104: [2026-12-20 21:37:10]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+105: [2026-12-20 21:38:19]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+106: [2026-12-20 21:53:17]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  LOBBY MESSAGE!! LOBBY_MSG NUM 2053, MSG NUM 2467
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+107: [2026-12-20 21:53:20]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3497
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+108: [2026-12-20 21:53:23]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3136
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+109: [2026-12-20 21:53:23]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3137
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+110: [2026-12-20 21:53:38]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+111: [2026-12-20 23:53:11]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  LOBBY MESSAGE!! LOBBY_MSG NUM 2053, MSG NUM 2467
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+112: [2026-12-20 23:53:13]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3497
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+113: [2026-12-20 23:53:16]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3136
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+114: [2026-12-20 23:53:16]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3137
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+115: [2026-12-20 23:53:32]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+116: [2026-12-21 00:27:19]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  LOBBY MESSAGE!! LOBBY_MSG NUM 2053, MSG NUM 2467
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+117: [2026-12-21 00:27:22]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3497
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+118: [2026-12-21 00:27:25]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3136
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+119: [2026-12-21 00:27:25]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3137
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+120: [2026-12-21 00:27:40]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+121: [2026-12-21 00:43:20]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  LOBBY MESSAGE!! LOBBY_MSG NUM 2053, MSG NUM 2467
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+122: [2026-12-21 00:43:22]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3497
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+123: [2026-12-21 00:43:25]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3136
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+124: [2026-12-21 00:43:25]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3137
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+125: [2026-12-21 00:43:41]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+126: [2026-12-21 02:15:34]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  LOGIN MESSAGE!! LOGIN_MSG NUM 1553, MSG NUM 1749
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+127: [2026-12-21 02:15:34]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3924
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+128: [2026-12-21 02:30:17]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  LOBBY MESSAGE!! LOBBY_MSG NUM 2053, MSG NUM 2467
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+129: [2026-12-21 02:30:20]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3497
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+130: [2026-12-21 02:30:29]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3136
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+131: [2026-12-21 02:30:29]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3137
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+132: [2026-12-21 02:30:38]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+133: [2026-12-21 02:38:25]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  LOBBY MESSAGE!! LOBBY_MSG NUM 2053, MSG NUM 2467
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+134: [2026-12-21 02:38:28]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3497
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+135: [2026-12-21 02:38:33]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3136
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+136: [2026-12-21 02:38:33]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3137
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+137: [2026-12-21 02:38:46]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+138: [2026-12-21 02:40:44]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  LOBBY MESSAGE!! LOBBY_MSG NUM 2053, MSG NUM 2467
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+139: [2026-12-21 02:40:47]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3497
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+140: [2026-12-21 02:40:52]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3136
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+141: [2026-12-21 02:40:52]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3137
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+142: [2026-12-21 02:41:14]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+143: [2026-12-21 02:41:55]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+144: [2026-12-21 02:43:38]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+145: [2026-12-21 02:44:10]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+146: [2026-12-21 02:54:53]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  LOGIN MESSAGE!! LOGIN_MSG NUM 1553, MSG NUM 1749
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+147: [2026-12-21 02:54:53]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3924
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+148: [2026-12-21 02:55:33]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  LOBBY MESSAGE!! LOBBY_MSG NUM 2053, MSG NUM 2467
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+149: [2026-12-21 02:55:35]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3497
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+150: [2026-12-21 02:55:41]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3136
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+151: [2026-12-21 02:55:41]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3137
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+152: [2026-12-21 02:55:54]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+153: [2026-12-21 02:56:19]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+154: [2026-12-21 02:56:40]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+155: [2026-12-21 02:57:13]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+156: [2026-12-21 02:57:16]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+157: [2026-12-21 02:57:21]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+158: [2026-12-21 02:57:27]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+159: [2026-12-21 02:58:00]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3136
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+160: [2026-12-21 02:58:00]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3137
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+161: [2026-12-21 08:48:33]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  LOGIN MESSAGE!! LOGIN_MSG NUM 1553, MSG NUM 1749
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+162: [2026-12-21 08:48:33]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3924
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+163: [2026-12-21 08:50:20]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  LOBBY MESSAGE!! LOBBY_MSG NUM 2053, MSG NUM 2467
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+164: [2026-12-21 08:50:23]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3497
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+165: [2026-12-21 08:50:26]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3136
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+166: [2026-12-21 08:50:26]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3137
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+167: [2026-12-21 08:50:41]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+168: [2026-12-21 08:58:30]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  LOBBY MESSAGE!! LOBBY_MSG NUM 2053, MSG NUM 2467
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+169: [2026-12-21 08:58:32]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3497
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+170: [2026-12-21 08:58:35]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3136
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+171: [2026-12-21 08:58:35]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3137
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+172: [2026-12-21 08:58:51]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+173: [2026-12-21 10:54:12]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum -1, ID , GarbageMSG  LOBBY MESSAGE!! LOBBY_MSG NUM 2053, MSG NUM 2467
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+174: [2026-12-21 10:54:14]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3497
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+175: [2026-12-21 10:54:17]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3136
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+176: [2026-12-21 10:54:17]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3137
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage.txt
+177: [2026-12-21 10:54:32]CNetUser::Client invalid Garbage Msg!! Channel -1, IP 127.0.0.1, UserNum 2, ID jphabs187, GarbageMSG  GTRL MESSAGE!! GTRL_MSG NUM 3003, MSG NUM 3142
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+1: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+2: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+3: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+4: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+5: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+6: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+7: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+8: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+9: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+10: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+11: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+12: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+13: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+14: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+15: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+16: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+17: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+18: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+19: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+20: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+21: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+22: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+23: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+24: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+25: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+26: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+27: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+28: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+29: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+30: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+31: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+32: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+33: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+34: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+35: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+36: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+37: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+38: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+39: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+40: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+41: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+42: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+43: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+44: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+45: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+46: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+47: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+48: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+49: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+50: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+51: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+52: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+53: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+54: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+55: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+56: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+57: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+58: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+59: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+60: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+61: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+62: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+63: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+64: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+65: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+66: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+67: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+68: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+69: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+70: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+71: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+72: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+73: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+74: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+75: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+76: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+77: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+78: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+79: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+80: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+81: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+82: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+83: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+84: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+85: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+86: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+87: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+88: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+89: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+90: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+91: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+92: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+93: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+94: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+95: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+96: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+97: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+98: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+99: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+100: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+101: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+102: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+103: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+104: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+105: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+106: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+107: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+108: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+109: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+110: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+111: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+112: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+113: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+114: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+115: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+116: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+117: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+118: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+119: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+120: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+121: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+122: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+123: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+124: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+125: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+126: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+127: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+128: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+129: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+130: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+131: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+132: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+133: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+134: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+135: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+136: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+137: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+138: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+139: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+140: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+141: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+142: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+143: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+144: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+145: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+146: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+147: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+148: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+149: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+150: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+151: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+152: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+153: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+154: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+155: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+156: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+157: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+158: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+159: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+160: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+161: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+162: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+163: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+164: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+165: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+166: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+167: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+168: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+169: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+170: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+171: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+172: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+173: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+174: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+175: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+176: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_garbage_ip.txt
+177: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+1: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+2: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+3: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+4: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+5: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+6: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+7: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+8: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+9: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+10: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+11: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+12: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+13: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+14: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+15: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+16: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+17: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+18: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+19: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+20: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+21: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+22: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+23: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+24: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+25: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+26: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+27: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+28: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+29: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+30: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+31: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+32: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+33: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+34: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+35: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+36: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+37: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+38: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+39: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+40: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+41: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+42: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+43: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+44: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+45: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+46: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+47: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+48: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+49: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+50: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+51: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+52: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+53: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+54: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+55: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+56: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+57: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+58: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+59: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+60: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+61: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+62: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+63: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+64: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+65: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+66: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+67: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+68: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+69: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+70: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+71: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+72: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+73: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+74: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+75: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+76: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+77: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+78: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+79: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+80: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+81: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+82: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+83: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+84: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+85: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+86: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+87: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+88: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+89: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+90: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+91: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+92: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+93: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+94: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+95: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+96: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+97: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+98: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+99: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+100: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+101: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+102: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+103: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+104: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+105: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+106: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+107: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+108: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+109: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+110: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+111: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+112: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+113: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+114: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+115: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+116: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+117: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+118: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+119: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+120: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+121: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+122: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+123: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+124: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+125: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+126: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+127: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+128: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+129: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+130: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+131: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+132: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+133: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+134: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+135: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+136: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+137: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+138: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+139: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+140: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+141: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+142: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+143: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+144: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+145: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+146: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+147: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+148: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+149: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+150: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+151: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+152: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+153: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+154: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+155: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+156: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+157: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+158: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+159: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+160: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+161: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_invalid_msg_ip.txt
+162: 127.0.0.1
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_userreg.txt
+1: [2026-12-18 08:43:50]Client ID:100 User:jphabs Pass:005187 Pass2:005187 SA:005187 Email:jpbermoy@gmail.com FullName:jphabs khalifa IP:127.0.0.1 pcid HWID:99-3B-6F-19-E9-7C-B7-76-3A-A9-7A-15-89-01-82-97 pcid MAC:BF-57-86-AE-AB-A1-FF-5D-20-6D-38-3D-B2-96-9F-32 referral:0
+FILE: C:\Users\jphabskhalifa.Jphabs\Documents\jphabsran files\ran project test\ranonline_full_v.822\RanGaming\ErrorLog\_userreg.txt
+2: [2026-12-18 08:44:05]Client ID:100 User:jphabs187 Pass:005187 Pass2:005187 SA:005187 Email:jpbermoy@gmail.com FullName:jphabs khalifa IP:127.0.0.1 pcid HWID:99-3B-6F-19-E9-7C-B7-76-3A-A9-7A-15-89-01-82-97 pcid MAC:BF-57-86-AE-AB-A1-FF-5D-20-6D-38-3D-B2-96-9F-32 referral:0
