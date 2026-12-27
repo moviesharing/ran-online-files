@@ -1,0 +1,1815 @@
+C:\run_build\2010juversc\RanSource\Lib_Client\DxCharSham.cpp [LINE 64]
+StringCchCopy ( GLCHARLOGIC_CLIENT::m_szName, CHAR_SZNAME, m_CharInfo.m_szName );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\DxCharSham.cpp [LINE 65]
+GLCHARLOGIC_CLIENT::m_emClass = m_CharInfo.m_emClass;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\DxCharSham.cpp [LINE 66]
+GLCHARLOGIC_CLIENT::m_wSchool = m_CharInfo.m_wSchool;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\DxCharSham.cpp [LINE 67]
+GLCHARLOGIC_CLIENT::m_wHair = m_CharInfo.m_wHair;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\DxCharSham.cpp [LINE 68]
+GLCHARLOGIC_CLIENT::m_wHairColor = m_CharInfo.m_wHairColor;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\DxCharSham.cpp [LINE 69]
+GLCHARLOGIC_CLIENT::m_wFace = m_CharInfo.m_wFace;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\DxCharSham.cpp [LINE 71]
+GLCHARLOGIC_CLIENT::m_wLevel = m_CharInfo.m_wLevel;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\DxCharSham.cpp [LINE 72]
+GLCHARLOGIC_CLIENT::m_sStats = m_CharInfo.m_sStats;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\DxCharSham.cpp [LINE 74]
+GLCHARLOGIC_CLIENT::m_fScaleRange = m_CharInfo.m_fScaleRange;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\DxCharSham.cpp [LINE 81]
+GLCHARLOGIC_CLIENT::m_PutOnItems[i].Assign(  m_CharInfo.m_PutOnItems[i] );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\DxCharSham.cpp [LINE 85]
+GLCHARLOGIC_CLIENT::INIT_DATA ( FALSE, FALSE );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\DxCharSham.cpp [LINE 402]
+m_pSkinChar->SELECTANI ( AN_GUARD_N, GLCHARLOGIC_CLIENT::m_emANISUBTYPE );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\DxCharSham.h [LINE 15]
+class DxCharSham : public GLCHARLOGIC_CLIENT
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLChar.cpp [LINE 285]
+GLCHARLOGIC_SERVER::RESET_DATA();
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLChar.cpp [LINE 658]
+if ( !GLCHARLOGIC_SERVER::INIT_DATA(bNEW,TRUE) )	return E_FAIL;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLChar.cpp [LINE 2838]
+m_fattTIMER += fElapsedTime*GLCHARLOGIC_SERVER::GETATTVELO();
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLChar.cpp [LINE 2839]
+m_fattTIMER += GLCHARLOGIC_SERVER::GETATT_ITEM();
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLChar.cpp [LINE 3032]
+GLCHARLOGIC_SERVER::INIT_RECOVER(int(sSPEC.fVAR1));
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLChar.cpp [LINE 4606]
+m_fattTIMER += fElapsedTime*GLCHARLOGIC_SERVER::GETATTVELO();
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLChar.cpp [LINE 4607]
+m_fattTIMER += GLCHARLOGIC_SERVER::GETATT_ITEM();
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLChar.cpp [LINE 4690]
+EMSKILLCHECK emCHECK = GLCHARLOGIC_SERVER::CHECHSKILL ( m_idACTIVESKILL, 1, IsDefenseSkill(), em_right_hand, em_left_hand );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLChar.cpp [LINE 4709]
+GLCHARLOGIC_SERVER::ACCOUNTSKILL ( m_idACTIVESKILL, 1, true );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLChar.cpp [LINE 4885]
+float fMoveVelo = fDefaultVelo * ( GLCHARLOGIC_SERVER::GETMOVEVELO() + GLCHARLOGIC_SERVER::GETMOVE_ITEM() ) ;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLChar.cpp [LINE 5412]
+GLOGICEX::UPDATE_POINT ( m_sHP.wNow, m_fIncHP, GETMAXHP(), fElap*(GETMAXHP()*fHPRegenRate + fHPRegenVol), 1 );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLChar.cpp [LINE 5413]
+GLOGICEX::UPDATE_POINT ( m_sMP.wNow, m_fIncMP, GETMAXMP(), fElap*(GETMAXMP()*fMPRegenRate + fMPRegenVol), 0 );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLChar.cpp [LINE 5414]
+GLOGICEX::UPDATE_POINT ( m_sSP.wNow, m_fIncSP, GETMAXSP(), fElap*(GETMAXSP()*fSPRegenRate + fSPRegenVol), 0 );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLChar.cpp [LINE 5834]
+GLCHARLOGIC_SERVER::UPDATE_DATA ( fTime, fElapsedTime, FALSE, fCONFT_POINT_RATE );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLChar.cpp [LINE 6691]
+GLCHARLOGIC_SERVER::RELEASE_SLOT_ITEM ( (EMSLOT) dwSLOT );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLChar.cpp [LINE 8707]
+GLCHARLOGIC_SERVER::INIT_RECOVER(100);
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLChar.cpp [LINE 9131]
+GLCHARLOGIC_SERVER::INIT_RECOVER(100);
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLChar.cpp [LINE 9178]
+GLCHARLOGIC_SERVER::INIT_RECOVER(100);
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLChar.cpp [LINE 9305]
+GLCHARLOGIC_SERVER::INIT_DATA ( FALSE, FALSE );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLChar.h [LINE 48]
+class GLChar : public GLCHARLOGIC_SERVER, public GLACTOR
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacter.cpp [LINE 614]
+GLCHARLOGIC_CLIENT::RESET_DATA();
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacter.cpp [LINE 848]
+m_pSkinChar->SELECTANI ( AN_GUARD_N, GLCHARLOGIC_CLIENT::m_emANISUBTYPE );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacter.cpp [LINE 852]
+CDebugSet::ToLogFile ( "ERORR : current animation node null point error [ %s ] [ M %d S %d ]", m_pSkinChar->m_szFileName, AN_GUARD_N, GLCHARLOGIC_CLIENT::m_emANISUBTYPE );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacter.cpp [LINE 895]
+m_pSkinChar->SELECTANI ( AN_GUARD_N, GLCHARLOGIC_CLIENT::m_emANISUBTYPE );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacter.cpp [LINE 899]
+CDebugSet::ToLogFile ( "ERORR : current animation node null point error [ %s ] [ M %d S %d ]", m_pSkinChar->m_szFileName, AN_GUARD_N, GLCHARLOGIC_CLIENT::m_emANISUBTYPE );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacter.cpp [LINE 938]
+GLCHARLOGIC_CLIENT::INIT_DATA ( FALSE, TRUE );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacter.cpp [LINE 1089]
+if ( m_pSkinChar->GETCURSTYPE() !=GLCHARLOGIC_CLIENT::m_emANISUBTYPE )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacter.cpp [LINE 1090]
+m_pSkinChar->SELECTANI ( m_pSkinChar->GETCURMTYPE(), GLCHARLOGIC_CLIENT::m_emANISUBTYPE );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacter.cpp [LINE 1093]
+if ( m_pSkinChar->GETCURSTYPE() !=GLCHARLOGIC_CLIENT::m_emANISUBTYPE )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacter.cpp [LINE 1094]
+m_pSkinChar->SELECTANI ( CHECK_VEHICLE_MAIN( m_sVehicle.m_sVehicleID ), GLCHARLOGIC_CLIENT::m_emANISUBTYPE );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacter.cpp [LINE 1097]
+if ( m_pSkinChar->GETCURSTYPE() !=GLCHARLOGIC_CLIENT::m_emANISUBTYPE )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacter.cpp [LINE 1098]
+m_pSkinChar->SELECTANI ( m_pSkinChar->GETCURMTYPE(), GLCHARLOGIC_CLIENT::m_emANISUBTYPE );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacter.cpp [LINE 2198]
+PANIMCONTNODE pAnicont = m_pSkinChar->GETANI ( AN_ATTACK, GLCHARLOGIC_CLIENT::m_emANISUBTYPE );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacter.cpp [LINE 2300]
+PANIMCONTNODE pAnicont = m_pSkinChar->GETANI ( AN_ATTACK, GLCHARLOGIC_CLIENT::m_emANISUBTYPE );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacter.cpp [LINE 3970]
+m_pSkinChar->SELECTSKILLANI ( GLCHARLOGIC_CLIENT::m_emANIMAINSKILL, GLCHARLOGIC_CLIENT::m_emANISUBSKILL );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacter.cpp [LINE 4038]
+m_pSkinChar->SELECTANI ( AN_SHOCK, GLCHARLOGIC_CLIENT::m_emANISUBTYPE );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacter.cpp [LINE 4150]
+fSkinAniElap *= ( GLCHARLOGIC_CLIENT::GETMOVE_ITEM() + GLCHARLOGIC_CLIENT::GETMOVEVELO() );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacter.cpp [LINE 4155]
+fSkinAniElap *= GLCHARLOGIC_CLIENT::GETATTVELO();
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacter.cpp [LINE 4156]
+fSkinAniElap += GLCHARLOGIC_CLIENT::GETATT_ITEM(); //     ġ
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacter.cpp [LINE 4276]
+float fMoveVelo = fDefaultVelo * ( GLCHARLOGIC_CLIENT::GETMOVEVELO() + GLCHARLOGIC_CLIENT::GETMOVE_ITEM() );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacter.cpp [LINE 4666]
+GLCHARLOGIC_CLIENT::UPDATE_DATA ( fTime, fElapsedTime, TRUE, fCONFT_POINT_RATE );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacter.cpp [LINE 4680]
+//this code is here as m_wSkillTurnInvisibleAnimation is updated by GLCHARLOGIC_CLIENT::UPDATE_DATA every frame
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacter.cpp [LINE 7787]
+EMSKILLCHECK emSkillCheck = GLCHARLOGIC_CLIENT::CHECHSKILL ( m_sActiveSkill, 1, IsDefenseSkill(), emRHand, emLHand );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacter.cpp [LINE 7796]
+emSkillCheck = GLCHARLOGIC_CLIENT::CHECHSKILL ( m_sActiveSkill, 1, IsDefenseSkill(), emRHand, emLHand );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacter.cpp [LINE 7877]
+GLCHARLOGIC_CLIENT::INIT_DATA ( FALSE, FALSE, m_sCONFTING.sOption.fHP_RATE );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacter.h [LINE 139]
+class GLCharacter : public GLCHARLOGIC_CLIENT, public GLCOPY
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacter.h [LINE 567]
+GLCHARLOGIC_CLIENT& GetCharLogic ()	{ return (*this); }
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacterMsg.cpp [LINE 132]
+GLCHARLOGIC_CLIENT::RECEIVE_DAMAGE ( wDamage );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacterMsg.cpp [LINE 569]
+if ( pNetMsg->emSlot == emLHand && GLCHARLOGIC_CLIENT::VALID_SLOT_ITEM(pNetMsg->emSlot) )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacterMsg.cpp [LINE 571]
+SITEMCUSTOM sItemCustom = GLCHARLOGIC_CLIENT::GET_SLOT_ITEM(pNetMsg->emSlot);
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacterMsg.cpp [LINE 587]
+GLCHARLOGIC_CLIENT::RELEASE_SLOT_ITEM ( pNetMsg->emSlot );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacterMsg.cpp [LINE 588]
+GLCHARLOGIC_CLIENT::INIT_DATA ( FALSE, FALSE );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacterMsg.cpp [LINE 625]
+GLCHARLOGIC_CLIENT::RELEASE_SLOT_ITEM ( pNetMsg->emSlotRelease );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacterMsg.cpp [LINE 632]
+GLCHARLOGIC_CLIENT::SLOT_ITEM ( pNetMsg->sItemCustom, pNetMsg->emSlot );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacterMsg.cpp [LINE 636]
+WORD wACP = GLCHARLOGIC_CLIENT::CALC_ACCEPTP ( pNetMsg->sItemCustom.sNativeID );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacterMsg.cpp [LINE 639]
+GLCHARLOGIC_CLIENT::INIT_DATA ( FALSE, FALSE );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacterMsg.cpp [LINE 669]
+GLCHARLOGIC_CLIENT::INIT_DATA ( FALSE, FALSE, pNetMsg->fCONFT_HP_RATE );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacterSkill.cpp [LINE 378]
+EMSKILLCHECK emSkillCheck = GLCHARLOGIC_CLIENT::CHECHSKILL ( m_sActiveSkill, 1, IsDefenseSkill(), emRHand, emLHand );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacterSkill.cpp [LINE 387]
+emSkillCheck = GLCHARLOGIC_CLIENT::CHECHSKILL ( m_sActiveSkill, 1, IsDefenseSkill(), emRHand, emLHand );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacterSkill.cpp [LINE 566]
+GLCHARLOGIC_CLIENT::INIT_DATA ( FALSE, FALSE, m_sCONFTING.sOption.fHP_RATE );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacterSkill.cpp [LINE 1499]
+m_fattTIMER += fElapsedTime * GLCHARLOGIC_CLIENT::GETATTVELO();
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharacterSkill.cpp [LINE 1500]
+m_fattTIMER += GLCHARLOGIC_CLIENT::GETATT_ITEM();
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharactorReq.cpp [LINE 7850]
+GLCHARLOGIC_CLIENT::INIT_DATA ( FALSE, FALSE );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharData.h [LINE 768]
+float	m_fINCR_MP;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharData.h [LINE 769]
+float	m_fINCR_SP;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharData.h [LINE 795]
+m_fINCR_MP(0),
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharData.h [LINE 796]
+m_fINCR_SP(0),
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharData.h [LINE 856]
+float	m_fINCR_MP;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharData.h [LINE 857]
+float	m_fINCR_SP;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharData.h [LINE 883]
+m_fINCR_MP(0),
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharData.h [LINE 884]
+m_fINCR_SP(0),
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharDataEx.cpp [LINE 32]
+m_fINCR_MP			= rValue.m_fINCR_MP;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharDataEx.cpp [LINE 33]
+m_fINCR_SP			= rValue.m_fINCR_SP;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharEx.cpp [LINE 1820]
+WORD wDxHP = GLCHARLOGIC_SERVER::RECEIVE_DAMAGE ( (WORD) dwDamage );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 22]
+void GLCHARLOGIC_CLIENT::RESET_DATA ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 103]
+m_fINCR_MP = 0.0f;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 104]
+m_fINCR_SP = 0.0f;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 208]
+void GLCHARLOGIC_CLIENT::INIT_NEW_CHAR ( const EMCHARINDEX _emCIndex, const DWORD dwUserID, const DWORD dwServerID, const char* szCharName,
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 248]
+const SCHARSTATS& GLCHARLOGIC_CLIENT::GETSTATS_ADD () const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 256]
+const SCHARSTATS& GLCHARLOGIC_CLIENT::GETSTATS_ITEM () const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 261]
+void GLCHARLOGIC_CLIENT::OptionMoveUp()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 269]
+void GLCHARLOGIC_CLIENT::OptionMoveDown()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 277]
+void GLCHARLOGIC_CLIENT::SUM_ADDITION ( float fCONFT_POINT_RATE )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 375]
+m_fINCR_MP = GLCONST_CHAR::fMP_INC_PER + m_sSUMITEM.fIncR_MP + m_sSUM_PASSIVE.m_fINCR_MP;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 376]
+m_fINCR_SP = GLCONST_CHAR::fSP_INC_PER + m_sSUMITEM.fIncR_SP + m_sSUM_PASSIVE.m_fINCR_SP;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 417]
+void GLCHARLOGIC_CLIENT::SUM_ITEM ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 779]
+void GLCHARLOGIC_CLIENT::SUM_PASSIVE ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 854]
+m_sSUM_PASSIVE.m_fINCR_MP += sDATA_LVL.fBASIC_VAR;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 858]
+m_sSUM_PASSIVE.m_fINCR_SP += sDATA_LVL.fBASIC_VAR;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 875]
+m_sSUM_PASSIVE.m_fINCR_MP += sDATA_LVL.fBASIC_VAR;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 876]
+m_sSUM_PASSIVE.m_fINCR_SP += sDATA_LVL.fBASIC_VAR;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 946]
+m_sSUM_PASSIVE.m_fINCR_MP += fADDON;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 949]
+m_sSUM_PASSIVE.m_fINCR_SP += fADDON;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 954]
+m_sSUM_PASSIVE.m_fINCR_MP += fADDON;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 955]
+m_sSUM_PASSIVE.m_fINCR_SP += fADDON;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 1078]
+void GLCHARLOGIC_CLIENT::INIT_RECOVER ( int nRECOVER )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 1095]
+void GLCHARLOGIC_CLIENT::RELEASE_SLOT_ITEM ( EMSLOT _slot )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 1104]
+void GLCHARLOGIC_CLIENT::SLOT_ITEM ( const SITEMCUSTOM &sItemCustom, EMSLOT _slot )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 1114]
+void GLCHARLOGIC_CLIENT::HOLD_ITEM ( const SITEMCUSTOM &sItemCustom )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 1124]
+void GLCHARLOGIC_CLIENT::RELEASE_HOLD_ITEM ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 1135]
+SITEM* GLCHARLOGIC_CLIENT::GET_ELMT_ITEM ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 1155]
+BOOL GLCHARLOGIC_CLIENT::INIT_DATA ( BOOL bNEW, BOOL bReGen, float fCONFT_POINT_RATE, bool bInitNowExp )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 1215]
+WORD GLCHARLOGIC_CLIENT::RECEIVE_DAMAGE ( const WORD wDamage )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 1224]
+BOOL GLCHARLOGIC_CLIENT::RECEIVE_QITEMFACT ( const SNATIVEID &nidITEM, BOOL bMobGen )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 1254]
+void GLCHARLOGIC_CLIENT::RECEIVE_EVENTFACT_BEGIN ( const EMGM_EVENT_TYPE emType, const WORD wValue )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 1259]
+void GLCHARLOGIC_CLIENT::RECEIVE_EVENTFACT_END ( const EMGM_EVENT_TYPE emType )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 1267]
+bool GLCHARLOGIC_CLIENT::UPDATE_QITEMFACT ( float fElapsedTime )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 1281]
+void GLCHARLOGIC_CLIENT::UPDATE_MAX_POINT ( float fCONFT_POINT_RATE )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 1309]
+void GLCHARLOGIC_CLIENT::UPDATE_DATA ( float fTime, float fElapsedTime, BOOL bClient, float fCONFT_POINT_RATE )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 1367]
+float fINCR_HP(m_fINCR_HP), fINCR_MP(m_fINCR_MP), fINCR_SP(m_fINCR_SP);
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 1403]
+m_fINCR_MP_TOTAL = 0.0f;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 1404]
+m_fINCR_SP_TOTAL = 0.0f;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 1832]
+m_fINCR_MP = 0.0f;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 2362]
+if ( (m_fINCR_MP==0.0f) && (m_fIncMP>0) )		m_fIncMP = 0;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 2381]
+m_fINCR_MP_TOTAL = fINCR_MP;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 2382]
+m_fINCR_SP_TOTAL = fINCR_SP;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 2392]
+float GLCHARLOGIC_CLIENT::GETATTVELO ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 2400]
+float GLCHARLOGIC_CLIENT::GETMOVEVELO ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 2407]
+float GLCHARLOGIC_CLIENT::GETATT_ITEM ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 2413]
+float GLCHARLOGIC_CLIENT::GETMOVE_ITEM ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 2419]
+float GLCHARLOGIC_CLIENT::GETEXP_TOTAL()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 2425]
+float GLCHARLOGIC_CLIENT::GET_ATT_VELO() const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 2434]
+float GLCHARLOGIC_CLIENT::GET_MOVE_VELO() const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 2443]
+float GLCHARLOGIC_CLIENT::GET_EXP_TOTAL() const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 2449]
+float GLCHARLOGIC_CLIENT::GET_HP_INCR() const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 2457]
+float GLCHARLOGIC_CLIENT::GET_MP_INCR() const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 2460]
+fVal += ( m_fINCR_MP_TOTAL * 100.f );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 2465]
+float GLCHARLOGIC_CLIENT::GET_SP_INCR() const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 2468]
+fVal += ( m_fINCR_SP_TOTAL * 100.f );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 2476]
+BOOL GLCHARLOGIC_CLIENT::CHECKSLOT_ITEM ( SNATIVEID sNativeID, EMSLOT emSlot )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 2572]
+BOOL GLCHARLOGIC_CLIENT::ISEMPTY_SLOT ( SNATIVEID sNativeID, EMSLOT emSlot )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 2684]
+BOOL GLCHARLOGIC_CLIENT::ACCEPT_ITEM ( SNATIVEID sNativeID )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 2759]
+BOOL GLCHARLOGIC_CLIENT::SIMPLE_CHECK_ITEM ( SNATIVEID sNativeID )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 2800]
+BOOL GLCHARLOGIC_CLIENT::SIMPLE_CHECK_ITEM ( SNATIVEID sNativeID, SNATIVEID sDisguiseID )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 2850]
+BOOL GLCHARLOGIC_CLIENT::ACCEPT_ITEM ( SNATIVEID sNativeID, SNATIVEID sDisguiseID )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 2936]
+WORD GLCHARLOGIC_CLIENT::CALC_ACCEPTP ( SNATIVEID sNativeID )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 2955]
+EMBEGINATTACK_FB GLCHARLOGIC_CLIENT::BEGIN_ATTACK ( WORD wStrikeNum )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 2995]
+BOOL GLCHARLOGIC_CLIENT::VALID_LEVELUP () const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3007]
+LONGLONG GLCHARLOGIC_CLIENT::GET_LEVELUP_EXP () const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3019]
+void GLCHARLOGIC_CLIENT::LEVLEUP ( bool bInitNowExp )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3061]
+void GLCHARLOGIC_CLIENT::STATSUP ( EMSTATS emStats )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3084]
+void GLCHARLOGIC_CLIENT::STATSUP_MODERN ( SCHARSTATS	sStats )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3101]
+bool GLCHARLOGIC_CLIENT::RESET_SKILL ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3158]
+bool GLCHARLOGIC_CLIENT::RESET_STATS ( const WORD wDIS )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3227]
+bool GLCHARLOGIC_CLIENT::RESET_STATS_SKILL ( const WORD wDIS_STAT )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3236]
+void GLCHARLOGIC_CLIENT::UPDATESKILLDELAY ( float fElapsedTime )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3253]
+void GLCHARLOGIC_CLIENT::LEARN_SKILL ( SNATIVEID skill_id )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3278]
+bool GLCHARLOGIC_CLIENT::LEARN_SKILL_QUEST ( SNATIVEID skill_id )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3297]
+VOID GLCHARLOGIC_CLIENT::LVLUP_SKILL ( SNATIVEID skill_id, WORD wToLevel )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3327]
+BOOL GLCHARLOGIC_CLIENT::ISLEARNED_SKILL ( SNATIVEID skill_id, WORD wLEVEL )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3344]
+BOOL GLCHARLOGIC_CLIENT::ISMASTER_SKILL ( SNATIVEID skill_id )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3363]
+SCHARSKILL* GLCHARLOGIC_CLIENT::GETLEARNED_SKILL ( SNATIVEID skill_id )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3373]
+EMSKILL_LEARNCHECK GLCHARLOGIC_CLIENT::CHECKLEARNABLE_SKILL ( SNATIVEID skill_id )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3430]
+void GLCHARLOGIC_CLIENT::SETACTIVESKILL ( SNATIVEID skill_id )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3436]
+EMSKILLCHECK GLCHARLOGIC_CLIENT::CHECHSKILL ( SNATIVEID skill_id, WORD wStrikeNum, bool bNotLearn, EMSLOT emRHand, EMSLOT emLHand )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3558]
+void GLCHARLOGIC_CLIENT::ACCOUNTSKILL ( SNATIVEID skill_id, WORD wStrikeNum, bool bServer )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3649]
+BOOL GLCHARLOGIC_CLIENT::DOGRINDING(	SITEMCUSTOM &sCusItem,
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3746]
+BOOL GLCHARLOGIC_CLIENT::ISHAVEITEM ( SNATIVEID &sNID, DWORD *pNum )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3770]
+BOOL GLCHARLOGIC_CLIENT::ISREVIVE ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3780]
+float GLCHARLOGIC_CLIENT::GETSUM_TARRANGE ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3787]
+int GLCHARLOGIC_CLIENT::GETSUM_PIERCE()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3794]
+WORD GLCHARLOGIC_CLIENT::GETSKILLRANGE_TAR ( const GLSKILL &sSKILL )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3813]
+WORD GLCHARLOGIC_CLIENT::GETSKILLRANGE_APPLY ( const GLSKILL &sSKILL, const WORD dwLEVEL )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3834]
+DWORD GLCHARLOGIC_CLIENT::GET_PK_LEVEL ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3850]
+float GLCHARLOGIC_CLIENT::GET_PK_DECEXP_RATE ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3858]
+std::string GLCHARLOGIC_CLIENT::GET_PK_NAME ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3866]
+DWORD GLCHARLOGIC_CLIENT::GET_PK_COLOR ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3874]
+float GLCHARLOGIC_CLIENT::GET_PK_SHOP2BUY ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3882]
+float GLCHARLOGIC_CLIENT::GET_PK_SHOP2SALE ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3890]
+DWORD GLCHARLOGIC_CLIENT::GET_PK_ITEMDROP_NUM ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3902]
+float GLCHARLOGIC_CLIENT::GET_PK_ITEMDROP_RATE ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3915]
+bool GLCHARLOGIC_CLIENT::ISPLAYKILLING ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3921]
+bool GLCHARLOGIC_CLIENT::ISOFFENDER ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3926]
+bool GLCHARLOGIC_CLIENT::IS_HOSTILE_ACTOR ( DWORD dwCHARID )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3941]
+bool GLCHARLOGIC_CLIENT::ADD_PLAYHOSTILE ( DWORD dwCHARID, BOOL bBAD )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3981]
+bool GLCHARLOGIC_CLIENT::DEL_PLAYHOSTILE ( DWORD dwCHARID )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 3996]
+void GLCHARLOGIC_CLIENT::DEL_PLAYHOSTILE_ALL ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 4003]
+bool GLCHARLOGIC_CLIENT::IS_PLAYHOSTILE ( DWORD dwCHARID )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 4009]
+EMSLOT GLCHARLOGIC_CLIENT::GetCurRHand()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 4015]
+EMSLOT GLCHARLOGIC_CLIENT::GetCurLHand()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 4021]
+BOOL GLCHARLOGIC_CLIENT::VALID_SLOT_ITEM ( EMSLOT _slot )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 4037]
+BOOL GLCHARLOGIC_CLIENT::ISLONGRANGE_ARMS ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 4052]
+BOOL GLCHARLOGIC_CLIENT::ISLONGRANGE_ARMS ( GLITEM_ATT emAttack )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 4082]
+BOOL GLCHARLOGIC_CLIENT::IsCurUseArm( EMSLOT emSlot )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 4097]
+void GLCHARLOGIC_CLIENT::DISABLEALLLANDEFF()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 4105]
+void GLCHARLOGIC_CLIENT::ADDLANDEFF( SLANDEFFECT landEffect, int iNum )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 4112]
+BOOL GLCHARLOGIC_CLIENT::CONTINUOUSDAMAGE_EXIST( SNATIVEID _sID )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 4124]
+void GLCHARLOGIC_CLIENT::CONTINUOUSDAMAGE_INSERT( SCONTINUOUS_DAMAGE_DATA _sDATA )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 4132]
+void GLCHARLOGIC_CLIENT::CONTINUOUSDAMAGE_DELETE( SNATIVEID _sID )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 4143]
+BOOL GLCHARLOGIC_CLIENT::ISHAVE_BUFF( SNATIVEID skill_id, WORD wLEVEL/*=1*/ )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 4198]
+SACTIVITY_CHAR_DATA* GLCHARLOGIC_CLIENT::GetActivityProg( DWORD dwActivityID )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 4212]
+SACTIVITY_CHAR_DATA* GLCHARLOGIC_CLIENT::GetActivityDone( DWORD dwActivityID )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 4226]
+DWORD GLCHARLOGIC_CLIENT::GetActivityProgNum()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 4232]
+DWORD GLCHARLOGIC_CLIENT::GetActivityDoneNum()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 4238]
+WORD GLCHARLOGIC_CLIENT::get_additional_gain_hp()  const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 4244]
+WORD GLCHARLOGIC_CLIENT::get_additional_gain_mp()  const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 4250]
+WORD GLCHARLOGIC_CLIENT::get_additional_gain_sp()  const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 4256]
+WORD GLCHARLOGIC_CLIENT::get_additional_gain_cp()  const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 4262]
+float GLCHARLOGIC_CLIENT::get_critical_hit_chance()  const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 4277]
+float GLCHARLOGIC_CLIENT::get_critical_hit_damage()  const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 4284]
+float GLCHARLOGIC_CLIENT::get_crushing_blow_chance()  const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 4299]
+float GLCHARLOGIC_CLIENT::get_crushing_blow_damage()  const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 4305]
+EMCHECK_WEAR GLCHARLOGIC_CLIENT::CHECK_WEAR_ITEM_SLOT( SNATIVEID sItemID, EMSLOT emPutOnSlot )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 4325]
+BOOL GLCHARLOGIC_CLIENT::FindSetOptionSlot(SET_OPTION_SLOT emSetOptionSlot, const SNATIVEID& sItemID)
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.cpp [LINE 4401]
+void GLCHARLOGIC_CLIENT::UpdateSetOption()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.h [LINE 48]
+struct GLCHARLOGIC_CLIENT :public SCHARDATA2
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.h [LINE 125]
+float				m_fINCR_MP;						//	MP ȸ    .
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.h [LINE 126]
+float				m_fINCR_SP;						//	SP ȸ    .
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.h [LINE 201]
+float				m_fINCR_MP_TOTAL;	//	MP ȸ    .
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.h [LINE 202]
+float				m_fINCR_SP_TOTAL;	//	SP ȸ    .
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.h [LINE 265]
+GLCHARLOGIC_CLIENT () :
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.h [LINE 304]
+m_fINCR_MP(0.0f),
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.h [LINE 305]
+m_fINCR_SP(0.0f),
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.h [LINE 362]
+m_fINCR_MP_TOTAL(0.0f),
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.h [LINE 363]
+m_fINCR_SP_TOTAL(0.0f),
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClient.h [LINE 425]
+~GLCHARLOGIC_CLIENT ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClientEx.cpp [LINE 12]
+void GLCHARLOGIC_CLIENT::StateStunSet( bool bSet )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClientEx.cpp [LINE 19]
+void GLCHARLOGIC_CLIENT::StateStunSet2( bool bSet )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClientEx.cpp [LINE 26]
+bool GLCHARLOGIC_CLIENT::StateStunGet()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClientEx.cpp [LINE 48]
+void GLCHARLOGIC_CLIENT::SumPierceSet( int nVal )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClientEx.cpp [LINE 55]
+void GLCHARLOGIC_CLIENT::SumPierceSet2( int nVal )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClientEx.cpp [LINE 63]
+int GLCHARLOGIC_CLIENT::SumPierceGet()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClientEx.cpp [LINE 77]
+void GLCHARLOGIC_CLIENT::SumTargetRangeSet( float fVal )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClientEx.cpp [LINE 84]
+void GLCHARLOGIC_CLIENT::SumTargetRangeSet2( float fVal )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClientEx.cpp [LINE 92]
+float GLCHARLOGIC_CLIENT::SumTargetRangeGet()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClientEx.cpp [LINE 106]
+void GLCHARLOGIC_CLIENT::SumAttackRangeSet( float fVal )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClientEx.cpp [LINE 113]
+void GLCHARLOGIC_CLIENT::SumAttackRangeSet2( float fVal )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClientEx.cpp [LINE 120]
+float GLCHARLOGIC_CLIENT::SumAttackRangeGet()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClientEx.cpp [LINE 134]
+void GLCHARLOGIC_CLIENT::SumApplyRangeSet( float fVal )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClientEx.cpp [LINE 141]
+void GLCHARLOGIC_CLIENT::SumApplyRangeSet2( float fVal )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicClientEx.cpp [LINE 148]
+float GLCHARLOGIC_CLIENT::SumApplyRangeGet()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 24]
+void GLCHARLOGIC_SERVER::RESET_DATA ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 95]
+m_fINCR_MP = 0.0f;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 96]
+m_fINCR_SP = 0.0f;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 211]
+void GLCHARLOGIC_SERVER::INIT_NEW_CHAR ( const EMCHARINDEX _emCIndex, const DWORD dwUserID, const DWORD dwServerID, const char* szCharName,
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 251]
+const SCHARSTATS& GLCHARLOGIC_SERVER::GETSTATS_ADD () const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 259]
+const SCHARSTATS& GLCHARLOGIC_SERVER::GETSTATS_ITEM () const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 264]
+void GLCHARLOGIC_SERVER::OptionMoveUp()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 272]
+void GLCHARLOGIC_SERVER::OptionMoveDown()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 280]
+void GLCHARLOGIC_SERVER::SUM_ADDITION ( float fCONFT_POINT_RATE )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 378]
+m_fINCR_MP = GLCONST_CHAR::fMP_INC_PER + m_sSUMITEM.fIncR_MP + m_sSUM_PASSIVE.m_fINCR_MP;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 379]
+m_fINCR_SP = GLCONST_CHAR::fSP_INC_PER + m_sSUMITEM.fIncR_SP + m_sSUM_PASSIVE.m_fINCR_SP;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 420]
+void GLCHARLOGIC_SERVER::SUM_ITEM ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 782]
+void GLCHARLOGIC_SERVER::SUM_PASSIVE ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 857]
+m_sSUM_PASSIVE.m_fINCR_MP += sDATA_LVL.fBASIC_VAR;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 861]
+m_sSUM_PASSIVE.m_fINCR_SP += sDATA_LVL.fBASIC_VAR;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 878]
+m_sSUM_PASSIVE.m_fINCR_MP += sDATA_LVL.fBASIC_VAR;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 879]
+m_sSUM_PASSIVE.m_fINCR_SP += sDATA_LVL.fBASIC_VAR;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 949]
+m_sSUM_PASSIVE.m_fINCR_MP += fADDON;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 952]
+m_sSUM_PASSIVE.m_fINCR_SP += fADDON;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 957]
+m_sSUM_PASSIVE.m_fINCR_MP += fADDON;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 958]
+m_sSUM_PASSIVE.m_fINCR_SP += fADDON;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 1078]
+void GLCHARLOGIC_SERVER::INIT_RECOVER ( int nRECOVER )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 1095]
+void GLCHARLOGIC_SERVER::RELEASE_SLOT_ITEM ( EMSLOT _slot )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 1104]
+void GLCHARLOGIC_SERVER::SLOT_ITEM ( const SITEMCUSTOM &sItemCustom, EMSLOT _slot )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 1114]
+void GLCHARLOGIC_SERVER::HOLD_ITEM ( const SITEMCUSTOM &sItemCustom )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 1124]
+void GLCHARLOGIC_SERVER::RELEASE_HOLD_ITEM ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 1135]
+SITEM* GLCHARLOGIC_SERVER::GET_ELMT_ITEM ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 1155]
+BOOL GLCHARLOGIC_SERVER::INIT_DATA ( BOOL bNEW, BOOL bReGen, float fCONFT_POINT_RATE, bool bInitNowExp )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 1215]
+BOOL GLCHARLOGIC_SERVER::CHECKHIT ( const STARGETID &cTargetID, const GLLandMan* pLandMan, const BOOL bLowSP )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 1235]
+DWORD GLCHARLOGIC_SERVER::CALCDAMAGE(
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 1269]
+DWORD GLCHARLOGIC_SERVER::CALCDAMAGE_20060328(
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 1732]
+DWORD GLCHARLOGIC_SERVER::CALCDAMAGE_2004(
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 2103]
+WORD GLCHARLOGIC_SERVER::RECEIVE_DAMAGE ( const WORD wDamage )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 2112]
+BOOL GLCHARLOGIC_SERVER::RECEIVE_QITEMFACT ( const SNATIVEID &nidITEM, BOOL bMobGen )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 2142]
+void GLCHARLOGIC_SERVER::RECEIVE_EVENTFACT_BEGIN ( const EMGM_EVENT_TYPE emType, const WORD wValue )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 2147]
+void GLCHARLOGIC_SERVER::RECEIVE_EVENTFACT_END ( const EMGM_EVENT_TYPE emType )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 2155]
+bool GLCHARLOGIC_SERVER::UPDATE_QITEMFACT ( float fElapsedTime )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 2169]
+void GLCHARLOGIC_SERVER::UPDATE_MAX_POINT ( float fCONFT_POINT_RATE )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 2197]
+void GLCHARLOGIC_SERVER::UPDATE_DATA ( float fTime, float fElapsedTime, BOOL bClient, float fCONFT_POINT_RATE )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 2243]
+float fINCR_HP(m_fINCR_HP), fINCR_MP(m_fINCR_MP), fINCR_SP(m_fINCR_SP);
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 2279]
+m_fINCR_MP_TOTAL = 0.0f;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 2280]
+m_fINCR_SP_TOTAL = 0.0f;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 2703]
+m_fINCR_MP = 0.0f;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 3192]
+if ( (m_fINCR_MP==0.0f) && (m_fIncMP>0) )		m_fIncMP = 0;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 3211]
+m_fINCR_MP_TOTAL = fINCR_MP;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 3212]
+m_fINCR_SP_TOTAL = fINCR_SP;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 3233]
+GLOGICEX::UPDATE_POINT ( m_sHP, m_fIncHP, fINC_HP, 0 );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 3242]
+float GLCHARLOGIC_SERVER::GETATTVELO ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 3250]
+float GLCHARLOGIC_SERVER::GETMOVEVELO ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 3257]
+float GLCHARLOGIC_SERVER::GETATT_ITEM ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 3263]
+float GLCHARLOGIC_SERVER::GETMOVE_ITEM ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 3269]
+float GLCHARLOGIC_SERVER::GETEXP_TOTAL()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 3275]
+float GLCHARLOGIC_SERVER::GET_ATT_VELO() const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 3284]
+float GLCHARLOGIC_SERVER::GET_MOVE_VELO() const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 3293]
+float GLCHARLOGIC_SERVER::GET_EXP_TOTAL() const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 3299]
+float GLCHARLOGIC_SERVER::GET_HP_INCR() const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 3307]
+float GLCHARLOGIC_SERVER::GET_MP_INCR() const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 3310]
+fVal += ( m_fINCR_MP_TOTAL * 100.f );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 3315]
+float GLCHARLOGIC_SERVER::GET_SP_INCR() const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 3318]
+fVal += ( m_fINCR_SP_TOTAL * 100.f );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 3326]
+BOOL GLCHARLOGIC_SERVER::CHECKSLOT_ITEM ( SNATIVEID sNativeID, EMSLOT emSlot )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 3422]
+BOOL GLCHARLOGIC_SERVER::ISEMPTY_SLOT ( SNATIVEID sNativeID, EMSLOT emSlot )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 3534]
+BOOL GLCHARLOGIC_SERVER::ACCEPT_ITEM ( SNATIVEID sNativeID )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 3609]
+BOOL GLCHARLOGIC_SERVER::SIMPLE_CHECK_ITEM ( SNATIVEID sNativeID, bool bLevelCheck )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 3656]
+BOOL GLCHARLOGIC_SERVER::SIMPLE_CHECK_ITEM ( SNATIVEID sNativeID, SNATIVEID sDisguiseID, bool bLevelCheck )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 3714]
+BOOL GLCHARLOGIC_SERVER::ACCEPT_ITEM ( SNATIVEID sNativeID, SNATIVEID sDisguiseID )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 3800]
+WORD GLCHARLOGIC_SERVER::CALC_ACCEPTP ( SNATIVEID sNativeID )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 3819]
+EMBEGINATTACK_FB GLCHARLOGIC_SERVER::BEGIN_ATTACK ( WORD wStrikeNum )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 3859]
+BOOL GLCHARLOGIC_SERVER::VALID_LEVELUP () const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 3871]
+LONGLONG GLCHARLOGIC_SERVER::GET_LEVELUP_EXP () const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 3883]
+void GLCHARLOGIC_SERVER::LEVLEUP ( bool bInitNowExp )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 3925]
+void GLCHARLOGIC_SERVER::STATSUP ( EMSTATS emStats )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 3948]
+void GLCHARLOGIC_SERVER::STATSUP_MODERN ( SCHARSTATS	sStats )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 3965]
+bool GLCHARLOGIC_SERVER::RESET_SKILL ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4022]
+bool GLCHARLOGIC_SERVER::RESET_STATS ( const WORD wDIS )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4091]
+bool GLCHARLOGIC_SERVER::RESET_STATS_SKILL ( const WORD wDIS_STAT )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4100]
+void GLCHARLOGIC_SERVER::UPDATESKILLDELAY ( float fElapsedTime )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4117]
+void GLCHARLOGIC_SERVER::LEARN_SKILL ( SNATIVEID skill_id )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4142]
+bool GLCHARLOGIC_SERVER::LEARN_SKILL_QUEST ( SNATIVEID skill_id )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4161]
+VOID GLCHARLOGIC_SERVER::LVLUP_SKILL ( SNATIVEID skill_id, WORD wToLevel )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4191]
+BOOL GLCHARLOGIC_SERVER::ISLEARNED_SKILL ( SNATIVEID skill_id, WORD wLEVEL )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4208]
+BOOL GLCHARLOGIC_SERVER::ISMASTER_SKILL ( SNATIVEID skill_id )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4227]
+SCHARSKILL* GLCHARLOGIC_SERVER::GETLEARNED_SKILL ( SNATIVEID skill_id )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4237]
+EMSKILL_LEARNCHECK GLCHARLOGIC_SERVER::CHECKLEARNABLE_SKILL ( SNATIVEID skill_id )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4294]
+void GLCHARLOGIC_SERVER::SETACTIVESKILL ( SNATIVEID skill_id )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4300]
+EMSKILLCHECK GLCHARLOGIC_SERVER::CHECHSKILL ( SNATIVEID skill_id, WORD wStrikeNum, bool bNotLearn, EMSLOT emRHand, EMSLOT emLHand )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4422]
+void GLCHARLOGIC_SERVER::ACCOUNTSKILL ( SNATIVEID skill_id, WORD wStrikeNum, bool bServer )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4513]
+BOOL GLCHARLOGIC_SERVER::DOGRINDING(	SITEMCUSTOM &sCusItem,
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4610]
+BOOL GLCHARLOGIC_SERVER::ISHAVEITEM ( SNATIVEID &sNID, DWORD *pNum )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4634]
+BOOL GLCHARLOGIC_SERVER::ISREVIVE ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4645]
+WORD GLCHARLOGIC_SERVER::GETSKILLRANGE_TAR ( const GLSKILL &sSKILL ) const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4659]
+WORD GLCHARLOGIC_SERVER::GETSKILLRANGE_APPLY ( const GLSKILL &sSKILL, const WORD dwLEVEL ) const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4675]
+DWORD GLCHARLOGIC_SERVER::GET_PK_LEVEL ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4691]
+float GLCHARLOGIC_SERVER::GET_PK_DECEXP_RATE ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4699]
+std::string GLCHARLOGIC_SERVER::GET_PK_NAME ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4707]
+DWORD GLCHARLOGIC_SERVER::GET_PK_COLOR ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4715]
+float GLCHARLOGIC_SERVER::GET_PK_SHOP2BUY ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4723]
+float GLCHARLOGIC_SERVER::GET_PK_SHOP2SALE ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4731]
+DWORD GLCHARLOGIC_SERVER::GET_PK_ITEMDROP_NUM ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4743]
+float GLCHARLOGIC_SERVER::GET_PK_ITEMDROP_RATE ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4756]
+bool GLCHARLOGIC_SERVER::ISPLAYKILLING ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4762]
+bool GLCHARLOGIC_SERVER::ISOFFENDER ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4767]
+bool GLCHARLOGIC_SERVER::IS_HOSTILE_ACTOR ( DWORD dwCHARID )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4782]
+bool GLCHARLOGIC_SERVER::ADD_PLAYHOSTILE ( DWORD dwCHARID, BOOL bBAD )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4822]
+bool GLCHARLOGIC_SERVER::DEL_PLAYHOSTILE ( DWORD dwCHARID )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4837]
+void GLCHARLOGIC_SERVER::DEL_PLAYHOSTILE_ALL ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4844]
+bool GLCHARLOGIC_SERVER::IS_PLAYHOSTILE ( DWORD dwCHARID )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4850]
+EMSLOT GLCHARLOGIC_SERVER::GetCurRHand()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4856]
+EMSLOT GLCHARLOGIC_SERVER::GetCurLHand()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4862]
+BOOL GLCHARLOGIC_SERVER::VALID_SLOT_ITEM ( EMSLOT _slot )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4878]
+BOOL GLCHARLOGIC_SERVER::ISLONGRANGE_ARMS ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4893]
+BOOL GLCHARLOGIC_SERVER::ISLONGRANGE_ARMS ( GLITEM_ATT emAttack )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4923]
+BOOL GLCHARLOGIC_SERVER::IsCurUseArm( EMSLOT emSlot )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4938]
+void GLCHARLOGIC_SERVER::DISABLEALLLANDEFF()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4946]
+void GLCHARLOGIC_SERVER::ADDLANDEFF( SLANDEFFECT landEffect, int iNum )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4953]
+BOOL GLCHARLOGIC_SERVER::CONTINUOUSDAMAGE_EXIST( SNATIVEID _sID )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4965]
+void GLCHARLOGIC_SERVER::CONTINUOUSDAMAGE_INSERT( SCONTINUOUS_DAMAGE_DATA _sDATA )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4973]
+void GLCHARLOGIC_SERVER::CONTINUOUSDAMAGE_DELETE( SNATIVEID _sID )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 4984]
+BOOL GLCHARLOGIC_SERVER::ISHAVE_BUFF( SNATIVEID skill_id, WORD wLEVEL/*=1*/ )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 5039]
+SACTIVITY_CHAR_DATA* GLCHARLOGIC_SERVER::GetActivityProg( DWORD dwActivityID )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 5053]
+SACTIVITY_CHAR_DATA* GLCHARLOGIC_SERVER::GetActivityDone( DWORD dwActivityID )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 5067]
+DWORD GLCHARLOGIC_SERVER::GetActivityProgNum()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 5073]
+DWORD GLCHARLOGIC_SERVER::GetActivityDoneNum()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 5079]
+WORD GLCHARLOGIC_SERVER::get_additional_gain_hp()  const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 5085]
+WORD GLCHARLOGIC_SERVER::get_additional_gain_mp()  const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 5091]
+WORD GLCHARLOGIC_SERVER::get_additional_gain_sp()  const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 5097]
+WORD GLCHARLOGIC_SERVER::get_additional_gain_cp()  const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 5103]
+float GLCHARLOGIC_SERVER::get_critical_hit_chance()  const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 5118]
+float GLCHARLOGIC_SERVER::get_critical_hit_damage()  const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 5125]
+float GLCHARLOGIC_SERVER::get_crushing_blow_chance()  const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 5140]
+float GLCHARLOGIC_SERVER::get_crushing_blow_damage()  const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 5146]
+EMCHECK_WEAR GLCHARLOGIC_SERVER::CHECK_WEAR_ITEM_SLOT( SNATIVEID sItemID, EMSLOT emPutOnSlot )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 5167]
+BOOL GLCHARLOGIC_SERVER::EffectReleaseExist( SNATIVEID _sID )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 5179]
+void GLCHARLOGIC_SERVER::EffectReleaseInsert( const SEFFECT_RELEASE_DATA& _sData )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 5187]
+void GLCHARLOGIC_SERVER::EffectReleaseDelete( SNATIVEID _sID )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 5198]
+BOOL GLCHARLOGIC_SERVER::SkillDelayDataExist( SNATIVEID _sID )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 5210]
+void GLCHARLOGIC_SERVER::SkillDelayDataInsert( const SSKILL_DELAY_DATA& _sData )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 5218]
+void GLCHARLOGIC_SERVER::SkillDelayDataDelete( SNATIVEID _sID )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 5228]
+float GLCHARLOGIC_SERVER::GETSUM_TARRANGE () const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 5233]
+int GLCHARLOGIC_SERVER::GETSUM_PIERCE () const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 5238]
+BOOL GLCHARLOGIC_SERVER::FindSetOptionSlot(SET_OPTION_SLOT emSetOptionSlot, const SNATIVEID& sItemID)
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.cpp [LINE 5314]
+void GLCHARLOGIC_SERVER::UpdateSetOption()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.h [LINE 46]
+struct GLCHARLOGIC_SERVER :public SCHARDATA2
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.h [LINE 131]
+float				m_fINCR_MP;						//	MP ȸ    .
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.h [LINE 132]
+float				m_fINCR_SP;						//	SP ȸ    .
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.h [LINE 207]
+float				m_fINCR_MP_TOTAL;	//	MP ȸ    .
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.h [LINE 208]
+float				m_fINCR_SP_TOTAL;	//	SP ȸ    .
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.h [LINE 261]
+GLCHARLOGIC_SERVER () :
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.h [LINE 307]
+m_fINCR_MP(0.0f),
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.h [LINE 308]
+m_fINCR_SP(0.0f),
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.h [LINE 365]
+m_fINCR_MP_TOTAL(0.0f),
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.h [LINE 366]
+m_fINCR_SP_TOTAL(0.0f),
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharLogicServer.h [LINE 401]
+~GLCHARLOGIC_SERVER ()
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharMsg.cpp [LINE 48]
+NetMsg.sHP = GLCHARLOGIC_SERVER::m_sHP;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharMsg.cpp [LINE 49]
+NetMsg.sMP = GLCHARLOGIC_SERVER::m_sMP;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharMsg.cpp [LINE 50]
+NetMsg.sSP = GLCHARLOGIC_SERVER::m_sSP;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharMsg.cpp [LINE 51]
+NetMsg.sCP = GLCHARLOGIC_SERVER::m_sCombatPoint; /*combatpoint logic, Juver, 2017/05/28 */
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharMsg.cpp [LINE 69]
+NetMsgBrd.sHP = GLCHARLOGIC_SERVER::m_sHP;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharMsg.cpp [LINE 974]
+GLCHARLOGIC_SERVER::INIT_RECOVER();
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharMsg.cpp [LINE 1135]
+GLCHARLOGIC_SERVER::INIT_RECOVER(100);
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharMsg.cpp [LINE 1272]
+GLCHARLOGIC_SERVER::INIT_RECOVER(100);
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharMsg.cpp [LINE 2123]
+GLCHARLOGIC_SERVER* pCharLogic = dynamic_cast<GLCHARLOGIC_SERVER*>(this);
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharMsg.cpp [LINE 2831]
+GLCHARLOGIC_SERVER::INIT_DATA ( FALSE, FALSE );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharMsg.cpp [LINE 2888]
+GLCHARLOGIC_SERVER::INIT_DATA ( FALSE, FALSE );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharMsg2.cpp [LINE 1295]
+GLCHARLOGIC_SERVER::INIT_RECOVER();
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharSkillMsg.cpp [LINE 969]
+EMSKILLCHECK emCHECK = GLCHARLOGIC_SERVER::CHECHSKILL ( skill_id, 1, pNetMsg->bDefenseSkill, em_right_hand, em_left_hand );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCharSkillMsg.cpp [LINE 999]
+GLCHARLOGIC_SERVER::ACCOUNTSKILL ( skill_id, 1, true );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCrowLogicClient.cpp [LINE 169]
+float m_fINCR_HP = GLCONST_CHAR::fHP_INC_PER_CROW;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCrowLogicClient.cpp [LINE 170]
+float m_fINCR_MP = GLCONST_CHAR::fMP_INC_PER_CROW;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCrowLogicClient.cpp [LINE 171]
+float m_fINCR_SP = GLCONST_CHAR::fSP_INC_PER_CROW;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCrowLogicClient.cpp [LINE 597]
+m_fINCR_MP = 0.0f;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCrowLogicClient.cpp [LINE 638]
+if ( (m_fINCR_MP==0.0f) && (m_fIncMP>0) )		m_fIncMP = 0;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCrowLogicClient.cpp [LINE 643]
+GLOGICEX::UPDATE_POINT ( m_dwNowHP, m_fIncHP, GETMAXHP(), fElap*(GETMAXHP()*m_fINCR_HP), 1 );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCrowLogicClient.cpp [LINE 644]
+GLOGICEX::UPDATE_POINT ( m_wNowMP, m_fIncMP, GETMAXMP(), fElap*(GETMAXMP()*m_fINCR_MP), 0 );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCrowLogicClient.cpp [LINE 645]
+GLOGICEX::UPDATE_POINT ( m_wNowSP, m_fIncSP, GETMAXSP(), fElap*(GETMAXSP()*m_fINCR_SP), 0 );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCrowLogicServer.cpp [LINE 552]
+float m_fINCR_HP = GLCONST_CHAR::fHP_INC_PER_CROW;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCrowLogicServer.cpp [LINE 553]
+float m_fINCR_MP = GLCONST_CHAR::fMP_INC_PER_CROW;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCrowLogicServer.cpp [LINE 554]
+float m_fINCR_SP = GLCONST_CHAR::fSP_INC_PER_CROW;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCrowLogicServer.cpp [LINE 1008]
+m_fINCR_MP = 0.0f;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCrowLogicServer.cpp [LINE 1049]
+if ( (m_fINCR_MP==0.0f) && (m_fIncMP>0) )		m_fIncMP = 0;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCrowLogicServer.cpp [LINE 1054]
+GLOGICEX::UPDATE_POINT ( m_dwNowHP, m_fIncHP, GETMAXHP(), fElap*(GETMAXHP()*m_fINCR_HP), 1 );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCrowLogicServer.cpp [LINE 1055]
+GLOGICEX::UPDATE_POINT ( m_wNowMP, m_fIncMP, GETMAXMP(), fElap*(GETMAXMP()*m_fINCR_MP), 0 );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLCrowLogicServer.cpp [LINE 1056]
+GLOGICEX::UPDATE_POINT ( m_wNowSP, m_fIncSP, GETMAXSP(), fElap*(GETMAXSP()*m_fINCR_SP), 0 );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLGaeaClient.h [LINE 131]
+GLCHARLOGIC_CLIENT& GetCharacterLogic ()				{ return m_Character.GetCharLogic(); }
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLLevelRequire.cpp [LINE 511]
+EMREQFAIL SLEVEL_REQUIRE::ISCOMPLETE ( GLCHARLOGIC_SERVER * pCHARLOGIC ) const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLLevelRequire.cpp [LINE 582]
+EMREQFAIL SLEVEL_REQUIRE::ISCOMPLETE ( GLCHARLOGIC_CLIENT * pCHARLOGIC ) const
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLLevelRequire.h [LINE 126]
+EMREQFAIL ISCOMPLETE ( GLCHARLOGIC_SERVER * pCHARLOGIC ) const;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLLevelRequire.h [LINE 127]
+EMREQFAIL ISCOMPLETE ( GLCHARLOGIC_CLIENT * pCHARLOGIC ) const;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLogicCommon.h [LINE 293]
+inline void UPDATE_POINT ( GLPADATA &sPOINT, float &fELP_VAR, const float fVAR, const WORD wLOW_LMT )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLogicCommon.h [LINE 312]
+inline void UPDATE_POINT ( DWORD &dwNowP, float &fELP_VAR, const DWORD MaxP, const float fVAR, const DWORD dwLOW_LMT )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLogicCommon.h [LINE 326]
+inline void UPDATE_POINT ( WORD &wNowP, float &fELP_VAR, const WORD MaxP, const float fVAR, const WORD wLOW_LMT )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLogicData.cpp [LINE 262]
+float		fHP_INC_PER_CROW	= 0.3f*0.01f;	//	     ð    HP ȸ    (%)
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLogicData.cpp [LINE 263]
+float		fMP_INC_PER_CROW	= 0.3f*0.01f;	//	     ð    MP ȸ    (%)
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLogicData.cpp [LINE 264]
+float		fSP_INC_PER_CROW	= 0.5f;			//	     ð    SP ȸ    .
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLogicData.h [LINE 398]
+extern float		fHP_INC_PER_CROW;		//	     ð    HP ȸ    (%)
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLogicData.h [LINE 399]
+extern float		fMP_INC_PER_CROW;		//	     ð    MP ȸ    (%)
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLogicData.h [LINE 400]
+extern float		fSP_INC_PER_CROW;		//	     ð    SP ȸ    (%)
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLogicDataLoad.cpp [LINE 170]
+cFILE.getflag( "fHP_INC_PER_CROW ", 1, 1, fHP_INC_PER_CROW );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLogicDataLoad.cpp [LINE 171]
+cFILE.getflag( "fMP_INC_PER_CROW ", 1, 1, fMP_INC_PER_CROW );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLogicDataLoad.cpp [LINE 172]
+cFILE.getflag( "fSP_INC_PER_CROW ", 1, 1, fSP_INC_PER_CROW );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLSummonLogicClient.cpp [LINE 284]
+float m_fINCR_HP = GLCONST_CHAR::fHP_INC_PER_CROW;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLSummonLogicClient.cpp [LINE 285]
+float m_fINCR_MP = GLCONST_CHAR::fMP_INC_PER_CROW;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLSummonLogicClient.cpp [LINE 286]
+float m_fINCR_SP = GLCONST_CHAR::fSP_INC_PER_CROW;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLSummonLogicClient.cpp [LINE 716]
+m_fINCR_MP = 0.0f;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLSummonLogicClient.cpp [LINE 757]
+if ( (m_fINCR_MP==0.0f) && (m_fIncMP>0) )		m_fIncMP = 0;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLSummonLogicClient.cpp [LINE 762]
+GLOGICEX::UPDATE_POINT ( m_dwNowHP, m_fIncHP, GETMAXHP(), fElap*(GETMAXHP()*m_fINCR_HP), 1 );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLSummonLogicClient.cpp [LINE 763]
+GLOGICEX::UPDATE_POINT ( m_wNowMP, m_fIncMP, GETMAXMP(), fElap*(GETMAXMP()*m_fINCR_MP), 0 );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLSummonLogicClient.cpp [LINE 764]
+GLOGICEX::UPDATE_POINT ( m_wNowSP, m_fIncSP, GETMAXSP(), fElap*(GETMAXSP()*m_fINCR_SP), 0 );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLSummonLogicServer.cpp [LINE 691]
+float m_fINCR_HP = GLCONST_CHAR::fHP_INC_PER_CROW;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLSummonLogicServer.cpp [LINE 692]
+float m_fINCR_MP = GLCONST_CHAR::fMP_INC_PER_CROW;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLSummonLogicServer.cpp [LINE 693]
+float m_fINCR_SP = GLCONST_CHAR::fSP_INC_PER_CROW;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLSummonLogicServer.cpp [LINE 1149]
+m_fINCR_MP = 0.0f;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLSummonLogicServer.cpp [LINE 1190]
+if ( (m_fINCR_MP==0.0f) && (m_fIncMP>0) )		m_fIncMP = 0;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLSummonLogicServer.cpp [LINE 1195]
+GLOGICEX::UPDATE_POINT ( m_dwNowHP, m_fIncHP, GETMAXHP(), fElap*(GETMAXHP()*m_fINCR_HP), 1 );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLSummonLogicServer.cpp [LINE 1196]
+GLOGICEX::UPDATE_POINT ( m_wNowMP, m_fIncMP, GETMAXMP(), fElap*(GETMAXMP()*m_fINCR_MP), 0 );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\G-Logic\GLSummonLogicServer.cpp [LINE 1197]
+GLOGICEX::UPDATE_POINT ( m_wNowSP, m_fIncSP, GETMAXSP(), fElap*(GETMAXSP()*m_fINCR_SP), 0 );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\NpcTalk\NpcDialogue.cpp [LINE 36]
+DWORD CNpcDialogue::FindConditionSatisfied ( GLCHARLOGIC_SERVER *pCHAR )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\NpcTalk\NpcDialogue.cpp [LINE 55]
+DWORD CNpcDialogue::FindConditionSatisfied ( GLCHARLOGIC_CLIENT *pCHAR )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\NpcTalk\NpcDialogue.h [LINE 40]
+DWORD FindConditionSatisfied ( GLCHARLOGIC_SERVER *pCHAR );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\NpcTalk\NpcDialogue.h [LINE 41]
+DWORD FindConditionSatisfied ( GLCHARLOGIC_CLIENT *pCHAR );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\NpcTalk\NpcTalk.cpp [LINE 901]
+BOOL SNpcTalk::DoTEST ( GLCHARLOGIC_SERVER *pCHARLOGIC, DWORD dwIndex )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\NpcTalk\NpcTalk.cpp [LINE 1026]
+BOOL SNpcTalk::DoTEST ( GLCHARLOGIC_CLIENT *pCHARLOGIC, DWORD dwIndex )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\NpcTalk\NpcTalk.h [LINE 24]
+struct GLCHARLOGIC_SERVER;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\NpcTalk\NpcTalk.h [LINE 25]
+struct GLCHARLOGIC_CLIENT;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\NpcTalk\NpcTalk.h [LINE 120]
+BOOL DoTEST ( GLCHARLOGIC_SERVER *pCHARLOGIC, DWORD dwIndex = UINT_MAX );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\NpcTalk\NpcTalk.h [LINE 121]
+BOOL DoTEST ( GLCHARLOGIC_CLIENT *pCHARLOGIC, DWORD dwIndex = UINT_MAX );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\NpcTalk\NpcTalkCondition.cpp [LINE 1332]
+BOOL SNpcTalkCondition::DoTEST ( GLCHARLOGIC_SERVER *pCHAR )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\NpcTalk\NpcTalkCondition.cpp [LINE 1470]
+BOOL SNpcTalkCondition::DoTEST ( GLCHARLOGIC_CLIENT *pCHAR )
+
+C:\run_build\2010juversc\RanSource\Lib_Client\NpcTalk\NpcTalkCondition.h [LINE 22]
+struct GLCHARLOGIC_SERVER;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\NpcTalk\NpcTalkCondition.h [LINE 23]
+struct GLCHARLOGIC_CLIENT;
+
+C:\run_build\2010juversc\RanSource\Lib_Client\NpcTalk\NpcTalkCondition.h [LINE 133]
+BOOL DoTEST ( GLCHARLOGIC_SERVER *pCHARLOGIC );
+
+C:\run_build\2010juversc\RanSource\Lib_Client\NpcTalk\NpcTalkCondition.h [LINE 134]
+BOOL DoTEST ( GLCHARLOGIC_CLIENT *pCHARLOGIC );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\BasicInfoView.cpp [LINE 275]
+const GLCHARLOGIC_CLIENT& sCharData = GLGaeaClient::GetInstance().GetCharacterLogic ();
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\BasicInfoView.cpp [LINE 297]
+const GLCHARLOGIC_CLIENT& sCharData = GLGaeaClient::GetInstance().GetCharacterLogic ();
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\BasicInfoView.cpp [LINE 311]
+const GLCHARLOGIC_CLIENT& sCharData = GLGaeaClient::GetInstance().GetCharacterLogic ();
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\BasicInfoView.cpp [LINE 325]
+const GLCHARLOGIC_CLIENT& sCharData = GLGaeaClient::GetInstance().GetCharacterLogic ();
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\BasicInfoView.cpp [LINE 340]
+const GLCHARLOGIC_CLIENT& sCharData = GLGaeaClient::GetInstance().GetCharacterLogic ();
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\BasicInfoView.cpp [LINE 352]
+const GLCHARLOGIC_CLIENT& sCharData = GLGaeaClient::GetInstance().GetCharacterLogic ();
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\BonusTimeGauge.cpp [LINE 67]
+const GLCHARLOGIC_CLIENT& sCharData = GLGaeaClient::GetInstance().GetCharacterLogic ();
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\BonusTimeGauge.cpp [LINE 73]
+const GLCHARLOGIC_CLIENT& sCharData = GLGaeaClient::GetInstance().GetCharacterLogic ();
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterInfoViewPageStats.cpp [LINE 1297]
+GLCHARLOGIC_CLIENT &sCharLogic = GLGaeaClient::GetInstance().GetCharacter()->GetCharLogic();
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterRebornAWindow.cpp [LINE 88]
+const GLCHARLOGIC_CLIENT& sCharData = GLGaeaClient::GetInstance().GetCharacterLogic ();
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterRebornAWindow.cpp [LINE 143]
+void CCharacterRebornAWindow::SetData ( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterRebornAWindow.cpp [LINE 175]
+void CCharacterRebornAWindow::ShowRebornData( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterRebornAWindow.h [LINE 9]
+struct GLCHARLOGIC_CLIENT;
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterRebornAWindow.h [LINE 43]
+void SetData ( const GLCHARLOGIC_CLIENT& sCharData );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterRebornAWindow.h [LINE 44]
+void ShowRebornData( const GLCHARLOGIC_CLIENT& sCharData );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.cpp [LINE 421]
+const GLCHARLOGIC_CLIENT& sCharData = GLGaeaClient::GetInstance().GetCharacterLogic ();
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 10]
+struct	GLCHARLOGIC_CLIENT;
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 54]
+void	SetName ( const GLCHARLOGIC_CLIENT& sCharData );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 57]
+void	SetEXP( const GLCHARLOGIC_CLIENT& sCharData );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 60]
+void	SetLevel ( const GLCHARLOGIC_CLIENT& sCharData );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 61]
+void	SetPow ( const GLCHARLOGIC_CLIENT& sCharData );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 62]
+void	SetDex ( const GLCHARLOGIC_CLIENT& sCharData );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 63]
+void	SetSpi ( const GLCHARLOGIC_CLIENT& sCharData );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 64]
+void	SetInt ( const GLCHARLOGIC_CLIENT& sCharData );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 65]
+void	SetStr ( const GLCHARLOGIC_CLIENT& sCharData );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 66]
+void	SetSta ( const GLCHARLOGIC_CLIENT& sCharData );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 67]
+void	SetPoint ( const GLCHARLOGIC_CLIENT& sCharData );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 70]
+void	SetDamage ( const GLCHARLOGIC_CLIENT& sCharData );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 71]
+void	SetDefense ( const GLCHARLOGIC_CLIENT& sCharData );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 72]
+void	SetReqPa ( const GLCHARLOGIC_CLIENT& sCharData );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 73]
+void	SetReqSa ( const GLCHARLOGIC_CLIENT& sCharData );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 74]
+void	SetReqMa ( const GLCHARLOGIC_CLIENT& sCharData );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 75]
+void	SetHitRate ( const GLCHARLOGIC_CLIENT& sCharData );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 76]
+void	SetHP ( const GLCHARLOGIC_CLIENT& sCharData );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 77]
+void	SetMP ( const GLCHARLOGIC_CLIENT& sCharData );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 78]
+void	SetSP ( const GLCHARLOGIC_CLIENT& sCharData );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 79]
+void	SetCP ( const GLCHARLOGIC_CLIENT& sCharData ); /*combatpoint logic, Juver, 2017/05/29 */
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 80]
+void	SetAvoidRate ( const GLCHARLOGIC_CLIENT& sCharData );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 84]
+void	SetFireResi ( const GLCHARLOGIC_CLIENT& sCharData );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 85]
+void	SetColdResi ( const GLCHARLOGIC_CLIENT& sCharData );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 86]
+void	SetElectricResi ( const GLCHARLOGIC_CLIENT& sCharData );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 87]
+void	SetPoisonResi ( const GLCHARLOGIC_CLIENT& sCharData );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 88]
+void	SetSpiritResi ( const GLCHARLOGIC_CLIENT& sCharData );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 91]
+//	void	SetPK ( const GLCHARLOGIC_CLIENT& sCharData );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 92]
+void	SetBright ( const GLCHARLOGIC_CLIENT& sCharData );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 93]
+void	SetPKState ( const GLCHARLOGIC_CLIENT& sCharData );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 94]
+void	SetGrade ( const GLCHARLOGIC_CLIENT& sCharData );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 95]
+void	SetActivityPoint ( const GLCHARLOGIC_CLIENT& sCharData );	//	  Ȱ    
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 96]
+void	SetAcademy ( const GLCHARLOGIC_CLIENT& sCharData );		//	 б 
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 97]
+void	SetDepartment ( const GLCHARLOGIC_CLIENT& sCharData );		//	 μ 
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 104]
+void	LoadBadge( const GLCHARLOGIC_CLIENT& sCharData );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 107]
+void	SetReborn ( const GLCHARLOGIC_CLIENT& sCharData );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindow.h [LINE 109]
+void	SetVIP( const GLCHARLOGIC_CLIENT& sCharData );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowEx.cpp [LINE 21]
+void CCharacterWindow::SetLevel ( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowEx.cpp [LINE 33]
+void CCharacterWindow::SetName ( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowEx.cpp [LINE 64]
+void CCharacterWindow::SetEXP( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowEx.cpp [LINE 88]
+void CCharacterWindow::SetPow ( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowEx.cpp [LINE 109]
+void CCharacterWindow::SetDex ( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowEx.cpp [LINE 130]
+void CCharacterWindow::SetSpi ( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowEx.cpp [LINE 151]
+void CCharacterWindow::SetInt ( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowEx.cpp [LINE 172]
+void CCharacterWindow::SetStr ( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowEx.cpp [LINE 193]
+void CCharacterWindow::SetSta ( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowEx.cpp [LINE 236]
+void CCharacterWindow::SetPoint ( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowEx.cpp [LINE 244]
+void CCharacterWindow::SetDamage ( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowEx.cpp [LINE 254]
+void CCharacterWindow::SetDefense ( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowEx.cpp [LINE 261]
+void CCharacterWindow::SetReqPa ( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowEx.cpp [LINE 268]
+void CCharacterWindow::SetReqSa ( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowEx.cpp [LINE 275]
+void CCharacterWindow::SetReqMa ( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowEx.cpp [LINE 282]
+void CCharacterWindow::SetHitRate ( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowEx.cpp [LINE 289]
+void CCharacterWindow::SetHP ( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowEx.cpp [LINE 296]
+void CCharacterWindow::SetMP ( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowEx.cpp [LINE 303]
+void CCharacterWindow::SetSP ( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowEx.cpp [LINE 310]
+void CCharacterWindow::SetAvoidRate ( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowEx.cpp [LINE 318]
+void CCharacterWindow::SetFireResi ( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowEx.cpp [LINE 325]
+void CCharacterWindow::SetColdResi ( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowEx.cpp [LINE 332]
+void CCharacterWindow::SetElectricResi ( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowEx.cpp [LINE 339]
+void CCharacterWindow::SetPoisonResi ( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowEx.cpp [LINE 346]
+void CCharacterWindow::SetSpiritResi ( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowEx.cpp [LINE 354]
+//void CCharacterWindow::SetPK ( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowEx.cpp [LINE 361]
+void CCharacterWindow::SetBright ( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowEx.cpp [LINE 385]
+void CCharacterWindow::SetPKState ( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowEx.cpp [LINE 393]
+void CCharacterWindow::SetGrade ( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowEx.cpp [LINE 401]
+void CCharacterWindow::SetActivityPoint ( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowEx.cpp [LINE 411]
+void CCharacterWindow::SetAcademy ( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowEx.cpp [LINE 425]
+void CCharacterWindow::SetDepartment ( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowEx.cpp [LINE 461]
+void CCharacterWindow::SetCP ( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowEx.cpp [LINE 469]
+void CCharacterWindow::LoadBadge( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowEx.cpp [LINE 499]
+void CCharacterWindow::SetReborn ( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowEx.cpp [LINE 512]
+void CCharacterWindow::SetVIP ( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowUpdate.cpp [LINE 16]
+const GLCHARLOGIC_CLIENT& sCharData = GLGaeaClient::GetInstance().GetCharacterLogic ();
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\CharacterWindowUpdate.cpp [LINE 159]
+const GLCHARLOGIC_CLIENT& sCharData = GLGaeaClient::GetInstance().GetCharacterLogic ();
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\DialogueWindow.cpp [LINE 859]
+BOOL CDialogueWindow::SetDialogueData ( STARGETID sCrowID, GLCHARLOGIC_CLIENT *pCHAR )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\DialogueWindow.h [LINE 44]
+BOOL	SetDialogueData ( STARGETID sCrowID, GLCHARLOGIC_CLIENT *pCHAR );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\DialogueWindow.h [LINE 77]
+GLCHARLOGIC_CLIENT*	m_pCHAR;
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\EP7InventoryWindow.cpp [LINE 148]
+GLCHARLOGIC_CLIENT& ref_CharData = GLGaeaClient::GetInstance().GetCharacterLogic ();
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\EP7RebuildInventoryWindow.cpp [LINE 93]
+GLCHARLOGIC_CLIENT& ref_CharData = GLGaeaClient::GetInstance().GetCharacterLogic();
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\EP7TradeInventoryWindow.cpp [LINE 100]
+GLCHARLOGIC_CLIENT& ref_CharData = GLGaeaClient::GetInstance().GetCharacterLogic ();
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\InnerInterface.h [LINE 137]
+struct	GLCHARLOGIC_CLIENT;
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\InnerInterface.h [LINE 1025]
+void	SetDialogueWindowOpen ( STARGETID sCrowID, GLCHARLOGIC_CLIENT* pCHAR );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\InnerInterfaceSimple.cpp [LINE 755]
+void CInnerInterface::SetDialogueWindowOpen ( STARGETID sCrowID, GLCHARLOGIC_CLIENT* pCHAR )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\InventoryWindow.cpp [LINE 122]
+GLCHARLOGIC_CLIENT& ref_CharData = GLGaeaClient::GetInstance().GetCharacterLogic ();
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\ModernCharacterStat.cpp [LINE 796]
+void CModernCharacterStat::SetPointControl ( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\ModernCharacterStat.cpp [LINE 823]
+void CModernCharacterStat::SetData( const GLCHARLOGIC_CLIENT& sCharData, const GLCHARLOGIC_CLIENT& sCharData2 )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\ModernCharacterStat.h [LINE 66]
+void	SetPointControl ( const GLCHARLOGIC_CLIENT& sCharData );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\ModernCharacterStat.h [LINE 67]
+void	SetData ( const GLCHARLOGIC_CLIENT& sCharData, const GLCHARLOGIC_CLIENT& sCharData2 );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\ModernCharacterStat2.cpp [LINE 271]
+void CModernCharacterStat2::SetData( const GLCHARLOGIC_CLIENT& sCharData, const GLCHARLOGIC_CLIENT& sCharData2 )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\ModernCharacterStat2.h [LINE 46]
+void	SetData ( const GLCHARLOGIC_CLIENT& sCharData, const GLCHARLOGIC_CLIENT& sCharData2 );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\ModernCharacterWindow.cpp [LINE 602]
+const GLCHARLOGIC_CLIENT& sCharData = GLGaeaClient::GetInstance().GetCharacterLogic ();
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\ModernCharacterWindow.cpp [LINE 645]
+const GLCHARLOGIC_CLIENT& schar_data = GLGaeaClient::GetInstance().GetCharacterLogic ();
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\ModernCharacterWindow.cpp [LINE 706]
+const GLCHARLOGIC_CLIENT& schar_data = GLGaeaClient::GetInstance().GetCharacterLogic();
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\ModernCharacterWindow.cpp [LINE 977]
+void CModernCharacterWindow::LoadBadge( const GLCHARLOGIC_CLIENT& sCharData )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\ModernCharacterWindow.h [LINE 25]
+struct	GLCHARLOGIC_CLIENT;
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\ModernCharacterWindow.h [LINE 68]
+GLCHARLOGIC_CLIENT		m_sCharLogic;
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\ModernCharacterWindow.h [LINE 123]
+void	LoadBadge( const GLCHARLOGIC_CLIENT& sCharData );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\ModernDialogueWindow.cpp [LINE 862]
+BOOL CModernDialogueWindow::SetDialogueData ( STARGETID sCrowID, GLCHARLOGIC_CLIENT *pCHAR )
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\ModernDialogueWindow.h [LINE 44]
+BOOL	SetDialogueData ( STARGETID sCrowID, GLCHARLOGIC_CLIENT *pCHAR );
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\ModernDialogueWindow.h [LINE 77]
+GLCHARLOGIC_CLIENT*	m_pCHAR;
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\ModernInventoryWindow.cpp [LINE 147]
+GLCHARLOGIC_CLIENT& ref_CharData = GLGaeaClient::GetInstance().GetCharacterLogic ();
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\ModernMarketWindow.cpp [LINE 601]
+GLCHARLOGIC_CLIENT& ref_CharData = GLGaeaClient::GetInstance().GetCharacterLogic ();
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\ModernRebuildInventoryWindow.cpp [LINE 126]
+GLCHARLOGIC_CLIENT& ref_CharData = GLGaeaClient::GetInstance().GetCharacterLogic();
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\ModernTradeInventoryWindow.cpp [LINE 138]
+GLCHARLOGIC_CLIENT& ref_CharData = GLGaeaClient::GetInstance().GetCharacterLogic ();
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\NPCShop2Page.cpp [LINE 351]
+GLCHARLOGIC_CLIENT& ref_CharData = GLGaeaClient::GetInstance().GetCharacterLogic ();
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\NPCShopWindow.cpp [LINE 213]
+GLCHARLOGIC_CLIENT& ref_CharData = GLGaeaClient::GetInstance().GetCharacterLogic ();
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\RebuildInventoryWindow.cpp [LINE 59]
+GLCHARLOGIC_CLIENT& ref_CharData = GLGaeaClient::GetInstance().GetCharacterLogic();
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\SimpleHP.cpp [LINE 46]
+const GLCHARLOGIC_CLIENT& sCharData = GLGaeaClient::GetInstance().GetCharacterLogic ();
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\StoragePage.cpp [LINE 82]
+GLCHARLOGIC_CLIENT& ref_CharData = GLGaeaClient::GetInstance().GetCharacterLogic ();
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\TradeInventoryWindow.cpp [LINE 70]
+GLCHARLOGIC_CLIENT& ref_CharData = GLGaeaClient::GetInstance().GetCharacterLogic ();
+
+C:\run_build\2010juversc\RanSource\Lib_ClientUI\Interface\VNGainSysInventory.cpp [LINE 178]
+GLCHARLOGIC_CLIENT& sCharData = GLGaeaClient::GetInstance().GetCharacterLogic ();
+
+C:\run_build\2010juversc\RanSource\Lib_Network\s_CDbActionGame.cpp [LINE 54]
+GLCHARLOGIC_SERVER NewCharLogic;
+
